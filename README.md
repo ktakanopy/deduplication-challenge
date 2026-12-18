@@ -333,25 +333,24 @@ What I would do about them, and what else comes next: [Next steps](docs/next-ste
 
 ## How AI was used
 
-I designed the system and made the decisions. Claude Code wrote most of the code, in small steps that I reviewed.
-
-1. **Design first.** Before any code, I drew the system in Excalidraw: the components, the data model, the
-   technologies and the main decisions. The [sketch](docs/images/system-design-sketch.png) is the first plan. The
-   project changed since then: for example, LaBSE took the place of BM25.
-2. **Plan each part.** Whenever I could, I had Claude Code write a plan first, and reviewed it in Plannotator before
-   any code was written. The main briefs are in [`docs/plans/`](docs/plans/).
-3. **Build step by step, with two reviews.** After each part I reviewed the result, then asked another subagent to
-   review it too. One of these reviews found too much engineering, and the importer became smaller.
-4. **Test ideas before adopting them.** For each new feature I asked for hypotheses, tried them and compared the
-   results. Some failed and were dropped. The stratified training data worked, and stayed
-   ([experiments](docs/training.md)).
-
-**AI also made data.** Claude labelled the training pairs and wrote the hard cases. The
-[prompt](evaluation/pairs/judge_prompt.md) is in the repository, and every judged row records the model that answered.
-The importer never calls an LLM service: LaBSE and Laya run on your computer.
-
-**Still to do by a person:** check the 52 pairs of the label audit. Until then, I do not know how often Claude's labels
-are right.
+- **I started with a design.** Before any code, I drew the system in Excalidraw, with its components,
+  specifications and decisions ([sketch](docs/images/system-design-sketch.png)).
+- **Then I used Claude Code to build it, one part at a time.** After each part, I reviewed the result and asked
+  another subagent to review it too.
+- **I planned before building.** Whenever I could, I reviewed the plan in Plannotator first.
+- **For each new feature, I asked for hypotheses.** I tested them and compared the new results with the old ones. The
+  stratified training data is one that worked ([experiment 3](docs/training.md#experiment-3-harder-balanced-data)).
+- The work was planned with an AI assistant (Claude Code) and split into briefs, kept in
+  `docs/plans/`, each executed by a subagent: ingestion, labelled pairs, model fitting, and this
+  cleanup.
+- Each result was checked by rerunning the tests and the importer on the real files. After a
+  review for over-engineering, the runtime was cut down to four modules. A fifth, the retrievers, came
+  later with the experiments.
+- An LLM labelled the pairs: the prompt is `evaluation/pairs/judge_prompt.md`, and every judged
+  row records the model id and the prompt's SHA-256. The importer and the notebook never call
+  an LLM.
+- Still to verify by hand: the 52-pair label audit. Until it is filled, judge agreement with a
+  person is unknown.
 
 The earlier approach, entity extraction with a Laya model and Splink on WDC product titles, is
 archived in [research/wdc-laya/](research/wdc-laya/README.md) with the reasons it was dropped.
