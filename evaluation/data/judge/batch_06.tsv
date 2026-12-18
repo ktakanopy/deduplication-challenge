@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0193-0091	E: "Digital Watch Casio G-Shock" | Casio | Watches	C: "Kitchen Scale Digital" | Etekcity | Kitchen
+file-0193-0093	E: "Digital Watch Casio G-Shock" | Casio | Watches	C: "Timer Digital Kitchen" | - | -
+file-0193-0125	E: "Digital Watch Casio G-Shock" | Casio | Watches	C: "Digital Piano Casio" | Casio | Musical Instruments
+file-0193-0328	E: "Digital Watch Casio G-Shock" | Casio | Watches	C: "Digital Watch Casio G-Shock" | Casio | Watches
+file-0193-0329	E: "Digital Watch Casio G-Shock" | Casio | Watches	C: "Dive Watch Citizen" | Citizen | Watches
+file-0194-0441	E: "Broom and  Dustpan Set" | O-Cedar | Cleaning	C: "Bathroom Rugs Set 3-Piece" | Maples Rugs | Bathroom
+file-0194-0465	E: "Broom and  Dustpan Set" | O-Cedar | Cleaning	C: "Pot and Pan Set Stainless Steel" | Cuisinart | Kitchen
+file-0194-0470	E: "Broom and  Dustpan Set" | O-Cedar | Cleaning	C: "Cake Pan Set Round" | Wilton | Kitchen
+file-0194-0601	E: "Broom and  Dustpan Set" | O-Cedar | Cleaning	C: "Broom and Dustpan Set" | O-Cedar | Cleaning
+file-0194-0602	E: "Broom and  Dustpan Set" | O-Cedar | Cleaning	C: "Mop and Bucket Set" | O-Cedar | Cleaning
+file-0195-0090	E: "Vacuum Cleaner  Upright" | Shark | Home Appliances	C: "Vacuum Sealer FoodSaver" | FoodSaver | Kitchen
+file-0195-0282	E: "Vacuum Cleaner  Upright" | Shark | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0195-0605	E: "Vacuum Cleaner  Upright" | Shark | Home Appliances	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+file-0195-0606	E: "Vacuum Cleaner  Upright" | Shark | Home Appliances	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0195-0705	E: "Vacuum Cleaner  Upright" | Shark | Home Appliances	C: "Pool Vacuum Cleaner" | Zodiac | Outdoor
+file-0196-0282	E: "Vacuum Cleaner  Cordless" | Dyson | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0196-0605	E: "Vacuum Cleaner  Cordless" | Dyson | Home Appliances	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+file-0196-0606	E: "Vacuum Cleaner  Cordless" | Dyson | Home Appliances	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0196-0607	E: "Vacuum Cleaner  Cordless" | Dyson | Home Appliances	C: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances
+file-0196-0705	E: "Vacuum Cleaner  Cordless" | Dyson | Home Appliances	C: "Pool Vacuum Cleaner" | Zodiac | Outdoor
+file-0197-0303	E: "Winter Boots  Timberland" | Timberland | Footwear	C: "Winter Boots Timberland" | Timberland | Footwear
+file-0197-0311	E: "Winter Boots  Timberland" | Timberland | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0197-0333	E: "Winter Boots  Timberland" | Timberland | Footwear	C: "Beanie Winter Knit" | Carhartt | Apparel
+file-0197-0339	E: "Winter Boots  Timberland" | Timberland | Footwear	C: "Jacket Winter Parka" | Canada Goose | Apparel
+file-0197-0646	E: "Winter Boots  Timberland" | Timberland | Footwear	C: "Planter Box Window" | - | Garden
+file-0198-0075	E: "Sandals Teva  Hurricane" | Teva | Footwear	C: "Sandwich Press Breville" | Breville | Kitchen
+file-0198-0304	E: "Sandals Teva  Hurricane" | Teva | Footwear	C: "Sandals Teva Hurricane" | Teva | Footwear
+file-0198-0576	E: "Sandals Teva  Hurricane" | Teva | Footwear	C: "Tea Cups and Saucers" | Tealyra | Kitchen
+file-0198-0717	E: "Sandals Teva  Hurricane" | Teva | Footwear	C: "Sand Toys Bucket Set" | Click N Play | Toys
+file-0198-0820	E: "Sandals Teva  Hurricane" | Teva | Footwear	C: "Bike Pedals Platform" | RaceFace | Sports
+file-0199-0026	E: "Flip Flops  Havaianas" | Havaianas | Footwear	C: "Bluetooth Speaker JBL Flip 6" | JBL | Audio
+file-0199-0178	E: "Flip Flops  Havaianas" | Havaianas | Footwear	C: "Bike Pump Floor" | Topeak | Sports
+file-0199-0305	E: "Flip Flops  Havaianas" | Havaianas | Footwear	C: "Flip Flops Havaianas" | Havaianas | Footwear
+file-0199-0563	E: "Flip Flops  Havaianas" | Havaianas | Footwear	C: "Flour Container 25lb" | Buddeez | Kitchen
+file-0199-0642	E: "Flip Flops  Havaianas" | Havaianas | Footwear	C: "Flower Vase Glass Set" | CYS EXCEL | Home Decor
+file-0200-0099	E: "Casual Sneakers  Vans" | Vans | Footwear	C: "Cocktail Shaker Set" | Bartesian | Kitchen
+file-0200-0306	E: "Casual Sneakers  Vans" | Vans | Footwear	C: "Casual Sneakers Vans" | Vans | Footwear
+file-0200-0480	E: "Casual Sneakers  Vans" | Vans | Footwear	C: "Can Opener Manual" | OXO | Kitchen
+file-0200-0543	E: "Casual Sneakers  Vans" | Vans | Footwear	C: "Bakers Rack 4-Tier" | Mr IRONSTONE | Furniture
+file-0200-0677	E: "Casual Sneakers  Vans" | Vans | Footwear	C: "Chiminea Cast Iron" | - | -
+file-0201-0301	E: "Dress Shoes  Oxford" | Clarks | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0201-0307	E: "Dress Shoes  Oxford" | Clarks | Footwear	C: "Dress Shoes Oxford" | Clarks | Footwear
+file-0201-0348	E: "Dress Shoes  Oxford" | Clarks | Footwear	C: "Button-Down Shirt Oxford" | Brooks Brothers | Apparel
+file-0201-0349	E: "Dress Shoes  Oxford" | Clarks | Footwear	C: "Dress Shirt Wrinkle-Free" | Van Heusen | Apparel
+file-0201-0377	E: "Dress Shoes  Oxford" | Clarks | Footwear	C: "Vest Dress" | - | Apparel
+file-0202-0310	E: "Work Boots  Steel Toe" | Carhartt | Footwear	C: "Work Boots Steel Toe" | Carhartt | Footwear
+file-0202-0373	E: "Work Boots  Steel Toe" | Carhartt | Footwear	C: "Cufflinks Stainless Steel" | - | Accessories
+file-0202-0467	E: "Work Boots  Steel Toe" | Carhartt | Footwear	C: "Wok Carbon Steel" | Craft Wok | Kitchen
+file-0202-0555	E: "Work Boots  Steel Toe" | Carhartt | Footwear	C: "Bread Box Stainless Steel" | Home-it | Kitchen
+file-0202-0779	E: "Work Boots  Steel Toe" | Carhartt | Footwear	C: "Steel Tip Darts Set" | Viper | Sports
+file-0203-0302	E: "Rain Boots  Rubber" | Hunter | Footwear	C: "Hiking Boots Merrell" | Merrell | Footwear
+file-0203-0303	E: "Rain Boots  Rubber" | Hunter | Footwear	C: "Winter Boots Timberland" | Timberland | Footwear
+file-0203-0310	E: "Rain Boots  Rubber" | Hunter | Footwear	C: "Work Boots Steel Toe" | Carhartt | Footwear
+file-0203-0311	E: "Rain Boots  Rubber" | Hunter | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0203-0340	E: "Rain Boots  Rubber" | Hunter | Footwear	C: "Rain Jacket Waterproof" | Patagonia | Apparel
+file-0204-0650	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Hose 50 Feet" | Flexzilla | Garden
+file-0204-0653	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Tools Set 10-Piece" | Jardineer | Garden
+file-0204-0658	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Cart Folding" | - | Garden
+file-0204-0666	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Shed Storage" | Suncast | Garden
+file-0204-0686	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Flag Stand" | - | Garden
+file-0205-0119	E: "Hose Nozzle Spray Gun" | Gilmour | Garden	C: "Portable Speaker Bose SoundLink" | Bose | Audio
+file-0205-0618	E: "Hose Nozzle Spray Gun" | Gilmour | Garden	C: "All-Purpose Cleaner Spray" | Method | Cleaning
+file-0205-0624	E: "Hose Nozzle Spray Gun" | Gilmour | Garden	C: "Stain Remover Spray" | Shout | Cleaning
+file-0205-0632	E: "Hose Nozzle Spray Gun" | Gilmour | Garden	C: "Air Freshener Spray" | Febreze | Home
+file-0205-0651	E: "Hose Nozzle Spray Gun" | Gilmour | Garden	C: "Hose Nozzle Spray Gun" | Gilmour | Garden
+file-0206-0144	E: "Sprinkler Oscillating" | Melnor | Garden	C: "Oscilloscope Digital" | Rigol | Tools
+file-0206-0207	E: "Sprinkler Oscillating" | Melnor | Garden	C: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home
+file-0206-0400	E: "Sprinkler Oscillating" | Melnor | Garden	C: "Box Spring Queen" | Classic Brands | Furniture
+file-0206-0603	E: "Sprinkler Oscillating" | Melnor | Garden	C: "Spin Mop Self-Wringing" | Tsmine | Cleaning
+file-0206-0652	E: "Sprinkler Oscillating" | Melnor | Garden	C: "Sprinkler Oscillating" | Melnor | Garden
+file-0207-0149	E: "Garden Tools Set 10-Piece" | Jardineer | Garden	C: "Tool Set 200-Piece" | Craftsman | Tools
+file-0207-0442	E: "Garden Tools Set 10-Piece" | Jardineer | Garden	C: "Towel Set 8-Piece" | Utopia Towels | Bathroom
+file-0207-0540	E: "Garden Tools Set 10-Piece" | Jardineer | Garden	C: "Bar Stools Set of 2" | Yaheetech | Furniture
+file-0207-0578	E: "Garden Tools Set 10-Piece" | Jardineer | Garden	C: "Dinnerware Set 16-Piece" | Corelle | Kitchen
+file-0207-0653	E: "Garden Tools Set 10-Piece" | Jardineer | Garden	C: "Garden Tools Set 10-Piece" | Jardineer | Garden
+file-0208-0297	E: "Pruning Shears Bypass" | Fiskars | Garden	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0208-0299	E: "Pruning Shears Bypass" | Fiskars | Garden	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0208-0483	E: "Pruning Shears Bypass" | Fiskars | Garden	C: "Kitchen Shears Heavy Duty" | KitchenAid | Kitchen
+file-0208-0514	E: "Pruning Shears Bypass" | Fiskars | Garden	C: "Ladder Shelf Leaning" | Nathan James | Furniture
+file-0208-0654	E: "Pruning Shears Bypass" | Fiskars | Garden	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0209-0336	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Gloves Winter Touchscreen" | Columbia | Apparel
+file-0209-0655	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Garden Gloves Grippy" | COOLJOB | Garden
+file-0209-0686	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Garden Flag Stand" | - | Garden
+file-0209-0786	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Goalkeeper Gloves" | Adidas | Sports
+file-0209-0806	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Hockey Gloves" | Bauer | Sports
+file-0210-0657	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden
+file-0210-0812	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Skateboard Wheels Set" | Spitfire | Sports
+file-0210-0863	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Barbell Standard 5 Feet" | CAP Barbell | Fitness
+file-0210-0864	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Olympic Barbell 7 Feet" | Rogue | Fitness
+file-0210-0935	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Wheelchair Transport" | Drive Medical | Medical
+file-0211-0141	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Laser Engraver" | Ortur | Electronics
+file-0211-0659	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Lawn Mower Push Reel" | Fiskars | Garden
+file-0211-0660	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+file-0211-0856	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Power Tower Dip Station" | Sportsroyals | Fitness
+file-0211-0874	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Lat Pulldown Machine" | Valor Fitness | Fitness
+file-0212-0076	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Electric Wok" | - | Kitchen
+file-0212-0087	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Electric Knife" | - | -
+file-0212-0175	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Electric Bike Rad Power" | Rad Power | Sports
+file-0212-0660	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+file-0212-0662	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Leaf Blower Cordless" | WORX | Garden
+file-0213-0123	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Electric Guitar Fender Stratocaster" | Fender | Musical Instruments
+file-0213-0457	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Paper Towel Holder Standing" | Spectrum | Kitchen
+file-0213-0661	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Grass Trimmer String" | BLACK+DECKER | Garden
+file-0213-0663	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+file-0213-0678	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Outdoor String Lights 48 Feet" | Brightech | Outdoor
+file-0214-0145	E: "Leaf Blower Cordless" | WORX | Garden	C: "Power Drill Cordless DeWalt" | DeWalt | Tools
+file-0214-0499	E: "Leaf Blower Cordless" | WORX | Garden	C: "Window Blinds Cordless" | Bali Blinds | Home Decor
+file-0214-0606	E: "Leaf Blower Cordless" | WORX | Garden	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0214-0660	E: "Leaf Blower Cordless" | WORX | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+file-0214-0662	E: "Leaf Blower Cordless" | WORX | Garden	C: "Leaf Blower Cordless" | WORX | Garden
+file-0215-0076	E: "Hedge Trimmer Electric" | BLACK+DECKER | Garden	C: "Electric Wok" | - | Kitchen
+file-0215-0086	E: "Hedge Trimmer Electric" | BLACK+DECKER | Garden	C: "Can Opener Electric" | Hamilton Beach | Kitchen
+file-0215-0098	E: "Hedge Trimmer Electric" | BLACK+DECKER | Garden	C: "Wine Opener Electric" | - | -
+file-0215-0639	E: "Hedge Trimmer Electric" | BLACK+DECKER | Garden	C: "Wax Warmer Electric" | Candle Warmers Etc | Home Decor
+file-0215-0663	E: "Hedge Trimmer Electric" | BLACK+DECKER | Garden	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+file-0216-0076	E: "Chainsaw Electric" | OREGON | Garden	C: "Electric Wok" | - | Kitchen
+file-0216-0086	E: "Chainsaw Electric" | OREGON | Garden	C: "Can Opener Electric" | Hamilton Beach | Kitchen
+file-0216-0087	E: "Chainsaw Electric" | OREGON | Garden	C: "Electric Knife" | - | -
+file-0216-0663	E: "Chainsaw Electric" | OREGON | Garden	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+file-0216-0664	E: "Chainsaw Electric" | OREGON | Garden	C: "Chainsaw Electric" | OREGON | Garden
+file-0217-0076	E: "Pressure Washer Electric" | Sun Joe | Garden	C: "Electric Wok" | - | Kitchen
+file-0217-0077	E: "Pressure Washer Electric" | Sun Joe | Garden	C: "Pressure Cooker Presto" | Presto | Kitchen
+file-0217-0086	E: "Pressure Washer Electric" | Sun Joe | Garden	C: "Can Opener Electric" | Hamilton Beach | Kitchen
+file-0217-0639	E: "Pressure Washer Electric" | Sun Joe | Garden	C: "Wax Warmer Electric" | Candle Warmers Etc | Home Decor
+file-0217-0665	E: "Pressure Washer Electric" | Sun Joe | Garden	C: "Pressure Washer Electric" | Sun Joe | Garden
+file-0218-0524	E: "Garden Shed Storage" | Suncast | Garden	C: "Ottoman Storage Bench" | Seville Classics | Furniture
+file-0218-0566	E: "Garden Shed Storage" | Suncast | Garden	C: "Airtight Food Storage" | Rubbermaid | Kitchen
+file-0218-0666	E: "Garden Shed Storage" | Suncast | Garden	C: "Garden Shed Storage" | Suncast | Garden
+file-0218-0684	E: "Garden Shed Storage" | Suncast | Garden	C: "Garden Statue Gnome" | - | Garden
+file-0218-0686	E: "Garden Shed Storage" | Suncast | Garden	C: "Garden Flag Stand" | - | Garden
+file-0219-0425	E: "Deck Box Storage 120 Gallon" | Keter | Outdoor	C: "Vacuum Storage Bags 20-Pack" | Spacesaver | Storage
+file-0219-0524	E: "Deck Box Storage 120 Gallon" | Keter | Outdoor	C: "Ottoman Storage Bench" | Seville Classics | Furniture
+file-0219-0616	E: "Deck Box Storage 120 Gallon" | Keter | Outdoor	C: "Bucket 5 Gallon" | Leaktite | Cleaning
+file-0219-0666	E: "Deck Box Storage 120 Gallon" | Keter | Outdoor	C: "Garden Shed Storage" | Suncast | Garden
+file-0219-0667	E: "Deck Box Storage 120 Gallon" | Keter | Outdoor	C: "Deck Box Storage 120 Gallon" | Keter | Outdoor
+file-0220-0149	E: "Patio Furniture Set 4-Piece" | FDW | Outdoor	C: "Tool Set 200-Piece" | Craftsman | Tools
+file-0220-0442	E: "Patio Furniture Set 4-Piece" | FDW | Outdoor	C: "Towel Set 8-Piece" | Utopia Towels | Bathroom
+file-0220-0536	E: "Patio Furniture Set 4-Piece" | FDW | Outdoor	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+file-0220-0578	E: "Patio Furniture Set 4-Piece" | FDW | Outdoor	C: "Dinnerware Set 16-Piece" | Corelle | Kitchen
+file-0220-0668	E: "Patio Furniture Set 4-Piece" | FDW | Outdoor	C: "Patio Furniture Set 4-Piece" | FDW | Outdoor
+file-0221-0493	E: "Outdoor Sectional Sofa" | Devoko | Outdoor	C: "Door Mat Outdoor" | Gorilla Grip | Home Decor
+file-0221-0528	E: "Outdoor Sectional Sofa" | Devoko | Outdoor	C: "Sectional Couch L-Shaped" | Honbay | Furniture
+file-0221-0669	E: "Outdoor Sectional Sofa" | Devoko | Outdoor	C: "Outdoor Sectional Sofa" | Devoko | Outdoor
+file-0221-0678	E: "Outdoor Sectional Sofa" | Devoko | Outdoor	C: "Outdoor String Lights 48 Feet" | Brightech | Outdoor
+file-0221-0680	E: "Outdoor Sectional Sofa" | Devoko | Outdoor	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+file-0222-0520	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "End Table Set of 2" | Furmax | Furniture
+file-0222-0539	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "Dining Chairs Set of 4" | Furmax | Furniture
+file-0222-0540	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "Bar Stools Set of 2" | Yaheetech | Furniture
+file-0222-0670	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "Adirondack Chair Set of 2" | Keter | Outdoor
+file-0222-0698	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "Beach Chairs Set of 2" | Tommy Bahama | Outdoor
+file-0223-0384	E: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor	C: "Umbrella Compact Travel" | Repel | Accessories
+file-0223-0385	E: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor	C: "Umbrella Golf Size" | GustBuster | Accessories
+file-0223-0668	E: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor	C: "Patio Furniture Set 4-Piece" | FDW | Outdoor
+file-0223-0672	E: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor	C: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor
+file-0223-0673	E: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor	C: "Umbrella Base Heavy Duty" | - | Outdoor
+file-0224-0096	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Water Filter Pitcher Brita" | Brita | Kitchen
+file-0224-0161	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Water Filter Portable" | LifeStraw | Outdoor
+file-0224-0672	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Patio Umbrella 9 Feet" | Abba Patio | Outdoor
+file-0224-0674	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Patio Heater Propane" | AZ Patio Heaters | Outdoor
+file-0224-0676	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Fire Pit Table Propane" | Endless Summer | Outdoor
+file-0225-0493	E: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor	C: "Door Mat Outdoor" | Gorilla Grip | Home Decor
+file-0225-0675	E: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor	C: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor
+file-0225-0676	E: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor	C: "Fire Pit Table Propane" | Endless Summer | Outdoor
+file-0225-0678	E: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor	C: "Outdoor String Lights 48 Feet" | Brightech | Outdoor
+file-0225-0680	E: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+file-0226-0674	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Patio Heater Propane" | AZ Patio Heaters | Outdoor
+file-0226-0675	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor
+file-0226-0676	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Fire Pit Table Propane" | Endless Summer | Outdoor
+file-0226-0771	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0226-0960	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Massage Table Portable" | BestMassage | Furniture
+file-0227-0650	E: "Garden Hose  50 Feet" | Flexzilla | Garden	C: "Garden Hose 50 Feet" | Flexzilla | Garden
+file-0227-0653	E: "Garden Hose  50 Feet" | Flexzilla | Garden	C: "Garden Tools Set 10-Piece" | Jardineer | Garden
+file-0227-0658	E: "Garden Hose  50 Feet" | Flexzilla | Garden	C: "Garden Cart Folding" | - | Garden
+file-0227-0666	E: "Garden Hose  50 Feet" | Flexzilla | Garden	C: "Garden Shed Storage" | Suncast | Garden
+file-0227-0686	E: "Garden Hose  50 Feet" | Flexzilla | Garden	C: "Garden Flag Stand" | - | Garden
+file-0228-0119	E: "Hose Nozzle  Spray Gun" | Gilmour | Garden	C: "Portable Speaker Bose SoundLink" | Bose | Audio
+file-0228-0618	E: "Hose Nozzle  Spray Gun" | Gilmour | Garden	C: "All-Purpose Cleaner Spray" | Method | Cleaning
+file-0228-0624	E: "Hose Nozzle  Spray Gun" | Gilmour | Garden	C: "Stain Remover Spray" | Shout | Cleaning
+file-0228-0632	E: "Hose Nozzle  Spray Gun" | Gilmour | Garden	C: "Air Freshener Spray" | Febreze | Home
+file-0228-0651	E: "Hose Nozzle  Spray Gun" | Gilmour | Garden	C: "Hose Nozzle Spray Gun" | Gilmour | Garden
+file-0229-0144	E: "Sprinkler  Oscillating" | Melnor | Garden	C: "Oscilloscope Digital" | Rigol | Tools
+file-0229-0207	E: "Sprinkler  Oscillating" | Melnor | Garden	C: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home
+file-0229-0400	E: "Sprinkler  Oscillating" | Melnor | Garden	C: "Box Spring Queen" | Classic Brands | Furniture
+file-0229-0603	E: "Sprinkler  Oscillating" | Melnor | Garden	C: "Spin Mop Self-Wringing" | Tsmine | Cleaning
+file-0229-0652	E: "Sprinkler  Oscillating" | Melnor | Garden	C: "Sprinkler Oscillating" | Melnor | Garden
+file-0230-0149	E: "Garden Tools Set  10-Piece" | Jardineer | Garden	C: "Tool Set 200-Piece" | Craftsman | Tools
+file-0230-0442	E: "Garden Tools Set  10-Piece" | Jardineer | Garden	C: "Towel Set 8-Piece" | Utopia Towels | Bathroom
+file-0230-0540	E: "Garden Tools Set  10-Piece" | Jardineer | Garden	C: "Bar Stools Set of 2" | Yaheetech | Furniture
+file-0230-0578	E: "Garden Tools Set  10-Piece" | Jardineer | Garden	C: "Dinnerware Set 16-Piece" | Corelle | Kitchen
+file-0230-0653	E: "Garden Tools Set  10-Piece" | Jardineer | Garden	C: "Garden Tools Set 10-Piece" | Jardineer | Garden
+file-0231-0297	E: "Pruning Shears  Bypass" | Fiskars | Garden	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0231-0299	E: "Pruning Shears  Bypass" | Fiskars | Garden	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0231-0483	E: "Pruning Shears  Bypass" | Fiskars | Garden	C: "Kitchen Shears Heavy Duty" | KitchenAid | Kitchen

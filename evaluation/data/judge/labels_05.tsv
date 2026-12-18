@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0154-0308	different	Loveseat versus loafers.
+file-0154-0526	different	2-seater loveseat versus a 3-seater sofa.
+file-0154-0527	match	Identical name, brand and category.
+file-0155-0414	different	Couch versus a pregnancy pillow.
+file-0155-0522	different	Couch versus a side table.
+file-0155-0528	match	Identical name, brand and category.
+file-0155-0669	different	Indoor L-shaped sectional versus an outdoor sectional, different brand.
+file-0155-0869	different	Couch versus a tricep bar.
+file-0156-0308	different	Recliner versus loafers.
+file-0156-0322	different	Recliner versus a belt.
+file-0156-0529	match	Identical name, brand and category.
+file-0156-0700	different	Leather recliner versus an outdoor zero gravity chair.
+file-0156-0757	different	Recliner versus a golf glove.
+file-0157-0228	different	Armchair versus a high chair.
+file-0157-0530	match	Identical name, brand and category.
+file-0157-0531	different	Armchair versus a bean bag.
+file-0157-0670	different	Armchair versus Adirondack chairs.
+file-0157-0671	different	Armchair versus a porch rocker.
+file-0158-0536	match	Identical name, brand and category.
+file-0158-0537	different	5-piece dining set versus a table alone, different brand.
+file-0158-0538	different	Dining set versus a round table.
+file-0158-0578	different	Dining table set versus dinnerware.
+file-0158-0768	different	Dining set versus a ping pong table.
+file-0159-0536	different	Table alone versus a 5-piece set.
+file-0159-0537	match	Identical name, brand and category.
+file-0159-0538	different	Rectangular versus round table.
+file-0159-0594	different	Table versus a tablecloth.
+file-0159-0768	different	Dining table versus a ping pong table.
+file-0160-0167	different	Dining chairs versus a camping chair.
+file-0160-0536	different	Chairs versus a table set.
+file-0160-0539	match	Identical name, brand and category.
+file-0160-0584	different	Chairs versus bowls.
+file-0160-0698	different	Dining chairs versus beach chairs.
+file-0161-0416	different	Bar stools versus nightstands.
+file-0161-0520	different	Bar stools versus end tables.
+file-0161-0540	match	Identical name, brand and category.
+file-0161-0584	different	Stools versus bowls.
+file-0161-0698	different	Stools versus beach chairs.
+file-0162-0060	different	Island cart versus a stand mixer.
+file-0162-0091	different	Island cart versus a scale.
+file-0162-0483	different	Island cart versus shears.
+file-0162-0542	match	Identical name, brand and category.
+file-0162-0595	different	Island cart versus towels.
+file-0163-0441	different	Broom set versus bathroom rugs.
+file-0163-0465	different	Broom set versus pots and pans.
+file-0163-0470	different	Broom set versus cake pans.
+file-0163-0601	match	Identical name, brand and category.
+file-0163-0602	different	Broom and dustpan versus mop and bucket, same brand only.
+file-0164-0334	different	Mop set versus a bucket hat.
+file-0164-0601	different	Mop and bucket versus broom and dustpan.
+file-0164-0602	match	Identical name, brand and category.
+file-0164-0616	different	Mop set versus a plain 5-gallon bucket.
+file-0164-0717	different	Mop set versus sand toys.
+file-0165-0167	different	Mop versus a camping chair.
+file-0165-0488	different	Mop versus a rolling pin.
+file-0165-0550	different	Mop versus a pot rack.
+file-0165-0603	match	Identical name, brand and category.
+file-0165-0768	different	Mop versus a ping pong table.
+file-0166-0429	different	Steam mop versus a steam iron.
+file-0166-0430	different	Steam mop versus a garment steamer.
+file-0166-0603	different	Bissell steam mop versus Tsmine spin mop.
+file-0166-0604	match	Identical name, brand and category.
+file-0166-0631	different	Steam mop versus a steel cleaner.
+file-0167-0090	different	Vacuum cleaner versus a vacuum sealer.
+file-0167-0282	different	Upright vacuum versus a car vacuum.
+file-0167-0605	match	Identical name, brand and category.
+file-0167-0606	different	Shark upright versus Dyson cordless.
+file-0167-0705	different	Home vacuum versus a pool vacuum.
+file-0168-0282	different	Cordless vacuum versus a car vacuum.
+file-0168-0605	different	Dyson cordless versus Shark upright.
+file-0168-0606	match	Identical name, brand and category.
+file-0168-0607	different	Dyson stick vacuum versus a Black+Decker handheld.
+file-0168-0705	different	Home vacuum versus a pool vacuum.
+file-0169-0282	different	Handheld vacuum versus a ThisWorx car vacuum.
+file-0169-0430	different	Vacuum versus a garment steamer.
+file-0169-0606	different	Black+Decker handheld versus Dyson cordless.
+file-0169-0607	match	Identical name, brand and category.
+file-0169-0662	different	Vacuum versus a leaf blower.
+file-0170-0360	different	Shop vac versus shorts.
+file-0170-0403	different	Shop vac versus a sheet set.
+file-0170-0574	different	Shop vac versus shot glasses.
+file-0170-0608	match	Identical name, brand and category.
+file-0170-0726	different	Shop vac versus water shoes.
+file-0171-0249	different	Carpet cleaner versus a serger.
+file-0171-0282	different	Carpet cleaner versus a car vacuum.
+file-0171-0609	match	Identical name, brand and category.
+file-0171-0875	different	Carpet cleaner versus a cable machine.
+file-0171-0949	different	Carpet cleaner versus a CPAP machine.
+file-0172-0161	different	Spot cleaner versus a water filter.
+file-0172-0610	match	Identical name, brand and category.
+file-0172-0615	different	Spot cleaner machine versus a cleaning caddy.
+file-0172-0784	different	Spot cleaner versus a soccer goal.
+file-0172-0960	different	Spot cleaner versus a massage table.
+file-0173-0303	match	Identical name, brand and category.
+file-0173-0311	different	Winter boots versus rain boots.
+file-0173-0333	different	Boots versus a beanie.
+file-0173-0339	different	Boots versus a parka.
+file-0173-0646	different	Boots versus a planter box.
+file-0174-0075	different	Sandals versus a sandwich press.
+file-0174-0304	match	Identical name, brand and category.
+file-0174-0576	different	Sandals versus tea cups.
+file-0174-0717	different	Sandals versus sand toys.
+file-0174-0820	different	Sandals versus bike pedals.
+file-0175-0026	different	Flip flops versus a JBL Flip speaker.
+file-0175-0178	different	Flip flops versus a bike pump.
+file-0175-0305	match	Identical name, brand and category.
+file-0175-0563	different	Flip flops versus a flour container.
+file-0175-0642	different	Flip flops versus a vase set.
+file-0176-0099	different	Sneakers versus a cocktail shaker.
+file-0176-0306	match	Identical name, brand and category.
+file-0176-0480	different	Sneakers versus a can opener.
+file-0176-0543	different	Sneakers versus a bakers rack.
+file-0176-0677	different	Sneakers versus a chiminea.
+file-0177-0301	different	Oxford dress shoes versus tennis shoes.
+file-0177-0307	match	Identical name, brand and category.
+file-0177-0348	different	Oxford shoes versus an Oxford shirt.
+file-0177-0349	different	Shoes versus a dress shirt.
+file-0177-0377	different	Shoes versus a vest.
+file-0178-0310	match	Identical name, brand and category.
+file-0178-0373	different	Boots versus cufflinks.
+file-0178-0467	different	Boots versus a wok.
+file-0178-0555	different	Boots versus a bread box.
+file-0178-0779	different	Boots versus darts.
+file-0179-0302	different	Rain boots versus hiking boots.
+file-0179-0303	different	Rain boots versus winter boots.
+file-0179-0310	different	Rain boots versus work boots.
+file-0179-0311	match	Identical name, brand and category.
+file-0179-0340	different	Rain boots versus a rain jacket.
+file-0180-0001	different	Unidentified test product versus a knife set.
+file-0180-0043	different	Unidentified test product versus a Nest security camera.
+file-0180-0582	different	Unidentified test product versus salad plates.
+file-0180-0708	different	Unidentified test product versus pool test strips.
+file-0180-0734	different	Unidentified test product versus a GoPro mount.
+file-0181-0159	different	North Face laptop backpack versus Osprey hiking pack.
+file-0181-0230	different	Laptop backpack versus a diaper bag.
+file-0181-0312	match	Identical name, brand and category.
+file-0181-0315	different	North Face laptop backpack versus Osprey travel backpack.
+file-0181-0342	different	Backpack versus a fleece jacket.
+file-0182-0230	different	Messenger bag versus a diaper bag.
+file-0182-0313	match	Identical name, brand and category.
+file-0182-0505	different	Bag versus wall art.
+file-0182-0716	different	Messenger bag versus a beach tote.
+file-0182-0747	different	Messenger bag versus a camera bag.
+file-0183-0158	different	Duffle versus a sleeping bag.
+file-0183-0230	different	Duffle versus a diaper bag.
+file-0183-0314	match	Identical name, brand and category.
+file-0183-0613	different	Duffle versus a duster.
+file-0183-0764	different	Gym duffle versus a racket bag.
+file-0184-0159	different	40L travel pack versus 50L hiking pack.
+file-0184-0230	different	Backpack versus a diaper bag.
+file-0184-0312	different	Osprey travel pack versus North Face laptop backpack.
+file-0184-0315	match	Identical name, brand and category.
+file-0184-0737	different	Travel backpack versus a camera backpack.
+file-0185-0032	different	Suitcase versus a PC case.
+file-0185-0069	different	Suitcase versus a sous vide.
+file-0185-0316	match	Identical name, brand and category.
+file-0185-0375	different	Suitcase versus a suit.
+file-0185-0522	different	Suitcase versus a side table.
+file-0186-0282	different	Luggage versus a car vacuum.
+file-0186-0295	different	Luggage versus a car amplifier.
+file-0186-0317	match	Identical name, brand and category.
+file-0186-0477	different	Luggage spinner versus a salad spinner.
+file-0186-0609	different	Luggage versus a carpet cleaner.
+file-0187-0184	different	Wallet versus yoga blocks.
+file-0187-0320	match	Identical name, brand and category.
+file-0187-0509	different	Wallet versus a wall clock.
+file-0187-0511	different	Wallet versus wall shelves.
+file-0187-0933	different	Wallet versus a cane.
+file-0188-0226	different	Belt versus a stroller.
+file-0188-0308	different	Belt versus loafers.
+file-0188-0322	match	Same belt; Levi's and Levis differ only by the apostrophe.
+file-0188-0529	different	Belt versus a recliner.
+file-0188-0757	different	Belt versus a golf glove.
+file-0189-0323	match	Identical name, brand and category.
+file-0189-0324	different	Ray-Ban polarized versus Oakley sports sunglasses.
+file-0189-0570	different	Sunglasses versus beer glasses.
+file-0189-0573	different	Sunglasses versus margarita glasses.
+file-0189-0574	different	Sunglasses versus shot glasses.
+file-0190-0323	different	Oakley sports versus Ray-Ban polarized.
+file-0190-0324	match	Identical name, brand and category.
+file-0190-0569	different	Sunglasses versus wine glasses.
+file-0190-0573	different	Sunglasses versus margarita glasses.
+file-0190-0574	different	Sunglasses versus shot glasses.
+file-0191-0212	different	Watch versus a litter box.
+file-0191-0221	different	Watch versus a fish feeder.
+file-0191-0325	match	Identical name, brand and category.
+file-0191-0331	different	Watch versus a watch winder.
+file-0191-0451	different	Watch versus a soap dispenser.
+file-0192-0016	different	Garmin Fenix versus Apple Watch.
+file-0192-0203	different	Smartwatch versus a switch.
+file-0192-0205	different	Smartwatch versus a garage opener.
+file-0192-0210	different	Smartwatch versus a pet feeder.
+file-0192-0326	match	Identical name, brand and category.

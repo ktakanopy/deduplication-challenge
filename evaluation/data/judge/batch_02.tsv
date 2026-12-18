@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0038-0908	E: "Gaming Monitor Acer Predator" | Acer | Monitors	C: "Blood Pressure Monitor" | Omron | Medical
+file-0038-0972	E: "Gaming Monitor Acer Predator" | Acer | Monitors	C: "Monitor Arm Dual Mount" | VIVO | Accessories
+file-0039-0025	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Wireless Earbuds AirPods Pro" | Apple | Audio
+file-0039-0107	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Wireless Mouse Razer" | Razer | Accessories
+file-0039-0272	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Wireless Charger Pad" | Anker | Accessories
+file-0039-0273	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Wireless Charger Stand" | Belkin | Accessories
+file-0039-0292	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Backup Camera Wireless" | Auto-Vox | Automotive
+file-0040-0007	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "Keyboard Mechanical RGB" | Corsair | Accessories
+file-0040-0101	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "Gaming Laptop MSI Raider" | MSI | Computers
+file-0040-0108	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories
+file-0040-0122	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "MIDI Keyboard Akai" | Akai | Audio
+file-0040-0712	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "Kickboard Swimming" | TYR | Sports
+file-0041-0006	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Mouse Logitech MX Master" | Logitech | Accessories
+file-0041-0107	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Wireless Mouse Razer" | Razer | Accessories
+file-0041-0109	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Mousepad Extended RGB" | SteelSeries | Accessories
+file-0041-0613	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Duster Extendable" | Swiffer | Cleaning
+file-0041-0970	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Ergonomic Mouse Vertical" | Logitech | Accessories
+file-0042-0023	E: "USB Hub 7-Port" | Anker | Accessories	C: "USB Flash Drive 128GB" | SanDisk | Storage
+file-0042-0110	E: "USB Hub 7-Port" | Anker | Accessories	C: "USB Hub 7-Port" | Anker | Accessories
+file-0042-0139	E: "USB Hub 7-Port" | Anker | Accessories	C: "DisplayPort Cable" | Cable Matters | Cables
+file-0042-0374	E: "USB Hub 7-Port" | Anker | Accessories	C: "Blazer Sport Coat" | Hugo Boss | Apparel
+file-0042-0925	E: "USB Hub 7-Port" | Anker | Accessories	C: "Knee Brace Support" | Copper Fit | Medical
+file-0043-0037	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Laptop Lenovo ThinkPad X1" | Lenovo | Computers
+file-0043-0100	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Laptop ASUS ZenBook 14" | ASUS | Computers
+file-0043-0101	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Gaming Laptop MSI Raider" | MSI | Computers
+file-0043-0111	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Laptop Stand Aluminum" | Rain Design | Accessories
+file-0043-0792	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0044-0011	E: "Docking Station Dell" | Dell | Accessories	C: "PlayStation 5 Console" | Sony | Gaming
+file-0044-0112	E: "Docking Station Dell" | Dell | Accessories	C: "Docking Station Dell" | Dell | Accessories
+file-0044-0142	E: "Docking Station Dell" | Dell | Accessories	C: "Soldering Station" | Hakko | Tools
+file-0044-0856	E: "Docking Station Dell" | Dell | Accessories	C: "Power Tower Dip Station" | Sportsroyals | Fitness
+file-0044-0871	E: "Docking Station Dell" | Dell | Accessories	C: "Bench Press Station" | Marcy | Fitness
+file-0045-0113	E: "Cable Organizer Kit" | - | Accessories	C: "Cable Organizer Kit" | - | Accessories
+file-0045-0289	E: "Cable Organizer Kit" | - | Accessories	C: "Trunk Organizer Collapsible" | - | Automotive
+file-0045-0548	E: "Cable Organizer Kit" | - | Accessories	C: "Cabinet Shelf Organizer" | Simple Trending | Kitchen
+file-0045-0549	E: "Cable Organizer Kit" | - | Accessories	C: "Drawer Organizer Expandable" | OXO | Kitchen
+file-0045-0551	E: "Cable Organizer Kit" | - | Accessories	C: "Lid Organizer Adjustable" | YouCopia | Kitchen
+file-0046-0114	E: "Desk Lamp LED" | BenQ | Lighting	C: "Desk Lamp LED" | BenQ | Lighting
+file-0046-0162	E: "Desk Lamp LED" | BenQ | Lighting	C: "Headlamp LED Rechargeable" | Petzl | Outdoor
+file-0046-0224	E: "Desk Lamp LED" | BenQ | Lighting	C: "Heat Lamp Reptile" | Zoo Med | Pet Care
+file-0046-0967	E: "Desk Lamp LED" | BenQ | Lighting	C: "Light Therapy Lamp SAD" | Verilux | Medical
+file-0046-0973	E: "Desk Lamp LED" | BenQ | Lighting	C: "Footrest Under Desk" | Humanscale | Furniture
+file-0047-0009	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Headphones Sony WH-1000XM5" | Sony | Audio
+file-0047-0115	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Noise Cancelling Headphones Bose" | Bose | Audio
+file-0047-0270	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+file-0047-0271	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Phone Case Samsung Galaxy" | Spigen | Accessories
+file-0047-0964	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Ear Plugs Noise Cancelling" | Macks | Personal Care
+file-0048-0039	E: "Gaming Headset HyperX Cloud" | HyperX | Audio	C: "Gaming Chair Secretlab" | Secretlab | Furniture
+file-0048-0101	E: "Gaming Headset HyperX Cloud" | HyperX | Audio	C: "Gaming Laptop MSI Raider" | MSI | Computers
+file-0048-0106	E: "Gaming Headset HyperX Cloud" | HyperX | Audio	C: "Gaming Monitor Acer Predator" | Acer | Monitors
+file-0048-0116	E: "Gaming Headset HyperX Cloud" | HyperX | Audio	C: "Gaming Headset HyperX Cloud" | HyperX | Audio
+file-0048-0842	E: "Gaming Headset HyperX Cloud" | HyperX | Audio	C: "Headgear Boxing" | Title Boxing | Sports
+file-0049-0015	E: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio	C: "Samsung Galaxy Tab S9" | Samsung | Tablets
+file-0049-0025	E: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio	C: "Wireless Earbuds AirPods Pro" | Apple | Audio
+file-0049-0107	E: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio	C: "Wireless Mouse Razer" | Razer | Accessories
+file-0049-0117	E: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio	C: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio
+file-0049-0271	E: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio	C: "Phone Case Samsung Galaxy" | Spigen | Accessories
+file-0050-0009	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Headphones Sony WH-1000XM5" | Sony | Audio
+file-0050-0069	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Sous Vide Anova" | Anova | Kitchen
+file-0050-0097	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Soda Maker SodaStream" | SodaStream | Kitchen
+file-0050-0118	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Soundbar Sony HT-S350" | Sony | Audio
+file-0050-0965	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Sound Machine White Noise" | LectroFan | Electronics
+file-0051-0005	E: "MacBook Air  M2" | Apple | Computers	C: "MacBook Air M2" | Apple | Computers
+file-0051-0038	E: "MacBook Air  M2" | Apple | Computers	C: "Chromebook HP" | HP | Computers
+file-0051-0209	E: "MacBook Air  M2" | Apple | Computers	C: "Air Quality Monitor Awair" | Awair | Smart Home
+file-0051-0249	E: "MacBook Air  M2" | Apple | Computers	C: "Serger Machine" | Singer | Crafts
+file-0051-0959	E: "MacBook Air  M2" | Apple | Computers	C: "Massage Chair Full Body" | Real Relax | Furniture
+file-0052-0010	E: "Smart TV Samsung  55\"" | Samsung | Electronics	C: "Smart TV Samsung 55\"" | Samsung | Electronics
+file-0052-0015	E: "Smart TV Samsung  55\"" | Samsung | Electronics	C: "Samsung Galaxy Tab S9" | Samsung | Tablets
+file-0052-0042	E: "Smart TV Samsung  55\"" | Samsung | Electronics	C: "Smart Doorbell Ring" | Ring | Smart Home
+file-0052-0046	E: "Smart TV Samsung  55\"" | Samsung | Electronics	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0052-0268	E: "Smart TV Samsung  55\"" | Samsung | Electronics	C: "Stylus Samsung S Pen" | Samsung | Accessories
+file-0053-0014	E: "Tablet iPad Pro 12.9''" | Apple | Tablets	C: "Tablet iPad Pro 12.9\"" | Apple | Tablets
+file-0053-0102	E: "Tablet iPad Pro 12.9''" | Apple | Tablets	C: "Tablet Microsoft Surface Pro" | Microsoft | Tablets
+file-0053-0264	E: "Tablet iPad Pro 12.9''" | Apple | Tablets	C: "Drawing Tablet Wacom" | Wacom | Electronics
+file-0053-0769	E: "Tablet iPad Pro 12.9''" | Apple | Tablets	C: "Table Tennis Paddle Set" | Stiga | Sports
+file-0053-0771	E: "Tablet iPad Pro 12.9''" | Apple | Tablets	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0054-0009	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Headphones Sony WH-1000XM5" | Sony | Audio
+file-0054-0115	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Noise Cancelling Headphones Bose" | Bose | Audio
+file-0054-0118	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Soundbar Sony HT-S350" | Sony | Audio
+file-0054-0270	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+file-0054-0842	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Headgear Boxing" | Title Boxing | Sports
+file-0055-0018	E: "Câmera Canon EOS R6" | Canon | Photography	C: "Camera Canon EOS R6" | Canon | Photography
+file-0055-0277	E: "Câmera Canon EOS R6" | Canon | Photography	C: "Action Camera Insta360" | Insta360 | Photography
+file-0055-0732	E: "Câmera Canon EOS R6" | Canon | Photography	C: "Action Camera 4K" | AKASO | Photography
+file-0055-0746	E: "Câmera Canon EOS R6" | Canon | Photography	C: "Camera Strap Neck" | Altura Photo | Accessories
+file-0055-0747	E: "Câmera Canon EOS R6" | Canon | Photography	C: "Camera Bag Shoulder" | Case Logic | Photography
+file-0056-0020	E: "Drone DJI Mavic  3" | DJI | Photography	C: "Drone DJI Mavic 3" | DJI | Photography
+file-0056-0126	E: "Drone DJI Mavic  3" | DJI | Photography	C: "Drum Set Electronic Roland" | Roland | Musical Instruments
+file-0056-0270	E: "Drone DJI Mavic  3" | DJI | Photography	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+file-0056-0484	E: "Drone DJI Mavic  3" | DJI | Photography	C: "Tongs Silicone Set of 3" | OXO | Kitchen
+file-0056-0949	E: "Drone DJI Mavic  3" | DJI | Photography	C: "CPAP Machine" | ResMed | Medical
+file-0057-0021	E: "Roteador WiFi 6 TP-Link" | TP-Link | Networking	C: "Router WiFi 6 TP-Link" | TP-Link | Networking
+file-0057-0202	E: "Roteador WiFi 6 TP-Link" | TP-Link | Networking	C: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home
+file-0057-0402	E: "Roteador WiFi 6 TP-Link" | TP-Link | Networking	C: "Mattress Protector Waterproof" | SafeRest | Bedding
+file-0057-0488	E: "Roteador WiFi 6 TP-Link" | TP-Link | Networking	C: "Rolling Pin Marble" | - | Kitchen
+file-0057-0492	E: "Roteador WiFi 6 TP-Link" | TP-Link | Networking	C: "Round Rug 6 Feet" | - | Home Decor
+file-0058-0010	E: "External SSD Samsung  2TB" | Samsung | Storage	C: "Smart TV Samsung 55\"" | Samsung | Electronics
+file-0058-0015	E: "External SSD Samsung  2TB" | Samsung | Storage	C: "Samsung Galaxy Tab S9" | Samsung | Tablets
+file-0058-0022	E: "External SSD Samsung  2TB" | Samsung | Storage	C: "External SSD Samsung 2TB" | Samsung | Storage
+file-0058-0105	E: "External SSD Samsung  2TB" | Samsung | Storage	C: "Curved Monitor Samsung 27\"" | Samsung | Monitors
+file-0058-0268	E: "External SSD Samsung  2TB" | Samsung | Storage	C: "Stylus Samsung S Pen" | Samsung | Accessories
+file-0059-0023	E: "USB Flash Drive  128GB" | SanDisk | Storage	C: "USB Flash Drive 128GB" | SanDisk | Storage
+file-0059-0110	E: "USB Flash Drive  128GB" | SanDisk | Storage	C: "USB Hub 7-Port" | Anker | Accessories
+file-0059-0146	E: "USB Flash Drive  128GB" | SanDisk | Storage	C: "Impact Driver Makita" | Makita | Tools
+file-0059-0152	E: "USB Flash Drive  128GB" | SanDisk | Storage	C: "Flashlight Tactical LED" | Streamlight | Tools
+file-0059-0742	E: "USB Flash Drive  128GB" | SanDisk | Storage	C: "Memory Card SD 128GB" | SanDisk | Electronics
+file-0060-0024	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Portable Charger Anker 20000mAh" | Anker | Accessories
+file-0060-0161	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Water Filter Portable" | LifeStraw | Outdoor
+file-0060-0166	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Portable Grill" | Weber | Outdoor
+file-0060-0232	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Playpen Portable" | Baby Trend | Baby Products
+file-0060-0784	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0061-0025	E: "Wireless Earbuds AirPods  Pro" | Apple | Audio	C: "Wireless Earbuds AirPods Pro" | Apple | Audio
+file-0061-0107	E: "Wireless Earbuds AirPods  Pro" | Apple | Audio	C: "Wireless Mouse Razer" | Razer | Accessories
+file-0061-0117	E: "Wireless Earbuds AirPods  Pro" | Apple | Audio	C: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio
+file-0061-0272	E: "Wireless Earbuds AirPods  Pro" | Apple | Audio	C: "Wireless Charger Pad" | Anker | Accessories
+file-0061-0273	E: "Wireless Earbuds AirPods  Pro" | Apple | Audio	C: "Wireless Charger Stand" | Belkin | Accessories
+file-0062-0026	E: "Bluetooth Speaker JBL Flip  6" | JBL | Audio	C: "Bluetooth Speaker JBL Flip 6" | JBL | Audio
+file-0062-0198	E: "Bluetooth Speaker JBL Flip  6" | JBL | Audio	C: "Smart Speaker Google Nest Audio" | Google | Smart Home
+file-0062-0253	E: "Bluetooth Speaker JBL Flip  6" | JBL | Audio	C: "Label Maker Bluetooth" | Brother | Office
+file-0062-0280	E: "Bluetooth Speaker JBL Flip  6" | JBL | Audio	C: "Car Bluetooth Adapter" | - | Electronics
+file-0062-0281	E: "Bluetooth Speaker JBL Flip  6" | JBL | Audio	C: "FM Transmitter Bluetooth" | - | -
+file-0063-0027	E: "Graphics Card RTX  4080" | NVIDIA | Components	C: "Graphics Card RTX 4080" | NVIDIA | Components
+file-0063-0265	E: "Graphics Card RTX  4080" | NVIDIA | Components	C: "Graphics Tablet XP-Pen" | XP-Pen | Electronics
+file-0063-0478	E: "Graphics Card RTX  4080" | NVIDIA | Components	C: "Grater Box 4-Sided" | Spring Chef | Kitchen
+file-0063-0658	E: "Graphics Card RTX  4080" | NVIDIA | Components	C: "Garden Cart Folding" | - | Garden
+file-0063-0743	E: "Graphics Card RTX  4080" | NVIDIA | Components	C: "Memory Card Reader USB" | Anker | Electronics
+file-0064-0028	E: "Processador AMD Ryzen 9 7950X" | AMD | Components	C: "Processor AMD Ryzen 9 7950X" | AMD | Components
+file-0064-0059	E: "Processador AMD Ryzen 9 7950X" | AMD | Components	C: "Food Processor Cuisinart" | Cuisinart | Kitchen
+file-0064-0130	E: "Processador AMD Ryzen 9 7950X" | AMD | Components	C: "Projector Epson Home Cinema" | Epson | Electronics
+file-0064-0131	E: "Processador AMD Ryzen 9 7950X" | AMD | Components	C: "Projector Screen 120 inch" | Elite Screens | Electronics
+file-0064-0402	E: "Processador AMD Ryzen 9 7950X" | AMD | Components	C: "Mattress Protector Waterproof" | SafeRest | Bedding
+file-0065-0040	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Standing Desk FlexiSpot" | FlexiSpot | Furniture
+file-0065-0447	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Towel Rack Freestanding" | MyGift | Bathroom
+file-0065-0457	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Paper Towel Holder Standing" | Spectrum | Kitchen
+file-0065-0683	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Bird Bath Standing" | Alpine Corporation | Garden
+file-0065-0969	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Standing Desk Converter" | VIVO | Furniture
+file-0066-0039	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Gaming Chair Secretlab" | Secretlab | Furniture
+file-0066-0167	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Camping Chair Folding" | ALPS | Outdoor
+file-0066-0532	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Rocking Chair Nursery" | Angel Line | Furniture
+file-0066-0539	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Dining Chairs Set of 4" | Furmax | Furniture
+file-0066-0671	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Rocking Chair Porch" | Mainstays | Outdoor
+file-0067-0198	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Speaker Google Nest Audio" | Google | Smart Home
+file-0067-0200	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Lock August Wi-Fi" | August | Smart Home
+file-0067-0206	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+file-0067-0207	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home
+file-0067-0210	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0068-0042	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "Smart Doorbell Ring" | Ring | Smart Home
+file-0068-0139	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "DisplayPort Cable" | Cable Matters | Cables
+file-0068-0199	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "Smart Display Amazon Echo Show" | Amazon | Smart Home
+file-0068-0203	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0068-0266	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "Pen Display Huion" | Huion | Electronics
+file-0069-0046	E: "Smart Lock August Wi-Fi" | August | Smart Home	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0069-0177	E: "Smart Lock August Wi-Fi" | August | Smart Home	C: "Bike Lock U-Lock" | Kryptonite | Sports
+file-0069-0200	E: "Smart Lock August Wi-Fi" | August | Smart Home	C: "Smart Lock August Wi-Fi" | August | Smart Home
+file-0069-0206	E: "Smart Lock August Wi-Fi" | August | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+file-0069-0210	E: "Smart Lock August Wi-Fi" | August | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0070-0042	E: "Video Doorbell Arlo" | Arlo | Smart Home	C: "Smart Doorbell Ring" | Ring | Smart Home
+file-0070-0201	E: "Video Doorbell Arlo" | Arlo | Smart Home	C: "Video Doorbell Arlo" | Arlo | Smart Home
+file-0070-0225	E: "Video Doorbell Arlo" | Arlo | Smart Home	C: "Baby Monitor Video Motorola" | Motorola | Baby Products
+file-0070-0493	E: "Video Doorbell Arlo" | Arlo | Smart Home	C: "Door Mat Outdoor" | Gorilla Grip | Home Decor
+file-0070-0689	E: "Video Doorbell Arlo" | Arlo | Smart Home	C: "Door Wreath All Season" | - | Home Decor
+file-0071-0021	E: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home	C: "Router WiFi 6 TP-Link" | TP-Link | Networking
+file-0071-0046	E: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0071-0200	E: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home	C: "Smart Lock August Wi-Fi" | August | Smart Home
+file-0071-0202	E: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home	C: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home
+file-0071-0210	E: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0072-0046	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0072-0203	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0072-0206	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+file-0072-0210	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0072-0326	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smartwatch Garmin Fenix" | Garmin | Watches
+file-0073-0041	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "LED Strip Lights Philips Hue" | Philips | Smart Home
+file-0073-0052	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "Air Fryer Philips XXL" | Philips | Kitchen
+file-0073-0082	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "Pasta Maker Philips" | Philips | Kitchen
+file-0073-0204	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "Motion Sensor Philips Hue" | Philips | Smart Home
+file-0073-0680	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+file-0074-0042	E: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home	C: "Smart Doorbell Ring" | Ring | Smart Home
+file-0074-0205	E: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home	C: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home
+file-0074-0206	E: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+file-0074-0210	E: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0074-0326	E: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home	C: "Smartwatch Garmin Fenix" | Garmin | Watches
+file-0075-0046	E: "Smart Smoke Detector Nest" | Google | Smart Home	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0075-0198	E: "Smart Smoke Detector Nest" | Google | Smart Home	C: "Smart Speaker Google Nest Audio" | Google | Smart Home
+file-0075-0203	E: "Smart Smoke Detector Nest" | Google | Smart Home	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0075-0206	E: "Smart Smoke Detector Nest" | Google | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+file-0075-0210	E: "Smart Smoke Detector Nest" | Google | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0076-0018	E: "Camera Canon EOS R6" | Canon | Photography	C: "Camera Canon EOS R6" | Canon | Photography
+file-0076-0277	E: "Camera Canon EOS R6" | Canon | Photography	C: "Action Camera Insta360" | Insta360 | Photography
+file-0076-0732	E: "Camera Canon EOS R6" | Canon | Photography	C: "Action Camera 4K" | AKASO | Photography
+file-0076-0746	E: "Camera Canon EOS R6" | Canon | Photography	C: "Camera Strap Neck" | Altura Photo | Accessories
+file-0076-0747	E: "Camera Canon EOS R6" | Canon | Photography	C: "Camera Bag Shoulder" | Case Logic | Photography
+file-0077-0198	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Smart Speaker Google Nest Audio" | Google | Smart Home

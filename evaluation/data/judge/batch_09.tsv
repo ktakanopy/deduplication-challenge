@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+nbr-0168-0169	E: "Inflatable Kayak" | Intex | Outdoor	C: "Paddleboard Inflatable" | - | Outdoor
+nbr-0168-0701	E: "Inflatable Kayak" | Intex | Outdoor	C: "Pool Float Inflatable Lounger" | Intex | Outdoor
+nbr-0170-0727	E: "Snorkel Set Adult" | Cressi | Outdoor	C: "Snorkel Mask Full Face" | Wildhorn | Outdoor
+nbr-0171-0256	E: "Fishing Rod Combo" | Ugly Stik | Outdoor	C: "Binding Machine Comb" | Fellowes | Office
+nbr-0172-0434	E: "Tackle Box Organized" | Plano | Outdoor	C: "Jewelry Box Organizer" | SONGMICS | Storage
+nbr-0173-0833	E: "Bike Mountain Trek" | Trek | Sports	C: "Bike Phone Mount" | Quad Lock | Accessories
+nbr-0174-0191	E: "Road Bike Specialized" | Specialized | Sports	C: "Jump Rope Speed" | Rogue | Fitness
+nbr-0176-0789	E: "Bike Helmet Adult" | Giro | Sports	C: "Football Helmet Adult" | Riddell | Sports
+nbr-0177-0832	E: "Bike Lock U-Lock" | Kryptonite | Sports	C: "Bike Rack Rear" | Ibera | Sports
+nbr-0178-0305	E: "Bike Pump Floor" | Topeak | Sports	C: "Flip Flops Havaianas" | Havaianas | Footwear
+nbr-0178-0827	E: "Bike Pump Floor" | Topeak | Sports	C: "Bike Brake Pads" | Kool Stop | Sports
+nbr-0179-0278	E: "Bike Lights Front and Rear" | - | Sports	C: "Dash Cam Front and Rear" | Garmin | Electronics
+nbr-0179-0681	E: "Bike Lights Front and Rear" | - | Sports	C: "Landscape Lighting Spotlights" | LITOM | Outdoor
+nbr-0179-0831	E: "Bike Lights Front and Rear" | - | Sports	C: "Bike Basket Front" | Colorbasket | Sports
+nbr-0179-0832	E: "Bike Lights Front and Rear" | - | Sports	C: "Bike Rack Rear" | Ibera | Sports
+nbr-0180-0811	E: "Skateboard Complete" | Element | Sports	C: "Skateboard Deck 8 Inch" | Powell Peralta | Sports
+nbr-0180-0812	E: "Skateboard Complete" | Element | Sports	C: "Skateboard Wheels Set" | Spitfire | Sports
+nbr-0180-0813	E: "Skateboard Complete" | Element | Sports	C: "Skateboard Trucks Pair" | Independent | Sports
+nbr-0180-0814	E: "Skateboard Complete" | Element | Sports	C: "Skateboard Bearings ABEC 9" | Bones | Sports
+nbr-0180-0815	E: "Skateboard Complete" | Element | Sports	C: "Skateboard Grip Tape" | Mob Grip | Sports
+nbr-0181-0718	E: "Longboard Cruiser" | Sector 9 | Sports	C: "Boogie Board Bodyboard" | Morey | Sports
+nbr-0182-0957	E: "Scooter Electric Xiaomi" | Xiaomi | Sports	C: "Foot Massager Electric" | Miko | Personal Care
+nbr-0183-0184	E: "Yoga Mat Extra Thick" | Manduka | Fitness	C: "Yoga Blocks Set" | Gaiam | Fitness
+nbr-0184-0364	E: "Yoga Blocks Set" | Gaiam | Fitness	C: "Yoga Pants Bootcut" | Athleta | Apparel
+nbr-0185-0486	E: "Resistance Bands Set" | TheraBand | Fitness	C: "Spatula Set Heat Resistant" | Di Oro | Kitchen
+nbr-0185-0861	E: "Resistance Bands Set" | TheraBand | Fitness	C: "Resistance Tube Handles" | - | Fitness
+nbr-0186-0228	E: "Dumbbells Adjustable Pair" | Bowflex | Fitness	C: "High Chair Adjustable" | Graco | Baby Products
+nbr-0188-0859	E: "Pull-Up Bar Doorway" | Iron Gym | Fitness	C: "Push-Up Bars Set" | Perfect Fitness | Fitness
+nbr-0189-0194	E: "Exercise Ball 65cm" | - | -	C: "Exercise Bike Stationary" | Schwinn | Fitness
+nbr-0190-0858	E: "Foam Roller High Density" | TriggerPoint | Fitness	C: "Ab Roller Wheel" | Perfect Fitness | Fitness
+nbr-0191-0838	E: "Jump Rope Speed" | Rogue | Fitness	C: "Speed Bag Platform" | Everlast | Fitness
+nbr-0192-0855	E: "Weight Bench Adjustable" | Bowflex | Fitness	C: "Weight Vest Adjustable 40lb" | CAP Barbell | Fitness
+nbr-0193-0768	E: "Treadmill Folding" | NordicTrack | Fitness	C: "Ping Pong Table Folding" | JOOLA | Sports
+nbr-0195-0256	E: "Rowing Machine Concept2" | Concept2 | Fitness	C: "Binding Machine Comb" | Fellowes | Office
+nbr-0196-0949	E: "Elliptical Machine" | ProForm | Fitness	C: "CPAP Machine" | ResMed | Medical
+nbr-0197-0568	E: "Boxing Gloves 16oz" | Everlast | Sports	C: "Mason Jars 16oz Case" | Ball | Kitchen
+nbr-0197-0617	E: "Boxing Gloves 16oz" | Everlast | Sports	C: "Spray Bottles Empty 16oz" | - | -
+nbr-0197-0793	E: "Boxing Gloves 16oz" | Everlast | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+nbr-0198-0206	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+nbr-0198-0294	E: "Smart Speaker Google Nest Audio" | Google | Smart Home	C: "Subwoofer Car Audio" | Rockford Fosgate | Automotive
+nbr-0199-0266	E: "Smart Display Amazon Echo Show" | Amazon | Smart Home	C: "Pen Display Huion" | Huion | Electronics
+nbr-0203-0206	E: "Smart Switch Lutron" | Lutron | Smart Home	C: "Smart Smoke Detector Nest" | Google | Smart Home
+nbr-0204-0680	E: "Motion Sensor Philips Hue" | Philips | Smart Home	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+nbr-0207-0652	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Sprinkler Oscillating" | Melnor | Garden
+nbr-0208-0499	E: "Window Blinds Smart" | - | Smart Home	C: "Window Blinds Cordless" | Bali Blinds | Home Decor
+nbr-0209-0972	E: "Air Quality Monitor Awair" | Awair | Smart Home	C: "Monitor Arm Dual Mount" | VIVO | Accessories
+nbr-0211-0459	E: "Pet Camera with Treat Dispenser" | Furbo | Pet Care	C: "Dish Soap Dispenser Pump" | OXO | Kitchen
+nbr-0212-0221	E: "Automatic Cat Litter Box" | Litter-Robot | Pet Care	C: "Automatic Fish Feeder" | - | Pet Care
+nbr-0213-0340	E: "Pet Water Fountain" | Catit | Pet Care	C: "Rain Jacket Waterproof" | Patagonia | Apparel
+nbr-0214-0327	E: "Dog GPS Tracker" | Whistle | Pet Care	C: "Fitness Tracker Fitbit Inspire" | Fitbit | Wearables
+nbr-0215-0741	E: "Pet Grooming Kit" | Wahl | Pet Care	C: "Lens Cleaning Kit" | Altura Photo | Photography
+nbr-0216-0222	E: "Orthopedic Dog Bed Large" | - | Pet Care	C: "Bird Cage Large" | Prevue | Pet Care
+nbr-0217-0390	E: "Cat Tree Multi-Level" | Go Pet Club | Pet Care	C: "Coffee Mug Travel Leak-Proof" | Contigo | Kitchen
+nbr-0218-0220	E: "Aquarium 55 Gallon Kit" | Marineland | Pet Care	C: "LED Aquarium Light" | Finnex | Pet Care
+nbr-0218-0223	E: "Aquarium 55 Gallon Kit" | Marineland | Pet Care	C: "Reptile Terrarium 40 Gallon" | Exo Terra | Pet Care
+nbr-0219-0740	E: "Fish Tank Filter Canister" | Fluval | Pet Care	C: "Lens Filter UV Protection" | Tiffen | Photography
+nbr-0221-0331	E: "Automatic Fish Feeder" | - | Pet Care	C: "Watch Winder Automatic" | - | -
+nbr-0222-0580	E: "Bird Cage Large" | Prevue | Pet Care	C: "Bowls Ceramic Large" | Sweese | Kitchen
+nbr-0222-0715	E: "Bird Cage Large" | Prevue | Pet Care	C: "Beach Towel Large" | Dock & Bay | Beach
+nbr-0225-0972	E: "Baby Monitor Video Motorola" | Motorola | Baby Products	C: "Monitor Arm Dual Mount" | VIVO | Accessories
+nbr-0226-0234	E: "Baby Stroller Convertible" | Graco | Baby Products	C: "Crib Convertible 4-in-1" | Delta | Baby Products
+nbr-0227-0293	E: "Car Seat Infant" | Chicco | Baby Products	C: "Car Stereo Double Din" | Pioneer | Automotive
+nbr-0228-0363	E: "High Chair Adjustable" | Graco | Baby Products	C: "Leggings High Waist" | Lululemon | Apparel
+nbr-0229-0822	E: "Baby Carrier Ergonomic" | Ergobaby | Baby Products	C: "Bike Grips Ergonomic" | - | -
+nbr-0230-0313	E: "Diaper Bag Backpack" | Skip Hop | Baby Products	C: "Messenger Bag Canvas" | Timbuk2 | Bags
+nbr-0230-0314	E: "Diaper Bag Backpack" | Skip Hop | Baby Products	C: "Duffle Bag Gym" | Nike | Bags
+nbr-0230-0737	E: "Diaper Bag Backpack" | Skip Hop | Baby Products	C: "Camera Backpack DSLR" | AmazonBasics | Photography
+nbr-0233-0236	E: "Baby Bouncer" | - | Baby Products	C: "Baby Bathtub Foldable" | - | Baby Products
+nbr-0233-0239	E: "Baby Bouncer" | - | Baby Products	C: "Baby Food Maker" | Beaba | Baby Products
+nbr-0233-0244	E: "Baby Bouncer" | - | Baby Products	C: "Baby Gate Extra Wide" | Regalo | Baby Products
+nbr-0233-0623	E: "Baby Bouncer" | - | Baby Products	C: "Dryer Sheets Bounce" | Bounce | Cleaning
+nbr-0234-0534	E: "Crib Convertible 4-in-1" | Delta | Baby Products	C: "Futon Sofa Bed Convertible" | DHP | Furniture
+nbr-0235-0960	E: "Changing Table with Storage" | Badger Basket | Baby Products	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0237-0828	E: "Bottle Warmer Fast" | Philips Avent | Baby Products	C: "Bike Water Bottle Holder" | Ibera | Sports
+nbr-0237-0948	E: "Bottle Warmer Fast" | Philips Avent | Baby Products	C: "Vaporizer Warm Mist" | Vicks | Medical
+nbr-0240-0242	E: "Sterilizer UV Light" | Bololo | Baby Products	C: "Night Light Projector" | - | -
+nbr-0241-0947	E: "Humidifier Nursery Cool Mist" | Crane | Baby Products	C: "Humidifier Cool Mist Large" | Honeywell | Home Appliances
+nbr-0242-0341	E: "Night Light Projector" | - | -	C: "Windbreaker Lightweight" | Columbia | Apparel
+nbr-0242-0752	E: "Night Light Projector" | - | -	C: "Night Vision Goggles" | Bushnell | Outdoor
+nbr-0242-0967	E: "Night Light Projector" | - | -	C: "Light Therapy Lamp SAD" | Verilux | Medical
+nbr-0243-0965	E: "White Noise Machine" | Hatch | Baby Products	C: "Sound Machine White Noise" | LectroFan | Electronics
+nbr-0245-0512	E: "Corner Guards Safety Kit" | - | Baby Products	C: "Corner Shelf 5-Tier" | VASAGLE | Furniture
+nbr-0245-0939	E: "Corner Guards Safety Kit" | - | Baby Products	C: "Grab Bar Safety Rail" | Vaunn | Medical
+nbr-0246-0287	E: "Outlet Covers 50-Pack" | - | -	C: "Seat Covers Universal" | FH Group | Automotive
+nbr-0246-0421	E: "Outlet Covers 50-Pack" | - | -	C: "Hangers Velvet 50-Pack" | AmazonBasics | Storage
+nbr-0247-0548	E: "Cabinet Locks Childproof" | Munchkin | Baby Products	C: "Cabinet Shelf Organizer" | Simple Trending | Kitchen
+nbr-0248-0256	E: "Sewing Machine Computerized" | Brother | Crafts	C: "Binding Machine Comb" | Fellowes | Office
+nbr-0249-0609	E: "Serger Machine" | Singer | Crafts	C: "Carpet Cleaner Machine" | Hoover | Home Appliances
+nbr-0249-0875	E: "Serger Machine" | Singer | Crafts	C: "Cable Crossover Machine" | Body-Solid | Fitness
+nbr-0249-0876	E: "Serger Machine" | Singer | Crafts	C: "Smith Machine Home Gym" | Marcy | Fitness
+nbr-0249-0946	E: "Serger Machine" | Singer | Crafts	C: "Nebulizer Machine" | Omron | Medical
+nbr-0249-0949	E: "Serger Machine" | Singer | Crafts	C: "CPAP Machine" | ResMed | Medical
+nbr-0250-0949	E: "Embroidery Machine" | Brother | Crafts	C: "CPAP Machine" | ResMed | Medical
+nbr-0251-0256	E: "Cutting Machine Cricut Maker" | Cricut | Crafts	C: "Binding Machine Comb" | Fellowes | Office
+nbr-0252-0873	E: "Heat Press Machine" | PowerPress | Crafts	C: "Leg Press Machine" | Body-Solid | Fitness
+nbr-0252-0874	E: "Heat Press Machine" | PowerPress | Crafts	C: "Lat Pulldown Machine" | Valor Fitness | Fitness
+nbr-0253-0280	E: "Label Maker Bluetooth" | Brother | Office	C: "Car Bluetooth Adapter" | - | Electronics
+nbr-0254-0354	E: "Laminator Thermal A4" | Scotch | Office	C: "Thermal Underwear Set" | Hanes | Apparel
+nbr-0255-0257	E: "Paper Shredder Cross-Cut" | Fellowes | Office	C: "Paper Cutter Guillotine" | - | Office
+nbr-0256-0797	E: "Binding Machine Comb" | Fellowes | Office	C: "Pitching Machine Automatic" | Louisville Slugger | Sports
+nbr-0257-0942	E: "Paper Cutter Guillotine" | - | Office	C: "Pill Cutter Splitter" | Equadose | Medical
+nbr-0258-0259	E: "Printer Laser Brother" | Brother | Office	C: "Printer Inkjet Canon" | Canon | Office
+nbr-0258-0753	E: "Printer Laser Brother" | Brother | Office	C: "Rangefinder Laser Golf" | TecTecTec | Sports
+nbr-0259-0260	E: "Printer Inkjet Canon" | Canon | Office	C: "All-in-One Printer Epson" | Epson | Office
+nbr-0261-0263	E: "Scanner Document Fujitsu" | Fujitsu | Office	C: "3D Scanner" | Creality | Electronics
+nbr-0262-0430	E: "Portable Scanner Handheld" | VuPoint | Office	C: "Garment Steamer Handheld" | Conair | Home Appliances
+nbr-0264-0536	E: "Drawing Tablet Wacom" | Wacom | Electronics	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+nbr-0266-0515	E: "Pen Display Huion" | Huion | Electronics	C: "Display Cabinet Glass" | - | Furniture
+nbr-0267-0268	E: "Stylus Pen Apple Pencil" | Apple | Accessories	C: "Stylus Samsung S Pen" | Samsung | Accessories
+nbr-0272-0273	E: "Wireless Charger Pad" | Anker | Accessories	C: "Wireless Charger Stand" | Belkin | Accessories
+nbr-0274-0460	E: "Car Mount Phone Holder" | iOttie | Accessories	C: "Sponge Holder Sink Caddy" | Simplehuman | Kitchen
+nbr-0274-0833	E: "Car Mount Phone Holder" | iOttie | Accessories	C: "Bike Phone Mount" | Quad Lock | Accessories
+nbr-0275-0775	E: "Selfie Stick Tripod" | - | Accessories	C: "Pool Cue Stick Set" | Trademark Games | Sports
+nbr-0276-0926	E: "Phone Gimbal Stabilizer" | DJI | Photography	C: "Ankle Brace Stabilizer" | McDavid | Medical
+nbr-0277-0732	E: "Action Camera Insta360" | Insta360 | Photography	C: "Action Camera 4K" | AKASO | Photography
+nbr-0278-0286	E: "Dash Cam Front and Rear" | Garmin | Electronics	C: "Dash Cover Dashboard Mat" | - | Automotive
+nbr-0280-0281	E: "Car Bluetooth Adapter" | - | Electronics	C: "FM Transmitter Bluetooth" | - | -
+nbr-0282-0295	E: "Car Vacuum Cleaner" | ThisWorx | Automotive	C: "Car Amplifier 4-Channel" | Alpine | Automotive
+nbr-0282-0605	E: "Car Vacuum Cleaner" | ThisWorx | Automotive	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+nbr-0282-0606	E: "Car Vacuum Cleaner" | ThisWorx | Automotive	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+nbr-0282-0705	E: "Car Vacuum Cleaner" | ThisWorx | Automotive	C: "Pool Vacuum Cleaner" | Zodiac | Outdoor
+nbr-0283-0771	E: "Tire Inflator Portable" | Viair | Automotive	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+nbr-0283-0951	E: "Tire Inflator Portable" | Viair | Automotive	C: "Oxygen Concentrator Portable" | Inogen | Medical
+nbr-0285-0743	E: "Car Code Reader OBD2" | BlueDriver | Automotive	C: "Memory Card Reader USB" | Anker | Electronics
+nbr-0288-0611	E: "Floor Mats All-Weather" | WeatherTech | Automotive	C: "Floor Polisher Buffer" | Oreck | Cleaning
+nbr-0290-0844	E: "Sun Shade Windshield" | EcoNour | Automotive	C: "Training Shield Kick" | - | Sports
+nbr-0291-0830	E: "Blind Spot Mirror Pack" | - | -	C: "Bike Mirror Handlebar" | Hafny | Sports
+nbr-0292-0737	E: "Backup Camera Wireless" | Auto-Vox | Automotive	C: "Camera Backpack DSLR" | AmazonBasics | Photography
+nbr-0294-0337	E: "Subwoofer Car Audio" | Rockford Fosgate | Automotive	C: "Scarf Cashmere" | - | Apparel
+nbr-0296-0391	E: "Bento Box Lunch" | Bentgo | Kitchen	C: "Lunch Box Insulated Adult" | Arctic Zone | Kitchen
+nbr-0297-0299	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+nbr-0298-0781	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Basketball Spalding Official" | Spalding | Sports
+nbr-0299-0301	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+nbr-0302-0368	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Socks Wool Hiking" | Smartwool | Apparel
+nbr-0303-0311	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+nbr-0303-0646	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Planter Box Window" | - | Garden
+nbr-0304-0717	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Sand Toys Bucket Set" | Click N Play | Toys
+nbr-0306-0480	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Can Opener Manual" | OXO | Kitchen
+nbr-0307-0348	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Button-Down Shirt Oxford" | Brooks Brothers | Apparel
+nbr-0307-0349	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Dress Shirt Wrinkle-Free" | Van Heusen | Apparel
+nbr-0307-0377	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Vest Dress" | - | Apparel
+nbr-0308-0322	E: "Loafers Leather" | - | Footwear	C: "Belt Leather Reversible" | Levis | Accessories
+nbr-0308-0757	E: "Loafers Leather" | - | Footwear	C: "Golf Glove Leather" | FootJoy | Sports
+nbr-0309-0383	E: "Slippers Memory Foam" | Dearfoams | Footwear	C: "Slippers House Comfort" | UGG | Footwear
+nbr-0309-0396	E: "Slippers Memory Foam" | Dearfoams | Footwear	C: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding
+nbr-0309-0440	E: "Slippers Memory Foam" | Dearfoams | Footwear	C: "Bath Mat Memory Foam" | Gorilla Grip | Bathroom
+nbr-0309-0975	E: "Slippers Memory Foam" | Dearfoams | Footwear	C: "Seat Cushion Memory Foam" | ComfiLife | Furniture
+nbr-0310-0779	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Steel Tip Darts Set" | Viper | Sports
+nbr-0311-0386	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Poncho Rain Emergency" | - | -
+nbr-0312-0342	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Fleece Jacket North Face" | The North Face | Apparel
+nbr-0316-0375	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "Suit Two-Piece" | Calvin Klein | Apparel
+nbr-0317-0477	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Salad Spinner Large" | OXO | Kitchen
+nbr-0318-0426	E: "Garment Bag Travel" | - | Bags	C: "Garment Rack Rolling" | Simple Trending | Storage
+nbr-0319-0550	E: "Toiletry Bag Hanging" | eBags | Bags	C: "Pot Rack Hanging Ceiling" | ODOM | Kitchen
+nbr-0320-0511	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Wall Shelves Floating Set" | BAMEOS | Furniture
+nbr-0321-0358	E: "Money Clip Slim" | - | Accessories	C: "Chinos Slim Fit" | Dockers | Apparel
+nbr-0323-0324	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Sports Sunglasses Oakley" | Oakley | Accessories
+nbr-0323-0913	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Bandages Assorted Sizes" | Band-Aid | Medical
+nbr-0324-0365	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Sports Bra High Impact" | Nike | Apparel
+nbr-0325-0331	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Watch Winder Automatic" | - | -
+nbr-0329-0905	E: "Dive Watch Citizen" | Citizen | Watches	C: "Digestive Enzymes" | NOW Foods | Supplements
+nbr-0332-0792	E: "Hat Baseball Cap" | New Era | Apparel	C: "Baseball Bat Aluminum" | Easton | Sports
+nbr-0333-0339	E: "Beanie Winter Knit" | Carhartt | Apparel	C: "Jacket Winter Parka" | Canada Goose | Apparel
+nbr-0334-0616	E: "Bucket Hat" | Kangol | Apparel	C: "Bucket 5 Gallon" | Leaktite | Cleaning
+nbr-0335-0378	E: "Fedora Hat Wool" | - | Apparel	C: "Overcoat Wool" | London Fog | Apparel
+nbr-0336-0786	E: "Gloves Winter Touchscreen" | Columbia | Apparel	C: "Goalkeeper Gloves" | Adidas | Sports
+nbr-0338-0342	E: "Neck Gaiter Fleece" | Buff | Apparel	C: "Fleece Jacket North Face" | The North Face | Apparel
+nbr-0339-0340	E: "Jacket Winter Parka" | Canada Goose | Apparel	C: "Rain Jacket Waterproof" | Patagonia | Apparel
+nbr-0340-0402	E: "Rain Jacket Waterproof" | Patagonia | Apparel	C: "Mattress Protector Waterproof" | SafeRest | Bedding
+nbr-0340-0730	E: "Rain Jacket Waterproof" | Patagonia | Apparel	C: "Waterproof Phone Pouch" | JOTO | Accessories
+nbr-0341-0736	E: "Windbreaker Lightweight" | Columbia | Apparel	C: "Tripod Travel Lightweight" | AmazonBasics | Photography
+nbr-0342-0408	E: "Fleece Jacket North Face" | The North Face | Apparel	C: "Blanket Fleece Throw" | Bedsure | Bedding
+nbr-0343-0922	E: "Down Vest Packable" | Uniqlo | Apparel	C: "Ice Pack Reusable" | FlexiKold | Medical
+nbr-0344-0806	E: "Hoodie Pullover" | Champion | Apparel	C: "Hockey Gloves" | Bauer | Sports
+nbr-0345-0346	E: "Sweatshirt Crewneck" | Hanes | Apparel	C: "T-Shirt Cotton 5-Pack" | Fruit of the Loom | Apparel
+nbr-0346-0381	E: "T-Shirt Cotton 5-Pack" | Fruit of the Loom | Apparel	C: "Pajamas Set Cotton" | Hanes | Apparel
+nbr-0347-0350	E: "Polo Shirt Pique" | Lacoste | Apparel	C: "Flannel Shirt Plaid" | Pendleton | Apparel
+nbr-0347-0351	E: "Polo Shirt Pique" | Lacoste | Apparel	C: "Henley Shirt Long Sleeve" | - | Apparel
+nbr-0352-0360	E: "Tank Top Athletic" | Under Armour | Apparel	C: "Shorts Athletic" | Nike | Apparel
+nbr-0353-0362	E: "Compression Shirt" | Nike | Apparel	C: "Compression Shorts" | - | -
+nbr-0354-0369	E: "Thermal Underwear Set" | Hanes | Apparel	C: "Underwear Boxer Briefs 5-Pack" | Calvin Klein | Apparel
+nbr-0354-0376	E: "Thermal Underwear Set" | Hanes | Apparel	C: "Tuxedo Formal" | - | Apparel
+nbr-0355-0356	E: "Jeans Straight Fit" | Levis | Apparel	C: "Jeans Skinny Fit" | Diesel | Apparel
+nbr-0359-0364	E: "Joggers Sweatpants" | Adidas | Apparel	C: "Yoga Pants Bootcut" | Athleta | Apparel
+nbr-0360-0366	E: "Shorts Athletic" | Nike | Apparel	C: "Socks Athletic 6-Pack" | Darn Tough | Apparel
+nbr-0360-0382	E: "Shorts Athletic" | Nike | Apparel	C: "Sleep Shorts Lounge" | - | Apparel
+nbr-0361-0712	E: "Board Shorts Swim" | Billabong | Apparel	C: "Kickboard Swimming" | TYR | Sports
+nbr-0361-0718	E: "Board Shorts Swim" | Billabong | Apparel	C: "Boogie Board Bodyboard" | Morey | Sports
+nbr-0361-0721	E: "Board Shorts Swim" | Billabong | Apparel	C: "Rash Guard Swim Shirt" | Kanu Surf | Apparel
+nbr-0367-0368	E: "Socks Compression" | CEP | Apparel	C: "Socks Wool Hiking" | Smartwool | Apparel
+nbr-0367-0924	E: "Socks Compression" | CEP | Apparel	C: "Compression Socks Knee High" | SockWell | Medical
+nbr-0370-0963	E: "Tie Silk Striped" | - | Accessories	C: "Sleep Mask Silk" | Alaska Bear | Personal Care
+nbr-0371-0498	E: "Bow Tie Adjustable" | - | -	C: "Curtain Rod Adjustable" | AmazonBasics | Home Decor

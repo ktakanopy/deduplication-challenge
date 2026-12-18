@@ -1,0 +1,708 @@
+{
+  "labels_sha256": {
+    "entity-extraction-labels.jsonl": "25dd6a30b712b167b8ef4bca50008abf8de816775ccb751f01194004f4e7e762",
+    "entity-extraction-wdc-holdout.jsonl": "2cae1790957936db01ed7ba8470dc88c81bc056ecd7a0e482086fc7b534cbc76",
+    "entity-extraction-wdc-extension.jsonl": "a12bacceb8f85b8f0f0849c0afc39d4be06f7b9e5daa7c7669fc4cb5c539f4b9",
+    "entity-extraction-synthetic.jsonl": "bb38dbdd07841d15b94c89e734b66004e1c7df324824ae940f07c7175d300052"
+  },
+  "train_questions_sha256": "9e5e5bee965b9ef31b69d9932dd1e0af95e691ab0168e9d922e7d97ca15b943f",
+  "warm_start": "artifacts/laya-entity-verifier/unfrozen/checkpoint",
+  "checkpoint": "artifacts/laya-entity-head-epochs/checkpoint",
+  "training": {
+    "epochs": 6,
+    "micro_batch": 16,
+    "grad_accum": 2,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 5e-05,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "loss": "soft-ce",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1.0,
+    "shuffle_options": [],
+    "option_layout": null,
+    "freeze_encoder": true,
+    "calib_max": 400,
+    "calib_frac": 0,
+    "calib_seed": 20260922,
+    "seed": 17,
+    "max_len": 224,
+    "head_max_len": 112,
+    "amp": null,
+    "gradient_checkpointing": null,
+    "log_every": 20,
+    "label_smoothing": 0.0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": null,
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  },
+  "sizes": {
+    "wdc_offers": 3841,
+    "eligible_wdc_offers": 3553,
+    "weak_offers": 722,
+    "weak_fields": {
+      "model_number": 212,
+      "brand": 321,
+      "capacity_gb": 189
+    },
+    "weak_positive": {
+      "model_number": 107,
+      "brand": 195,
+      "capacity_gb": 149
+    },
+    "weak_groups": 361,
+    "manual_train": 84,
+    "synthetic_train": 24,
+    "manual_questions": 276,
+    "validation": 165,
+    "test": 192,
+    "questions": 998,
+    "train_questions": 998,
+    "skipped_questions": {},
+    "real_validation": 153
+  },
+  "validation_folds": 5,
+  "best_epoch": 1,
+  "epochs": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 108,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 71,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 112,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 78,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.4887
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.401
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.795075
+        }
+      }
+    },
+    {
+      "epoch": 1,
+      "loss": 0.5360422567242668,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 108,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 107,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 111,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 77,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.49065
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.406925
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.77535
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5226222702435085,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 107,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 107,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 69,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 111,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 77,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.49229999999999996
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.411125
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7641749999999999
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5257022461247822,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 107,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 112,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 78,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.49129999999999996
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.409775
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7615500000000001
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5175179181590913,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 107,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 112,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 78,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.49055
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.40895000000000004
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7593
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5181267985275814,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 107,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 112,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 78,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.4897
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.40737500000000004
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7605749999999999
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 0.5185102574409001,
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 107,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "validation_fitted": {
+        "brand": {
+          "correct": 110,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 112,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 145,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 78,
+          "total": 153
+        }
+      },
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.48965000000000003
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.40722499999999995
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7606499999999999
+        }
+      }
+    }
+  ],
+  "test": {
+    "all": {
+      "brand": {
+        "correct": 138,
+        "total": 192
+      },
+      "model_number": {
+        "correct": 133,
+        "total": 192
+      },
+      "capacity_gb": {
+        "correct": 172,
+        "total": 192
+      },
+      "all_fields": {
+        "correct": 88,
+        "total": 192
+      }
+    },
+    "wdc_original": {
+      "brand": {
+        "correct": 32,
+        "total": 34
+      },
+      "model_number": {
+        "correct": 26,
+        "total": 34
+      },
+      "capacity_gb": {
+        "correct": 29,
+        "total": 34
+      },
+      "all_fields": {
+        "correct": 22,
+        "total": 34
+      }
+    },
+    "wdc_unseen": {
+      "brand": {
+        "correct": 22,
+        "total": 34
+      },
+      "model_number": {
+        "correct": 23,
+        "total": 34
+      },
+      "capacity_gb": {
+        "correct": 31,
+        "total": 34
+      },
+      "all_fields": {
+        "correct": 14,
+        "total": 34
+      }
+    },
+    "wdc_extension": {
+      "brand": {
+        "correct": 61,
+        "total": 88
+      },
+      "model_number": {
+        "correct": 58,
+        "total": 88
+      },
+      "capacity_gb": {
+        "correct": 84,
+        "total": 88
+      },
+      "all_fields": {
+        "correct": 38,
+        "total": 88
+      }
+    },
+    "synthetic": {
+      "brand": {
+        "correct": 23,
+        "total": 36
+      },
+      "model_number": {
+        "correct": 26,
+        "total": 36
+      },
+      "capacity_gb": {
+        "correct": 28,
+        "total": 36
+      },
+      "all_fields": {
+        "correct": 14,
+        "total": 36
+      }
+    },
+    "synthetic/compatibility": {
+      "brand": {
+        "correct": 3,
+        "total": 5
+      },
+      "model_number": {
+        "correct": 2,
+        "total": 5
+      },
+      "capacity_gb": {
+        "correct": 5,
+        "total": 5
+      },
+      "all_fields": {
+        "correct": 2,
+        "total": 5
+      }
+    },
+    "synthetic/declared_brand": {
+      "brand": {
+        "correct": 1,
+        "total": 4
+      },
+      "model_number": {
+        "correct": 4,
+        "total": 4
+      },
+      "capacity_gb": {
+        "correct": 4,
+        "total": 4
+      },
+      "all_fields": {
+        "correct": 1,
+        "total": 4
+      }
+    },
+    "synthetic/storage_vs_specs": {
+      "brand": {
+        "correct": 7,
+        "total": 7
+      },
+      "model_number": {
+        "correct": 7,
+        "total": 7
+      },
+      "capacity_gb": {
+        "correct": 4,
+        "total": 7
+      },
+      "all_fields": {
+        "correct": 4,
+        "total": 7
+      }
+    },
+    "synthetic/multiple_values": {
+      "brand": {
+        "correct": 4,
+        "total": 4
+      },
+      "model_number": {
+        "correct": 3,
+        "total": 4
+      },
+      "capacity_gb": {
+        "correct": 2,
+        "total": 4
+      },
+      "all_fields": {
+        "correct": 2,
+        "total": 4
+      }
+    },
+    "synthetic/measurements": {
+      "brand": {
+        "correct": 4,
+        "total": 4
+      },
+      "model_number": {
+        "correct": 3,
+        "total": 4
+      },
+      "capacity_gb": {
+        "correct": 4,
+        "total": 4
+      },
+      "all_fields": {
+        "correct": 3,
+        "total": 4
+      }
+    },
+    "synthetic/description_only": {
+      "brand": {
+        "correct": 0,
+        "total": 3
+      },
+      "model_number": {
+        "correct": 2,
+        "total": 3
+      },
+      "capacity_gb": {
+        "correct": 2,
+        "total": 3
+      },
+      "all_fields": {
+        "correct": 0,
+        "total": 3
+      }
+    },
+    "synthetic/locale": {
+      "brand": {
+        "correct": 3,
+        "total": 4
+      },
+      "model_number": {
+        "correct": 4,
+        "total": 4
+      },
+      "capacity_gb": {
+        "correct": 2,
+        "total": 4
+      },
+      "all_fields": {
+        "correct": 2,
+        "total": 4
+      }
+    },
+    "synthetic/abstention": {
+      "brand": {
+        "correct": 1,
+        "total": 5
+      },
+      "model_number": {
+        "correct": 1,
+        "total": 5
+      },
+      "capacity_gb": {
+        "correct": 5,
+        "total": 5
+      },
+      "all_fields": {
+        "correct": 0,
+        "total": 5
+      }
+    },
+    "wdc_all": {
+      "brand": {
+        "correct": 115,
+        "total": 156
+      },
+      "model_number": {
+        "correct": 107,
+        "total": 156
+      },
+      "capacity_gb": {
+        "correct": 144,
+        "total": 156
+      },
+      "all_fields": {
+        "correct": 74,
+        "total": 156
+      }
+    }
+  }
+}

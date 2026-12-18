@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0115-0838	different	Bed frame versus a speed bag platform.
+file-0116-0368	different	Bed frame versus wool socks.
+file-0116-0397	different	Wood king frame versus metal queen platform frame.
+file-0116-0398	match	Identical name and category, both without brand.
+file-0116-0506	different	Bed frame versus framed prints.
+file-0116-0508	different	Bed frame versus a photo frame.
+file-0117-0399	match	Identical name, brand and category.
+file-0117-0400	different	Headboard versus a box spring.
+file-0117-0411	different	Headboard versus a bed skirt.
+file-0117-0718	different	Headboard versus a bodyboard.
+file-0117-0816	different	Headboard versus a skate helmet.
+file-0118-0197	different	Box spring versus boxing gloves.
+file-0118-0400	match	Identical name, brand and category.
+file-0118-0411	different	Box spring versus a bed skirt.
+file-0118-0535	different	Box spring versus a sleeper sofa.
+file-0118-0652	different	Box spring versus a sprinkler.
+file-0119-0309	different	Mattress topper versus slippers.
+file-0119-0393	different	Topper versus a full mattress.
+file-0119-0401	match	Identical name, brand and category.
+file-0119-0440	different	Topper versus a bath mat.
+file-0119-0975	different	Topper versus a seat cushion.
+file-0120-0340	different	Mattress protector versus a rain jacket.
+file-0120-0394	different	Protector versus a mattress.
+file-0120-0402	match	Identical name, brand and category.
+file-0120-0730	different	Mattress protector versus a phone pouch.
+file-0120-0731	different	Mattress protector versus a disposable camera.
+file-0121-0309	different	Mattress versus slippers.
+file-0121-0393	match	Same mattress; only an extra space differs.
+file-0121-0401	different	Mattress versus a topper.
+file-0121-0440	different	Mattress versus a bath mat.
+file-0121-0975	different	Mattress versus a seat cushion.
+file-0122-0395	match	Same pillow; only an extra space differs.
+file-0122-0406	different	Pillow versus a comforter.
+file-0122-0412	different	Pillow versus pillowcases.
+file-0122-0415	different	Pillow versus a wedge pillow.
+file-0122-0503	different	Bed pillow versus decorative pillows.
+file-0123-0297	match	Same shoes; only an extra space differs.
+file-0123-0299	different	Nike versus Salomon trail shoes.
+file-0123-0301	different	Running versus tennis shoes.
+file-0123-0654	different	Shoes versus pruning shears.
+file-0123-0852	different	Shoes versus a speed parachute.
+file-0124-0298	match	Same shoes; only an extra space differs.
+file-0124-0781	different	Shoes versus a basketball.
+file-0124-0782	different	Shoes versus a hoop.
+file-0124-0792	different	Shoes versus a bat.
+file-0124-0793	different	Shoes versus batting gloves.
+file-0125-0159	different	Boots versus a backpack.
+file-0125-0302	match	Same boots; only an extra space differs.
+file-0125-0311	different	Hiking boots versus rain boots.
+file-0125-0368	different	Boots versus socks.
+file-0125-0428	different	Boots versus an ironing board.
+file-0126-0878	match	Same protein powder; only an extra space differs.
+file-0126-0880	different	Whey versus BCAA.
+file-0126-0882	different	Whey versus mass gainer.
+file-0126-0883	different	Powder versus bars.
+file-0126-0893	different	Whey versus collagen.
+file-0127-0885	match	Same multivitamin; only an extra space differs.
+file-0127-0886	different	Men's versus women's multivitamin.
+file-0127-0887	different	Multivitamin versus vitamin D3.
+file-0127-0890	different	Multivitamin versus vitamin C.
+file-0127-0891	different	Multivitamin versus calcium.
+file-0128-0171	different	Fish oil versus a fishing rod.
+file-0128-0219	different	Fish oil versus a tank filter.
+file-0128-0221	different	Fish oil versus a fish feeder.
+file-0128-0558	different	Fish oil versus an oil dispenser.
+file-0128-0888	match	Same fish oil; only an extra space differs.
+file-0129-0878	different	Collagen versus whey.
+file-0129-0880	different	Collagen versus BCAA.
+file-0129-0882	different	Collagen versus mass gainer.
+file-0129-0893	match	Same collagen; only an extra space differs.
+file-0129-0906	different	Collagen versus greens powder.
+file-0130-0654	different	Protein bars versus pruning shears.
+file-0130-0755	different	Protein bars versus golf balls.
+file-0130-0859	different	Protein bars versus push-up bars.
+file-0130-0878	different	Bars versus protein powder.
+file-0130-0883	match	Same protein bars; only an extra space differs.
+file-0131-0490	match	Identical name, brand and category.
+file-0131-0491	different	8x10 area rug versus 2x7 runner.
+file-0131-0507	different	Rug versus picture frames.
+file-0131-0509	different	Rug versus a wall clock.
+file-0131-0526	different	Rug versus a sofa.
+file-0132-0297	different	Rug versus running shoes.
+file-0132-0491	match	Identical name, brand and category.
+file-0132-0492	different	Runner rug versus round rug.
+file-0132-0495	different	Rug versus a rug pad.
+file-0132-0593	different	Hallway runner rug versus a table runner.
+file-0133-0470	different	Rug versus cake pans.
+file-0133-0492	match	Identical name and category, both without brand.
+file-0133-0525	different	Rug versus a footstool.
+file-0133-0538	different	Rug versus a dining table.
+file-0133-0847	different	Rug versus a battle rope.
+file-0134-0493	match	Identical name, brand and category.
+file-0134-0669	different	Door mat versus a sectional sofa.
+file-0134-0675	different	Door mat versus a fire pit.
+file-0134-0680	different	Door mat versus a motion light.
+file-0134-0862	different	Door mat versus a door anchor.
+file-0135-0438	different	Window curtains versus a shower curtain.
+file-0135-0496	match	Identical name, brand and category.
+file-0135-0497	different	Blackout curtains versus sheer curtains.
+file-0135-0498	different	Curtains versus a curtain rod.
+file-0135-0500	different	Curtains versus roller shades.
+file-0136-0438	different	Window curtains versus a shower curtain.
+file-0136-0439	different	Curtains versus a shower liner.
+file-0136-0496	different	Sheer versus blackout curtains.
+file-0136-0497	match	Identical name, brand and category.
+file-0136-0579	different	Curtains versus plates.
+file-0137-0228	different	Curtain rod versus a high chair.
+file-0137-0371	different	Curtain rod versus a bow tie.
+file-0137-0498	match	Identical name, brand and category.
+file-0137-0798	different	Curtain rod versus a batting tee.
+file-0137-0932	different	Curtain rod versus crutches.
+file-0138-0208	different	Cordless blinds versus smart blinds.
+file-0138-0499	match	Identical name, brand and category.
+file-0138-0606	different	Blinds versus a vacuum.
+file-0138-0612	different	Blinds versus a squeegee.
+file-0138-0662	different	Blinds versus a leaf blower.
+file-0139-0484	different	Pillows versus tongs.
+file-0139-0502	match	Identical name, brand and category.
+file-0139-0539	different	Pillows versus dining chairs.
+file-0139-0584	different	Pillows versus serving bowls.
+file-0139-0591	different	Pillows versus coasters.
+file-0140-0395	different	Decorative pillows versus a bed pillow.
+file-0140-0421	different	Pillows versus velvet hangers.
+file-0140-0502	different	MIULEE velvet pillows versus Acanva set of 4.
+file-0140-0503	match	Identical name, brand and category.
+file-0140-0641	different	Pillows versus a vase.
+file-0141-0407	different	Wall art versus a quilt set.
+file-0141-0441	different	Wall art versus bathroom rugs.
+file-0141-0469	different	Wall art versus baking sheets.
+file-0141-0505	match	Identical name, brand and category.
+file-0141-0557	different	Wall art versus canisters.
+file-0142-0398	different	Framed prints versus a bed frame.
+file-0142-0506	match	Identical name, brand and category.
+file-0142-0507	different	Framed prints versus empty picture frames.
+file-0142-0582	different	Prints versus salad plates.
+file-0142-0779	different	Prints versus darts.
+file-0143-0506	different	Empty frames versus framed prints.
+file-0143-0507	match	Identical name, brand and category.
+file-0143-0508	different	8x10 frame set versus a collage frame, different brand.
+file-0143-0668	different	Frames versus patio furniture.
+file-0143-0766	different	Frames versus pickleball paddles.
+file-0144-0222	different	Clock versus a bird cage.
+file-0144-0433	different	Clock versus a mirror.
+file-0144-0458	different	Clock versus a dish rack.
+file-0144-0509	match	Identical name, brand and category.
+file-0144-0966	different	Wall clock versus a sunrise alarm clock.
+file-0145-0320	different	Shelves versus a wallet.
+file-0145-0469	different	Shelves versus baking sheets.
+file-0145-0511	match	Identical name, brand and category.
+file-0145-0523	different	Shelves versus nesting tables.
+file-0145-0850	different	Shelves versus hurdles.
+file-0146-0245	different	Shelf versus corner guards.
+file-0146-0512	match	Identical name, brand and category.
+file-0146-0513	different	Corner shelf versus a bookshelf, different brand.
+file-0146-0514	different	Corner shelf versus a ladder shelf.
+file-0146-0548	different	Shelf versus a cabinet organizer.
+file-0147-0449	different	Bookshelf versus an over-toilet shelf.
+file-0147-0512	different	Bookshelf versus a corner shelf.
+file-0147-0513	match	Identical name, brand and category.
+file-0147-0514	different	Bookshelf versus a ladder shelf.
+file-0147-0548	different	Bookshelf versus a cabinet organizer.
+file-0148-0519	match	Identical name, brand and category.
+file-0148-0521	different	Coffee table versus a console table.
+file-0148-0575	different	Table versus coffee mugs.
+file-0148-0771	different	Table versus a table tennis net.
+file-0148-0960	different	Coffee table versus a massage table.
+file-0149-0416	different	End tables versus nightstands.
+file-0149-0520	match	Identical name, brand and category.
+file-0149-0523	different	Set of 2 end tables versus set of 3 nesting tables.
+file-0149-0536	different	End tables versus a dining set.
+file-0149-0769	different	End tables versus paddles.
+file-0150-0519	different	Console table versus a coffee table.
+file-0150-0521	match	Identical name, brand and category.
+file-0150-0769	different	Table versus paddles.
+file-0150-0771	different	Table versus a net.
+file-0150-0960	different	Console table versus a massage table.
+file-0151-0414	different	Side table versus a pregnancy pillow.
+file-0151-0521	different	Side table versus a console table.
+file-0151-0522	match	Identical name, brand and category.
+file-0151-0771	different	Table versus a net.
+file-0151-0960	different	Side table versus a massage table.
+file-0152-0423	different	Ottoman versus storage bins.
+file-0152-0425	different	Ottoman versus vacuum bags.
+file-0152-0524	match	Identical name, brand and category.
+file-0152-0566	different	Ottoman versus food containers.
+file-0152-0666	different	Ottoman versus a garden shed.
+file-0153-0490	different	Sofa versus a rug.
+file-0153-0509	different	Sofa versus a clock.
+file-0153-0526	match	Identical name, brand and category.
+file-0153-0527	different	3-seater sofa versus a 2-seater loveseat.
+file-0153-0535	different	Sofa versus a sleeper sofa.
+file-0154-0227	different	Loveseat versus an infant car seat.
+file-0154-0287	different	Loveseat versus car seat covers.

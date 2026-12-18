@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0077-0207	match	Identical name, brand and category.
+file-0077-0210	different	Sprinkler controller versus a pet feeder.
+file-0077-0226	different	Sprinkler controller versus a stroller.
+file-0077-0652	different	Smart controller versus an oscillating sprinkler.
+file-0078-0004	match	Same laptop; only an extra space differs.
+file-0078-0038	different	Dell Inspiron versus HP Chromebook.
+file-0078-0112	different	Laptop versus a docking station.
+file-0078-0327	different	Laptop versus a fitness tracker.
+file-0078-0811	different	Laptop versus a skateboard deck.
+file-0079-0006	match	Same mouse; only an extra space differs.
+file-0079-0033	different	Mouse versus a webcam.
+file-0079-0107	different	Logitech MX Master versus Razer mouse.
+file-0079-0134	different	Mouse versus a universal remote.
+file-0079-0882	different	Mouse versus mass gainer.
+file-0080-0007	match	Same keyboard; only an extra space differs.
+file-0080-0108	different	Corsair keyboard versus Razer BlackWidow.
+file-0080-0122	different	Computer keyboard versus MIDI keyboard.
+file-0080-0718	different	Keyboard versus a bodyboard.
+file-0080-0971	different	Corsair RGB keyboard versus Kinesis split keyboard.
+file-0081-0008	match	Same monitor; only an extra space differs.
+file-0081-0106	different	LG UltraWide versus Acer Predator.
+file-0081-0225	different	Monitor versus a baby monitor.
+file-0081-0908	different	Monitor versus a blood pressure monitor.
+file-0081-0972	different	Monitor versus a monitor arm.
+file-0082-0011	match	Same console; only an extra space differs.
+file-0082-0142	different	Console versus a soldering station.
+file-0082-0518	different	Game console versus a media console.
+file-0082-0521	different	Game console versus a console table.
+file-0082-0877	different	Game console versus a gym system.
+file-0083-0012	match	Same console; only an extra space differs.
+file-0083-0016	different	Xbox versus Apple Watch.
+file-0083-0049	different	Xbox versus a shaver.
+file-0083-0400	different	Xbox versus a box spring.
+file-0083-0584	different	Xbox versus serving bowls.
+file-0084-0013	match	Same console; only an extra space differs.
+file-0084-0133	different	Console versus a TV antenna.
+file-0084-0203	different	Nintendo Switch versus a light switch.
+file-0084-0468	different	Console versus a Dutch oven.
+file-0084-0728	different	Console versus swim fins.
+file-0085-0016	match	Same watch; only an extra space differs.
+file-0085-0203	different	Smartwatch versus a light switch.
+file-0085-0325	different	Apple Watch versus Seiko watch.
+file-0085-0326	different	Apple Watch versus Garmin Fenix.
+file-0085-0329	different	Apple Watch versus Citizen dive watch.
+file-0086-0017	match	Same tracker; only an extra space differs.
+file-0086-0272	different	Tracker versus a charger pad.
+file-0086-0273	different	Tracker versus a charger stand.
+file-0086-0327	different	Fitbit Charge 6 versus Fitbit Inspire.
+file-0086-0744	different	Tracker versus a battery charger.
+file-0087-0018	match	Same camera; Photo is a shorter label for Photography.
+file-0087-0277	different	Canon EOS R6 versus Insta360.
+file-0087-0732	different	Canon EOS R6 versus AKASO action camera.
+file-0087-0746	different	Camera versus a camera strap.
+file-0087-0747	different	Camera versus a camera bag.
+file-0088-0014	different	GoPro versus iPad.
+file-0088-0019	match	Same camera; only an extra space differs.
+file-0088-0734	different	Camera versus a chest mount.
+file-0088-0735	different	Camera versus a head strap.
+file-0088-0755	different	Camera versus golf balls.
+file-0089-0878	match	Identical name, brand and category.
+file-0089-0880	different	Whey protein versus BCAA powder.
+file-0089-0882	different	Whey protein versus mass gainer.
+file-0089-0883	different	Protein powder versus protein bars.
+file-0089-0893	different	Whey protein versus collagen peptides.
+file-0090-0031	different	Supplement versus a PC power supply.
+file-0090-0879	match	Identical name, brand and category.
+file-0090-0889	different	Pre-workout versus magnesium.
+file-0090-0900	different	Pre-workout versus iron supplement.
+file-0090-0904	different	Pre-workout versus fiber supplement.
+file-0091-0878	different	BCAA versus whey protein.
+file-0091-0880	match	Identical name, brand and category.
+file-0091-0882	different	BCAA versus mass gainer.
+file-0091-0904	different	BCAA versus fiber supplement.
+file-0091-0906	different	BCAA versus greens powder.
+file-0092-0081	different	Creatine versus a crepe maker.
+file-0092-0085	different	Creatine versus a food dehydrator.
+file-0092-0243	different	Creatine versus a white noise machine.
+file-0092-0674	different	Creatine versus a patio heater.
+file-0092-0881	match	Identical name, brand and category.
+file-0093-0439	different	Mass gainer versus a shower liner.
+file-0093-0880	different	Mass gainer versus BCAA.
+file-0093-0882	match	Identical name, brand and category.
+file-0093-0904	different	Mass gainer versus fiber supplement.
+file-0093-0906	different	Mass gainer versus greens powder.
+file-0094-0654	different	Protein bars versus pruning shears.
+file-0094-0755	different	Protein bars versus golf balls.
+file-0094-0859	different	Protein bars versus push-up bars.
+file-0094-0878	different	Protein bars versus protein powder.
+file-0094-0883	match	Identical name, brand and category.
+file-0095-0745	different	Shake versus a battery pack.
+file-0095-0780	different	Shake versus dart flights.
+file-0095-0826	different	Shake versus a bike chain.
+file-0095-0884	match	Identical name, brand and category.
+file-0095-0889	different	Meal shake versus magnesium.
+file-0096-0885	match	Identical name, brand and category.
+file-0096-0886	different	Men's versus women's multivitamin, different brand.
+file-0096-0887	different	Multivitamin versus vitamin D3.
+file-0096-0890	different	Multivitamin versus vitamin C.
+file-0096-0891	different	Multivitamin versus calcium with D.
+file-0097-0885	different	Women's versus men's multivitamin.
+file-0097-0886	match	Identical name, brand and category.
+file-0097-0887	different	Multivitamin versus vitamin D3.
+file-0097-0890	different	Multivitamin versus vitamin C.
+file-0097-0891	different	Multivitamin versus calcium.
+file-0098-0885	different	Vitamin D3 versus multivitamin.
+file-0098-0886	different	Vitamin D3 versus multivitamin.
+file-0098-0887	match	Identical name, brand and category.
+file-0098-0890	different	Vitamin D3 versus vitamin C.
+file-0098-0891	different	Vitamin D3 versus calcium with vitamin D.
+file-0099-0171	different	Fish oil versus a fishing rod.
+file-0099-0219	different	Fish oil versus a tank filter.
+file-0099-0221	different	Fish oil versus a fish feeder.
+file-0099-0558	different	Fish oil versus an oil dispenser.
+file-0099-0888	match	Identical name, brand and category.
+file-0100-0879	different	Magnesium versus pre-workout.
+file-0100-0884	different	Magnesium versus meal shake.
+file-0100-0889	match	Identical name, brand and category.
+file-0100-0900	different	Magnesium versus iron.
+file-0100-0904	different	Magnesium versus fiber.
+file-0101-0885	different	Vitamin C versus multivitamin.
+file-0101-0887	different	Vitamin C versus vitamin D3.
+file-0101-0890	match	Identical name, brand and category.
+file-0101-0891	different	Vitamin C versus calcium.
+file-0101-0898	different	Vitamin C versus biotin.
+file-0102-0885	different	Calcium versus multivitamin.
+file-0102-0886	different	Calcium versus multivitamin.
+file-0102-0887	different	Calcium with D versus vitamin D3 alone.
+file-0102-0890	different	Calcium versus vitamin C.
+file-0102-0891	match	Identical name, brand and category.
+file-0103-0130	different	Probiotics versus a projector.
+file-0103-0740	different	Probiotics versus a lens filter.
+file-0103-0774	different	Probiotics versus a pool table.
+file-0103-0892	match	Identical name, brand and category.
+file-0103-0898	different	Probiotics versus biotin.
+file-0104-0878	different	Collagen versus whey protein.
+file-0104-0880	different	Collagen versus BCAA.
+file-0104-0882	different	Collagen versus mass gainer.
+file-0104-0893	match	Identical name, brand and category.
+file-0104-0906	different	Collagen versus greens powder.
+file-0105-0297	match	Identical name, brand and category.
+file-0105-0299	different	Nike Air Zoom versus Salomon trail shoes.
+file-0105-0301	different	Nike running shoes versus Wilson tennis shoes.
+file-0105-0654	different	Shoes versus pruning shears.
+file-0105-0852	different	Shoes versus a speed parachute.
+file-0106-0298	match	Identical name, brand and category.
+file-0106-0781	different	Shoes versus a basketball.
+file-0106-0782	different	Shoes versus a basketball hoop.
+file-0106-0792	different	Shoes versus a baseball bat.
+file-0106-0793	different	Shoes versus batting gloves.
+file-0107-0297	different	Salomon trail shoes versus Nike Air Zoom.
+file-0107-0299	match	Identical name, brand and category.
+file-0107-0301	different	Trail shoes versus tennis shoes.
+file-0107-0844	different	Shoes versus a kick shield.
+file-0107-0850	different	Shoes versus hurdles.
+file-0108-0106	different	Cleats versus an Acer Predator monitor.
+file-0108-0300	match	Identical name, brand and category.
+file-0108-0783	different	Cleats versus a soccer ball.
+file-0108-0784	different	Cleats versus a soccer goal.
+file-0108-0785	different	Cleats versus shin guards.
+file-0109-0299	different	Wilson tennis shoes versus Salomon trail shoes.
+file-0109-0301	match	Identical name, brand and category.
+file-0109-0762	different	Shoes versus a tennis racket.
+file-0109-0763	different	Shoes versus tennis balls.
+file-0109-0764	different	Shoes versus a racket bag.
+file-0110-0159	different	Boots versus a hiking backpack.
+file-0110-0302	match	Identical name, brand and category.
+file-0110-0311	different	Hiking boots versus rain boots.
+file-0110-0368	different	Boots versus hiking socks.
+file-0110-0428	different	Boots versus an ironing board.
+file-0111-0309	different	Mattress versus slippers.
+file-0111-0393	match	Identical name, brand and category.
+file-0111-0401	different	Mattress versus a mattress topper.
+file-0111-0440	different	Mattress versus a bath mat.
+file-0111-0975	different	Mattress versus a seat cushion.
+file-0112-0393	different	Sealy hybrid king versus Tempur-Pedic memory foam queen.
+file-0112-0394	match	Identical name, brand and category.
+file-0112-0398	different	Mattress versus a bed frame.
+file-0112-0401	different	Mattress versus a topper.
+file-0112-0402	different	Mattress versus a protector.
+file-0113-0395	match	Identical name, brand and category.
+file-0113-0406	different	Pillow versus a comforter.
+file-0113-0412	different	Pillow versus pillowcases.
+file-0113-0415	different	Down-alternative pillow versus a wedge pillow.
+file-0113-0503	different	Bed pillow versus decorative pillows.
+file-0114-0309	different	Pillow versus slippers.
+file-0114-0393	different	Pillow versus a mattress.
+file-0114-0396	match	Identical name, brand and category.
+file-0114-0440	different	Pillow versus a bath mat.
+file-0114-0975	different	Pillow versus a seat cushion.
+file-0115-0397	match	Identical name, brand and category.
+file-0115-0398	different	Metal queen frame versus wood king frame.
+file-0115-0411	different	Bed frame versus a bed skirt.
+file-0115-0820	different	Bed frame versus bike pedals.

@@ -1,0 +1,675 @@
+{
+  "labels_sha256": "25dd6a30b712b167b8ef4bca50008abf8de816775ccb751f01194004f4e7e762",
+  "sizes": {
+    "wdc_offers": 3841,
+    "eligible_wdc_offers": 3553,
+    "weak_offers": 2545,
+    "weak_fields": {
+      "model_number": 717,
+      "brand": 1096,
+      "capacity_gb": 732
+    },
+    "weak_positive": {
+      "model_number": 359,
+      "brand": 691,
+      "capacity_gb": 598
+    },
+    "manual_train": 60,
+    "manual_questions": 200,
+    "validation": 33,
+    "test": 34,
+    "questions": 2745
+  },
+  "device": "cpu",
+  "epochs": 1,
+  "warm_start": "artifacts/laya-entity-verifier/unfrozen/checkpoint",
+  "warm_policy": {
+    "brand": {
+      "laya_weight": 0.5,
+      "cutoff": 0.52405
+    },
+    "model_number": {
+      "laya_weight": 0.75,
+      "cutoff": 0.44984999999999997
+    },
+    "capacity_gb": {
+      "laya_weight": 1,
+      "cutoff": 0.7007
+    }
+  },
+  "train_questions": 2705,
+  "epoch_loss": [
+    0.5331311439766603
+  ],
+  "policy": {
+    "brand": {
+      "laya_weight": 0.5,
+      "cutoff": 0.48505
+    },
+    "model_number": {
+      "laya_weight": 0.75,
+      "cutoff": 0.474225
+    },
+    "capacity_gb": {
+      "laya_weight": 1,
+      "cutoff": 0.7056
+    }
+  },
+  "control_policies": {
+    "prior_only": {
+      "brand": {
+        "laya_weight": 0.0,
+        "cutoff": 0.6
+      },
+      "model_number": {
+        "laya_weight": 0.0,
+        "cutoff": 0.8
+      },
+      "capacity_gb": {
+        "laya_weight": 0.0,
+        "cutoff": 0.9
+      }
+    },
+    "laya_only": {
+      "brand": {
+        "laya_weight": 1.0,
+        "cutoff": 0.6943
+      },
+      "model_number": {
+        "laya_weight": 1.0,
+        "cutoff": 0.3323
+      },
+      "capacity_gb": {
+        "laya_weight": 1.0,
+        "cutoff": 0.7056
+      }
+    }
+  },
+  "validation": {
+    "laya": {
+      "brand": {
+        "correct": 30,
+        "predicted": 31,
+        "labeled": 33
+      },
+      "model_number": {
+        "correct": 19,
+        "predicted": 22,
+        "labeled": 20
+      },
+      "capacity_gb": {
+        "correct": 9,
+        "predicted": 11,
+        "labeled": 9
+      }
+    },
+    "candidate_coverage": {
+      "brand": {
+        "available": 31,
+        "labeled": 33
+      },
+      "model_number": {
+        "available": 19,
+        "labeled": 20
+      },
+      "capacity_gb": {
+        "available": 9,
+        "labeled": 9
+      }
+    },
+    "predictions": {
+      "62156844": {
+        "brand": "Western Digital",
+        "model_number": "WDS250G1B0A",
+        "capacity_gb": "250"
+      },
+      "70833173": {
+        "brand": "Seagate",
+        "model_number": "ST4000NE001",
+        "capacity_gb": "4000"
+      },
+      "95556513": {
+        "brand": "Samsung",
+        "model_number": null,
+        "capacity_gb": "2000"
+      },
+      "47683726": {
+        "brand": "ASUS",
+        "model_number": null,
+        "capacity_gb": "8"
+      },
+      "30833025": {
+        "brand": "Gigabyte",
+        "model_number": "MCLOCK14000MH",
+        "capacity_gb": "8"
+      },
+      "24160286": {
+        "brand": "ASUS",
+        "model_number": "DUAL-RX5500XT-O8G-EVO",
+        "capacity_gb": "8"
+      },
+      "15413783": {
+        "brand": "Sigma",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "87522608": {
+        "brand": "Fujifilm",
+        "model_number": "XF8-16mmF2",
+        "capacity_gb": null
+      },
+      "19661471": {
+        "brand": "Sigma",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "17815464": {
+        "brand": "SRAM",
+        "model_number": "PG-1230",
+        "capacity_gb": null
+      },
+      "88590170": {
+        "brand": "Maxxis",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "89283725": {
+        "brand": "Maxxis",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "7268238": {
+        "brand": "TP-Link",
+        "model_number": "EAP110",
+        "capacity_gb": null
+      },
+      "43289949": {
+        "brand": "MikroTik",
+        "model_number": "CCR1036-12G-4S-EM",
+        "capacity_gb": "12"
+      },
+      "12375305": {
+        "brand": "Ubiquiti",
+        "model_number": "UAP-AC-HD",
+        "capacity_gb": null
+      },
+      "21931622": {
+        "brand": "Canon",
+        "model_number": "PG-545",
+        "capacity_gb": null
+      },
+      "47105941": {
+        "brand": "OKI",
+        "model_number": "44844507",
+        "capacity_gb": null
+      },
+      "78765970": {
+        "brand": "Xerox",
+        "model_number": "106R01162",
+        "capacity_gb": null
+      },
+      "23345904": {
+        "brand": "Seagate",
+        "model_number": "ST10000VN0004",
+        "capacity_gb": "10000"
+      },
+      "51924648": {
+        "brand": "TEAM",
+        "model_number": null,
+        "capacity_gb": "240"
+      },
+      "28635594": {
+        "brand": null,
+        "model_number": "WDBBGB0100HBK-EESN",
+        "capacity_gb": "10000"
+      },
+      "56291879": {
+        "brand": "Nikon",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "1748964": {
+        "brand": "Canon",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "75400332": {
+        "brand": "Carl Zeiss",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "47337045": {
+        "brand": "SRAM",
+        "model_number": "PC-1091",
+        "capacity_gb": null
+      },
+      "30893225": {
+        "brand": null,
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "88763472": {
+        "brand": "Continental",
+        "model_number": "0101630",
+        "capacity_gb": "380"
+      },
+      "71693305": {
+        "brand": "Cisco",
+        "model_number": "SG500-52-K9-NA",
+        "capacity_gb": null
+      },
+      "13514352": {
+        "brand": "Ubiquiti",
+        "model_number": "UAP-AC-LITE",
+        "capacity_gb": null
+      },
+      "66152591": {
+        "brand": "TP-LINK",
+        "model_number": "Archer-VR400",
+        "capacity_gb": null
+      },
+      "55596658": {
+        "brand": "Epson",
+        "model_number": "T0894",
+        "capacity_gb": null
+      },
+      "8104033": {
+        "brand": "OKI",
+        "model_number": "44059166",
+        "capacity_gb": null
+      },
+      "7650784": {
+        "brand": "Epson",
+        "model_number": "WF-C8190",
+        "capacity_gb": null
+      }
+    },
+    "prior_only": {
+      "brand": {
+        "correct": 29,
+        "predicted": 31,
+        "labeled": 33
+      },
+      "model_number": {
+        "correct": 15,
+        "predicted": 22,
+        "labeled": 20
+      },
+      "capacity_gb": {
+        "correct": 9,
+        "predicted": 12,
+        "labeled": 9
+      }
+    },
+    "laya_only": {
+      "brand": {
+        "correct": 26,
+        "predicted": 29,
+        "labeled": 33
+      },
+      "model_number": {
+        "correct": 18,
+        "predicted": 22,
+        "labeled": 20
+      },
+      "capacity_gb": {
+        "correct": 9,
+        "predicted": 11,
+        "labeled": 9
+      }
+    },
+    "accuracy": {
+      "candidate_rules": {
+        "brand": {
+          "correct": 29,
+          "total": 33
+        },
+        "model_number": {
+          "correct": 26,
+          "total": 33
+        },
+        "capacity_gb": {
+          "correct": 30,
+          "total": 33
+        },
+        "all_fields": {
+          "correct": 20,
+          "total": 33
+        }
+      },
+      "before": {
+        "brand": {
+          "correct": 30,
+          "total": 33
+        },
+        "model_number": {
+          "correct": 30,
+          "total": 33
+        },
+        "capacity_gb": {
+          "correct": 31,
+          "total": 33
+        },
+        "all_fields": {
+          "correct": 26,
+          "total": 33
+        }
+      },
+      "after": {
+        "brand": {
+          "correct": 30,
+          "total": 33
+        },
+        "model_number": {
+          "correct": 30,
+          "total": 33
+        },
+        "capacity_gb": {
+          "correct": 31,
+          "total": 33
+        },
+        "all_fields": {
+          "correct": 25,
+          "total": 33
+        }
+      }
+    }
+  },
+  "test": {
+    "laya": {
+      "brand": {
+        "correct": 30,
+        "predicted": 31,
+        "labeled": 32
+      },
+      "model_number": {
+        "correct": 15,
+        "predicted": 20,
+        "labeled": 21
+      },
+      "capacity_gb": {
+        "correct": 9,
+        "predicted": 13,
+        "labeled": 10
+      }
+    },
+    "candidate_coverage": {
+      "brand": {
+        "available": 31,
+        "labeled": 32
+      },
+      "model_number": {
+        "available": 19,
+        "labeled": 21
+      },
+      "capacity_gb": {
+        "available": 10,
+        "labeled": 10
+      }
+    },
+    "predictions": {
+      "22106476": {
+        "brand": "LaCie",
+        "model_number": "STHG4000400",
+        "capacity_gb": "4000"
+      },
+      "15662668": {
+        "brand": "Samsung",
+        "model_number": null,
+        "capacity_gb": "250"
+      },
+      "47511536": {
+        "brand": "Western Digital",
+        "model_number": "WDBPKJ0040BBK-WESN",
+        "capacity_gb": "4000"
+      },
+      "2432414": {
+        "brand": "Gigabyte",
+        "model_number": "8GGV-N206SAORUS-8GCFeatures",
+        "capacity_gb": "8"
+      },
+      "13983853": {
+        "brand": "GIGABYTE",
+        "model_number": null,
+        "capacity_gb": "4"
+      },
+      "39520289": {
+        "brand": "GeForce",
+        "model_number": "PH-GTX1660S-O6G",
+        "capacity_gb": "6"
+      },
+      "58975591": {
+        "brand": "Sony",
+        "model_number": null,
+        "capacity_gb": "4"
+      },
+      "64320932": {
+        "brand": "Canon",
+        "model_number": null,
+        "capacity_gb": "300"
+      },
+      "60105781": {
+        "brand": "Fujifilm",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "92885727": {
+        "brand": "Shimano",
+        "model_number": "CS-M8000",
+        "capacity_gb": null
+      },
+      "50541344": {
+        "brand": "Maxxis",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "82150767": {
+        "brand": "SRAM",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "25138900": {
+        "brand": "Ubiquiti",
+        "model_number": "UAP-AC-IW",
+        "capacity_gb": null
+      },
+      "39533703": {
+        "brand": "TP-Link",
+        "model_number": "AC1350",
+        "capacity_gb": null
+      },
+      "64714684": {
+        "brand": "Ubiquiti",
+        "model_number": "UVC-G4-PRO",
+        "capacity_gb": null
+      },
+      "32153750": {
+        "brand": null,
+        "model_number": "E260A11E",
+        "capacity_gb": null
+      },
+      "79883052": {
+        "brand": "Epson",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "23305637": {
+        "brand": "Xerox",
+        "model_number": "106R01634",
+        "capacity_gb": null
+      },
+      "51850183": {
+        "brand": "Seagate",
+        "model_number": "ST2000NM000A",
+        "capacity_gb": "2000"
+      },
+      "50044587": {
+        "brand": "Samsung",
+        "model_number": "MZ-76E1T0B/AM",
+        "capacity_gb": "1000"
+      },
+      "3980193": {
+        "brand": null,
+        "model_number": "ST1000LM048",
+        "capacity_gb": "1000"
+      },
+      "24072080": {
+        "brand": "MSI",
+        "model_number": "3xDisplays",
+        "capacity_gb": null
+      },
+      "15073430": {
+        "brand": "Canon",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "90146840": {
+        "brand": "Canon",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "13084603": {
+        "brand": "Nikon",
+        "model_number": null,
+        "capacity_gb": "4"
+      },
+      "66097781": {
+        "brand": "SRAM",
+        "model_number": "PC951",
+        "capacity_gb": null
+      },
+      "77554678": {
+        "brand": "SRAM",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "88797158": {
+        "brand": "Shimano",
+        "model_number": "CN-E6070-9",
+        "capacity_gb": null
+      },
+      "74932360": {
+        "brand": "Cisco",
+        "model_number": "WS-C3650-8X24UQ-L-Cisco",
+        "capacity_gb": null
+      },
+      "6969637": {
+        "brand": "Netgear",
+        "model_number": "GS108PE",
+        "capacity_gb": null
+      },
+      "51775601": {
+        "brand": "Netgear",
+        "model_number": null,
+        "capacity_gb": null
+      },
+      "95301262": {
+        "brand": "Sharp",
+        "model_number": "MX-36GTBA",
+        "capacity_gb": null
+      },
+      "75784220": {
+        "brand": "Canon",
+        "model_number": "PFI-306G",
+        "capacity_gb": "306"
+      },
+      "87136825": {
+        "brand": null,
+        "model_number": null,
+        "capacity_gb": null
+      }
+    },
+    "prior_only": {
+      "brand": {
+        "correct": 30,
+        "predicted": 31,
+        "labeled": 32
+      },
+      "model_number": {
+        "correct": 12,
+        "predicted": 25,
+        "labeled": 21
+      },
+      "capacity_gb": {
+        "correct": 10,
+        "predicted": 14,
+        "labeled": 10
+      }
+    },
+    "laya_only": {
+      "brand": {
+        "correct": 27,
+        "predicted": 29,
+        "labeled": 32
+      },
+      "model_number": {
+        "correct": 15,
+        "predicted": 20,
+        "labeled": 21
+      },
+      "capacity_gb": {
+        "correct": 9,
+        "predicted": 13,
+        "labeled": 10
+      }
+    },
+    "accuracy": {
+      "candidate_rules": {
+        "brand": {
+          "correct": 32,
+          "total": 34
+        },
+        "model_number": {
+          "correct": 21,
+          "total": 34
+        },
+        "capacity_gb": {
+          "correct": 30,
+          "total": 34
+        },
+        "all_fields": {
+          "correct": 19,
+          "total": 34
+        }
+      },
+      "before": {
+        "brand": {
+          "correct": 32,
+          "total": 34
+        },
+        "model_number": {
+          "correct": 27,
+          "total": 34
+        },
+        "capacity_gb": {
+          "correct": 30,
+          "total": 34
+        },
+        "all_fields": {
+          "correct": 23,
+          "total": 34
+        }
+      },
+      "after": {
+        "brand": {
+          "correct": 32,
+          "total": 34
+        },
+        "model_number": {
+          "correct": 27,
+          "total": 34
+        },
+        "capacity_gb": {
+          "correct": 29,
+          "total": 34
+        },
+        "all_fields": {
+          "correct": 23,
+          "total": 34
+        }
+      }
+    }
+  },
+  "calibration_questions": 40,
+  "validation_questions": 108
+}

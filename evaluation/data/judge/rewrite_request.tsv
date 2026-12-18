@@ -1,0 +1,501 @@
+product_id	style	name	brand	category
+1	abbreviation	Knife Set Professional	Wusthof	Kitchen
+3	abbreviation	iPhone 15 Pro	Apple	Electronics
+4	portuguese	Notebook Dell Inspiron	Dell	Computers
+6	portuguese	Mouse Logitech MX Master	Logitech	Accessories
+7	abbreviation	Keyboard Mechanical RGB	Corsair	Accessories
+8	word_order	Monitor LG UltraWide 34"	LG	Monitors
+10	portuguese	Smart TV Samsung 55"	Samsung	Electronics
+11	abbreviation	PlayStation 5 Console	Sony	Gaming
+12	portuguese	Xbox Series X	Microsoft	Gaming
+16	abbreviation	Smartwatch Apple Watch Series 9	Apple	Wearables
+17	word_order	Fitbit Charge 6	Fitbit	Wearables
+18	word_order	Camera Canon EOS R6	Canon	Photography
+19	word_order	GoPro Hero 12	GoPro	Photography
+22	word_order	External SSD Samsung 2TB	Samsung	Storage
+24	portuguese	Portable Charger Anker 20000mAh	Anker	Accessories
+25	abbreviation	Wireless Earbuds AirPods Pro	Apple	Audio
+27	word_order	Graphics Card RTX 4080	NVIDIA	Components
+33	portuguese	Webcam Logitech C920	Logitech	Accessories
+37	portuguese	Laptop Lenovo ThinkPad X1	Lenovo	Computers
+38	abbreviation	Chromebook HP	HP	Computers
+39	word_order	Gaming Chair Secretlab	Secretlab	Furniture
+46	portuguese	Smart Bulb Pack	Philips	Smart Home
+47	portuguese	Electric Toothbrush Oral-B	Oral-B	Personal Care
+49	word_order	Electric Shaver Braun Series 9	Braun	Personal Care
+50	abbreviation	Coffee Maker Nespresso	Nespresso	Kitchen
+52	portuguese	Air Fryer Philips XXL	Philips	Kitchen
+53	abbreviation	Robot Vacuum Roomba i7	iRobot	Home Appliances
+54	word_order	Air Purifier Dyson	Dyson	Home Appliances
+56	word_order	Electric Kettle Bosch	Bosch	Kitchen
+57	abbreviation	Toaster Breville	Breville	Kitchen
+61	portuguese	Espresso Machine Breville	Breville	Kitchen
+62	portuguese	Wine Cooler Frigidaire	Frigidaire	Kitchen
+63	abbreviation	Refrigerator Samsung French Door	Samsung	Home Appliances
+65	word_order	Dryer Whirlpool	Whirlpool	Home Appliances
+69	portuguese	Sous Vide Anova	Anova	Kitchen
+73	abbreviation	Popcorn Maker Whirley Pop	Whirley Pop	Kitchen
+74	portuguese	Waffle Maker Belgian	Cuisinart	Kitchen
+75	abbreviation	Sandwich Press Breville	Breville	Kitchen
+77	portuguese	Pressure Cooker Presto	Presto	Kitchen
+78	word_order	Slow Cooker Crock-Pot	Crock-Pot	Kitchen
+79	word_order	Rice Cooker Zojirushi	Zojirushi	Kitchen
+80	abbreviation	Fondue Set Electric	-	Kitchen
+82	word_order	Pasta Maker Philips	Philips	Kitchen
+84	word_order	Yogurt Maker	-	Kitchen
+86	abbreviation	Can Opener Electric	Hamilton Beach	Kitchen
+87	portuguese	Electric Knife	-	-
+88	word_order	Meat Grinder KitchenAid	KitchenAid	Kitchen
+89	abbreviation	Sausage Stuffer	-	Kitchen
+90	word_order	Vacuum Sealer FoodSaver	FoodSaver	Kitchen
+91	abbreviation	Kitchen Scale Digital	Etekcity	Kitchen
+92	abbreviation	Thermometer Meat ThermoWorks	ThermoWorks	Kitchen
+95	portuguese	Electric Pepper Mill	-	Kitchen
+103	abbreviation	E-Reader Kindle Paperwhite	Amazon	Electronics
+104	abbreviation	Portable Monitor ASUS 15.6"	ASUS	Monitors
+105	word_order	Curved Monitor Samsung 27"	Samsung	Monitors
+107	abbreviation	Wireless Mouse Razer	Razer	Accessories
+108	abbreviation	Gaming Keyboard Razer BlackWidow	Razer	Accessories
+110	word_order	USB Hub 7-Port	Anker	Accessories
+112	portuguese	Docking Station Dell	Dell	Accessories
+113	word_order	Cable Organizer Kit	-	Accessories
+114	portuguese	Desk Lamp LED	BenQ	Lighting
+115	word_order	Noise Cancelling Headphones Bose	Bose	Audio
+116	portuguese	Gaming Headset HyperX Cloud	HyperX	Audio
+117	word_order	Wireless Earbuds Samsung Galaxy Buds	Samsung	Audio
+120	word_order	Studio Monitors KRK Rokit	KRK	Audio
+121	portuguese	Audio Interface Focusrite	Focusrite	Audio
+122	abbreviation	MIDI Keyboard Akai	Akai	Audio
+123	portuguese	Electric Guitar Fender Stratocaster	Fender	Musical Instruments
+124	word_order	Acoustic Guitar Yamaha	Yamaha	Musical Instruments
+125	abbreviation	Digital Piano Casio	Casio	Musical Instruments
+127	portuguese	Ukulele Concert	Kala	Musical Instruments
+129	abbreviation	Saxophone Alto Yamaha	Yamaha	Musical Instruments
+131	word_order	Projector Screen 120 inch	Elite Screens	Electronics
+133	abbreviation	TV Antenna Indoor	Mohu	Electronics
+137	abbreviation	Lightning Cable MFi Certified	Anker	Cables
+138	word_order	Ethernet Cable Cat8	-	Cables
+140	word_order	3D Printer Creality Ender	Creality	Electronics
+141	abbreviation	Laser Engraver	Ortur	Electronics
+142	word_order	Soldering Station	Hakko	Tools
+144	abbreviation	Oscilloscope Digital	Rigol	Tools
+145	word_order	Power Drill Cordless DeWalt	DeWalt	Tools
+146	word_order	Impact Driver Makita	Makita	Tools
+148	word_order	Angle Grinder Bosch	Bosch	Tools
+150	abbreviation	Workbench Portable	-	Tools
+151	portuguese	Ladder Folding 5-Step	Little Giant	Tools
+152	word_order	Flashlight Tactical LED	Streamlight	Tools
+153	abbreviation	Laser Level Bosch	Bosch	Tools
+155	abbreviation	Binoculars 10x42	Bushnell	Outdoor
+157	abbreviation	Camping Tent 4-Person	Coleman	Outdoor
+158	portuguese	Sleeping Bag 20F	The North Face	Outdoor
+169	abbreviation	Paddleboard Inflatable	-	Outdoor
+173	abbreviation	Bike Mountain Trek	Trek	Sports
+174	word_order	Road Bike Specialized	Specialized	Sports
+177	portuguese	Bike Lock U-Lock	Kryptonite	Sports
+178	portuguese	Bike Pump Floor	Topeak	Sports
+181	portuguese	Longboard Cruiser	Sector 9	Sports
+183	abbreviation	Yoga Mat Extra Thick	Manduka	Fitness
+186	word_order	Dumbbells Adjustable Pair	Bowflex	Fitness
+187	word_order	Kettlebell 35lb	-	Fitness
+188	portuguese	Pull-Up Bar Doorway	Iron Gym	Fitness
+189	abbreviation	Exercise Ball 65cm	-	-
+190	portuguese	Foam Roller High Density	TriggerPoint	Fitness
+195	portuguese	Rowing Machine Concept2	Concept2	Fitness
+196	word_order	Elliptical Machine	ProForm	Fitness
+199	abbreviation	Smart Display Amazon Echo Show	Amazon	Smart Home
+203	word_order	Smart Switch Lutron	Lutron	Smart Home
+204	word_order	Motion Sensor Philips Hue	Philips	Smart Home
+207	abbreviation	Smart Sprinkler Controller Rachio	Rachio	Smart Home
+209	abbreviation	Air Quality Monitor Awair	Awair	Smart Home
+210	portuguese	Smart Pet Feeder	Petnet	Pet Care
+212	portuguese	Automatic Cat Litter Box	Litter-Robot	Pet Care
+213	portuguese	Pet Water Fountain	Catit	Pet Care
+215	word_order	Pet Grooming Kit	Wahl	Pet Care
+216	portuguese	Orthopedic Dog Bed Large	-	Pet Care
+220	portuguese	LED Aquarium Light	Finnex	Pet Care
+221	abbreviation	Automatic Fish Feeder	-	Pet Care
+225	abbreviation	Baby Monitor Video Motorola	Motorola	Baby Products
+227	abbreviation	Car Seat Infant	Chicco	Baby Products
+229	abbreviation	Baby Carrier Ergonomic	Ergobaby	Baby Products
+233	portuguese	Baby Bouncer	-	Baby Products
+236	portuguese	Baby Bathtub Foldable	-	Baby Products
+237	portuguese	Bottle Warmer Fast	Philips Avent	Baby Products
+238	abbreviation	Breast Pump Electric	Medela	Baby Products
+239	abbreviation	Baby Food Maker	Beaba	Baby Products
+242	abbreviation	Night Light Projector	-	-
+244	word_order	Baby Gate Extra Wide	Regalo	Baby Products
+245	word_order	Corner Guards Safety Kit	-	Baby Products
+249	portuguese	Serger Machine	Singer	Crafts
+250	portuguese	Embroidery Machine	Brother	Crafts
+255	word_order	Paper Shredder Cross-Cut	Fellowes	Office
+257	portuguese	Paper Cutter Guillotine	-	Office
+260	portuguese	All-in-One Printer Epson	Epson	Office
+264	word_order	Drawing Tablet Wacom	Wacom	Electronics
+267	portuguese	Stylus Pen Apple Pencil	Apple	Accessories
+268	word_order	Stylus Samsung S Pen	Samsung	Accessories
+270	word_order	Phone Case iPhone 15 Pro	OtterBox	Accessories
+271	abbreviation	Phone Case Samsung Galaxy	Spigen	Accessories
+272	portuguese	Wireless Charger Pad	Anker	Accessories
+274	abbreviation	Car Mount Phone Holder	iOttie	Accessories
+278	word_order	Dash Cam Front and Rear	Garmin	Electronics
+280	abbreviation	Car Bluetooth Adapter	-	Electronics
+286	word_order	Dash Cover Dashboard Mat	-	Automotive
+288	word_order	Floor Mats All-Weather	WeatherTech	Automotive
+289	abbreviation	Trunk Organizer Collapsible	-	Automotive
+293	abbreviation	Car Stereo Double Din	Pioneer	Automotive
+295	abbreviation	Car Amplifier 4-Channel	Alpine	Automotive
+296	abbreviation	Bento Box Lunch	Bentgo	Kitchen
+299	word_order	Trail Running Shoes Salomon	Salomon	Footwear
+300	word_order	Soccer Cleats Adidas Predator	Adidas	Footwear
+301	word_order	Tennis Shoes Wilson	Wilson	Footwear
+302	abbreviation	Hiking Boots Merrell	Merrell	Footwear
+303	abbreviation	Winter Boots Timberland	Timberland	Footwear
+309	word_order	Slippers Memory Foam	Dearfoams	Footwear
+310	word_order	Work Boots Steel Toe	Carhartt	Footwear
+312	word_order	Backpack Laptop North Face	The North Face	Bags
+313	abbreviation	Messenger Bag Canvas	Timbuk2	Bags
+314	portuguese	Duffle Bag Gym	Nike	Bags
+318	abbreviation	Garment Bag Travel	-	Bags
+319	word_order	Toiletry Bag Hanging	eBags	Bags
+320	abbreviation	Wallet RFID Blocking	Fossil	Accessories
+323	portuguese	Sunglasses Polarized	Ray-Ban	Accessories
+324	portuguese	Sports Sunglasses Oakley	Oakley	Accessories
+328	portuguese	Digital Watch Casio G-Shock	Casio	Watches
+329	abbreviation	Dive Watch Citizen	Citizen	Watches
+331	abbreviation	Watch Winder Automatic	-	-
+332	portuguese	Hat Baseball Cap	New Era	Apparel
+333	abbreviation	Beanie Winter Knit	Carhartt	Apparel
+334	abbreviation	Bucket Hat	Kangol	Apparel
+335	word_order	Fedora Hat Wool	-	Apparel
+336	portuguese	Gloves Winter Touchscreen	Columbia	Apparel
+337	portuguese	Scarf Cashmere	-	Apparel
+338	portuguese	Neck Gaiter Fleece	Buff	Apparel
+339	portuguese	Jacket Winter Parka	Canada Goose	Apparel
+342	word_order	Fleece Jacket North Face	The North Face	Apparel
+345	word_order	Sweatshirt Crewneck	Hanes	Apparel
+346	portuguese	T-Shirt Cotton 5-Pack	Fruit of the Loom	Apparel
+347	word_order	Polo Shirt Pique	Lacoste	Apparel
+349	abbreviation	Dress Shirt Wrinkle-Free	Van Heusen	Apparel
+350	abbreviation	Flannel Shirt Plaid	Pendleton	Apparel
+354	portuguese	Thermal Underwear Set	Hanes	Apparel
+356	word_order	Jeans Skinny Fit	Diesel	Apparel
+357	word_order	Cargo Pants Tactical	5.11	Apparel
+359	portuguese	Joggers Sweatpants	Adidas	Apparel
+360	word_order	Shorts Athletic	Nike	Apparel
+361	portuguese	Board Shorts Swim	Billabong	Apparel
+362	abbreviation	Compression Shorts	-	-
+367	abbreviation	Socks Compression	CEP	Apparel
+368	word_order	Socks Wool Hiking	Smartwool	Apparel
+370	word_order	Tie Silk Striped	-	Accessories
+371	portuguese	Bow Tie Adjustable	-	-
+374	abbreviation	Blazer Sport Coat	Hugo Boss	Apparel
+375	portuguese	Suit Two-Piece	Calvin Klein	Apparel
+376	abbreviation	Tuxedo Formal	-	Apparel
+377	portuguese	Vest Dress	-	Apparel
+378	portuguese	Overcoat Wool	London Fog	Apparel
+379	word_order	Trench Coat Classic	Burberry	Apparel
+381	word_order	Pajamas Set Cotton	Hanes	Apparel
+383	abbreviation	Slippers House Comfort	UGG	Footwear
+384	word_order	Umbrella Compact Travel	Repel	Accessories
+385	abbreviation	Umbrella Golf Size	GustBuster	Accessories
+388	word_order	Thermos Stainless Steel 40oz	Stanley	Outdoor
+389	portuguese	Water Bottle Insulated 32oz	Hydro Flask	Outdoor
+390	word_order	Coffee Mug Travel Leak-Proof	Contigo	Kitchen
+392	abbreviation	Food Container Set Glass	Pyrex	Kitchen
+393	abbreviation	Mattress Memory Foam Queen	Tempur-Pedic	Furniture
+394	abbreviation	Mattress Hybrid King	Sealy	Furniture
+395	abbreviation	Pillow Down Alternative	Beckham Hotel	Bedding
+397	abbreviation	Bed Frame Metal Platform Queen	Zinus	Furniture
+398	word_order	Bed Frame Wood King	-	Furniture
+399	portuguese	Headboard Upholstered Queen	Zinus	Furniture
+400	portuguese	Box Spring Queen	Classic Brands	Furniture
+401	abbreviation	Mattress Topper Gel Memory Foam	Linenspa	Bedding
+402	word_order	Mattress Protector Waterproof	SafeRest	Bedding
+404	portuguese	Sheet Set Microfiber Queen	AmazonBasics	Bedding
+408	abbreviation	Blanket Fleece Throw	Bedsure	Bedding
+410	portuguese	Electric Blanket Heated	Sunbeam	Bedding
+411	word_order	Bed Skirt Queen 15 inch	-	Bedding
+416	abbreviation	Nightstand Set of 2	Yaheetech	Furniture
+419	abbreviation	Wardrobe Closet Armoire	Sauder	Furniture
+420	portuguese	Closet Organizer System	ClosetMaid	Storage
+422	portuguese	Shoe Rack 10-Tier	Simple Houseware	Storage
+423	portuguese	Storage Bins Fabric Cube	Homfa	Storage
+424	portuguese	Under Bed Storage Containers	IRIS USA	Storage
+425	abbreviation	Vacuum Storage Bags 20-Pack	Spacesaver	Storage
+431	word_order	Clothes Drying Rack	-	-
+436	portuguese	Makeup Organizer Acrylic	Sorbus	Storage
+437	abbreviation	Vanity Mirror LED Lights	Impressions	Home Decor
+438	portuguese	Shower Curtain Fabric	mDesign	Bathroom
+442	portuguese	Towel Set 8-Piece	Utopia Towels	Bathroom
+443	word_order	Bath Towels Turkish Cotton	Chakir	Bathroom
+444	portuguese	Hand Towels 6-Pack	AmazonBasics	Bathroom
+445	portuguese	Washcloths 24-Pack	Utopia Towels	Bathroom
+446	abbreviation	Towel Bar Wall Mount	Moen	Bathroom
+447	portuguese	Towel Rack Freestanding	MyGift	Bathroom
+448	portuguese	Toilet Paper Holder	-	-
+449	word_order	Bathroom Shelf Over Toilet	UTEX	Bathroom
+451	word_order	Soap Dispenser Automatic	simplehuman	Bathroom
+455	word_order	Recycling Bin 3-Compartment	-	Kitchen
+457	abbreviation	Paper Towel Holder Standing	Spectrum	Kitchen
+460	word_order	Sponge Holder Sink Caddy	Simplehuman	Kitchen
+462	word_order	Cutting Board Set Plastic	Gorilla Grip	Kitchen
+463	abbreviation	Cutting Board Bamboo Large	Totally Bamboo	Kitchen
+465	portuguese	Pot and Pan Set Stainless Steel	Cuisinart	Kitchen
+466	abbreviation	Cast Iron Skillet 12 inch	Lodge	Kitchen
+469	abbreviation	Baking Sheet Set 3-Piece	Nordic Ware	Kitchen
+471	portuguese	Muffin Pan 12-Cup	-	-
+474	portuguese	Measuring Cups and Spoons	Spring Chef	Kitchen
+475	word_order	Colander Stainless Steel	OXO	Kitchen
+476	portuguese	Strainer Fine Mesh Set	Bellemain	Kitchen
+478	portuguese	Grater Box 4-Sided	Spring Chef	Kitchen
+479	abbreviation	Vegetable Peeler Y-Peeler	OXO	Kitchen
+480	portuguese	Can Opener Manual	OXO	Kitchen
+481	word_order	Bottle Opener Wall Mount	-	Kitchen
+483	portuguese	Kitchen Shears Heavy Duty	KitchenAid	Kitchen
+484	word_order	Tongs Silicone Set of 3	OXO	Kitchen
+485	portuguese	Ladle Stainless Steel	OXO	Kitchen
+487	abbreviation	Whisk Balloon Wire	OXO	Kitchen
+491	word_order	Runner Rug Hallway 2x7	Unique Loom	Home Decor
+492	portuguese	Round Rug 6 Feet	-	Home Decor
+493	portuguese	Door Mat Outdoor	Gorilla Grip	Home Decor
+494	word_order	Welcome Mat Coir	-	Home Decor
+497	portuguese	Sheer Curtains White	Deconovo	Home Decor
+507	portuguese	Picture Frames 8x10 Set	Giftgarden	Home Decor
+509	portuguese	Wall Clock Large Modern	La Crosse	Home Decor
+511	abbreviation	Wall Shelves Floating Set	BAMEOS	Furniture
+513	portuguese	Bookshelf 5-Shelf	Furinno	Furniture
+515	abbreviation	Display Cabinet Glass	-	Furniture
+519	portuguese	Coffee Table Lift Top	Yaheetech	Furniture
+520	word_order	End Table Set of 2	Furmax	Furniture
+523	portuguese	Nesting Tables Set of 3	-	Furniture
+529	abbreviation	Recliner Chair Leather	Homall	Furniture
+530	portuguese	Accent Chair Armchair	Christopher Knight	Furniture
+532	portuguese	Rocking Chair Nursery	Angel Line	Furniture
+534	word_order	Futon Sofa Bed Convertible	DHP	Furniture
+536	portuguese	Dining Table Set 5-Piece	Giantex	Furniture
+537	abbreviation	Dining Table Rectangular	Zinus	Furniture
+538	word_order	Round Dining Table	-	Furniture
+539	abbreviation	Dining Chairs Set of 4	Furmax	Furniture
+540	word_order	Bar Stools Set of 2	Yaheetech	Furniture
+541	abbreviation	Counter Height Stools	Flash Furniture	Furniture
+542	abbreviation	Kitchen Island Cart	HOMCOM	Furniture
+545	portuguese	Spice Rack Organizer	SimpleHouseware	Kitchen
+547	portuguese	Lazy Susan Turntable	Copco	Kitchen
+548	abbreviation	Cabinet Shelf Organizer	Simple Trending	Kitchen
+553	word_order	Utensil Holder Crock	Tinte	Kitchen
+554	abbreviation	Knife Block Magnetic	Modern Innovations	Kitchen
+558	abbreviation	Oil and Vinegar Dispenser	Tablecraft	Kitchen
+561	abbreviation	Toothpick Dispenser Automatic	LHKJ	Kitchen
+563	portuguese	Flour Container 25lb	Buddeez	Kitchen
+568	portuguese	Mason Jars 16oz Case	Ball	Kitchen
+570	word_order	Beer Glasses Pint Set	Libbey	Kitchen
+571	portuguese	Whiskey Glasses Crystal	Glencairn	Kitchen
+572	portuguese	Champagne Flutes Set	-	Kitchen
+573	portuguese	Margarita Glasses Set	Libbey	Kitchen
+575	portuguese	Coffee Mugs Set of 6	Sweese	Kitchen
+577	word_order	Espresso Cups Demitasse	Nuova Point	Kitchen
+581	portuguese	Pasta Bowls Wide Shallow	-	Kitchen
+583	word_order	Serving Platters Oval	HIC Harold Import	Kitchen
+585	abbreviation	Cake Stand with Dome	Anchor Hocking	Kitchen
+586	portuguese	Tiered Serving Tray 3-Tier	-	Kitchen
+587	word_order	Cheese Board Bamboo	Picnic at Ascot	Kitchen
+588	word_order	Charcuterie Board Slate	VonShef	Kitchen
+591	portuguese	Coasters Set of 6	-	Kitchen
+593	word_order	Table Runner 72 Inch	-	Kitchen
+596	abbreviation	Oven Mitts and Pot Holders	Gorilla Grip	Kitchen
+597	abbreviation	Apron with Pockets	Chef Works	Kitchen
+599	portuguese	Scrub Brush with Handle	OXO	Kitchen
+603	portuguese	Spin Mop Self-Wringing	Tsmine	Cleaning
+604	word_order	Steam Mop Bissell	Bissell	Cleaning
+605	word_order	Vacuum Cleaner Upright	Shark	Home Appliances
+606	abbreviation	Vacuum Cleaner Cordless	Dyson	Home Appliances
+608	word_order	Shop Vac Wet Dry	Vacmaster	Tools
+613	portuguese	Duster Extendable	Swiffer	Cleaning
+615	portuguese	Cleaning Caddy Portable	-	Cleaning
+616	word_order	Bucket 5 Gallon	Leaktite	Cleaning
+617	portuguese	Spray Bottles Empty 16oz	-	-
+619	word_order	Glass Cleaner Windex	Windex	Cleaning
+622	abbreviation	Fabric Softener Liquid	Downy	Cleaning
+625	portuguese	Bleach Clorox	Clorox	Cleaning
+626	word_order	Disinfecting Wipes Lysol	Lysol	Cleaning
+627	word_order	Toilet Bowl Cleaner	Lysol	Cleaning
+628	portuguese	Drain Cleaner Liquid	Drano	Cleaning
+633	abbreviation	Candles Scented 3-Pack	Yankee Candle	Home Decor
+634	word_order	Reed Diffuser Set	NEST	Home Decor
+635	abbreviation	Essential Oil Diffuser	InnoGear	Home
+637	portuguese	Incense Sticks Variety Pack	-	Home Decor
+643	portuguese	Artificial Flowers Silk	Nearly Natural	Home Decor
+644	word_order	Fake Plants Indoor	Velener	Home Decor
+650	abbreviation	Garden Hose 50 Feet	Flexzilla	Garden
+652	portuguese	Sprinkler Oscillating	Melnor	Garden
+653	word_order	Garden Tools Set 10-Piece	Jardineer	Garden
+654	portuguese	Pruning Shears Bypass	Fiskars	Garden
+658	abbreviation	Garden Cart Folding	-	Garden
+659	abbreviation	Lawn Mower Push Reel	Fiskars	Garden
+662	portuguese	Leaf Blower Cordless	WORX	Garden
+663	word_order	Hedge Trimmer Electric	BLACK+DECKER	Garden
+664	portuguese	Chainsaw Electric	OREGON	Garden
+667	portuguese	Deck Box Storage 120 Gallon	Keter	Outdoor
+668	abbreviation	Patio Furniture Set 4-Piece	FDW	Outdoor
+669	portuguese	Outdoor Sectional Sofa	Devoko	Outdoor
+672	word_order	Patio Umbrella 9 Feet	Abba Patio	Outdoor
+674	portuguese	Patio Heater Propane	AZ Patio Heaters	Outdoor
+682	portuguese	Bird Feeder Hanging	Perky-Pet	Outdoor
+684	word_order	Garden Statue Gnome	-	Garden
+685	word_order	Wind Chimes Outdoor Large	Woodstock	Garden
+687	abbreviation	Mailbox Post Mount	Solar Group	Outdoor
+689	portuguese	Door Wreath All Season	-	Home Decor
+690	word_order	Welcome Sign Front Door	The Gerson Company	Home Decor
+692	word_order	Hammock with Stand	Vivere	Outdoor
+695	abbreviation	Beach Tent Sun Shelter	Pacific Breeze	Outdoor
+696	portuguese	Folding Table 6 Foot	Lifetime	Outdoor
+698	word_order	Beach Chairs Set of 2	Tommy Bahama	Outdoor
+700	portuguese	Zero Gravity Chair Recliner	Timber Ridge	Outdoor
+701	abbreviation	Pool Float Inflatable Lounger	Intex	Outdoor
+703	abbreviation	Swimming Pool Above Ground	Intex	Outdoor
+704	word_order	Pool Filter Pump	Intex	Outdoor
+705	word_order	Pool Vacuum Cleaner	Zodiac	Outdoor
+709	abbreviation	Life Jacket Adult	Stearns	Outdoor
+710	portuguese	Swim Goggles Anti-Fog	Speedo	Sports
+716	abbreviation	Beach Bag Tote Mesh	BAGAIL	Beach
+717	abbreviation	Sand Toys Bucket Set	Click N Play	Toys
+718	word_order	Boogie Board Bodyboard	Morey	Sports
+719	word_order	Surfboard Soft Top	South Bay Board Co	Sports
+720	abbreviation	Wetsuit Men Full	O Neill	Sports
+721	abbreviation	Rash Guard Swim Shirt	Kanu Surf	Apparel
+722	portuguese	Swim Trunks Men	Speedo	Apparel
+727	abbreviation	Snorkel Mask Full Face	Wildhorn	Outdoor
+728	word_order	Fins Swim Training	Speedo	Sports
+730	portuguese	Waterproof Phone Pouch	JOTO	Accessories
+737	abbreviation	Camera Backpack DSLR	AmazonBasics	Photography
+738	portuguese	Camera Lens 50mm Prime	Nikon	Photography
+740	abbreviation	Lens Filter UV Protection	Tiffen	Photography
+741	portuguese	Lens Cleaning Kit	Altura Photo	Photography
+742	word_order	Memory Card SD 128GB	SanDisk	Electronics
+743	portuguese	Memory Card Reader USB	Anker	Electronics
+744	abbreviation	Camera Battery Charger	-	-
+748	abbreviation	Binocular Case Protective	-	Outdoor
+749	abbreviation	Spotting Scope 20-60x60	Gosky	Outdoor
+750	portuguese	Telescope Eyepiece Kit	Celestron	Outdoor
+751	abbreviation	Star Finder Planisphere	-	Outdoor
+752	abbreviation	Night Vision Goggles	Bushnell	Outdoor
+753	abbreviation	Rangefinder Laser Golf	TecTecTec	Sports
+756	abbreviation	Golf Bag Cart with Stand	AmazonBasics	Sports
+758	portuguese	Golf Tees Pack of 100	-	Sports
+760	abbreviation	Putting Mat Practice Green	SKLZ	Sports
+762	portuguese	Tennis Racket Adult	Wilson	Sports
+764	abbreviation	Tennis Racket Bag	Wilson	Sports
+765	word_order	Badminton Set Complete	Franklin Sports	Sports
+766	word_order	Pickleball Paddle Set	Amazing Aces	Sports
+769	abbreviation	Table Tennis Paddle Set	Stiga	Sports
+771	portuguese	Table Tennis Net Portable	PRO SPIN	Sports
+772	word_order	Foosball Table 48 Inch	Best Choice Products	Sports
+773	portuguese	Air Hockey Table 7 Foot	Triumph Sports	Sports
+776	word_order	Pool Balls Set Regulation	Iszy Billiards	Sports
+777	word_order	Dart Board Cabinet Set	Viper	Sports
+778	word_order	Electronic Dart Board	Arachnid	Sports
+779	word_order	Steel Tip Darts Set	Viper	Sports
+780	portuguese	Dart Flights Replacement	-	Sports
+783	word_order	Soccer Ball Size 5	Adidas	Sports
+784	word_order	Soccer Goal Portable	Franklin Sports	Sports
+787	abbreviation	Football Official Size	Wilson	Sports
+788	portuguese	Football Gloves Receiver	Under Armour	Sports
+791	abbreviation	Baseball Glove Adult	Rawlings	Sports
+792	word_order	Baseball Bat Aluminum	Easton	Sports
+793	abbreviation	Baseball Batting Gloves	Franklin Sports	Sports
+794	abbreviation	Baseball Helmet Batting	Rawlings	Sports
+796	portuguese	Softball Bat Composite	DeMarini	Sports
+801	portuguese	Volleyball Net System	Park & Sun Sports	Sports
+802	portuguese	Knee Pads Volleyball	Mizuno	Sports
+808	word_order	Roller Skates Quad	Chicago Skates	Sports
+809	abbreviation	Inline Skates Rollerblades	Rollerblade	Sports
+810	word_order	Ice Skates Figure	Jackson Ultima	Sports
+815	word_order	Skateboard Grip Tape	Mob Grip	Sports
+816	abbreviation	Helmet Skateboard BMX	Triple Eight	Sports
+819	word_order	BMX Bike 20 Inch	Mongoose	Sports
+820	portuguese	Bike Pedals Platform	RaceFace	Sports
+821	word_order	Bike Seat Comfortable	Bikeroo	Sports
+822	abbreviation	Bike Grips Ergonomic	-	-
+823	abbreviation	Bike Tire 26 Inch	Schwinn	Sports
+825	word_order	Bike Repair Kit Multi-Tool	DAWAY	Sports
+826	portuguese	Bike Chain Replacement	KMC	Sports
+828	word_order	Bike Water Bottle Holder	Ibera	Sports
+831	word_order	Bike Basket Front	Colorbasket	Sports
+832	portuguese	Bike Rack Rear	Ibera	Sports
+836	word_order	Punching Bag Heavy 100lb	Everlast	Fitness
+838	abbreviation	Speed Bag Platform	Everlast	Fitness
+841	word_order	Mouth Guard Sports	Shock Doctor	Sports
+843	word_order	Focus Mitts Punching	Ringside	Sports
+844	word_order	Training Shield Kick	-	Sports
+847	word_order	Battle Rope 40 Feet	Zeny	Fitness
+848	abbreviation	Plyo Box 3-in-1	Yes4All	Fitness
+850	portuguese	Hurdles Training Set	SKLZ	Fitness
+851	word_order	Cones Training 50-Pack	Crown Sporting Goods	Sports
+852	portuguese	Speed Parachute Running	-	-
+853	word_order	Ankle Weights 5lb Pair	Henkelion	Fitness
+856	portuguese	Power Tower Dip Station	Sportsroyals	Fitness
+857	portuguese	Dip Bars Parallettes	Yes4All	Fitness
+858	portuguese	Ab Roller Wheel	Perfect Fitness	Fitness
+860	word_order	Suspension Trainer TRX	TRX	Fitness
+861	portuguese	Resistance Tube Handles	-	Fitness
+863	abbreviation	Barbell Standard 5 Feet	CAP Barbell	Fitness
+864	abbreviation	Olympic Barbell 7 Feet	Rogue	Fitness
+866	portuguese	Bumper Plates 45lb Pair	Fringe Sport	Fitness
+867	word_order	Barbell Collars Clamps	Rogue	Fitness
+869	word_order	Tricep Bar V-Shaped	-	-
+871	word_order	Bench Press Station	Marcy	Fitness
+874	word_order	Lat Pulldown Machine	Valor Fitness	Fitness
+875	portuguese	Cable Crossover Machine	Body-Solid	Fitness
+876	word_order	Smith Machine Home Gym	Marcy	Fitness
+878	portuguese	Protein Powder Whey 5lb	Optimum Nutrition	Supplements
+880	abbreviation	BCAA Powder	Scivation	Supplements
+884	abbreviation	Meal Replacement Shake	Orgain	Supplements
+885	abbreviation	Multivitamin Men	Centrum	Supplements
+890	abbreviation	Vitamin C 1000mg	Nature Made	Supplements
+892	portuguese	Probiotics 50 Billion	Garden of Life	Supplements
+893	portuguese	Collagen Peptides Powder	Vital Proteins	Supplements
+895	abbreviation	Turmeric Curcumin	Qunol	Supplements
+896	word_order	Melatonin 10mg	Natrol	Supplements
+898	word_order	Biotin 10000mcg	Natures Bounty	Supplements
+899	abbreviation	Zinc 50mg	Nature Made	Supplements
+900	abbreviation	Iron Supplement Gentle	Slow Fe	Supplements
+901	word_order	B-Complex Vitamins	Nature Made	Supplements
+902	word_order	CoQ10 200mg	Qunol	Supplements
+904	abbreviation	Fiber Supplement Powder	Metamucil	Supplements
+905	abbreviation	Digestive Enzymes	NOW Foods	Supplements
+907	portuguese	Elderberry Gummies	Sambucol	Supplements
+909	word_order	Thermometer Digital Forehead	iHealth	Medical
+913	word_order	Bandages Assorted Sizes	Band-Aid	Medical
+914	abbreviation	Gauze Pads Sterile	Curad	Medical
+916	abbreviation	Antiseptic Wipes Alcohol	Care Touch	Medical
+917	word_order	Hydrogen Peroxide Solution	-	Medical
+918	abbreviation	Rubbing Alcohol Isopropyl	Swan	Medical
+920	abbreviation	Cotton Swabs Q-Tips	Q-tips	Personal Care
+921	word_order	Heating Pad Electric	Sunbeam	Medical
+924	abbreviation	Compression Socks Knee High	SockWell	Medical
+925	abbreviation	Knee Brace Support	Copper Fit	Medical
+927	word_order	Wrist Brace Carpal Tunnel	Mueller	Medical
+930	portuguese	Shoulder Brace Support	-	-
+931	abbreviation	Elbow Brace Tennis	Mueller	Medical
+932	portuguese	Crutches Adjustable Adult	Drive Medical	Medical
+933	abbreviation	Walking Cane Adjustable	Hugo	Medical
+939	word_order	Grab Bar Safety Rail	Vaunn	Medical
+940	word_order	Bed Rail Assist Handle	Stander	Medical
+944	portuguese	Medicine Spoon Dispenser	-	Medical
+947	portuguese	Humidifier Cool Mist Large	Honeywell	Home Appliances
+949	word_order	CPAP Machine	ResMed	Medical
+951	abbreviation	Oxygen Concentrator Portable	Inogen	Medical
+954	word_order	Massage Gun Deep Tissue	Theragun	Fitness
+957	abbreviation	Foot Massager Electric	Miko	Personal Care
+959	word_order	Massage Chair Full Body	Real Relax	Furniture
+961	word_order	Heating Pad Neck and Shoulder	Sunbeam	Medical
+962	word_order	Eye Mask Heated	Bruder	Personal Care
+963	portuguese	Sleep Mask Silk	Alaska Bear	Personal Care
+964	abbreviation	Ear Plugs Noise Cancelling	Macks	Personal Care
+965	word_order	Sound Machine White Noise	LectroFan	Electronics
+968	abbreviation	Posture Corrector Brace	Marakym	Medical
+969	portuguese	Standing Desk Converter	VIVO	Furniture
+970	word_order	Ergonomic Mouse Vertical	Logitech	Accessories
+971	abbreviation	Ergonomic Keyboard Split	Kinesis	Accessories
+973	portuguese	Footrest Under Desk	Humanscale	Furniture

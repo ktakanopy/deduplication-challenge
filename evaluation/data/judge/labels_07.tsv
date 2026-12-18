@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0231-0514	different	Shears versus a ladder shelf.
+file-0231-0654	match	Same shears; only an extra space differs.
+file-0232-0336	different	Garden gloves versus winter gloves.
+file-0232-0655	match	Same gloves; only an extra space differs.
+file-0232-0686	different	Gloves versus a flag stand.
+file-0232-0786	different	Garden gloves versus goalkeeper gloves.
+file-0232-0806	different	Garden gloves versus hockey gloves.
+file-0233-0657	match	Same wheelbarrow; only an extra space differs.
+file-0233-0812	different	Wheelbarrow versus skateboard wheels.
+file-0233-0863	different	Wheelbarrow versus a barbell.
+file-0233-0864	different	Wheelbarrow versus a barbell.
+file-0233-0935	different	Wheelbarrow versus a wheelchair.
+file-0234-0141	different	Mower versus a laser engraver.
+file-0234-0659	match	Same mower; only an extra space differs.
+file-0234-0660	different	Reel mower versus cordless electric mower.
+file-0234-0856	different	Mower versus a dip station.
+file-0234-0874	different	Mower versus a lat machine.
+file-0235-0076	different	Mower versus a wok.
+file-0235-0087	different	Mower versus an electric knife.
+file-0235-0175	different	Mower versus an e-bike.
+file-0235-0660	match	Same mower; only an extra space differs.
+file-0235-0662	different	Mower versus a leaf blower.
+file-0236-0123	different	Trimmer versus a guitar.
+file-0236-0457	different	Trimmer versus a towel holder.
+file-0236-0661	match	Same trimmer; only an extra space differs.
+file-0236-0663	different	String trimmer versus hedge trimmer.
+file-0236-0678	different	Trimmer versus string lights.
+file-0237-0298	different	Basketball versus basketball shoes.
+file-0237-0781	match	Identical name, brand and category.
+file-0237-0782	different	Ball versus a hoop.
+file-0237-0787	different	Basketball versus a football.
+file-0237-0800	different	Basketball versus a volleyball.
+file-0238-0166	different	Hoop versus a grill.
+file-0238-0771	different	Hoop versus a table tennis net.
+file-0238-0781	different	Hoop versus a ball.
+file-0238-0782	match	Identical name, brand and category.
+file-0238-0960	different	Hoop versus a massage table.
+file-0239-0783	match	Identical name, brand and category.
+file-0239-0784	different	Ball versus a goal.
+file-0239-0785	different	Ball versus shin guards.
+file-0239-0787	different	Soccer ball versus a football.
+file-0239-0800	different	Soccer ball versus a volleyball.
+file-0240-0166	different	Goal versus a grill.
+file-0240-0610	different	Goal versus a spot cleaner.
+file-0240-0771	different	Goal versus a table tennis net.
+file-0240-0784	match	Identical name, brand and category.
+file-0240-0960	different	Goal versus a massage table.
+file-0241-0245	different	Shin guards versus corner guards.
+file-0241-0721	different	Shin guards versus a rash guard.
+file-0241-0783	different	Shin guards versus a ball.
+file-0241-0784	different	Shin guards versus a goal.
+file-0241-0785	match	Identical name, brand and category.
+file-0242-0336	different	Goalkeeper gloves versus winter gloves.
+file-0242-0655	different	Goalkeeper gloves versus garden gloves.
+file-0242-0757	different	Goalkeeper gloves versus a golf glove.
+file-0242-0786	match	Identical name, brand and category.
+file-0242-0806	different	Goalkeeper gloves versus hockey gloves.
+file-0243-0781	different	Football versus a basketball.
+file-0243-0783	different	Football versus a soccer ball.
+file-0243-0787	match	Identical name, brand and category.
+file-0243-0789	different	Football versus a helmet.
+file-0243-0800	different	Football versus a volleyball.
+file-0244-0787	different	Gloves versus a football.
+file-0244-0788	match	Identical name, brand and category.
+file-0244-0789	different	Gloves versus a helmet.
+file-0244-0790	different	Gloves versus shoulder pads.
+file-0244-0795	different	Football gloves versus a softball glove.
+file-0245-0176	different	Football helmet versus a bike helmet.
+file-0245-0787	different	Helmet versus a football.
+file-0245-0788	different	Helmet versus gloves.
+file-0245-0789	match	Identical name, brand and category.
+file-0245-0794	different	Football helmet versus a batting helmet.
+file-0246-0332	different	Glove versus a cap.
+file-0246-0791	match	Identical name, brand and category.
+file-0246-0792	different	Glove versus a bat.
+file-0246-0793	different	Fielding glove versus batting gloves.
+file-0246-0794	different	Glove versus a helmet.
+file-0247-0332	different	Bat versus a cap.
+file-0247-0791	different	Bat versus a glove.
+file-0247-0792	match	Identical name, brand and category.
+file-0247-0793	different	Bat versus batting gloves.
+file-0247-0794	different	Bat versus a helmet.
+file-0248-0772	different	Glove versus a foosball table.
+file-0248-0788	different	Softball glove versus football gloves.
+file-0248-0791	different	Wilson softball glove versus Rawlings baseball glove.
+file-0248-0795	match	Identical name, brand and category.
+file-0248-0796	different	Glove versus a bat.
+file-0249-0781	different	Volleyball versus a basketball.
+file-0249-0787	different	Volleyball versus a football.
+file-0249-0800	match	Identical name, brand and category.
+file-0249-0801	different	Ball versus a net system.
+file-0249-0802	different	Ball versus knee pads.
+file-0250-0420	different	Net system versus a closet system.
+file-0250-0799	different	Volleyball net versus a baseball net.
+file-0250-0800	different	Net versus a ball.
+file-0250-0801	match	Identical name, brand and category.
+file-0250-0802	different	Net versus knee pads.
+file-0251-0803	match	Identical name, brand and category.
+file-0251-0804	different	Stick versus skates.
+file-0251-0805	different	Stick versus a helmet.
+file-0251-0806	different	Stick versus gloves.
+file-0251-0807	different	Stick versus a puck.
+file-0252-0803	different	Skates versus a stick.
+file-0252-0804	match	Identical name, brand and category.
+file-0252-0806	different	Skates versus gloves.
+file-0252-0807	different	Skates versus a puck.
+file-0252-0810	different	Hockey skates versus figure skates.
+file-0253-0500	different	Skates versus roller shades.
+file-0253-0804	different	Roller skates versus ice hockey skates.
+file-0253-0808	match	Identical name, brand and category.
+file-0253-0809	different	Quad skates versus inline skates.
+file-0253-0858	different	Skates versus an ab roller.
+file-0254-0500	different	Skates versus roller shades.
+file-0254-0804	different	Inline skates versus ice hockey skates.
+file-0254-0808	different	Inline versus quad skates.
+file-0254-0809	match	Identical name, brand and category.
+file-0254-0810	different	Inline skates versus figure skates.
+file-0255-0180	different	Deck only versus a complete skateboard.
+file-0255-0811	match	Identical name, brand and category.
+file-0255-0812	different	Deck versus wheels.
+file-0255-0813	different	Deck versus trucks.
+file-0255-0815	different	Deck versus grip tape.
+file-0256-0819	match	Identical name, brand and category.
+file-0256-0823	different	Bike versus a tire.
+file-0256-0824	different	Bike versus an inner tube.
+file-0256-0827	different	Bike versus brake pads.
+file-0256-0835	different	Bike versus an indoor trainer.
+file-0257-0298	different	Basketball versus shoes.
+file-0257-0781	match	Same basketball; only an extra space differs.
+file-0257-0782	different	Ball versus a hoop.
+file-0257-0787	different	Basketball versus a football.
+file-0257-0800	different	Basketball versus a volleyball.
+file-0258-0166	different	Hoop versus a grill.
+file-0258-0771	different	Hoop versus a net.
+file-0258-0781	different	Hoop versus a ball.
+file-0258-0782	match	Same hoop; only an extra space differs.
+file-0258-0960	different	Hoop versus a massage table.
+file-0259-0783	match	Same ball; only an extra space differs.
+file-0259-0784	different	Ball versus a goal.
+file-0259-0785	different	Ball versus shin guards.
+file-0259-0787	different	Soccer ball versus a football.
+file-0259-0800	different	Soccer ball versus a volleyball.
+file-0260-0166	different	Goal versus a grill.
+file-0260-0610	different	Goal versus a spot cleaner.
+file-0260-0771	different	Goal versus a net.
+file-0260-0784	match	Same goal; only an extra space differs.
+file-0260-0960	different	Goal versus a massage table.
+file-0261-0245	different	Shin guards versus corner guards.
+file-0261-0721	different	Shin guards versus a rash guard.
+file-0261-0783	different	Shin guards versus a ball.
+file-0261-0784	different	Shin guards versus a goal.
+file-0261-0785	match	Same shin guards; only an extra space differs.
+file-0262-0336	different	Goalkeeper gloves versus winter gloves.
+file-0262-0655	different	Goalkeeper gloves versus garden gloves.
+file-0262-0757	different	Goalkeeper gloves versus a golf glove.
+file-0262-0786	match	Same gloves; only an extra space differs.
+file-0262-0806	different	Goalkeeper gloves versus hockey gloves.
+file-0263-0781	different	Football versus a basketball.
+file-0263-0783	different	Football versus a soccer ball.
+file-0263-0787	match	Same football; only an extra space differs.
+file-0263-0789	different	Football versus a helmet.
+file-0263-0800	different	Football versus a volleyball.
+file-0264-0787	different	Gloves versus a football.
+file-0264-0788	match	Same gloves; only an extra space differs.
+file-0264-0789	different	Gloves versus a helmet.
+file-0264-0790	different	Gloves versus shoulder pads.
+file-0264-0795	different	Football gloves versus a softball glove.
+file-0265-0176	different	Football helmet versus a bike helmet.
+file-0265-0787	different	Helmet versus a football.
+file-0265-0788	different	Helmet versus gloves.
+file-0265-0789	match	Same helmet; only an extra space differs.
+file-0265-0794	different	Football helmet versus batting helmet.
+file-0266-0332	different	Glove versus a cap.
+file-0266-0791	match	Same glove; only an extra space differs.
+file-0266-0792	different	Glove versus a bat.
+file-0266-0793	different	Fielding glove versus batting gloves.
+file-0266-0794	different	Glove versus a helmet.
+file-0267-0014	match	Same iPad; only the inch mark is dropped.
+file-0267-0102	different	iPad Pro versus Surface Pro.
+file-0267-0264	different	iPad versus a Wacom tablet.
+file-0267-0769	different	Tablet versus paddles.
+file-0267-0771	different	Tablet versus a net.
+file-0268-0010	match	Same TV; only the inch mark is dropped.
+file-0268-0015	different	TV versus a tablet.
+file-0268-0042	different	TV versus a doorbell.
+file-0268-0046	different	TV versus smart bulbs.
+file-0268-0268	different	TV versus a stylus.
+nbr-0001-0036	different	Knife set versus a camera tripod.
+nbr-0001-0051	different	Knife set versus a blender.
+nbr-0002-0271	different	Phone versus a phone case.
+nbr-0003-0270	different	Phone versus a phone case.
+nbr-0004-0038	different	Dell Inspiron versus HP Chromebook.
+nbr-0004-0112	different	Laptop versus a docking station.

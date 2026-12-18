@@ -1,0 +1,897 @@
+{
+  "source_revision": "66a4cfd75087353d05471ae452a1a4a1fc9075af",
+  "source_sha256": {
+    "train.jsonl": "7694786a0c35a2e5660cbc669a3834d2699d240f1fece0e4dff6d0a42ebf294d",
+    "test.jsonl": "c42d359c5c02b8f6d3699aababbe1ba50c1913a5f214995f77c542dfb27b38c5"
+  },
+  "sizes": {
+    "offers": 842,
+    "questions": 1638,
+    "fields": {
+      "brand": {
+        "positive": 356,
+        "negative": 361
+      },
+      "model_number": {
+        "positive": 354,
+        "negative": 364
+      },
+      "capacity_gb": {
+        "positive": 86,
+        "negative": 117
+      }
+    },
+    "validation": 212,
+    "test": 354,
+    "excluded_training_candidates": 12
+  },
+  "train_items": 1638,
+  "epoch_loss": [
+    0.21290170452841445
+  ],
+  "baseline": "artifacts/laya-entity-verifier/unfrozen/checkpoint",
+  "base": "artifacts/laya-base",
+  "checkpoint": "artifacts/laya-entity-pave-full/checkpoint",
+  "models": {
+    "pave": {
+      "validation": {
+        "all_fields": {
+          "correct": 156,
+          "total": 212
+        },
+        "fields": {
+          "brand": {
+            "total": 212,
+            "exact": 194,
+            "labeled": 209,
+            "predicted": 199,
+            "true_positive": 191,
+            "covered": 196
+          },
+          "model_number": {
+            "total": 212,
+            "exact": 173,
+            "labeled": 197,
+            "predicted": 199,
+            "true_positive": 160,
+            "covered": 194
+          },
+          "capacity_gb": {
+            "total": 44,
+            "exact": 43,
+            "labeled": 31,
+            "predicted": 32,
+            "true_positive": 31,
+            "covered": 31
+          }
+        },
+        "offers_missing_gold_candidate": 16
+      },
+      "pave_test": {
+        "all_fields": {
+          "correct": 258,
+          "total": 354
+        },
+        "fields": {
+          "brand": {
+            "total": 354,
+            "exact": 309,
+            "labeled": 351,
+            "predicted": 322,
+            "true_positive": 306,
+            "covered": 324
+          },
+          "model_number": {
+            "total": 354,
+            "exact": 283,
+            "labeled": 339,
+            "predicted": 341,
+            "true_positive": 271,
+            "covered": 334
+          },
+          "capacity_gb": {
+            "total": 61,
+            "exact": 59,
+            "labeled": 42,
+            "predicted": 40,
+            "true_positive": 40,
+            "covered": 42
+          }
+        },
+        "offers_missing_gold_candidate": 32
+      },
+      "wdc_test": {
+        "all_fields": {
+          "correct": 47,
+          "total": 156
+        },
+        "fields": {
+          "brand": {
+            "total": 156,
+            "exact": 80,
+            "labeled": 146,
+            "predicted": 93,
+            "true_positive": 73,
+            "covered": 115
+          },
+          "model_number": {
+            "total": 156,
+            "exact": 108,
+            "labeled": 83,
+            "predicted": 99,
+            "true_positive": 58,
+            "covered": 70
+          },
+          "capacity_gb": {
+            "total": 156,
+            "exact": 148,
+            "labeled": 23,
+            "predicted": 23,
+            "true_positive": 19,
+            "covered": 22
+          }
+        },
+        "offers_missing_gold_candidate": 42
+      },
+      "synthetic_test": {
+        "all_fields": {
+          "correct": 7,
+          "total": 36
+        },
+        "fields": {
+          "brand": {
+            "total": 36,
+            "exact": 19,
+            "labeled": 28,
+            "predicted": 18,
+            "true_positive": 14,
+            "covered": 23
+          },
+          "model_number": {
+            "total": 36,
+            "exact": 23,
+            "labeled": 25,
+            "predicted": 30,
+            "true_positive": 19,
+            "covered": 24
+          },
+          "capacity_gb": {
+            "total": 36,
+            "exact": 25,
+            "labeled": 11,
+            "predicted": 10,
+            "true_positive": 4,
+            "covered": 9
+          }
+        },
+        "offers_missing_gold_candidate": 6
+      }
+    },
+    "previous": {
+      "validation": {
+        "all_fields": {
+          "correct": 107,
+          "total": 212
+        },
+        "fields": {
+          "brand": {
+            "total": 212,
+            "exact": 137,
+            "labeled": 209,
+            "predicted": 184,
+            "true_positive": 135,
+            "covered": 137
+          },
+          "model_number": {
+            "total": 212,
+            "exact": 145,
+            "labeled": 197,
+            "predicted": 200,
+            "true_positive": 134,
+            "covered": 194
+          },
+          "capacity_gb": {
+            "total": 44,
+            "exact": 41,
+            "labeled": 31,
+            "predicted": 34,
+            "true_positive": 31,
+            "covered": 31
+          }
+        },
+        "offers_missing_gold_candidate": 75
+      },
+      "pave_test": {
+        "all_fields": {
+          "correct": 162,
+          "total": 354
+        },
+        "fields": {
+          "brand": {
+            "total": 354,
+            "exact": 225,
+            "labeled": 351,
+            "predicted": 311,
+            "true_positive": 222,
+            "covered": 231
+          },
+          "model_number": {
+            "total": 354,
+            "exact": 228,
+            "labeled": 339,
+            "predicted": 343,
+            "true_positive": 219,
+            "covered": 334
+          },
+          "capacity_gb": {
+            "total": 61,
+            "exact": 57,
+            "labeled": 42,
+            "predicted": 46,
+            "true_positive": 42,
+            "covered": 42
+          }
+        },
+        "offers_missing_gold_candidate": 121
+      },
+      "wdc_test": {
+        "all_fields": {
+          "correct": 64,
+          "total": 156
+        },
+        "fields": {
+          "brand": {
+            "total": 156,
+            "exact": 115,
+            "labeled": 146,
+            "predicted": 139,
+            "true_positive": 111,
+            "covered": 120
+          },
+          "model_number": {
+            "total": 156,
+            "exact": 91,
+            "labeled": 83,
+            "predicted": 115,
+            "true_positive": 55,
+            "covered": 70
+          },
+          "capacity_gb": {
+            "total": 156,
+            "exact": 145,
+            "labeled": 23,
+            "predicted": 32,
+            "true_positive": 22,
+            "covered": 22
+          }
+        },
+        "offers_missing_gold_candidate": 38
+      }
+    },
+    "prior_only": {
+      "validation": {
+        "all_fields": {
+          "correct": 127,
+          "total": 212
+        },
+        "fields": {
+          "brand": {
+            "total": 212,
+            "exact": 192,
+            "labeled": 209,
+            "predicted": 203,
+            "true_positive": 190,
+            "covered": 196
+          },
+          "model_number": {
+            "total": 212,
+            "exact": 140,
+            "labeled": 197,
+            "predicted": 200,
+            "true_positive": 128,
+            "covered": 194
+          },
+          "capacity_gb": {
+            "total": 44,
+            "exact": 41,
+            "labeled": 31,
+            "predicted": 34,
+            "true_positive": 31,
+            "covered": 31
+          }
+        },
+        "offers_missing_gold_candidate": 16
+      },
+      "pave_test": {
+        "all_fields": {
+          "correct": 226,
+          "total": 354
+        },
+        "fields": {
+          "brand": {
+            "total": 354,
+            "exact": 309,
+            "labeled": 351,
+            "predicted": 338,
+            "true_positive": 306,
+            "covered": 324
+          },
+          "model_number": {
+            "total": 354,
+            "exact": 250,
+            "labeled": 339,
+            "predicted": 341,
+            "true_positive": 238,
+            "covered": 334
+          },
+          "capacity_gb": {
+            "total": 61,
+            "exact": 57,
+            "labeled": 42,
+            "predicted": 46,
+            "true_positive": 42,
+            "covered": 42
+          }
+        },
+        "offers_missing_gold_candidate": 32
+      },
+      "wdc_test": {
+        "all_fields": {
+          "correct": 61,
+          "total": 156
+        },
+        "fields": {
+          "brand": {
+            "total": 156,
+            "exact": 109,
+            "labeled": 146,
+            "predicted": 137,
+            "true_positive": 105,
+            "covered": 115
+          },
+          "model_number": {
+            "total": 156,
+            "exact": 94,
+            "labeled": 83,
+            "predicted": 101,
+            "true_positive": 49,
+            "covered": 70
+          },
+          "capacity_gb": {
+            "total": 156,
+            "exact": 145,
+            "labeled": 23,
+            "predicted": 32,
+            "true_positive": 22,
+            "covered": 22
+          }
+        },
+        "offers_missing_gold_candidate": 42
+      },
+      "synthetic_test": {
+        "all_fields": {
+          "correct": 15,
+          "total": 36
+        },
+        "fields": {
+          "brand": {
+            "total": 36,
+            "exact": 23,
+            "labeled": 28,
+            "predicted": 33,
+            "true_positive": 22,
+            "covered": 23
+          },
+          "model_number": {
+            "total": 36,
+            "exact": 29,
+            "labeled": 25,
+            "predicted": 29,
+            "true_positive": 23,
+            "covered": 24
+          },
+          "capacity_gb": {
+            "total": 36,
+            "exact": 28,
+            "labeled": 11,
+            "predicted": 14,
+            "true_positive": 8,
+            "covered": 9
+          }
+        },
+        "offers_missing_gold_candidate": 6
+      }
+    },
+    "rules": {
+      "validation": {
+        "all_fields": {
+          "correct": 0,
+          "total": 212
+        },
+        "fields": {
+          "brand": {
+            "total": 212,
+            "exact": 3,
+            "labeled": 209,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "model_number": {
+            "total": 212,
+            "exact": 100,
+            "labeled": 197,
+            "predicted": 109,
+            "true_positive": 85
+          },
+          "capacity_gb": {
+            "total": 44,
+            "exact": 13,
+            "labeled": 31,
+            "predicted": 4,
+            "true_positive": 2
+          }
+        }
+      },
+      "pave_test": {
+        "all_fields": {
+          "correct": 0,
+          "total": 354
+        },
+        "fields": {
+          "brand": {
+            "total": 354,
+            "exact": 3,
+            "labeled": 351,
+            "predicted": 0,
+            "true_positive": 0
+          },
+          "model_number": {
+            "total": 354,
+            "exact": 174,
+            "labeled": 339,
+            "predicted": 218,
+            "true_positive": 161
+          },
+          "capacity_gb": {
+            "total": 61,
+            "exact": 14,
+            "labeled": 42,
+            "predicted": 5,
+            "true_positive": 0
+          }
+        }
+      },
+      "wdc_test": {
+        "all_fields": {
+          "correct": 34,
+          "total": 156
+        },
+        "fields": {
+          "brand": {
+            "total": 156,
+            "exact": 56,
+            "labeled": 146,
+            "predicted": 49,
+            "true_positive": 46
+          },
+          "model_number": {
+            "total": 156,
+            "exact": 99,
+            "labeled": 83,
+            "predicted": 61,
+            "true_positive": 40
+          },
+          "capacity_gb": {
+            "total": 156,
+            "exact": 147,
+            "labeled": 23,
+            "predicted": 19,
+            "true_positive": 16
+          }
+        }
+      },
+      "synthetic_test": {
+        "all_fields": {
+          "correct": 7,
+          "total": 36
+        },
+        "fields": {
+          "brand": {
+            "total": 36,
+            "exact": 10,
+            "labeled": 28,
+            "predicted": 6,
+            "true_positive": 3
+          },
+          "model_number": {
+            "total": 36,
+            "exact": 26,
+            "labeled": 25,
+            "predicted": 23,
+            "true_positive": 19
+          },
+          "capacity_gb": {
+            "total": 36,
+            "exact": 27,
+            "labeled": 11,
+            "predicted": 10,
+            "true_positive": 6
+          }
+        }
+      }
+    }
+  },
+  "policies": {
+    "prior_only": {
+      "brand": {
+        "laya_weight": 0.0,
+        "cutoff": 0.85
+      },
+      "model_number": {
+        "laya_weight": 0.0,
+        "cutoff": 0.8
+      },
+      "capacity_gb": {
+        "laya_weight": 0.0,
+        "cutoff": 0.9
+      }
+    },
+    "pave": {
+      "brand": {
+        "laya_weight": 0.5,
+        "cutoff": 0.8068
+      },
+      "model_number": {
+        "laya_weight": 1,
+        "cutoff": 0.7206
+      },
+      "capacity_gb": {
+        "laya_weight": 1,
+        "cutoff": 0.2701
+      }
+    }
+  },
+  "training": {
+    "epochs": 1,
+    "micro_batch": 8,
+    "grad_accum": 4,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "loss": "soft-ce",
+    "rl_samples": 4,
+    "sigma_start": 0.4,
+    "sigma_end": 0.1,
+    "w_sph": 0.75,
+    "w_rps": 1.0,
+    "shuffle_options": [],
+    "option_layout": null,
+    "freeze_encoder": false,
+    "calib_max": 400,
+    "calib_frac": 0,
+    "calib_seed": 20260922,
+    "seed": 17,
+    "max_len": 256,
+    "head_max_len": 112,
+    "amp": null,
+    "gradient_checkpointing": null,
+    "log_every": 20,
+    "label_smoothing": 0.0,
+    "text_column": "text",
+    "label_column": "label",
+    "question_id": "label",
+    "instructions": null,
+    "eval_data": null,
+    "target_error": 0.1,
+    "min_abstain_n": 10
+  },
+  "train_questions_sha256": "cce2dcbce9f81273301d8fc64c5a8660bf62d411b55876b5663ed09f36ad375b",
+  "training_accuracy": {
+    "correct": 1619,
+    "total": 1638
+  },
+  "wdc_recalibration": {
+    "policy": {
+      "brand": {
+        "laya_weight": 0.75,
+        "cutoff": 0.278275
+      },
+      "model_number": {
+        "laya_weight": 1,
+        "cutoff": 0.9367
+      },
+      "capacity_gb": {
+        "laya_weight": 1,
+        "cutoff": 0.1448
+      }
+    },
+    "validation_cross_fitted": {
+      "brand": {
+        "correct": 98,
+        "total": 153
+      },
+      "model_number": {
+        "correct": 107,
+        "total": 153
+      },
+      "capacity_gb": {
+        "correct": 145,
+        "total": 153
+      },
+      "all_fields": {
+        "correct": 70,
+        "total": 153
+      }
+    },
+    "pave_policy_validation": {
+      "all_fields": {
+        "correct": 58,
+        "total": 153
+      },
+      "fields": {
+        "brand": {
+          "total": 153,
+          "exact": 82,
+          "labeled": 138,
+          "predicted": 91,
+          "true_positive": 71,
+          "covered": 114
+        },
+        "model_number": {
+          "total": 153,
+          "exact": 110,
+          "labeled": 88,
+          "predicted": 106,
+          "true_positive": 65,
+          "covered": 74
+        },
+        "capacity_gb": {
+          "total": 153,
+          "exact": 145,
+          "labeled": 23,
+          "predicted": 23,
+          "true_positive": 19,
+          "covered": 23
+        }
+      },
+      "offers_missing_gold_candidate": 36
+    },
+    "scores": {
+      "wdc_validation": {
+        "all_fields": {
+          "correct": 79,
+          "total": 153
+        },
+        "fields": {
+          "brand": {
+            "total": 153,
+            "exact": 105,
+            "labeled": 138,
+            "predicted": 140,
+            "true_positive": 101,
+            "covered": 114
+          },
+          "model_number": {
+            "total": 153,
+            "exact": 115,
+            "labeled": 88,
+            "predicted": 98,
+            "true_positive": 65,
+            "covered": 74
+          },
+          "capacity_gb": {
+            "total": 153,
+            "exact": 146,
+            "labeled": 23,
+            "predicted": 28,
+            "true_positive": 22,
+            "covered": 23
+          }
+        },
+        "offers_missing_gold_candidate": 36
+      },
+      "wdc_test": {
+        "all_fields": {
+          "correct": 71,
+          "total": 156
+        },
+        "fields": {
+          "brand": {
+            "total": 156,
+            "exact": 106,
+            "labeled": 146,
+            "predicted": 142,
+            "true_positive": 103,
+            "covered": 115
+          },
+          "model_number": {
+            "total": 156,
+            "exact": 113,
+            "labeled": 83,
+            "predicted": 92,
+            "true_positive": 57,
+            "covered": 70
+          },
+          "capacity_gb": {
+            "total": 156,
+            "exact": 149,
+            "labeled": 23,
+            "predicted": 24,
+            "true_positive": 20,
+            "covered": 22
+          }
+        },
+        "offers_missing_gold_candidate": 42
+      },
+      "synthetic_test": {
+        "all_fields": {
+          "correct": 9,
+          "total": 36
+        },
+        "fields": {
+          "brand": {
+            "total": 36,
+            "exact": 24,
+            "labeled": 28,
+            "predicted": 33,
+            "true_positive": 23,
+            "covered": 23
+          },
+          "model_number": {
+            "total": 36,
+            "exact": 24,
+            "labeled": 25,
+            "predicted": 29,
+            "true_positive": 19,
+            "covered": 24
+          },
+          "capacity_gb": {
+            "total": 36,
+            "exact": 24,
+            "labeled": 11,
+            "predicted": 11,
+            "true_positive": 4,
+            "covered": 9
+          }
+        },
+        "offers_missing_gold_candidate": 6
+      }
+    }
+  },
+  "training_diagnostics": {
+    "brand": {
+      "total": 361,
+      "absent_from_listing": 340
+    },
+    "model_number": {
+      "total": 364,
+      "absent_from_listing": 332
+    }
+  },
+  "legacy_label_review": {
+    "control": {
+      "train_on_corrected_labels": {
+        "all": {
+          "correct": 698,
+          "correct_against_original": 733,
+          "total": 998
+        },
+        "manual_wdc": {
+          "correct": 176,
+          "correct_against_original": 176,
+          "total": 200
+        },
+        "weak_wdc": {
+          "correct": 475,
+          "correct_against_original": 510,
+          "total": 722
+        },
+        "synthetic": {
+          "correct": 47,
+          "correct_against_original": 47,
+          "total": 76
+        }
+      }
+    },
+    "corrected": {
+      "train_on_corrected_labels": {
+        "all": {
+          "correct": 705,
+          "correct_against_original": 738,
+          "total": 998
+        },
+        "manual_wdc": {
+          "correct": 177,
+          "correct_against_original": 177,
+          "total": 200
+        },
+        "weak_wdc": {
+          "correct": 481,
+          "correct_against_original": 514,
+          "total": 722
+        },
+        "synthetic": {
+          "correct": 47,
+          "correct_against_original": 47,
+          "total": 76
+        }
+      },
+      "validation": {
+        "exact": {
+          "brand": {
+            "correct": 110,
+            "total": 153
+          },
+          "model_number": {
+            "correct": 112,
+            "total": 153
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 153
+          },
+          "all_fields": {
+            "correct": 78,
+            "total": 153
+          }
+        },
+        "non_null": {
+          "brand": {
+            "correct": 106,
+            "predicted": 144,
+            "labeled": 138
+          },
+          "model_number": {
+            "correct": 62,
+            "predicted": 97,
+            "labeled": 88
+          },
+          "capacity_gb": {
+            "correct": 22,
+            "predicted": 29,
+            "labeled": 23
+          }
+        }
+      },
+      "test": {
+        "exact": {
+          "brand": {
+            "correct": 114,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 108,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 74,
+            "total": 156
+          }
+        },
+        "non_null": {
+          "brand": {
+            "correct": 112,
+            "predicted": 144,
+            "labeled": 146
+          },
+          "model_number": {
+            "correct": 56,
+            "predicted": 94,
+            "labeled": 83
+          },
+          "capacity_gb": {
+            "correct": 18,
+            "predicted": 25,
+            "labeled": 23
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+nbr-0606-0662	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Leaf Blower Cordless" | WORX | Garden
+nbr-0608-0726	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Water Shoes Quick Dry" | Speedo | Footwear
+nbr-0610-0615	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Cleaning Caddy Portable" | - | Cleaning
+nbr-0611-0630	E: "Floor Polisher Buffer" | Oreck | Cleaning	C: "Wood Polish Pledge" | Pledge | Cleaning
+nbr-0612-0619	E: "Window Cleaner Squeegee" | Ettore | Cleaning	C: "Glass Cleaner Windex" | Windex | Cleaning
+nbr-0618-0632	E: "All-Purpose Cleaner Spray" | Method | Cleaning	C: "Air Freshener Spray" | Febreze | Home
+nbr-0618-0651	E: "All-Purpose Cleaner Spray" | Method | Cleaning	C: "Hose Nozzle Spray Gun" | Gilmour | Garden
+nbr-0622-0628	E: "Fabric Softener Liquid" | Downy | Cleaning	C: "Drain Cleaner Liquid" | Drano | Cleaning
+nbr-0624-0632	E: "Stain Remover Spray" | Shout | Cleaning	C: "Air Freshener Spray" | Febreze | Home
+nbr-0625-0698	E: "Bleach Clorox" | Clorox | Cleaning	C: "Beach Chairs Set of 2" | Tommy Bahama | Outdoor
+nbr-0626-0916	E: "Disinfecting Wipes Lysol" | Lysol | Cleaning	C: "Antiseptic Wipes Alcohol" | Care Touch | Medical
+nbr-0627-0938	E: "Toilet Bowl Cleaner" | Lysol | Cleaning	C: "Raised Toilet Seat" | Carex | Medical
+nbr-0628-0629	E: "Drain Cleaner Liquid" | Drano | Cleaning	C: "Oven Cleaner Easy-Off" | Easy-Off | Cleaning
+nbr-0633-0640	E: "Candles Scented 3-Pack" | Yankee Candle | Home Decor	C: "Wax Melts Scented Cubes" | Scentsy | Home Decor
+nbr-0633-0702	E: "Candles Scented 3-Pack" | Yankee Candle | Home Decor	C: "Pool Noodles Foam 6-Pack" | - | Outdoor
+nbr-0633-0897	E: "Candles Scented 3-Pack" | Yankee Candle | Home Decor	C: "Ashwagandha Capsules" | Organic India | Supplements
+nbr-0634-0635	E: "Reed Diffuser Set" | NEST | Home Decor	C: "Essential Oil Diffuser" | InnoGear | Home
+nbr-0635-0636	E: "Essential Oil Diffuser" | InnoGear | Home	C: "Essential Oils Set Top 6" | Plant Therapy | Home
+nbr-0637-0638	E: "Incense Sticks Variety Pack" | - | Home Decor	C: "Incense Holder Wooden" | - | -
+nbr-0638-0828	E: "Incense Holder Wooden" | - | -	C: "Bike Water Bottle Holder" | Ibera | Sports
+nbr-0639-0663	E: "Wax Warmer Electric" | Candle Warmers Etc | Home Decor	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+nbr-0639-0665	E: "Wax Warmer Electric" | Candle Warmers Etc | Home Decor	C: "Pressure Washer Electric" | Sun Joe | Garden
+nbr-0642-0643	E: "Flower Vase Glass Set" | CYS EXCEL | Home Decor	C: "Artificial Flowers Silk" | Nearly Natural | Home Decor
+nbr-0644-0648	E: "Fake Plants Indoor" | Velener | Home Decor	C: "Plant Stand Indoor" | Fox & Fern | Furniture
+nbr-0645-0805	E: "Plant Pot with Drainage" | Mkono | Garden	C: "Hockey Helmet with Cage" | CCM | Sports
+nbr-0646-0848	E: "Planter Box Window" | - | Garden	C: "Plyo Box 3-in-1" | Yes4All | Fitness
+nbr-0647-0682	E: "Hanging Planter Macrame" | Mkono | Garden	C: "Bird Feeder Hanging" | Perky-Pet | Outdoor
+nbr-0650-0686	E: "Garden Hose 50 Feet" | Flexzilla | Garden	C: "Garden Flag Stand" | - | Garden
+nbr-0655-0686	E: "Garden Gloves Grippy" | COOLJOB | Garden	C: "Garden Flag Stand" | - | Garden
+nbr-0656-0658	E: "Kneeling Pad Garden" | Fiskars | Garden	C: "Garden Cart Folding" | - | Garden
+nbr-0657-0864	E: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden	C: "Olympic Barbell 7 Feet" | Rogue | Fitness
+nbr-0659-0660	E: "Lawn Mower Push Reel" | Fiskars | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+nbr-0660-0662	E: "Electric Lawn Mower Cordless" | Greenworks | Garden	C: "Leaf Blower Cordless" | WORX | Garden
+nbr-0661-0663	E: "Grass Trimmer String" | BLACK+DECKER | Garden	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+nbr-0666-0667	E: "Garden Shed Storage" | Suncast | Garden	C: "Deck Box Storage 120 Gallon" | Keter | Outdoor
+nbr-0666-0684	E: "Garden Shed Storage" | Suncast | Garden	C: "Garden Statue Gnome" | - | Garden
+nbr-0670-0698	E: "Adirondack Chair Set of 2" | Keter | Outdoor	C: "Beach Chairs Set of 2" | Tommy Bahama | Outdoor
+nbr-0674-0676	E: "Patio Heater Propane" | AZ Patio Heaters | Outdoor	C: "Fire Pit Table Propane" | Endless Summer | Outdoor
+nbr-0676-0960	E: "Fire Pit Table Propane" | Endless Summer | Outdoor	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0677-0865	E: "Chiminea Cast Iron" | - | -	C: "Weight Plates Cast Iron" | CAP Barbell | Fitness
+nbr-0678-0680	E: "Outdoor String Lights 48 Feet" | Brightech | Outdoor	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+nbr-0679-0681	E: "Solar Lights Pathway 12-Pack" | BAXIA | Outdoor	C: "Landscape Lighting Spotlights" | LITOM | Outdoor
+nbr-0681-0749	E: "Landscape Lighting Spotlights" | LITOM | Outdoor	C: "Spotting Scope 20-60x60" | Gosky | Outdoor
+nbr-0684-0686	E: "Garden Statue Gnome" | - | Garden	C: "Garden Flag Stand" | - | Garden
+nbr-0687-0734	E: "Mailbox Post Mount" | Solar Group | Outdoor	C: "GoPro Chest Mount" | GoPro | Accessories
+nbr-0692-0756	E: "Hammock with Stand" | Vivere | Outdoor	C: "Golf Bag Cart with Stand" | AmazonBasics | Sports
+nbr-0693-0694	E: "Gazebo Canopy 10x10" | ABCCANOPY | Outdoor	C: "Pop-Up Canopy Tent" | Coleman | Outdoor
+nbr-0695-0715	E: "Beach Tent Sun Shelter" | Pacific Breeze | Outdoor	C: "Beach Towel Large" | Dock & Bay | Beach
+nbr-0696-0768	E: "Folding Table 6 Foot" | Lifetime | Outdoor	C: "Ping Pong Table Folding" | JOOLA | Sports
+nbr-0697-0768	E: "Picnic Table Folding" | Giantex | Outdoor	C: "Ping Pong Table Folding" | JOOLA | Sports
+nbr-0701-0713	E: "Pool Float Inflatable Lounger" | Intex | Outdoor	C: "Pull Buoy Float" | - | -
+nbr-0703-0712	E: "Swimming Pool Above Ground" | Intex | Outdoor	C: "Kickboard Swimming" | TYR | Sports
+nbr-0704-0706	E: "Pool Filter Pump" | Intex | Outdoor	C: "Pool Skimmer Net" | U.S. Pool Supply | Outdoor
+nbr-0704-0910	E: "Pool Filter Pump" | Intex | Outdoor	C: "Pulse Oximeter Fingertip" | Zacurate | Medical
+nbr-0707-0774	E: "Pool Chlorine Tablets" | Clorox | Outdoor	C: "Pool Table 7 Foot Billiard" | Barrington | Sports
+nbr-0708-0775	E: "Pool Test Strips" | AquaChek | Outdoor	C: "Pool Cue Stick Set" | Trademark Games | Sports
+nbr-0709-0762	E: "Life Jacket Adult" | Stearns | Outdoor	C: "Tennis Racket Adult" | Wilson | Sports
+nbr-0710-0752	E: "Swim Goggles Anti-Fog" | Speedo | Sports	C: "Night Vision Goggles" | Bushnell | Outdoor
+nbr-0714-0964	E: "Nose Clip and Ear Plugs" | - | Sports	C: "Ear Plugs Noise Cancelling" | Macks | Personal Care
+nbr-0715-0716	E: "Beach Towel Large" | Dock & Bay | Beach	C: "Beach Bag Tote Mesh" | BAGAIL | Beach
+nbr-0718-0719	E: "Boogie Board Bodyboard" | Morey | Sports	C: "Surfboard Soft Top" | South Bay Board Co | Sports
+nbr-0720-0950	E: "Wetsuit Men Full" | O Neill | Sports	C: "CPAP Mask Full Face" | Philips Respironics | Medical
+nbr-0721-0841	E: "Rash Guard Swim Shirt" | Kanu Surf | Apparel	C: "Mouth Guard Sports" | Shock Doctor | Sports
+nbr-0722-0728	E: "Swim Trunks Men" | Speedo | Apparel	C: "Fins Swim Training" | Speedo | Sports
+nbr-0727-0729	E: "Snorkel Mask Full Face" | Wildhorn | Outdoor	C: "Diving Mask and Snorkel" | U.S. Divers | Sports
+nbr-0727-0950	E: "Snorkel Mask Full Face" | Wildhorn | Outdoor	C: "CPAP Mask Full Face" | Philips Respironics | Medical
+nbr-0728-0839	E: "Fins Swim Training" | Speedo | Sports	C: "MMA Gloves Training" | Venum | Sports
+nbr-0730-0731	E: "Waterproof Phone Pouch" | JOTO | Accessories	C: "Waterproof Camera Disposable" | Fujifilm | Photography
+nbr-0733-0747	E: "Underwater Camera Housing" | - | Photography	C: "Camera Bag Shoulder" | Case Logic | Photography
+nbr-0738-0739	E: "Camera Lens 50mm Prime" | Nikon | Photography	C: "Camera Lens 24-70mm Zoom" | Canon | Photography
+nbr-0742-0743	E: "Memory Card SD 128GB" | SanDisk | Electronics	C: "Memory Card Reader USB" | Anker | Electronics
+nbr-0744-0747	E: "Camera Battery Charger" | - | -	C: "Camera Bag Shoulder" | Case Logic | Photography
+nbr-0745-0826	E: "Replacement Battery Pack" | Wasabi Power | Electronics	C: "Bike Chain Replacement" | KMC | Sports
+nbr-0748-0818	E: "Binocular Case Protective" | - | Outdoor	C: "Wrist Guards Protective" | - | Sports
+nbr-0754-0765	E: "Golf Club Set Complete" | Callaway | Sports	C: "Badminton Set Complete" | Franklin Sports | Sports
+nbr-0754-0912	E: "Golf Club Set Complete" | Callaway | Sports	C: "First Aid Kit Complete" | Johnson & Johnson | Medical
+nbr-0755-0758	E: "Golf Balls Pack of 12" | Titleist | Sports	C: "Golf Tees Pack of 100" | - | Sports
+nbr-0757-0759	E: "Golf Glove Leather" | FootJoy | Sports	C: "Golf Divot Tool" | - | -
+nbr-0757-0786	E: "Golf Glove Leather" | FootJoy | Sports	C: "Goalkeeper Gloves" | Adidas | Sports
+nbr-0760-0761	E: "Putting Mat Practice Green" | SKLZ | Sports	C: "Golf Net Hitting Practice" | Rukket | Sports
+nbr-0761-0799	E: "Golf Net Hitting Practice" | Rukket | Sports	C: "Baseball Net Practice" | GoSports | Sports
+nbr-0762-0764	E: "Tennis Racket Adult" | Wilson | Sports	C: "Tennis Racket Bag" | Wilson | Sports
+nbr-0763-0764	E: "Tennis Balls Can of 3" | Wilson | Sports	C: "Tennis Racket Bag" | Wilson | Sports
+nbr-0764-0931	E: "Tennis Racket Bag" | Wilson | Sports	C: "Elbow Brace Tennis" | Mueller | Medical
+nbr-0766-0767	E: "Pickleball Paddle Set" | Amazing Aces | Sports	C: "Pickleball Balls 6-Pack" | Franklin Sports | Sports
+nbr-0768-0770	E: "Ping Pong Table Folding" | JOOLA | Sports	C: "Ping Pong Balls 50-Pack" | PRO SPIN | Sports
+nbr-0769-0771	E: "Table Tennis Paddle Set" | Stiga | Sports	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+nbr-0771-0960	E: "Table Tennis Net Portable" | PRO SPIN | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0773-0774	E: "Air Hockey Table 7 Foot" | Triumph Sports | Sports	C: "Pool Table 7 Foot Billiard" | Barrington | Sports
+nbr-0774-0892	E: "Pool Table 7 Foot Billiard" | Barrington | Sports	C: "Probiotics 50 Billion" | Garden of Life | Supplements
+nbr-0775-0776	E: "Pool Cue Stick Set" | Trademark Games | Sports	C: "Pool Balls Set Regulation" | Iszy Billiards | Sports
+nbr-0777-0778	E: "Dart Board Cabinet Set" | Viper | Sports	C: "Electronic Dart Board" | Arachnid | Sports
+nbr-0780-0826	E: "Dart Flights Replacement" | - | Sports	C: "Bike Chain Replacement" | KMC | Sports
+nbr-0781-0787	E: "Basketball Spalding Official" | Spalding | Sports	C: "Football Official Size" | Wilson | Sports
+nbr-0783-0785	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Soccer Shin Guards" | Adidas | Sports
+nbr-0783-0787	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Football Official Size" | Wilson | Sports
+nbr-0784-0960	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0787-0800	E: "Football Official Size" | Wilson | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+nbr-0788-0789	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Football Helmet Adult" | Riddell | Sports
+nbr-0790-0930	E: "Shoulder Pads Football" | Schutt | Sports	C: "Shoulder Brace Support" | - | -
+nbr-0791-0793	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+nbr-0791-0795	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Softball Glove 12 Inch" | Wilson | Sports
+nbr-0792-0793	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+nbr-0793-0794	E: "Baseball Batting Gloves" | Franklin Sports | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+nbr-0795-0796	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Softball Bat Composite" | DeMarini | Sports
+nbr-0798-0933	E: "Batting Tee Adjustable" | Tanner Tees | Sports	C: "Walking Cane Adjustable" | Hugo | Medical
+nbr-0800-0801	E: "Volleyball Official Size" | Mikasa | Sports	C: "Volleyball Net System" | Park & Sun Sports | Sports
+nbr-0801-0802	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Knee Pads Volleyball" | Mizuno | Sports
+nbr-0802-0817	E: "Knee Pads Volleyball" | Mizuno | Sports	C: "Elbow and Knee Pads Set" | JBM | Sports
+nbr-0803-0804	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Skates Ice" | Bauer | Sports
+nbr-0803-0807	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Puck Official" | Inglasco | Sports
+nbr-0804-0806	E: "Hockey Skates Ice" | Bauer | Sports	C: "Hockey Gloves" | Bauer | Sports
+nbr-0804-0810	E: "Hockey Skates Ice" | Bauer | Sports	C: "Ice Skates Figure" | Jackson Ultima | Sports
+nbr-0805-0806	E: "Hockey Helmet with Cage" | CCM | Sports	C: "Hockey Gloves" | Bauer | Sports
+nbr-0808-0809	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Inline Skates Rollerblades" | Rollerblade | Sports
+nbr-0808-0858	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Ab Roller Wheel" | Perfect Fitness | Fitness
+nbr-0812-0816	E: "Skateboard Wheels Set" | Spitfire | Sports	C: "Helmet Skateboard BMX" | Triple Eight | Sports
+nbr-0819-0823	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "Bike Tire 26 Inch" | Schwinn | Sports
+nbr-0820-0838	E: "Bike Pedals Platform" | RaceFace | Sports	C: "Speed Bag Platform" | Everlast | Fitness
+nbr-0821-0960	E: "Bike Seat Comfortable" | Bikeroo | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0823-0824	E: "Bike Tire 26 Inch" | Schwinn | Sports	C: "Bike Tube Inner Tire" | Bell | Sports
+nbr-0824-0835	E: "Bike Tube Inner Tire" | Bell | Sports	C: "Bike Trainer Indoor" | Alpcour | Fitness
+nbr-0825-0832	E: "Bike Repair Kit Multi-Tool" | DAWAY | Sports	C: "Bike Rack Rear" | Ibera | Sports
+nbr-0826-0884	E: "Bike Chain Replacement" | KMC | Sports	C: "Meal Replacement Shake" | Orgain | Supplements
+nbr-0827-0829	E: "Bike Brake Pads" | Kool Stop | Sports	C: "Bike Bell Loud" | Spurcycle | Sports
+nbr-0828-0834	E: "Bike Water Bottle Holder" | Ibera | Sports	C: "Bike Computer Speedometer" | CatEye | Electronics
+nbr-0828-0923	E: "Bike Water Bottle Holder" | Ibera | Sports	C: "Hot Water Bottle" | - | Medical
+nbr-0830-0832	E: "Bike Mirror Handlebar" | Hafny | Sports	C: "Bike Rack Rear" | Ibera | Sports
+nbr-0835-0860	E: "Bike Trainer Indoor" | Alpcour | Fitness	C: "Suspension Trainer TRX" | TRX | Fitness
+nbr-0836-0837	E: "Punching Bag Heavy 100lb" | Everlast | Fitness	C: "Punching Bag Stand" | Everlast | Fitness
+nbr-0837-0843	E: "Punching Bag Stand" | Everlast | Fitness	C: "Focus Mitts Punching" | Ringside | Sports
+nbr-0839-0850	E: "MMA Gloves Training" | Venum | Sports	C: "Hurdles Training Set" | SKLZ | Fitness
+nbr-0839-0851	E: "MMA Gloves Training" | Venum | Sports	C: "Cones Training 50-Pack" | Crown Sporting Goods | Sports
+nbr-0840-0842	E: "Hand Wraps Boxing" | Everlast | Sports	C: "Headgear Boxing" | Title Boxing | Sports
+nbr-0844-0850	E: "Training Shield Kick" | - | Sports	C: "Hurdles Training Set" | SKLZ | Fitness
+nbr-0845-0846	E: "Medicine Ball 20lb" | AmazonBasics | Fitness	C: "Slam Ball 30lb" | Yes4All | Fitness
+nbr-0845-0944	E: "Medicine Ball 20lb" | AmazonBasics | Fitness	C: "Medicine Spoon Dispenser" | - | Medical
+nbr-0847-0863	E: "Battle Rope 40 Feet" | Zeny | Fitness	C: "Barbell Standard 5 Feet" | CAP Barbell | Fitness
+nbr-0849-0852	E: "Agility Ladder Speed Training" | SKLZ | Fitness	C: "Speed Parachute Running" | - | -
+nbr-0853-0854	E: "Ankle Weights 5lb Pair" | Henkelion | Fitness	C: "Wrist Weights 2lb Pair" | Empower | Fitness
+nbr-0853-0866	E: "Ankle Weights 5lb Pair" | Henkelion | Fitness	C: "Bumper Plates 45lb Pair" | Fringe Sport | Fitness
+nbr-0856-0870	E: "Power Tower Dip Station" | Sportsroyals | Fitness	C: "Squat Rack Power Cage" | Fitness Reality | Fitness
+nbr-0857-0859	E: "Dip Bars Parallettes" | Yes4All | Fitness	C: "Push-Up Bars Set" | Perfect Fitness | Fitness
+nbr-0861-0940	E: "Resistance Tube Handles" | - | Fitness	C: "Bed Rail Assist Handle" | Stander | Medical
+nbr-0863-0864	E: "Barbell Standard 5 Feet" | CAP Barbell | Fitness	C: "Olympic Barbell 7 Feet" | Rogue | Fitness
+nbr-0863-0867	E: "Barbell Standard 5 Feet" | CAP Barbell | Fitness	C: "Barbell Collars Clamps" | Rogue | Fitness
+nbr-0868-0872	E: "EZ Curl Bar" | CAP Barbell | Fitness	C: "Preacher Curl Bench" | XMark | Fitness
+nbr-0871-0872	E: "Bench Press Station" | Marcy | Fitness	C: "Preacher Curl Bench" | XMark | Fitness
+nbr-0871-0937	E: "Bench Press Station" | Marcy | Fitness	C: "Bath Bench Transfer" | Drive Medical | Medical
+nbr-0878-0880	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "BCAA Powder" | Scivation | Supplements
+nbr-0878-0883	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "Protein Bars Box of 12" | Quest Nutrition | Supplements
+nbr-0879-0900	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Iron Supplement Gentle" | Slow Fe | Supplements
+nbr-0880-0882	E: "BCAA Powder" | Scivation | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+nbr-0880-0893	E: "BCAA Powder" | Scivation | Supplements	C: "Collagen Peptides Powder" | Vital Proteins | Supplements
+nbr-0885-0886	E: "Multivitamin Men" | Centrum | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+nbr-0887-0890	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+nbr-0887-0891	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+nbr-0889-0900	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Iron Supplement Gentle" | Slow Fe | Supplements
+nbr-0890-0896	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Melatonin 10mg" | Natrol | Supplements
+nbr-0890-0898	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Biotin 10000mcg" | Natures Bounty | Supplements
+nbr-0890-0901	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "B-Complex Vitamins" | Nature Made | Supplements
+nbr-0890-0902	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "CoQ10 200mg" | Qunol | Supplements
+nbr-0894-0907	E: "Apple Cider Vinegar Gummies" | Goli | Supplements	C: "Elderberry Gummies" | Sambucol | Supplements
+nbr-0899-0902	E: "Zinc 50mg" | Nature Made | Supplements	C: "CoQ10 200mg" | Qunol | Supplements
+nbr-0900-0904	E: "Iron Supplement Gentle" | Slow Fe | Supplements	C: "Fiber Supplement Powder" | Metamucil | Supplements
+nbr-0903-0911	E: "Glucosamine Chondroitin" | Schiff | Supplements	C: "Blood Glucose Monitor Kit" | Contour Next | Medical
+nbr-0904-0906	E: "Fiber Supplement Powder" | Metamucil | Supplements	C: "Green Superfood Powder" | Amazing Grass | Supplements
+nbr-0908-0911	E: "Blood Pressure Monitor" | Omron | Medical	C: "Blood Glucose Monitor Kit" | Contour Next | Medical
+nbr-0914-0919	E: "Gauze Pads Sterile" | Curad | Medical	C: "Cotton Balls Sterile" | Swisspers | Medical
+nbr-0915-0945	E: "Medical Tape Adhesive" | 3M | Medical	C: "Syringe Oral Medication" | NeilMed | Medical
+nbr-0916-0918	E: "Antiseptic Wipes Alcohol" | Care Touch | Medical	C: "Rubbing Alcohol Isopropyl" | Swan | Medical
+nbr-0919-0920	E: "Cotton Balls Sterile" | Swisspers | Medical	C: "Cotton Swabs Q-Tips" | Q-tips | Personal Care
+nbr-0921-0961	E: "Heating Pad Electric" | Sunbeam | Medical	C: "Heating Pad Neck and Shoulder" | Sunbeam | Medical
+nbr-0925-0930	E: "Knee Brace Support" | Copper Fit | Medical	C: "Shoulder Brace Support" | - | -
+nbr-0927-0929	E: "Wrist Brace Carpal Tunnel" | Mueller | Medical	C: "Neck Brace Cervical Collar" | Velpeau | Medical
+nbr-0928-0929	E: "Back Brace Lumbar Support" | Mueller | Medical	C: "Neck Brace Cervical Collar" | Velpeau | Medical
+nbr-0928-0974	E: "Back Brace Lumbar Support" | Mueller | Medical	C: "Lumbar Support Cushion" | Everlasting Comfort | Furniture
+nbr-0929-0968	E: "Neck Brace Cervical Collar" | Velpeau | Medical	C: "Posture Corrector Brace" | Marakym | Medical
+nbr-0942-0943	E: "Pill Cutter Splitter" | Equadose | Medical	C: "Pill Crusher Grinder" | - | -
+nbr-0954-0955	E: "Massage Gun Deep Tissue" | Theragun | Fitness	C: "Massage Ball Lacrosse" | TriggerPoint | Fitness
+nbr-0955-0959	E: "Massage Ball Lacrosse" | TriggerPoint | Fitness	C: "Massage Chair Full Body" | Real Relax | Furniture
+nbr-0956-0958	E: "Back Massager Shiatsu" | Zyllion | Personal Care	C: "Neck Massager Pillow" | Nekteck | Personal Care
+nbr-0970-0971	E: "Ergonomic Mouse Vertical" | Logitech | Accessories	C: "Ergonomic Keyboard Split" | Kinesis | Accessories

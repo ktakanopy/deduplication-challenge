@@ -1,0 +1,194 @@
+pair_id	label	rationale
+nbr-0005-0209	different	Laptop versus an air quality monitor.
+nbr-0006-0033	different	Mouse versus a webcam, same brand only.
+nbr-0007-0122	different	Computer keyboard versus a MIDI keyboard.
+nbr-0008-0972	different	Monitor versus a monitor arm.
+nbr-0009-0115	different	Sony WH-1000XM5 versus Bose headphones.
+nbr-0010-0268	different	TV versus a stylus.
+nbr-0011-0521	different	Game console versus a console table.
+nbr-0011-0877	different	Game console versus a gym system.
+nbr-0012-0049	different	Xbox versus an electric shaver.
+nbr-0013-0203	different	Game console versus a light switch.
+nbr-0014-0102	different	iPad Pro versus Surface Pro.
+nbr-0015-0271	different	Tablet versus a phone case.
+nbr-0016-0326	different	Apple Watch versus Garmin Fenix.
+nbr-0016-0329	different	Smartwatch versus a dive watch.
+nbr-0016-0330	different	Smartwatch versus a pocket watch.
+nbr-0017-0327	different	Fitbit Charge 6 versus Fitbit Inspire, different model.
+nbr-0017-0358	different	Tracker versus chinos.
+nbr-0018-0732	different	Canon EOS R6 versus AKASO action camera.
+nbr-0018-0746	different	Camera versus a strap.
+nbr-0019-0734	different	GoPro camera versus a chest mount.
+nbr-0019-0735	different	GoPro camera versus a head strap.
+nbr-0020-0126	different	Drone versus a drum set.
+nbr-0021-0202	different	Router versus a smart plug pack.
+nbr-0022-0105	different	SSD versus a monitor.
+nbr-0023-0110	different	Flash drive versus a USB hub.
+nbr-0023-0742	different	USB flash drive versus SD card.
+nbr-0024-0161	different	Power bank versus a water filter.
+nbr-0025-0117	different	AirPods Pro versus Galaxy Buds.
+nbr-0026-0253	different	Speaker versus a label maker.
+nbr-0027-0265	different	Graphics card versus a graphics tablet.
+nbr-0028-0059	different	CPU versus a food processor.
+nbr-0029-0122	different	Motherboard versus a MIDI keyboard.
+nbr-0030-0209	different	RAM versus an air quality monitor.
+nbr-0031-0904	different	Power supply versus fiber supplement.
+nbr-0032-0271	different	PC case versus a phone case.
+nbr-0034-0270	different	Microphone versus a phone case.
+nbr-0035-0242	different	Ring light versus a night light projector.
+nbr-0037-0111	different	Laptop versus a laptop stand.
+nbr-0039-0116	different	Gaming chair versus a headset.
+nbr-0039-0167	different	Gaming chair versus a camping chair.
+nbr-0040-0132	different	Desk versus a streaming device.
+nbr-0040-0683	different	Desk versus a bird bath.
+nbr-0040-0969	different	Full standing desk versus a desk converter, different brand.
+nbr-0041-0204	different	Hue LED strip versus Hue motion sensor.
+nbr-0041-0437	different	LED strip versus a vanity mirror.
+nbr-0042-0201	different	Ring doorbell versus Arlo doorbell.
+nbr-0042-0205	different	Doorbell versus a garage door opener.
+nbr-0043-0746	different	Security camera versus a camera strap.
+nbr-0044-0092	different	Thermostat versus a meat thermometer.
+nbr-0045-0486	different	Echo Dot versus a spatula set.
+nbr-0046-0200	different	Smart bulbs versus a smart lock.
+nbr-0046-0202	different	Smart bulbs versus smart plugs.
+nbr-0046-0210	different	Smart bulbs versus a pet feeder.
+nbr-0047-0076	different	Toothbrush versus a wok.
+nbr-0048-0054	different	Dyson hair dryer versus Dyson air purifier.
+nbr-0049-0076	different	Shaver versus a wok.
+nbr-0050-0081	different	Coffee maker versus a crepe maker.
+nbr-0052-0082	different	Air fryer versus a pasta maker, same brand only.
+nbr-0053-0282	different	Robot vacuum versus a car vacuum.
+nbr-0055-0947	different	Levoit humidifier versus Honeywell humidifier.
+nbr-0056-0087	different	Kettle versus an electric knife.
+nbr-0056-0187	different	Kettle versus a kettlebell.
+nbr-0057-0070	different	Toaster versus a juicer, same brand only.
+nbr-0058-0645	different	Pressure cooker versus a plant pot.
+nbr-0059-0083	different	Food processor versus an ice cream maker.
+nbr-0060-0088	different	Stand mixer versus a meat grinder.
+nbr-0061-0075	different	Espresso machine versus a sandwich press.
+nbr-0061-0577	different	Espresso machine versus espresso cups.
+nbr-0061-0873	different	Espresso machine versus a leg press.
+nbr-0062-0165	different	Wine cooler appliance versus a YETI cooler box.
+nbr-0063-0105	different	Refrigerator versus a monitor.
+nbr-0064-0797	different	Washing machine versus a pitching machine.
+nbr-0065-0073	different	Clothes dryer versus a popcorn maker.
+nbr-0065-0623	different	Clothes dryer versus dryer sheets.
+nbr-0066-0148	different	Dishwasher versus an angle grinder.
+nbr-0067-0544	different	Microwave versus a microwave cart.
+nbr-0068-0076	different	Electric grill versus an electric wok.
+nbr-0069-0118	different	Sous vide versus a soundbar.
+nbr-0071-0083	different	Ice maker versus an ice cream maker.
+nbr-0071-0589	different	Ice maker versus a wine rack.
+nbr-0072-0079	different	Bread maker versus a rice cooker.
+nbr-0074-0081	different	Waffle maker versus a crepe maker.
+nbr-0076-0080	different	Electric wok versus a fondue set.
+nbr-0076-0087	different	Wok versus an electric knife.
+nbr-0076-0095	different	Wok versus a pepper mill.
+nbr-0076-0123	different	Wok versus an electric guitar.
+nbr-0076-0175	different	Wok versus an e-bike.
+nbr-0076-0231	different	Wok versus a baby swing.
+nbr-0076-0238	different	Wok versus a breast pump.
+nbr-0076-0410	different	Wok versus a heated blanket.
+nbr-0076-0664	different	Wok versus a chainsaw.
+nbr-0077-0665	different	Pressure cooker versus a pressure washer.
+nbr-0078-0553	different	Slow cooker versus a utensil holder.
+nbr-0080-0126	different	Fondue set versus a drum set.
+nbr-0081-0084	different	Crepe maker versus a yogurt maker.
+nbr-0081-0881	different	Crepe maker versus creatine.
+nbr-0082-0581	different	Pasta maker versus pasta bowls.
+nbr-0083-0097	different	Ice cream maker versus a soda maker.
+nbr-0085-0881	different	Dehydrator versus creatine.
+nbr-0086-0098	different	Can opener versus a wine opener.
+nbr-0086-0480	different	Electric versus manual can opener.
+nbr-0087-0554	different	Electric knife versus a knife block.
+nbr-0089-0611	different	Sausage stuffer versus a floor polisher.
+nbr-0090-0605	different	Vacuum sealer versus a vacuum cleaner.
+nbr-0091-0093	different	Scale versus a timer.
+nbr-0091-0144	different	Scale versus an oscilloscope.
+nbr-0091-0542	different	Scale versus an island cart.
+nbr-0092-0909	different	Meat thermometer versus forehead thermometer.
+nbr-0094-0258	different	Milk frother versus a laser printer.
+nbr-0096-0161	different	Brita pitcher versus a LifeStraw portable filter.
+nbr-0098-0482	different	Electric opener versus a Rabbit corkscrew.
+nbr-0098-0639	different	Wine opener versus a wax warmer.
+nbr-0099-0405	different	Cocktail shaker versus a duvet cover.
+nbr-0099-0559	different	Cocktail shaker versus salt and pepper shakers.
+nbr-0100-0111	different	Laptop versus a laptop stand.
+nbr-0101-0108	different	Laptop versus a keyboard.
+nbr-0103-0448	different	E-reader versus a toilet paper holder.
+nbr-0104-0166	different	Monitor versus a grill.
+nbr-0106-0279	different	Monitor versus a GPS navigator.
+nbr-0106-0300	different	Monitor versus soccer cleats.
+nbr-0106-0908	different	Monitor versus a blood pressure monitor.
+nbr-0107-0272	different	Mouse versus a charger pad.
+nbr-0108-0122	different	Gaming keyboard versus MIDI keyboard.
+nbr-0109-0613	different	Mousepad versus a duster.
+nbr-0111-0792	different	Laptop stand versus a baseball bat.
+nbr-0112-0142	different	Docking station versus a soldering station.
+nbr-0113-0289	different	Cable organizer versus a trunk organizer.
+nbr-0113-0548	different	Cable organizer versus a cabinet organizer.
+nbr-0113-0549	different	Cable organizer versus a drawer organizer.
+nbr-0113-0551	different	Cable organizer versus a lid organizer.
+nbr-0114-0162	different	Desk lamp versus a headlamp.
+nbr-0114-0973	different	Desk lamp versus a footrest.
+nbr-0115-0964	different	Headphones versus ear plugs.
+nbr-0118-0965	different	Soundbar versus a white noise machine.
+nbr-0119-0262	different	Speaker versus a scanner.
+nbr-0120-0225	different	Studio speakers versus a baby monitor.
+nbr-0121-0294	different	Audio interface versus a car subwoofer.
+nbr-0123-0124	different	Electric Fender versus acoustic Yamaha guitar.
+nbr-0125-0328	different	Piano versus a watch.
+nbr-0127-0195	different	Ukulele versus a rowing machine.
+nbr-0128-0800	different	Violin versus a volleyball.
+nbr-0129-0270	different	Saxophone versus a phone case.
+nbr-0130-0131	different	Projector versus a projector screen.
+nbr-0131-0269	different	Projector screen versus a screen protector.
+nbr-0133-0533	different	Antenna versus a chaise lounge.
+nbr-0133-0644	different	Antenna versus fake plants.
+nbr-0134-0287	different	Remote versus seat covers.
+nbr-0135-0138	different	HDMI cable versus Ethernet cable.
+nbr-0136-0138	different	USB-C cable versus Ethernet cable.
+nbr-0137-0681	different	Lightning cable versus spotlights.
+nbr-0138-0139	different	Ethernet cable versus DisplayPort cable.
+nbr-0139-0232	different	Cable versus a playpen.
+nbr-0139-0515	different	Cable versus a display cabinet.
+nbr-0140-0258	different	3D printer versus laser printer.
+nbr-0141-0153	different	Laser engraver versus a laser level.
+nbr-0141-0258	different	Laser engraver versus a laser printer.
+nbr-0142-0871	different	Soldering station versus a bench press.
+nbr-0142-0917	different	Soldering station versus hydrogen peroxide.
+nbr-0142-0945	different	Soldering station versus a syringe.
+nbr-0143-0909	different	Multimeter versus a thermometer.
+nbr-0144-0952	different	Oscilloscope versus a stethoscope.
+nbr-0144-0953	different	Oscilloscope versus an otoscope.
+nbr-0145-0662	different	Drill versus a leaf blower.
+nbr-0146-0365	different	Impact driver versus a sports bra.
+nbr-0147-0748	different	Circular saw versus a binocular case.
+nbr-0149-0442	different	Tool set versus towels.
+nbr-0149-0653	different	200-piece tool set versus 10-piece garden tools.
+nbr-0150-0960	different	Workbench versus a massage table.
+nbr-0151-0514	different	Step ladder versus a ladder shelf.
+nbr-0152-0357	different	Flashlight versus cargo pants.
+nbr-0154-0751	different	Stud finder versus a planisphere.
+nbr-0154-0778	different	Stud finder versus a dart board.
+nbr-0155-0748	different	Binoculars versus a binocular case.
+nbr-0156-0750	different	Telescope versus an eyepiece kit.
+nbr-0157-0167	different	Tent versus a camping chair.
+nbr-0157-0691	different	Tent versus a porch swing.
+nbr-0158-0837	different	Sleeping bag versus a punching bag stand.
+nbr-0159-0230	different	Hiking pack versus a diaper bag.
+nbr-0159-0315	different	50L hiking pack versus 40L travel pack.
+nbr-0160-0615	different	Camping stove versus a cleaning caddy.
+nbr-0161-0219	different	Water filter versus a fish tank filter.
+nbr-0161-0284	different	Water filter versus a jump starter.
+nbr-0161-0704	different	Water filter versus a pool pump.
+nbr-0161-0726	different	Water filter versus water shoes.
+nbr-0162-0224	different	Headlamp versus a heat lamp.
+nbr-0163-0671	different	Trekking poles versus a rocking chair.
+nbr-0164-0293	different	Hammock versus a car stereo.
+nbr-0164-0692	different	Hammock with straps versus hammock with stand, different brand.
+nbr-0166-0232	different	Grill versus a playpen.
+nbr-0166-0262	different	Grill versus a scanner.
+nbr-0166-0782	different	Grill versus a basketball hoop.
+nbr-0167-0658	different	Camping chair versus a garden cart.
+nbr-0167-0699	different	ALPS folding chair versus KingCamp heavy duty chair.

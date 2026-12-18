@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0115-0838	E: "Bed Frame Metal Platform Queen" | Zinus | Furniture	C: "Speed Bag Platform" | Everlast | Fitness
+file-0116-0368	E: "Bed Frame Wood King" | - | Furniture	C: "Socks Wool Hiking" | Smartwool | Apparel
+file-0116-0397	E: "Bed Frame Wood King" | - | Furniture	C: "Bed Frame Metal Platform Queen" | Zinus | Furniture
+file-0116-0398	E: "Bed Frame Wood King" | - | Furniture	C: "Bed Frame Wood King" | - | Furniture
+file-0116-0506	E: "Bed Frame Wood King" | - | Furniture	C: "Framed Prints Set" | Americanflat | Home Decor
+file-0116-0508	E: "Bed Frame Wood King" | - | Furniture	C: "Photo Frame Collage" | Adeco | Home Decor
+file-0117-0399	E: "Headboard Upholstered Queen" | Zinus | Furniture	C: "Headboard Upholstered Queen" | Zinus | Furniture
+file-0117-0400	E: "Headboard Upholstered Queen" | Zinus | Furniture	C: "Box Spring Queen" | Classic Brands | Furniture
+file-0117-0411	E: "Headboard Upholstered Queen" | Zinus | Furniture	C: "Bed Skirt Queen 15 inch" | - | Bedding
+file-0117-0718	E: "Headboard Upholstered Queen" | Zinus | Furniture	C: "Boogie Board Bodyboard" | Morey | Sports
+file-0117-0816	E: "Headboard Upholstered Queen" | Zinus | Furniture	C: "Helmet Skateboard BMX" | Triple Eight | Sports
+file-0118-0197	E: "Box Spring Queen" | Classic Brands | Furniture	C: "Boxing Gloves 16oz" | Everlast | Sports
+file-0118-0400	E: "Box Spring Queen" | Classic Brands | Furniture	C: "Box Spring Queen" | Classic Brands | Furniture
+file-0118-0411	E: "Box Spring Queen" | Classic Brands | Furniture	C: "Bed Skirt Queen 15 inch" | - | Bedding
+file-0118-0535	E: "Box Spring Queen" | Classic Brands | Furniture	C: "Sleeper Sofa Queen" | Novogratz | Furniture
+file-0118-0652	E: "Box Spring Queen" | Classic Brands | Furniture	C: "Sprinkler Oscillating" | Melnor | Garden
+file-0119-0309	E: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding	C: "Slippers Memory Foam" | Dearfoams | Footwear
+file-0119-0393	E: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding	C: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture
+file-0119-0401	E: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding	C: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding
+file-0119-0440	E: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding	C: "Bath Mat Memory Foam" | Gorilla Grip | Bathroom
+file-0119-0975	E: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding	C: "Seat Cushion Memory Foam" | ComfiLife | Furniture
+file-0120-0340	E: "Mattress Protector Waterproof" | SafeRest | Bedding	C: "Rain Jacket Waterproof" | Patagonia | Apparel
+file-0120-0394	E: "Mattress Protector Waterproof" | SafeRest | Bedding	C: "Mattress Hybrid King" | Sealy | Furniture
+file-0120-0402	E: "Mattress Protector Waterproof" | SafeRest | Bedding	C: "Mattress Protector Waterproof" | SafeRest | Bedding
+file-0120-0730	E: "Mattress Protector Waterproof" | SafeRest | Bedding	C: "Waterproof Phone Pouch" | JOTO | Accessories
+file-0120-0731	E: "Mattress Protector Waterproof" | SafeRest | Bedding	C: "Waterproof Camera Disposable" | Fujifilm | Photography
+file-0121-0309	E: "Mattress  Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Slippers Memory Foam" | Dearfoams | Footwear
+file-0121-0393	E: "Mattress  Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture
+file-0121-0401	E: "Mattress  Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding
+file-0121-0440	E: "Mattress  Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Bath Mat Memory Foam" | Gorilla Grip | Bathroom
+file-0121-0975	E: "Mattress  Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Seat Cushion Memory Foam" | ComfiLife | Furniture
+file-0122-0395	E: "Pillow  Down Alternative" | Beckham Hotel | Bedding	C: "Pillow Down Alternative" | Beckham Hotel | Bedding
+file-0122-0406	E: "Pillow  Down Alternative" | Beckham Hotel | Bedding	C: "Comforter Down Alternative Queen" | Linenspa | Bedding
+file-0122-0412	E: "Pillow  Down Alternative" | Beckham Hotel | Bedding	C: "Pillowcases Satin 2-Pack" | Bedsure | Bedding
+file-0122-0415	E: "Pillow  Down Alternative" | Beckham Hotel | Bedding	C: "Bed Wedge Pillow" | Brentwood Home | Bedding
+file-0122-0503	E: "Pillow  Down Alternative" | Beckham Hotel | Bedding	C: "Decorative Pillows Velvet" | MIULEE | Home Decor
+file-0123-0297	E: "Running Shoes  Nike Air Zoom" | Nike | Footwear	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0123-0299	E: "Running Shoes  Nike Air Zoom" | Nike | Footwear	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0123-0301	E: "Running Shoes  Nike Air Zoom" | Nike | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0123-0654	E: "Running Shoes  Nike Air Zoom" | Nike | Footwear	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0123-0852	E: "Running Shoes  Nike Air Zoom" | Nike | Footwear	C: "Speed Parachute Running" | - | -
+file-0124-0298	E: "Basketball Shoes  Jordan Retro" | Jordan | Footwear	C: "Basketball Shoes Jordan Retro" | Jordan | Footwear
+file-0124-0781	E: "Basketball Shoes  Jordan Retro" | Jordan | Footwear	C: "Basketball Spalding Official" | Spalding | Sports
+file-0124-0782	E: "Basketball Shoes  Jordan Retro" | Jordan | Footwear	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0124-0792	E: "Basketball Shoes  Jordan Retro" | Jordan | Footwear	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0124-0793	E: "Basketball Shoes  Jordan Retro" | Jordan | Footwear	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+file-0125-0159	E: "Hiking Boots  Merrell" | Merrell | Footwear	C: "Backpack Hiking 50L" | Osprey | Outdoor
+file-0125-0302	E: "Hiking Boots  Merrell" | Merrell | Footwear	C: "Hiking Boots Merrell" | Merrell | Footwear
+file-0125-0311	E: "Hiking Boots  Merrell" | Merrell | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0125-0368	E: "Hiking Boots  Merrell" | Merrell | Footwear	C: "Socks Wool Hiking" | Smartwool | Apparel
+file-0125-0428	E: "Hiking Boots  Merrell" | Merrell | Footwear	C: "Ironing Board Folding" | Homz | Home
+file-0126-0878	E: "Protein Powder  Whey 5lb" | Optimum Nutrition | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0126-0880	E: "Protein Powder  Whey 5lb" | Optimum Nutrition | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0126-0882	E: "Protein Powder  Whey 5lb" | Optimum Nutrition | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0126-0883	E: "Protein Powder  Whey 5lb" | Optimum Nutrition | Supplements	C: "Protein Bars Box of 12" | Quest Nutrition | Supplements
+file-0126-0893	E: "Protein Powder  Whey 5lb" | Optimum Nutrition | Supplements	C: "Collagen Peptides Powder" | Vital Proteins | Supplements
+file-0127-0885	E: "Multivitamin  Men" | Centrum | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0127-0886	E: "Multivitamin  Men" | Centrum | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+file-0127-0887	E: "Multivitamin  Men" | Centrum | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0127-0890	E: "Multivitamin  Men" | Centrum | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0127-0891	E: "Multivitamin  Men" | Centrum | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0128-0171	E: "Omega-3  Fish Oil" | Nordic Naturals | Supplements	C: "Fishing Rod Combo" | Ugly Stik | Outdoor
+file-0128-0219	E: "Omega-3  Fish Oil" | Nordic Naturals | Supplements	C: "Fish Tank Filter Canister" | Fluval | Pet Care
+file-0128-0221	E: "Omega-3  Fish Oil" | Nordic Naturals | Supplements	C: "Automatic Fish Feeder" | - | Pet Care
+file-0128-0558	E: "Omega-3  Fish Oil" | Nordic Naturals | Supplements	C: "Oil and Vinegar Dispenser" | Tablecraft | Kitchen
+file-0128-0888	E: "Omega-3  Fish Oil" | Nordic Naturals | Supplements	C: "Omega-3 Fish Oil" | Nordic Naturals | Supplements
+file-0129-0878	E: "Collagen Peptides  Powder" | Vital Proteins | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0129-0880	E: "Collagen Peptides  Powder" | Vital Proteins | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0129-0882	E: "Collagen Peptides  Powder" | Vital Proteins | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0129-0893	E: "Collagen Peptides  Powder" | Vital Proteins | Supplements	C: "Collagen Peptides Powder" | Vital Proteins | Supplements
+file-0129-0906	E: "Collagen Peptides  Powder" | Vital Proteins | Supplements	C: "Green Superfood Powder" | Amazing Grass | Supplements
+file-0130-0654	E: "Protein Bars  Box of 12" | Quest Nutrition | Supplements	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0130-0755	E: "Protein Bars  Box of 12" | Quest Nutrition | Supplements	C: "Golf Balls Pack of 12" | Titleist | Sports
+file-0130-0859	E: "Protein Bars  Box of 12" | Quest Nutrition | Supplements	C: "Push-Up Bars Set" | Perfect Fitness | Fitness
+file-0130-0878	E: "Protein Bars  Box of 12" | Quest Nutrition | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0130-0883	E: "Protein Bars  Box of 12" | Quest Nutrition | Supplements	C: "Protein Bars Box of 12" | Quest Nutrition | Supplements
+file-0131-0490	E: "Area Rug 8x10 Modern" | nuLOOM | Home Decor	C: "Area Rug 8x10 Modern" | nuLOOM | Home Decor
+file-0131-0491	E: "Area Rug 8x10 Modern" | nuLOOM | Home Decor	C: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor
+file-0131-0507	E: "Area Rug 8x10 Modern" | nuLOOM | Home Decor	C: "Picture Frames 8x10 Set" | Giftgarden | Home Decor
+file-0131-0509	E: "Area Rug 8x10 Modern" | nuLOOM | Home Decor	C: "Wall Clock Large Modern" | La Crosse | Home Decor
+file-0131-0526	E: "Area Rug 8x10 Modern" | nuLOOM | Home Decor	C: "Sofa 3-Seater Modern" | Novogratz | Furniture
+file-0132-0297	E: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0132-0491	E: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor	C: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor
+file-0132-0492	E: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor	C: "Round Rug 6 Feet" | - | Home Decor
+file-0132-0495	E: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor	C: "Rug Pad Non-Slip" | Gorilla Grip | Home Decor
+file-0132-0593	E: "Runner Rug Hallway 2x7" | Unique Loom | Home Decor	C: "Table Runner 72 Inch" | - | Kitchen
+file-0133-0470	E: "Round Rug 6 Feet" | - | Home Decor	C: "Cake Pan Set Round" | Wilton | Kitchen
+file-0133-0492	E: "Round Rug 6 Feet" | - | Home Decor	C: "Round Rug 6 Feet" | - | Home Decor
+file-0133-0525	E: "Round Rug 6 Feet" | - | Home Decor	C: "Footstool Small Round" | - | -
+file-0133-0538	E: "Round Rug 6 Feet" | - | Home Decor	C: "Round Dining Table" | - | Furniture
+file-0133-0847	E: "Round Rug 6 Feet" | - | Home Decor	C: "Battle Rope 40 Feet" | Zeny | Fitness
+file-0134-0493	E: "Door Mat Outdoor" | Gorilla Grip | Home Decor	C: "Door Mat Outdoor" | Gorilla Grip | Home Decor
+file-0134-0669	E: "Door Mat Outdoor" | Gorilla Grip | Home Decor	C: "Outdoor Sectional Sofa" | Devoko | Outdoor
+file-0134-0675	E: "Door Mat Outdoor" | Gorilla Grip | Home Decor	C: "Fire Pit Outdoor Wood Burning" | Solo Stove | Outdoor
+file-0134-0680	E: "Door Mat Outdoor" | Gorilla Grip | Home Decor	C: "Motion Sensor Light Outdoor" | LEONLITE | Outdoor
+file-0134-0862	E: "Door Mat Outdoor" | Gorilla Grip | Home Decor	C: "Door Anchor for Bands" | Fit Simplify | Fitness
+file-0135-0438	E: "Curtains Blackout 2 Panels" | Nicetown | Home Decor	C: "Shower Curtain Fabric" | mDesign | Bathroom
+file-0135-0496	E: "Curtains Blackout 2 Panels" | Nicetown | Home Decor	C: "Curtains Blackout 2 Panels" | Nicetown | Home Decor
+file-0135-0497	E: "Curtains Blackout 2 Panels" | Nicetown | Home Decor	C: "Sheer Curtains White" | Deconovo | Home Decor
+file-0135-0498	E: "Curtains Blackout 2 Panels" | Nicetown | Home Decor	C: "Curtain Rod Adjustable" | AmazonBasics | Home Decor
+file-0135-0500	E: "Curtains Blackout 2 Panels" | Nicetown | Home Decor	C: "Roller Shades Blackout" | Achim Home | Home Decor
+file-0136-0438	E: "Sheer Curtains White" | Deconovo | Home Decor	C: "Shower Curtain Fabric" | mDesign | Bathroom
+file-0136-0439	E: "Sheer Curtains White" | Deconovo | Home Decor	C: "Shower Curtain Liner" | - | Bathroom
+file-0136-0496	E: "Sheer Curtains White" | Deconovo | Home Decor	C: "Curtains Blackout 2 Panels" | Nicetown | Home Decor
+file-0136-0497	E: "Sheer Curtains White" | Deconovo | Home Decor	C: "Sheer Curtains White" | Deconovo | Home Decor
+file-0136-0579	E: "Sheer Curtains White" | Deconovo | Home Decor	C: "Plates White Set of 6" | Sweese | Kitchen
+file-0137-0228	E: "Curtain Rod Adjustable" | AmazonBasics | Home Decor	C: "High Chair Adjustable" | Graco | Baby Products
+file-0137-0371	E: "Curtain Rod Adjustable" | AmazonBasics | Home Decor	C: "Bow Tie Adjustable" | - | -
+file-0137-0498	E: "Curtain Rod Adjustable" | AmazonBasics | Home Decor	C: "Curtain Rod Adjustable" | AmazonBasics | Home Decor
+file-0137-0798	E: "Curtain Rod Adjustable" | AmazonBasics | Home Decor	C: "Batting Tee Adjustable" | Tanner Tees | Sports
+file-0137-0932	E: "Curtain Rod Adjustable" | AmazonBasics | Home Decor	C: "Crutches Adjustable Adult" | Drive Medical | Medical
+file-0138-0208	E: "Window Blinds Cordless" | Bali Blinds | Home Decor	C: "Window Blinds Smart" | - | Smart Home
+file-0138-0499	E: "Window Blinds Cordless" | Bali Blinds | Home Decor	C: "Window Blinds Cordless" | Bali Blinds | Home Decor
+file-0138-0606	E: "Window Blinds Cordless" | Bali Blinds | Home Decor	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0138-0612	E: "Window Blinds Cordless" | Bali Blinds | Home Decor	C: "Window Cleaner Squeegee" | Ettore | Cleaning
+file-0138-0662	E: "Window Blinds Cordless" | Bali Blinds | Home Decor	C: "Leaf Blower Cordless" | WORX | Garden
+file-0139-0484	E: "Throw Pillows Set of 4" | Acanva | Home Decor	C: "Tongs Silicone Set of 3" | OXO | Kitchen
+file-0139-0502	E: "Throw Pillows Set of 4" | Acanva | Home Decor	C: "Throw Pillows Set of 4" | Acanva | Home Decor
+file-0139-0539	E: "Throw Pillows Set of 4" | Acanva | Home Decor	C: "Dining Chairs Set of 4" | Furmax | Furniture
+file-0139-0584	E: "Throw Pillows Set of 4" | Acanva | Home Decor	C: "Serving Bowls Set of 3" | Dowan | Kitchen
+file-0139-0591	E: "Throw Pillows Set of 4" | Acanva | Home Decor	C: "Coasters Set of 6" | - | Kitchen
+file-0140-0395	E: "Decorative Pillows Velvet" | MIULEE | Home Decor	C: "Pillow Down Alternative" | Beckham Hotel | Bedding
+file-0140-0421	E: "Decorative Pillows Velvet" | MIULEE | Home Decor	C: "Hangers Velvet 50-Pack" | AmazonBasics | Storage
+file-0140-0502	E: "Decorative Pillows Velvet" | MIULEE | Home Decor	C: "Throw Pillows Set of 4" | Acanva | Home Decor
+file-0140-0503	E: "Decorative Pillows Velvet" | MIULEE | Home Decor	C: "Decorative Pillows Velvet" | MIULEE | Home Decor
+file-0140-0641	E: "Decorative Pillows Velvet" | MIULEE | Home Decor	C: "Vase Ceramic Decorative" | ComSaf | Home Decor
+file-0141-0407	E: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor	C: "Quilt Set King 3-Piece" | - | Bedding
+file-0141-0441	E: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor	C: "Bathroom Rugs Set 3-Piece" | Maples Rugs | Bathroom
+file-0141-0469	E: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor	C: "Baking Sheet Set 3-Piece" | Nordic Ware | Kitchen
+file-0141-0505	E: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor	C: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor
+file-0141-0557	E: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor	C: "Canister Set Kitchen 3-Piece" | Home Basics | Kitchen
+file-0142-0398	E: "Framed Prints Set" | Americanflat | Home Decor	C: "Bed Frame Wood King" | - | Furniture
+file-0142-0506	E: "Framed Prints Set" | Americanflat | Home Decor	C: "Framed Prints Set" | Americanflat | Home Decor
+file-0142-0507	E: "Framed Prints Set" | Americanflat | Home Decor	C: "Picture Frames 8x10 Set" | Giftgarden | Home Decor
+file-0142-0582	E: "Framed Prints Set" | Americanflat | Home Decor	C: "Salad Plates Set" | Elama | Kitchen
+file-0142-0779	E: "Framed Prints Set" | Americanflat | Home Decor	C: "Steel Tip Darts Set" | Viper | Sports
+file-0143-0506	E: "Picture Frames 8x10 Set" | Giftgarden | Home Decor	C: "Framed Prints Set" | Americanflat | Home Decor
+file-0143-0507	E: "Picture Frames 8x10 Set" | Giftgarden | Home Decor	C: "Picture Frames 8x10 Set" | Giftgarden | Home Decor
+file-0143-0508	E: "Picture Frames 8x10 Set" | Giftgarden | Home Decor	C: "Photo Frame Collage" | Adeco | Home Decor
+file-0143-0668	E: "Picture Frames 8x10 Set" | Giftgarden | Home Decor	C: "Patio Furniture Set 4-Piece" | FDW | Outdoor
+file-0143-0766	E: "Picture Frames 8x10 Set" | Giftgarden | Home Decor	C: "Pickleball Paddle Set" | Amazing Aces | Sports
+file-0144-0222	E: "Wall Clock Large Modern" | La Crosse | Home Decor	C: "Bird Cage Large" | Prevue | Pet Care
+file-0144-0433	E: "Wall Clock Large Modern" | La Crosse | Home Decor	C: "Wall Mirror Large Frameless" | - | Home Decor
+file-0144-0458	E: "Wall Clock Large Modern" | La Crosse | Home Decor	C: "Dish Drying Rack Large" | Simplehuman | Kitchen
+file-0144-0509	E: "Wall Clock Large Modern" | La Crosse | Home Decor	C: "Wall Clock Large Modern" | La Crosse | Home Decor
+file-0144-0966	E: "Wall Clock Large Modern" | La Crosse | Home Decor	C: "Sunrise Alarm Clock" | Philips | Electronics
+file-0145-0320	E: "Wall Shelves Floating Set" | BAMEOS | Furniture	C: "Wallet RFID Blocking" | Fossil | Accessories
+file-0145-0469	E: "Wall Shelves Floating Set" | BAMEOS | Furniture	C: "Baking Sheet Set 3-Piece" | Nordic Ware | Kitchen
+file-0145-0511	E: "Wall Shelves Floating Set" | BAMEOS | Furniture	C: "Wall Shelves Floating Set" | BAMEOS | Furniture
+file-0145-0523	E: "Wall Shelves Floating Set" | BAMEOS | Furniture	C: "Nesting Tables Set of 3" | - | Furniture
+file-0145-0850	E: "Wall Shelves Floating Set" | BAMEOS | Furniture	C: "Hurdles Training Set" | SKLZ | Fitness
+file-0146-0245	E: "Corner Shelf 5-Tier" | VASAGLE | Furniture	C: "Corner Guards Safety Kit" | - | Baby Products
+file-0146-0512	E: "Corner Shelf 5-Tier" | VASAGLE | Furniture	C: "Corner Shelf 5-Tier" | VASAGLE | Furniture
+file-0146-0513	E: "Corner Shelf 5-Tier" | VASAGLE | Furniture	C: "Bookshelf 5-Shelf" | Furinno | Furniture
+file-0146-0514	E: "Corner Shelf 5-Tier" | VASAGLE | Furniture	C: "Ladder Shelf Leaning" | Nathan James | Furniture
+file-0146-0548	E: "Corner Shelf 5-Tier" | VASAGLE | Furniture	C: "Cabinet Shelf Organizer" | Simple Trending | Kitchen
+file-0147-0449	E: "Bookshelf 5-Shelf" | Furinno | Furniture	C: "Bathroom Shelf Over Toilet" | UTEX | Bathroom
+file-0147-0512	E: "Bookshelf 5-Shelf" | Furinno | Furniture	C: "Corner Shelf 5-Tier" | VASAGLE | Furniture
+file-0147-0513	E: "Bookshelf 5-Shelf" | Furinno | Furniture	C: "Bookshelf 5-Shelf" | Furinno | Furniture
+file-0147-0514	E: "Bookshelf 5-Shelf" | Furinno | Furniture	C: "Ladder Shelf Leaning" | Nathan James | Furniture
+file-0147-0548	E: "Bookshelf 5-Shelf" | Furinno | Furniture	C: "Cabinet Shelf Organizer" | Simple Trending | Kitchen
+file-0148-0519	E: "Coffee Table Lift Top" | Yaheetech | Furniture	C: "Coffee Table Lift Top" | Yaheetech | Furniture
+file-0148-0521	E: "Coffee Table Lift Top" | Yaheetech | Furniture	C: "Console Table Narrow" | Nathan James | Furniture
+file-0148-0575	E: "Coffee Table Lift Top" | Yaheetech | Furniture	C: "Coffee Mugs Set of 6" | Sweese | Kitchen
+file-0148-0771	E: "Coffee Table Lift Top" | Yaheetech | Furniture	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0148-0960	E: "Coffee Table Lift Top" | Yaheetech | Furniture	C: "Massage Table Portable" | BestMassage | Furniture
+file-0149-0416	E: "End Table Set of 2" | Furmax | Furniture	C: "Nightstand Set of 2" | Yaheetech | Furniture
+file-0149-0520	E: "End Table Set of 2" | Furmax | Furniture	C: "End Table Set of 2" | Furmax | Furniture
+file-0149-0523	E: "End Table Set of 2" | Furmax | Furniture	C: "Nesting Tables Set of 3" | - | Furniture
+file-0149-0536	E: "End Table Set of 2" | Furmax | Furniture	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+file-0149-0769	E: "End Table Set of 2" | Furmax | Furniture	C: "Table Tennis Paddle Set" | Stiga | Sports
+file-0150-0519	E: "Console Table Narrow" | Nathan James | Furniture	C: "Coffee Table Lift Top" | Yaheetech | Furniture
+file-0150-0521	E: "Console Table Narrow" | Nathan James | Furniture	C: "Console Table Narrow" | Nathan James | Furniture
+file-0150-0769	E: "Console Table Narrow" | Nathan James | Furniture	C: "Table Tennis Paddle Set" | Stiga | Sports
+file-0150-0771	E: "Console Table Narrow" | Nathan James | Furniture	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0150-0960	E: "Console Table Narrow" | Nathan James | Furniture	C: "Massage Table Portable" | BestMassage | Furniture
+file-0151-0414	E: "Side Table C-Shaped" | HOOBRO | Furniture	C: "Pregnancy Pillow C-Shaped" | PharMeDoc | Bedding
+file-0151-0521	E: "Side Table C-Shaped" | HOOBRO | Furniture	C: "Console Table Narrow" | Nathan James | Furniture
+file-0151-0522	E: "Side Table C-Shaped" | HOOBRO | Furniture	C: "Side Table C-Shaped" | HOOBRO | Furniture
+file-0151-0771	E: "Side Table C-Shaped" | HOOBRO | Furniture	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0151-0960	E: "Side Table C-Shaped" | HOOBRO | Furniture	C: "Massage Table Portable" | BestMassage | Furniture
+file-0152-0423	E: "Ottoman Storage Bench" | Seville Classics | Furniture	C: "Storage Bins Fabric Cube" | Homfa | Storage
+file-0152-0425	E: "Ottoman Storage Bench" | Seville Classics | Furniture	C: "Vacuum Storage Bags 20-Pack" | Spacesaver | Storage
+file-0152-0524	E: "Ottoman Storage Bench" | Seville Classics | Furniture	C: "Ottoman Storage Bench" | Seville Classics | Furniture
+file-0152-0566	E: "Ottoman Storage Bench" | Seville Classics | Furniture	C: "Airtight Food Storage" | Rubbermaid | Kitchen
+file-0152-0666	E: "Ottoman Storage Bench" | Seville Classics | Furniture	C: "Garden Shed Storage" | Suncast | Garden
+file-0153-0490	E: "Sofa 3-Seater Modern" | Novogratz | Furniture	C: "Area Rug 8x10 Modern" | nuLOOM | Home Decor
+file-0153-0509	E: "Sofa 3-Seater Modern" | Novogratz | Furniture	C: "Wall Clock Large Modern" | La Crosse | Home Decor
+file-0153-0526	E: "Sofa 3-Seater Modern" | Novogratz | Furniture	C: "Sofa 3-Seater Modern" | Novogratz | Furniture
+file-0153-0527	E: "Sofa 3-Seater Modern" | Novogratz | Furniture	C: "Loveseat 2-Seater" | Giantex | Furniture
+file-0153-0535	E: "Sofa 3-Seater Modern" | Novogratz | Furniture	C: "Sleeper Sofa Queen" | Novogratz | Furniture
+file-0154-0227	E: "Loveseat 2-Seater" | Giantex | Furniture	C: "Car Seat Infant" | Chicco | Baby Products
+file-0154-0287	E: "Loveseat 2-Seater" | Giantex | Furniture	C: "Seat Covers Universal" | FH Group | Automotive

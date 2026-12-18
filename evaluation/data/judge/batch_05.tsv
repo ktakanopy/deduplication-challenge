@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0154-0308	E: "Loveseat 2-Seater" | Giantex | Furniture	C: "Loafers Leather" | - | Footwear
+file-0154-0526	E: "Loveseat 2-Seater" | Giantex | Furniture	C: "Sofa 3-Seater Modern" | Novogratz | Furniture
+file-0154-0527	E: "Loveseat 2-Seater" | Giantex | Furniture	C: "Loveseat 2-Seater" | Giantex | Furniture
+file-0155-0414	E: "Sectional Couch L-Shaped" | Honbay | Furniture	C: "Pregnancy Pillow C-Shaped" | PharMeDoc | Bedding
+file-0155-0522	E: "Sectional Couch L-Shaped" | Honbay | Furniture	C: "Side Table C-Shaped" | HOOBRO | Furniture
+file-0155-0528	E: "Sectional Couch L-Shaped" | Honbay | Furniture	C: "Sectional Couch L-Shaped" | Honbay | Furniture
+file-0155-0669	E: "Sectional Couch L-Shaped" | Honbay | Furniture	C: "Outdoor Sectional Sofa" | Devoko | Outdoor
+file-0155-0869	E: "Sectional Couch L-Shaped" | Honbay | Furniture	C: "Tricep Bar V-Shaped" | - | -
+file-0156-0308	E: "Recliner Chair Leather" | Homall | Furniture	C: "Loafers Leather" | - | Footwear
+file-0156-0322	E: "Recliner Chair Leather" | Homall | Furniture	C: "Belt Leather Reversible" | Levis | Accessories
+file-0156-0529	E: "Recliner Chair Leather" | Homall | Furniture	C: "Recliner Chair Leather" | Homall | Furniture
+file-0156-0700	E: "Recliner Chair Leather" | Homall | Furniture	C: "Zero Gravity Chair Recliner" | Timber Ridge | Outdoor
+file-0156-0757	E: "Recliner Chair Leather" | Homall | Furniture	C: "Golf Glove Leather" | FootJoy | Sports
+file-0157-0228	E: "Accent Chair Armchair" | Christopher Knight | Furniture	C: "High Chair Adjustable" | Graco | Baby Products
+file-0157-0530	E: "Accent Chair Armchair" | Christopher Knight | Furniture	C: "Accent Chair Armchair" | Christopher Knight | Furniture
+file-0157-0531	E: "Accent Chair Armchair" | Christopher Knight | Furniture	C: "Bean Bag Chair Adult" | Sofa Sack | Furniture
+file-0157-0670	E: "Accent Chair Armchair" | Christopher Knight | Furniture	C: "Adirondack Chair Set of 2" | Keter | Outdoor
+file-0157-0671	E: "Accent Chair Armchair" | Christopher Knight | Furniture	C: "Rocking Chair Porch" | Mainstays | Outdoor
+file-0158-0536	E: "Dining Table Set 5-Piece" | Giantex | Furniture	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+file-0158-0537	E: "Dining Table Set 5-Piece" | Giantex | Furniture	C: "Dining Table Rectangular" | Zinus | Furniture
+file-0158-0538	E: "Dining Table Set 5-Piece" | Giantex | Furniture	C: "Round Dining Table" | - | Furniture
+file-0158-0578	E: "Dining Table Set 5-Piece" | Giantex | Furniture	C: "Dinnerware Set 16-Piece" | Corelle | Kitchen
+file-0158-0768	E: "Dining Table Set 5-Piece" | Giantex | Furniture	C: "Ping Pong Table Folding" | JOOLA | Sports
+file-0159-0536	E: "Dining Table Rectangular" | Zinus | Furniture	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+file-0159-0537	E: "Dining Table Rectangular" | Zinus | Furniture	C: "Dining Table Rectangular" | Zinus | Furniture
+file-0159-0538	E: "Dining Table Rectangular" | Zinus | Furniture	C: "Round Dining Table" | - | Furniture
+file-0159-0594	E: "Dining Table Rectangular" | Zinus | Furniture	C: "Tablecloth Rectangle 60x102" | LinenTablecloth | Kitchen
+file-0159-0768	E: "Dining Table Rectangular" | Zinus | Furniture	C: "Ping Pong Table Folding" | JOOLA | Sports
+file-0160-0167	E: "Dining Chairs Set of 4" | Furmax | Furniture	C: "Camping Chair Folding" | ALPS | Outdoor
+file-0160-0536	E: "Dining Chairs Set of 4" | Furmax | Furniture	C: "Dining Table Set 5-Piece" | Giantex | Furniture
+file-0160-0539	E: "Dining Chairs Set of 4" | Furmax | Furniture	C: "Dining Chairs Set of 4" | Furmax | Furniture
+file-0160-0584	E: "Dining Chairs Set of 4" | Furmax | Furniture	C: "Serving Bowls Set of 3" | Dowan | Kitchen
+file-0160-0698	E: "Dining Chairs Set of 4" | Furmax | Furniture	C: "Beach Chairs Set of 2" | Tommy Bahama | Outdoor
+file-0161-0416	E: "Bar Stools Set of 2" | Yaheetech | Furniture	C: "Nightstand Set of 2" | Yaheetech | Furniture
+file-0161-0520	E: "Bar Stools Set of 2" | Yaheetech | Furniture	C: "End Table Set of 2" | Furmax | Furniture
+file-0161-0540	E: "Bar Stools Set of 2" | Yaheetech | Furniture	C: "Bar Stools Set of 2" | Yaheetech | Furniture
+file-0161-0584	E: "Bar Stools Set of 2" | Yaheetech | Furniture	C: "Serving Bowls Set of 3" | Dowan | Kitchen
+file-0161-0698	E: "Bar Stools Set of 2" | Yaheetech | Furniture	C: "Beach Chairs Set of 2" | Tommy Bahama | Outdoor
+file-0162-0060	E: "Kitchen Island Cart" | HOMCOM | Furniture	C: "Stand Mixer KitchenAid" | KitchenAid | Kitchen
+file-0162-0091	E: "Kitchen Island Cart" | HOMCOM | Furniture	C: "Kitchen Scale Digital" | Etekcity | Kitchen
+file-0162-0483	E: "Kitchen Island Cart" | HOMCOM | Furniture	C: "Kitchen Shears Heavy Duty" | KitchenAid | Kitchen
+file-0162-0542	E: "Kitchen Island Cart" | HOMCOM | Furniture	C: "Kitchen Island Cart" | HOMCOM | Furniture
+file-0162-0595	E: "Kitchen Island Cart" | HOMCOM | Furniture	C: "Kitchen Towels Set of 8" | Utopia Towels | Kitchen
+file-0163-0441	E: "Broom and Dustpan Set" | O-Cedar | Cleaning	C: "Bathroom Rugs Set 3-Piece" | Maples Rugs | Bathroom
+file-0163-0465	E: "Broom and Dustpan Set" | O-Cedar | Cleaning	C: "Pot and Pan Set Stainless Steel" | Cuisinart | Kitchen
+file-0163-0470	E: "Broom and Dustpan Set" | O-Cedar | Cleaning	C: "Cake Pan Set Round" | Wilton | Kitchen
+file-0163-0601	E: "Broom and Dustpan Set" | O-Cedar | Cleaning	C: "Broom and Dustpan Set" | O-Cedar | Cleaning
+file-0163-0602	E: "Broom and Dustpan Set" | O-Cedar | Cleaning	C: "Mop and Bucket Set" | O-Cedar | Cleaning
+file-0164-0334	E: "Mop and Bucket Set" | O-Cedar | Cleaning	C: "Bucket Hat" | Kangol | Apparel
+file-0164-0601	E: "Mop and Bucket Set" | O-Cedar | Cleaning	C: "Broom and Dustpan Set" | O-Cedar | Cleaning
+file-0164-0602	E: "Mop and Bucket Set" | O-Cedar | Cleaning	C: "Mop and Bucket Set" | O-Cedar | Cleaning
+file-0164-0616	E: "Mop and Bucket Set" | O-Cedar | Cleaning	C: "Bucket 5 Gallon" | Leaktite | Cleaning
+file-0164-0717	E: "Mop and Bucket Set" | O-Cedar | Cleaning	C: "Sand Toys Bucket Set" | Click N Play | Toys
+file-0165-0167	E: "Spin Mop Self-Wringing" | Tsmine | Cleaning	C: "Camping Chair Folding" | ALPS | Outdoor
+file-0165-0488	E: "Spin Mop Self-Wringing" | Tsmine | Cleaning	C: "Rolling Pin Marble" | - | Kitchen
+file-0165-0550	E: "Spin Mop Self-Wringing" | Tsmine | Cleaning	C: "Pot Rack Hanging Ceiling" | ODOM | Kitchen
+file-0165-0603	E: "Spin Mop Self-Wringing" | Tsmine | Cleaning	C: "Spin Mop Self-Wringing" | Tsmine | Cleaning
+file-0165-0768	E: "Spin Mop Self-Wringing" | Tsmine | Cleaning	C: "Ping Pong Table Folding" | JOOLA | Sports
+file-0166-0429	E: "Steam Mop Bissell" | Bissell | Cleaning	C: "Steam Iron Rowenta" | Rowenta | Home Appliances
+file-0166-0430	E: "Steam Mop Bissell" | Bissell | Cleaning	C: "Garment Steamer Handheld" | Conair | Home Appliances
+file-0166-0603	E: "Steam Mop Bissell" | Bissell | Cleaning	C: "Spin Mop Self-Wringing" | Tsmine | Cleaning
+file-0166-0604	E: "Steam Mop Bissell" | Bissell | Cleaning	C: "Steam Mop Bissell" | Bissell | Cleaning
+file-0166-0631	E: "Steam Mop Bissell" | Bissell | Cleaning	C: "Stainless Steel Cleaner" | Weiman | Cleaning
+file-0167-0090	E: "Vacuum Cleaner Upright" | Shark | Home Appliances	C: "Vacuum Sealer FoodSaver" | FoodSaver | Kitchen
+file-0167-0282	E: "Vacuum Cleaner Upright" | Shark | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0167-0605	E: "Vacuum Cleaner Upright" | Shark | Home Appliances	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+file-0167-0606	E: "Vacuum Cleaner Upright" | Shark | Home Appliances	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0167-0705	E: "Vacuum Cleaner Upright" | Shark | Home Appliances	C: "Pool Vacuum Cleaner" | Zodiac | Outdoor
+file-0168-0282	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0168-0605	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+file-0168-0606	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0168-0607	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances
+file-0168-0705	E: "Vacuum Cleaner Cordless" | Dyson | Home Appliances	C: "Pool Vacuum Cleaner" | Zodiac | Outdoor
+file-0169-0282	E: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0169-0430	E: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances	C: "Garment Steamer Handheld" | Conair | Home Appliances
+file-0169-0606	E: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances	C: "Vacuum Cleaner Cordless" | Dyson | Home Appliances
+file-0169-0607	E: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances	C: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances
+file-0169-0662	E: "Handheld Vacuum Cordless" | Black+Decker | Home Appliances	C: "Leaf Blower Cordless" | WORX | Garden
+file-0170-0360	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Shorts Athletic" | Nike | Apparel
+file-0170-0403	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Sheet Set Egyptian Cotton" | Mellanni | Bedding
+file-0170-0574	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Shot Glasses Set of 6" | - | -
+file-0170-0608	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Shop Vac Wet Dry" | Vacmaster | Tools
+file-0170-0726	E: "Shop Vac Wet Dry" | Vacmaster | Tools	C: "Water Shoes Quick Dry" | Speedo | Footwear
+file-0171-0249	E: "Carpet Cleaner Machine" | Hoover | Home Appliances	C: "Serger Machine" | Singer | Crafts
+file-0171-0282	E: "Carpet Cleaner Machine" | Hoover | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0171-0609	E: "Carpet Cleaner Machine" | Hoover | Home Appliances	C: "Carpet Cleaner Machine" | Hoover | Home Appliances
+file-0171-0875	E: "Carpet Cleaner Machine" | Hoover | Home Appliances	C: "Cable Crossover Machine" | Body-Solid | Fitness
+file-0171-0949	E: "Carpet Cleaner Machine" | Hoover | Home Appliances	C: "CPAP Machine" | ResMed | Medical
+file-0172-0161	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Water Filter Portable" | LifeStraw | Outdoor
+file-0172-0610	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Spot Cleaner Portable" | Bissell | Home Appliances
+file-0172-0615	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Cleaning Caddy Portable" | - | Cleaning
+file-0172-0784	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0172-0960	E: "Spot Cleaner Portable" | Bissell | Home Appliances	C: "Massage Table Portable" | BestMassage | Furniture
+file-0173-0303	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Winter Boots Timberland" | Timberland | Footwear
+file-0173-0311	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0173-0333	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Beanie Winter Knit" | Carhartt | Apparel
+file-0173-0339	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Jacket Winter Parka" | Canada Goose | Apparel
+file-0173-0646	E: "Winter Boots Timberland" | Timberland | Footwear	C: "Planter Box Window" | - | Garden
+file-0174-0075	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Sandwich Press Breville" | Breville | Kitchen
+file-0174-0304	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Sandals Teva Hurricane" | Teva | Footwear
+file-0174-0576	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Tea Cups and Saucers" | Tealyra | Kitchen
+file-0174-0717	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Sand Toys Bucket Set" | Click N Play | Toys
+file-0174-0820	E: "Sandals Teva Hurricane" | Teva | Footwear	C: "Bike Pedals Platform" | RaceFace | Sports
+file-0175-0026	E: "Flip Flops Havaianas" | Havaianas | Footwear	C: "Bluetooth Speaker JBL Flip 6" | JBL | Audio
+file-0175-0178	E: "Flip Flops Havaianas" | Havaianas | Footwear	C: "Bike Pump Floor" | Topeak | Sports
+file-0175-0305	E: "Flip Flops Havaianas" | Havaianas | Footwear	C: "Flip Flops Havaianas" | Havaianas | Footwear
+file-0175-0563	E: "Flip Flops Havaianas" | Havaianas | Footwear	C: "Flour Container 25lb" | Buddeez | Kitchen
+file-0175-0642	E: "Flip Flops Havaianas" | Havaianas | Footwear	C: "Flower Vase Glass Set" | CYS EXCEL | Home Decor
+file-0176-0099	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Cocktail Shaker Set" | Bartesian | Kitchen
+file-0176-0306	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Casual Sneakers Vans" | Vans | Footwear
+file-0176-0480	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Can Opener Manual" | OXO | Kitchen
+file-0176-0543	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Bakers Rack 4-Tier" | Mr IRONSTONE | Furniture
+file-0176-0677	E: "Casual Sneakers Vans" | Vans | Footwear	C: "Chiminea Cast Iron" | - | -
+file-0177-0301	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0177-0307	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Dress Shoes Oxford" | Clarks | Footwear
+file-0177-0348	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Button-Down Shirt Oxford" | Brooks Brothers | Apparel
+file-0177-0349	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Dress Shirt Wrinkle-Free" | Van Heusen | Apparel
+file-0177-0377	E: "Dress Shoes Oxford" | Clarks | Footwear	C: "Vest Dress" | - | Apparel
+file-0178-0310	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Work Boots Steel Toe" | Carhartt | Footwear
+file-0178-0373	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Cufflinks Stainless Steel" | - | Accessories
+file-0178-0467	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Wok Carbon Steel" | Craft Wok | Kitchen
+file-0178-0555	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Bread Box Stainless Steel" | Home-it | Kitchen
+file-0178-0779	E: "Work Boots Steel Toe" | Carhartt | Footwear	C: "Steel Tip Darts Set" | Viper | Sports
+file-0179-0302	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Hiking Boots Merrell" | Merrell | Footwear
+file-0179-0303	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Winter Boots Timberland" | Timberland | Footwear
+file-0179-0310	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Work Boots Steel Toe" | Carhartt | Footwear
+file-0179-0311	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0179-0340	E: "Rain Boots Rubber" | Hunter | Footwear	C: "Rain Jacket Waterproof" | Patagonia | Apparel
+file-0180-0001	E: "Security Test Product" | TestBrand'; SELECT 1; -- | Electronics	C: "Knife Set Professional" | Wusthof | Kitchen
+file-0180-0043	E: "Security Test Product" | TestBrand'; SELECT 1; -- | Electronics	C: "Security Camera Nest" | Google | Smart Home
+file-0180-0582	E: "Security Test Product" | TestBrand'; SELECT 1; -- | Electronics	C: "Salad Plates Set" | Elama | Kitchen
+file-0180-0708	E: "Security Test Product" | TestBrand'; SELECT 1; -- | Electronics	C: "Pool Test Strips" | AquaChek | Outdoor
+file-0180-0734	E: "Security Test Product" | TestBrand'; SELECT 1; -- | Electronics	C: "GoPro Chest Mount" | GoPro | Accessories
+file-0181-0159	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Backpack Hiking 50L" | Osprey | Outdoor
+file-0181-0230	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Diaper Bag Backpack" | Skip Hop | Baby Products
+file-0181-0312	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Backpack Laptop North Face" | The North Face | Bags
+file-0181-0315	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Travel Backpack 40L" | Osprey | Bags
+file-0181-0342	E: "Backpack Laptop North Face" | The North Face | Bags	C: "Fleece Jacket North Face" | The North Face | Apparel
+file-0182-0230	E: "Messenger Bag Canvas" | Timbuk2 | Bags	C: "Diaper Bag Backpack" | Skip Hop | Baby Products
+file-0182-0313	E: "Messenger Bag Canvas" | Timbuk2 | Bags	C: "Messenger Bag Canvas" | Timbuk2 | Bags
+file-0182-0505	E: "Messenger Bag Canvas" | Timbuk2 | Bags	C: "Wall Art Canvas 3-Piece" | Sephia Art | Home Decor
+file-0182-0716	E: "Messenger Bag Canvas" | Timbuk2 | Bags	C: "Beach Bag Tote Mesh" | BAGAIL | Beach
+file-0182-0747	E: "Messenger Bag Canvas" | Timbuk2 | Bags	C: "Camera Bag Shoulder" | Case Logic | Photography
+file-0183-0158	E: "Duffle Bag Gym" | Nike | Bags	C: "Sleeping Bag 20F" | The North Face | Outdoor
+file-0183-0230	E: "Duffle Bag Gym" | Nike | Bags	C: "Diaper Bag Backpack" | Skip Hop | Baby Products
+file-0183-0314	E: "Duffle Bag Gym" | Nike | Bags	C: "Duffle Bag Gym" | Nike | Bags
+file-0183-0613	E: "Duffle Bag Gym" | Nike | Bags	C: "Duster Extendable" | Swiffer | Cleaning
+file-0183-0764	E: "Duffle Bag Gym" | Nike | Bags	C: "Tennis Racket Bag" | Wilson | Sports
+file-0184-0159	E: "Travel Backpack 40L" | Osprey | Bags	C: "Backpack Hiking 50L" | Osprey | Outdoor
+file-0184-0230	E: "Travel Backpack 40L" | Osprey | Bags	C: "Diaper Bag Backpack" | Skip Hop | Baby Products
+file-0184-0312	E: "Travel Backpack 40L" | Osprey | Bags	C: "Backpack Laptop North Face" | The North Face | Bags
+file-0184-0315	E: "Travel Backpack 40L" | Osprey | Bags	C: "Travel Backpack 40L" | Osprey | Bags
+file-0184-0737	E: "Travel Backpack 40L" | Osprey | Bags	C: "Camera Backpack DSLR" | AmazonBasics | Photography
+file-0185-0032	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "PC Case NZXT H510" | NZXT | Components
+file-0185-0069	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "Sous Vide Anova" | Anova | Kitchen
+file-0185-0316	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "Suitcase Hardside 28\"" | Samsonite | Bags
+file-0185-0375	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "Suit Two-Piece" | Calvin Klein | Apparel
+file-0185-0522	E: "Suitcase Hardside 28\"" | Samsonite | Bags	C: "Side Table C-Shaped" | HOOBRO | Furniture
+file-0186-0282	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+file-0186-0295	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Car Amplifier 4-Channel" | Alpine | Automotive
+file-0186-0317	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Carry-On Luggage Spinner" | Travelpro | Bags
+file-0186-0477	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Salad Spinner Large" | OXO | Kitchen
+file-0186-0609	E: "Carry-On Luggage Spinner" | Travelpro | Bags	C: "Carpet Cleaner Machine" | Hoover | Home Appliances
+file-0187-0184	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Yoga Blocks Set" | Gaiam | Fitness
+file-0187-0320	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Wallet RFID Blocking" | Fossil | Accessories
+file-0187-0509	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Wall Clock Large Modern" | La Crosse | Home Decor
+file-0187-0511	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Wall Shelves Floating Set" | BAMEOS | Furniture
+file-0187-0933	E: "Wallet RFID Blocking" | Fossil | Accessories	C: "Walking Cane Adjustable" | Hugo | Medical
+file-0188-0226	E: "Belt Leather Reversible" | Levi's | Accessories	C: "Baby Stroller Convertible" | Graco | Baby Products
+file-0188-0308	E: "Belt Leather Reversible" | Levi's | Accessories	C: "Loafers Leather" | - | Footwear
+file-0188-0322	E: "Belt Leather Reversible" | Levi's | Accessories	C: "Belt Leather Reversible" | Levis | Accessories
+file-0188-0529	E: "Belt Leather Reversible" | Levi's | Accessories	C: "Recliner Chair Leather" | Homall | Furniture
+file-0188-0757	E: "Belt Leather Reversible" | Levi's | Accessories	C: "Golf Glove Leather" | FootJoy | Sports
+file-0189-0323	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Sunglasses Polarized" | Ray-Ban | Accessories
+file-0189-0324	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Sports Sunglasses Oakley" | Oakley | Accessories
+file-0189-0570	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Beer Glasses Pint Set" | Libbey | Kitchen
+file-0189-0573	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Margarita Glasses Set" | Libbey | Kitchen
+file-0189-0574	E: "Sunglasses Polarized" | Ray-Ban | Accessories	C: "Shot Glasses Set of 6" | - | -
+file-0190-0323	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Sunglasses Polarized" | Ray-Ban | Accessories
+file-0190-0324	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Sports Sunglasses Oakley" | Oakley | Accessories
+file-0190-0569	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Wine Glasses Set of 6" | Libbey | Kitchen
+file-0190-0573	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Margarita Glasses Set" | Libbey | Kitchen
+file-0190-0574	E: "Sports Sunglasses Oakley" | Oakley | Accessories	C: "Shot Glasses Set of 6" | - | -
+file-0191-0212	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Automatic Cat Litter Box" | Litter-Robot | Pet Care
+file-0191-0221	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Automatic Fish Feeder" | - | Pet Care
+file-0191-0325	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Watch Automatic Seiko" | Seiko | Watches
+file-0191-0331	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Watch Winder Automatic" | - | -
+file-0191-0451	E: "Watch Automatic Seiko" | Seiko | Watches	C: "Soap Dispenser Automatic" | simplehuman | Bathroom
+file-0192-0016	E: "Smartwatch Garmin Fenix" | Garmin | Watches	C: "Smartwatch Apple Watch Series 9" | Apple | Wearables
+file-0192-0203	E: "Smartwatch Garmin Fenix" | Garmin | Watches	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0192-0205	E: "Smartwatch Garmin Fenix" | Garmin | Watches	C: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home
+file-0192-0210	E: "Smartwatch Garmin Fenix" | Garmin | Watches	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0192-0326	E: "Smartwatch Garmin Fenix" | Garmin | Watches	C: "Smartwatch Garmin Fenix" | Garmin | Watches

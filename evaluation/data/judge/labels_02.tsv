@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0038-0908	different	Gaming monitor versus a blood pressure monitor.
+file-0038-0972	different	Monitor versus a monitor arm.
+file-0039-0025	different	Mouse versus earbuds.
+file-0039-0107	match	Identical name, brand and category.
+file-0039-0272	different	Mouse versus a charger pad.
+file-0039-0273	different	Mouse versus a charger stand.
+file-0039-0292	different	Mouse versus a car backup camera.
+file-0040-0007	different	Razer BlackWidow versus a Corsair keyboard.
+file-0040-0101	different	Keyboard versus a gaming laptop.
+file-0040-0108	match	Identical name, brand and category.
+file-0040-0122	different	Gaming keyboard versus a MIDI keyboard.
+file-0040-0712	different	Keyboard versus a swim kickboard.
+file-0041-0006	different	Mousepad versus a mouse.
+file-0041-0107	different	Mousepad versus a mouse.
+file-0041-0109	match	Identical name, brand and category.
+file-0041-0613	different	Mousepad versus a duster.
+file-0041-0970	different	Mousepad versus a vertical mouse.
+file-0042-0023	different	USB hub versus a flash drive.
+file-0042-0110	match	Identical name, brand and category.
+file-0042-0139	different	USB hub versus a DisplayPort cable.
+file-0042-0374	different	USB hub versus a blazer.
+file-0042-0925	different	USB hub versus a knee brace.
+file-0043-0037	different	Laptop stand versus a laptop.
+file-0043-0100	different	Laptop stand versus a laptop.
+file-0043-0101	different	Laptop stand versus a laptop.
+file-0043-0111	match	Identical name, brand and category.
+file-0043-0792	different	Laptop stand versus a baseball bat.
+file-0044-0011	different	Docking station versus a game console.
+file-0044-0112	match	Identical name, brand and category.
+file-0044-0142	different	Docking station versus a soldering station.
+file-0044-0856	different	Docking station versus a dip station.
+file-0044-0871	different	Docking station versus a bench press station.
+file-0045-0113	match	Identical name and category, both without brand.
+file-0045-0289	different	Cable organizer versus a trunk organizer.
+file-0045-0548	different	Cable organizer versus a cabinet shelf organizer.
+file-0045-0549	different	Cable organizer versus a drawer organizer.
+file-0045-0551	different	Cable organizer versus a lid organizer.
+file-0046-0114	match	Identical name, brand and category.
+file-0046-0162	different	Desk lamp versus a headlamp.
+file-0046-0224	different	Desk lamp versus a reptile heat lamp.
+file-0046-0967	different	Desk lamp versus a light therapy lamp.
+file-0046-0973	different	Desk lamp versus a footrest.
+file-0047-0009	different	Bose headphones versus Sony WH-1000XM5.
+file-0047-0115	match	Identical name, brand and category.
+file-0047-0270	different	Headphones versus a phone case.
+file-0047-0271	different	Headphones versus a phone case.
+file-0047-0964	different	Headphones versus ear plugs.
+file-0048-0039	different	Headset versus a gaming chair.
+file-0048-0101	different	Headset versus a laptop.
+file-0048-0106	different	Headset versus a monitor.
+file-0048-0116	match	Identical name, brand and category.
+file-0048-0842	different	Headset versus boxing headgear.
+file-0049-0015	different	Earbuds versus a tablet.
+file-0049-0025	different	Galaxy Buds versus AirPods Pro.
+file-0049-0107	different	Earbuds versus a mouse.
+file-0049-0117	match	Identical name, brand and category.
+file-0049-0271	different	Earbuds versus a phone case.
+file-0050-0009	different	Soundbar versus headphones.
+file-0050-0069	different	Soundbar versus a sous vide cooker.
+file-0050-0097	different	Soundbar versus a soda maker.
+file-0050-0118	match	Identical name, brand and category.
+file-0050-0965	different	Soundbar versus a white noise machine.
+file-0051-0005	match	Same laptop; only an extra space differs.
+file-0051-0038	different	MacBook versus HP Chromebook.
+file-0051-0209	different	Laptop versus an air quality monitor.
+file-0051-0249	different	Laptop versus a serger.
+file-0051-0959	different	Laptop versus a massage chair.
+file-0052-0010	match	Same TV; only an extra space differs.
+file-0052-0015	different	TV versus a tablet.
+file-0052-0042	different	TV versus a doorbell.
+file-0052-0046	different	TV versus smart bulbs.
+file-0052-0268	different	TV versus a stylus.
+file-0053-0014	match	Same iPad; two single quotes stand in for the inch mark.
+file-0053-0102	different	iPad Pro versus Surface Pro.
+file-0053-0264	different	iPad versus a Wacom tablet.
+file-0053-0769	different	Tablet versus table tennis paddles.
+file-0053-0771	different	Tablet versus a table tennis net.
+file-0054-0009	match	Identical name, brand and category.
+file-0054-0115	different	Sony headphones versus Bose headphones.
+file-0054-0118	different	Headphones versus a soundbar.
+file-0054-0270	different	Headphones versus a phone case.
+file-0054-0842	different	Headphones versus boxing headgear.
+file-0055-0018	match	Same camera; only the Portuguese accent differs.
+file-0055-0277	different	Canon EOS R6 versus an Insta360 action camera.
+file-0055-0732	different	Canon EOS R6 versus an AKASO action camera.
+file-0055-0746	different	Camera versus a camera strap.
+file-0055-0747	different	Camera versus a camera bag.
+file-0056-0020	match	Same drone; only an extra space differs.
+file-0056-0126	different	Drone versus a drum set.
+file-0056-0270	different	Drone versus a phone case.
+file-0056-0484	different	Drone versus tongs.
+file-0056-0949	different	Drone versus a CPAP machine.
+file-0057-0021	match	Roteador is Portuguese for router; same TP-Link WiFi 6 router.
+file-0057-0202	different	Router versus a smart plug pack.
+file-0057-0402	different	Router versus a mattress protector.
+file-0057-0488	different	Router versus a rolling pin.
+file-0057-0492	different	Router versus a rug.
+file-0058-0010	different	SSD versus a TV.
+file-0058-0015	different	SSD versus a tablet.
+file-0058-0022	match	Same SSD; only an extra space differs.
+file-0058-0105	different	SSD versus a monitor.
+file-0058-0268	different	SSD versus a stylus.
+file-0059-0023	match	Same flash drive; only an extra space differs.
+file-0059-0110	different	Flash drive versus a USB hub.
+file-0059-0146	different	Flash drive versus an impact driver.
+file-0059-0152	different	Flash drive versus a flashlight.
+file-0059-0742	different	USB flash drive versus an SD card.
+file-0060-0024	match	Identical name, brand and category.
+file-0060-0161	different	Power bank versus a water filter.
+file-0060-0166	different	Power bank versus a grill.
+file-0060-0232	different	Power bank versus a playpen.
+file-0060-0784	different	Power bank versus a soccer goal.
+file-0061-0025	match	Same earbuds; only an extra space differs.
+file-0061-0107	different	Earbuds versus a mouse.
+file-0061-0117	different	AirPods Pro versus Galaxy Buds.
+file-0061-0272	different	Earbuds versus a charger pad.
+file-0061-0273	different	Earbuds versus a charger stand.
+file-0062-0026	match	Same speaker; only an extra space differs.
+file-0062-0198	different	JBL Flip 6 versus Google Nest Audio.
+file-0062-0253	different	Speaker versus a label maker.
+file-0062-0280	different	Speaker versus a car adapter.
+file-0062-0281	different	Speaker versus an FM transmitter.
+file-0063-0027	match	Same graphics card; only an extra space differs.
+file-0063-0265	different	Graphics card versus a drawing tablet.
+file-0063-0478	different	Graphics card versus a grater.
+file-0063-0658	different	Graphics card versus a garden cart.
+file-0063-0743	different	Graphics card versus a card reader.
+file-0064-0028	match	Processador is Portuguese for processor; same Ryzen 9 7950X.
+file-0064-0059	different	CPU versus a food processor.
+file-0064-0130	different	CPU versus a projector.
+file-0064-0131	different	CPU versus a projector screen.
+file-0064-0402	different	CPU versus a mattress protector.
+file-0065-0040	match	Identical name, brand and category.
+file-0065-0447	different	Desk versus a towel rack.
+file-0065-0457	different	Desk versus a paper towel holder.
+file-0065-0683	different	Desk versus a bird bath.
+file-0065-0969	different	FlexiSpot standing desk versus a VIVO desk converter.
+file-0066-0039	match	Identical name, brand and category.
+file-0066-0167	different	Gaming chair versus a camping chair.
+file-0066-0532	different	Gaming chair versus a rocking chair.
+file-0066-0539	different	Gaming chair versus dining chairs.
+file-0066-0671	different	Gaming chair versus a porch rocker.
+file-0067-0198	match	Identical name, brand and category.
+file-0067-0200	different	Speaker versus a smart lock.
+file-0067-0206	different	Speaker versus a smoke detector.
+file-0067-0207	different	Speaker versus a sprinkler controller.
+file-0067-0210	different	Speaker versus a pet feeder.
+file-0068-0042	different	Echo Show versus a Ring doorbell.
+file-0068-0139	different	Smart display versus a DisplayPort cable.
+file-0068-0199	match	Identical name, brand and category.
+file-0068-0203	different	Smart display versus a light switch.
+file-0068-0266	different	Smart display versus a pen display.
+file-0069-0046	different	Smart lock versus smart bulbs.
+file-0069-0177	different	Smart lock versus a bike lock.
+file-0069-0200	match	Identical name, brand and category.
+file-0069-0206	different	Smart lock versus a smoke detector.
+file-0069-0210	different	Smart lock versus a pet feeder.
+file-0070-0042	different	Arlo doorbell versus Ring doorbell.
+file-0070-0201	match	Identical name, brand and category.
+file-0070-0225	different	Doorbell versus a baby monitor.
+file-0070-0493	different	Doorbell versus a door mat.
+file-0070-0689	different	Doorbell versus a wreath.
+file-0071-0021	different	Smart plug versus a router.
+file-0071-0046	different	Smart plug versus smart bulbs.
+file-0071-0200	different	Smart plug versus a smart lock.
+file-0071-0202	match	Identical name, brand and category.
+file-0071-0210	different	Smart plug versus a pet feeder.
+file-0072-0046	different	Smart switch versus smart bulbs.
+file-0072-0203	match	Identical name, brand and category.
+file-0072-0206	different	Switch versus a smoke detector.
+file-0072-0210	different	Switch versus a pet feeder.
+file-0072-0326	different	Switch versus a smartwatch.
+file-0073-0041	different	Hue motion sensor versus Hue LED strip.
+file-0073-0052	different	Motion sensor versus an air fryer.
+file-0073-0082	different	Motion sensor versus a pasta maker.
+file-0073-0204	match	Identical name, brand and category.
+file-0073-0680	different	Hue indoor sensor versus an outdoor motion light.
+file-0074-0042	different	Garage door opener versus a doorbell.
+file-0074-0205	match	Identical name, brand and category.
+file-0074-0206	different	Garage opener versus a smoke detector.
+file-0074-0210	different	Garage opener versus a pet feeder.
+file-0074-0326	different	Garage opener versus a smartwatch.
+file-0075-0046	different	Smoke detector versus smart bulbs.
+file-0075-0198	different	Nest smoke detector versus Nest Audio speaker.
+file-0075-0203	different	Smoke detector versus a switch.
+file-0075-0206	match	Identical name, brand and category.
+file-0075-0210	different	Smoke detector versus a pet feeder.
+file-0076-0018	match	Identical name, brand and category.
+file-0076-0277	different	Canon EOS R6 versus Insta360.
+file-0076-0732	different	Canon EOS R6 versus AKASO action camera.
+file-0076-0746	different	Camera versus a strap.
+file-0076-0747	different	Camera versus a bag.
+file-0077-0198	different	Sprinkler controller versus a smart speaker.

@@ -1,0 +1,96 @@
+{
+  "validation_pairs": 256,
+  "test_pairs": 256,
+  "test_matches": 38,
+  "models": {
+    "laya_base": {
+      "cutoff": 0.0706,
+      "correct_matches": 38,
+      "predicted_matches": 252,
+      "precision": 0.15079365079365079,
+      "recall": 1.0
+    },
+    "laya_previous": {
+      "cutoff": 0.2436,
+      "correct_matches": 24,
+      "predicted_matches": 181,
+      "precision": 0.13259668508287292,
+      "recall": 0.631578947368421
+    },
+    "laya": {
+      "cutoff": 0.2078,
+      "correct_matches": 24,
+      "predicted_matches": 156,
+      "precision": 0.15384615384615385,
+      "recall": 0.631578947368421,
+      "failure_examples": [
+        {
+          "offer_ids": [
+            75698787,
+            62009379
+          ],
+          "titles": [
+            "Camera de supraveghere Hikvision IP Speed Dome DS-2DE4225IW-DE 2MP",
+            "Camera dome IP Hikvision DS-2CD1123G0E-I, 2MP, lentila 2.8mm, IR 30m, H.265"
+          ],
+          "expected_match": false,
+          "hard_negative": true,
+          "score": 0.4959
+        },
+        {
+          "offer_ids": [
+            40086606,
+            39544839
+          ],
+          "titles": [
+            "RS500 SPD-SL Road Cycling Pedals",
+            "ShimanoPd-M520 Mtb Spd Pedals - Two Sided Mechanism, Silver"
+          ],
+          "expected_match": false,
+          "hard_negative": true,
+          "score": 0.4616
+        },
+        {
+          "offer_ids": [
+            51924648,
+            17043700
+          ],
+          "titles": [
+            "TEAM SSD L3 EVO 240G 2.5INCH",
+            "Team Group L3 EVO 2.5\\\" 240GB SATA III TLC Internal Solid State Drive SSD | T253LE240GTC101"
+          ],
+          "expected_match": true,
+          "hard_negative": false,
+          "score": 0.0782
+        },
+        {
+          "offer_ids": [
+            21236035,
+            73296694
+          ],
+          "titles": [
+            "iPad Air 10.5 Smart Cover - Charcoal Gray",
+            "Apple Smart Cover for 10.5‑inch iPad Air - Charcoal Gray"
+          ],
+          "expected_match": true,
+          "hard_negative": false,
+          "score": 0.1327
+        }
+      ]
+    },
+    "laya_unfrozen": {
+      "cutoff": 0.2129,
+      "correct_matches": 9,
+      "predicted_matches": 43,
+      "precision": 0.20930232558139536,
+      "recall": 0.23684210526315788
+    },
+    "splink": {
+      "cutoff": 0.0077505067195712445,
+      "correct_matches": 24,
+      "predicted_matches": 83,
+      "precision": 0.2891566265060241,
+      "recall": 0.631578947368421
+    }
+  }
+}

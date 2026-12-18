@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0077-0207	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home
+file-0077-0210	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+file-0077-0226	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Baby Stroller Convertible" | Graco | Baby Products
+file-0077-0652	E: "Smart Sprinkler Controller Rachio" | Rachio | Smart Home	C: "Sprinkler Oscillating" | Melnor | Garden
+file-0078-0004	E: "Notebook Dell  Inspiron" | Dell | Computers	C: "Notebook Dell Inspiron" | Dell | Computers
+file-0078-0038	E: "Notebook Dell  Inspiron" | Dell | Computers	C: "Chromebook HP" | HP | Computers
+file-0078-0112	E: "Notebook Dell  Inspiron" | Dell | Computers	C: "Docking Station Dell" | Dell | Accessories
+file-0078-0327	E: "Notebook Dell  Inspiron" | Dell | Computers	C: "Fitness Tracker Fitbit Inspire" | Fitbit | Wearables
+file-0078-0811	E: "Notebook Dell  Inspiron" | Dell | Computers	C: "Skateboard Deck 8 Inch" | Powell Peralta | Sports
+file-0079-0006	E: "Mouse Logitech  MX Master" | Logitech | Accessories	C: "Mouse Logitech MX Master" | Logitech | Accessories
+file-0079-0033	E: "Mouse Logitech  MX Master" | Logitech | Accessories	C: "Webcam Logitech C920" | Logitech | Accessories
+file-0079-0107	E: "Mouse Logitech  MX Master" | Logitech | Accessories	C: "Wireless Mouse Razer" | Razer | Accessories
+file-0079-0134	E: "Mouse Logitech  MX Master" | Logitech | Accessories	C: "Universal Remote Logitech Harmony" | Logitech | Electronics
+file-0079-0882	E: "Mouse Logitech  MX Master" | Logitech | Accessories	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0080-0007	E: "Keyboard Mechanical  RGB" | Corsair | Accessories	C: "Keyboard Mechanical RGB" | Corsair | Accessories
+file-0080-0108	E: "Keyboard Mechanical  RGB" | Corsair | Accessories	C: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories
+file-0080-0122	E: "Keyboard Mechanical  RGB" | Corsair | Accessories	C: "MIDI Keyboard Akai" | Akai | Audio
+file-0080-0718	E: "Keyboard Mechanical  RGB" | Corsair | Accessories	C: "Boogie Board Bodyboard" | Morey | Sports
+file-0080-0971	E: "Keyboard Mechanical  RGB" | Corsair | Accessories	C: "Ergonomic Keyboard Split" | Kinesis | Accessories
+file-0081-0008	E: "Monitor LG UltraWide  34\"" | LG | Monitors	C: "Monitor LG UltraWide 34\"" | LG | Monitors
+file-0081-0106	E: "Monitor LG UltraWide  34\"" | LG | Monitors	C: "Gaming Monitor Acer Predator" | Acer | Monitors
+file-0081-0225	E: "Monitor LG UltraWide  34\"" | LG | Monitors	C: "Baby Monitor Video Motorola" | Motorola | Baby Products
+file-0081-0908	E: "Monitor LG UltraWide  34\"" | LG | Monitors	C: "Blood Pressure Monitor" | Omron | Medical
+file-0081-0972	E: "Monitor LG UltraWide  34\"" | LG | Monitors	C: "Monitor Arm Dual Mount" | VIVO | Accessories
+file-0082-0011	E: "PlayStation  5 Console" | Sony | Gaming	C: "PlayStation 5 Console" | Sony | Gaming
+file-0082-0142	E: "PlayStation  5 Console" | Sony | Gaming	C: "Soldering Station" | Hakko | Tools
+file-0082-0518	E: "PlayStation  5 Console" | Sony | Gaming	C: "Media Console Farmhouse" | - | Furniture
+file-0082-0521	E: "PlayStation  5 Console" | Sony | Gaming	C: "Console Table Narrow" | Nathan James | Furniture
+file-0082-0877	E: "PlayStation  5 Console" | Sony | Gaming	C: "Multi-Station Gym System" | Body-Solid | Fitness
+file-0083-0012	E: "Xbox  Series X" | Microsoft | Gaming	C: "Xbox Series X" | Microsoft | Gaming
+file-0083-0016	E: "Xbox  Series X" | Microsoft | Gaming	C: "Smartwatch Apple Watch Series 9" | Apple | Wearables
+file-0083-0049	E: "Xbox  Series X" | Microsoft | Gaming	C: "Electric Shaver Braun Series 9" | Braun | Personal Care
+file-0083-0400	E: "Xbox  Series X" | Microsoft | Gaming	C: "Box Spring Queen" | Classic Brands | Furniture
+file-0083-0584	E: "Xbox  Series X" | Microsoft | Gaming	C: "Serving Bowls Set of 3" | Dowan | Kitchen
+file-0084-0013	E: "Nintendo Switch  OLED" | Nintendo | Gaming	C: "Nintendo Switch OLED" | Nintendo | Gaming
+file-0084-0133	E: "Nintendo Switch  OLED" | Nintendo | Gaming	C: "TV Antenna Indoor" | Mohu | Electronics
+file-0084-0203	E: "Nintendo Switch  OLED" | Nintendo | Gaming	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0084-0468	E: "Nintendo Switch  OLED" | Nintendo | Gaming	C: "Dutch Oven Enameled Cast Iron" | Le Creuset | Kitchen
+file-0084-0728	E: "Nintendo Switch  OLED" | Nintendo | Gaming	C: "Fins Swim Training" | Speedo | Sports
+file-0085-0016	E: "Smartwatch Apple Watch  Series 9" | Apple | Wearables	C: "Smartwatch Apple Watch Series 9" | Apple | Wearables
+file-0085-0203	E: "Smartwatch Apple Watch  Series 9" | Apple | Wearables	C: "Smart Switch Lutron" | Lutron | Smart Home
+file-0085-0325	E: "Smartwatch Apple Watch  Series 9" | Apple | Wearables	C: "Watch Automatic Seiko" | Seiko | Watches
+file-0085-0326	E: "Smartwatch Apple Watch  Series 9" | Apple | Wearables	C: "Smartwatch Garmin Fenix" | Garmin | Watches
+file-0085-0329	E: "Smartwatch Apple Watch  Series 9" | Apple | Wearables	C: "Dive Watch Citizen" | Citizen | Watches
+file-0086-0017	E: "Fitbit Charge  6" | Fitbit | Wearables	C: "Fitbit Charge 6" | Fitbit | Wearables
+file-0086-0272	E: "Fitbit Charge  6" | Fitbit | Wearables	C: "Wireless Charger Pad" | Anker | Accessories
+file-0086-0273	E: "Fitbit Charge  6" | Fitbit | Wearables	C: "Wireless Charger Stand" | Belkin | Accessories
+file-0086-0327	E: "Fitbit Charge  6" | Fitbit | Wearables	C: "Fitness Tracker Fitbit Inspire" | Fitbit | Wearables
+file-0086-0744	E: "Fitbit Charge  6" | Fitbit | Wearables	C: "Camera Battery Charger" | - | -
+file-0087-0018	E: "Camera Canon EOS R6" | Canon | Photo	C: "Camera Canon EOS R6" | Canon | Photography
+file-0087-0277	E: "Camera Canon EOS R6" | Canon | Photo	C: "Action Camera Insta360" | Insta360 | Photography
+file-0087-0732	E: "Camera Canon EOS R6" | Canon | Photo	C: "Action Camera 4K" | AKASO | Photography
+file-0087-0746	E: "Camera Canon EOS R6" | Canon | Photo	C: "Camera Strap Neck" | Altura Photo | Accessories
+file-0087-0747	E: "Camera Canon EOS R6" | Canon | Photo	C: "Camera Bag Shoulder" | Case Logic | Photography
+file-0088-0014	E: "GoPro Hero  12" | GoPro | Photography	C: "Tablet iPad Pro 12.9\"" | Apple | Tablets
+file-0088-0019	E: "GoPro Hero  12" | GoPro | Photography	C: "GoPro Hero 12" | GoPro | Photography
+file-0088-0734	E: "GoPro Hero  12" | GoPro | Photography	C: "GoPro Chest Mount" | GoPro | Accessories
+file-0088-0735	E: "GoPro Hero  12" | GoPro | Photography	C: "GoPro Head Strap" | GoPro | Accessories
+file-0088-0755	E: "GoPro Hero  12" | GoPro | Photography	C: "Golf Balls Pack of 12" | Titleist | Sports
+file-0089-0878	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0089-0880	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0089-0882	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0089-0883	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "Protein Bars Box of 12" | Quest Nutrition | Supplements
+file-0089-0893	E: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements	C: "Collagen Peptides Powder" | Vital Proteins | Supplements
+file-0090-0031	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Power Supply EVGA 850W" | EVGA | Components
+file-0090-0879	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Pre-Workout Supplement" | C4 | Supplements
+file-0090-0889	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Magnesium Supplement" | Nature Made | Supplements
+file-0090-0900	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Iron Supplement Gentle" | Slow Fe | Supplements
+file-0090-0904	E: "Pre-Workout Supplement" | C4 | Supplements	C: "Fiber Supplement Powder" | Metamucil | Supplements
+file-0091-0878	E: "BCAA Powder" | Scivation | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0091-0880	E: "BCAA Powder" | Scivation | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0091-0882	E: "BCAA Powder" | Scivation | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0091-0904	E: "BCAA Powder" | Scivation | Supplements	C: "Fiber Supplement Powder" | Metamucil | Supplements
+file-0091-0906	E: "BCAA Powder" | Scivation | Supplements	C: "Green Superfood Powder" | Amazing Grass | Supplements
+file-0092-0081	E: "Creatine Monohydrate" | MuscleTech | Supplements	C: "Crepe Maker" | - | -
+file-0092-0085	E: "Creatine Monohydrate" | MuscleTech | Supplements	C: "Dehydrator Excalibur" | Excalibur | Kitchen
+file-0092-0243	E: "Creatine Monohydrate" | MuscleTech | Supplements	C: "White Noise Machine" | Hatch | Baby Products
+file-0092-0674	E: "Creatine Monohydrate" | MuscleTech | Supplements	C: "Patio Heater Propane" | AZ Patio Heaters | Outdoor
+file-0092-0881	E: "Creatine Monohydrate" | MuscleTech | Supplements	C: "Creatine Monohydrate" | MuscleTech | Supplements
+file-0093-0439	E: "Mass Gainer Powder" | Optimum Nutrition | Supplements	C: "Shower Curtain Liner" | - | Bathroom
+file-0093-0880	E: "Mass Gainer Powder" | Optimum Nutrition | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0093-0882	E: "Mass Gainer Powder" | Optimum Nutrition | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0093-0904	E: "Mass Gainer Powder" | Optimum Nutrition | Supplements	C: "Fiber Supplement Powder" | Metamucil | Supplements
+file-0093-0906	E: "Mass Gainer Powder" | Optimum Nutrition | Supplements	C: "Green Superfood Powder" | Amazing Grass | Supplements
+file-0094-0654	E: "Protein Bars Box of 12" | Quest Nutrition | Supplements	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0094-0755	E: "Protein Bars Box of 12" | Quest Nutrition | Supplements	C: "Golf Balls Pack of 12" | Titleist | Sports
+file-0094-0859	E: "Protein Bars Box of 12" | Quest Nutrition | Supplements	C: "Push-Up Bars Set" | Perfect Fitness | Fitness
+file-0094-0878	E: "Protein Bars Box of 12" | Quest Nutrition | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0094-0883	E: "Protein Bars Box of 12" | Quest Nutrition | Supplements	C: "Protein Bars Box of 12" | Quest Nutrition | Supplements
+file-0095-0745	E: "Meal Replacement Shake" | Orgain | Supplements	C: "Replacement Battery Pack" | Wasabi Power | Electronics
+file-0095-0780	E: "Meal Replacement Shake" | Orgain | Supplements	C: "Dart Flights Replacement" | - | Sports
+file-0095-0826	E: "Meal Replacement Shake" | Orgain | Supplements	C: "Bike Chain Replacement" | KMC | Sports
+file-0095-0884	E: "Meal Replacement Shake" | Orgain | Supplements	C: "Meal Replacement Shake" | Orgain | Supplements
+file-0095-0889	E: "Meal Replacement Shake" | Orgain | Supplements	C: "Magnesium Supplement" | Nature Made | Supplements
+file-0096-0885	E: "Multivitamin Men" | Centrum | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0096-0886	E: "Multivitamin Men" | Centrum | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+file-0096-0887	E: "Multivitamin Men" | Centrum | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0096-0890	E: "Multivitamin Men" | Centrum | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0096-0891	E: "Multivitamin Men" | Centrum | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0097-0885	E: "Multivitamin Women" | One A Day | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0097-0886	E: "Multivitamin Women" | One A Day | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+file-0097-0887	E: "Multivitamin Women" | One A Day | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0097-0890	E: "Multivitamin Women" | One A Day | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0097-0891	E: "Multivitamin Women" | One A Day | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0098-0885	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0098-0886	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+file-0098-0887	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0098-0890	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0098-0891	E: "Vitamin D3 5000 IU" | NOW Foods | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0099-0171	E: "Omega-3 Fish Oil" | Nordic Naturals | Supplements	C: "Fishing Rod Combo" | Ugly Stik | Outdoor
+file-0099-0219	E: "Omega-3 Fish Oil" | Nordic Naturals | Supplements	C: "Fish Tank Filter Canister" | Fluval | Pet Care
+file-0099-0221	E: "Omega-3 Fish Oil" | Nordic Naturals | Supplements	C: "Automatic Fish Feeder" | - | Pet Care
+file-0099-0558	E: "Omega-3 Fish Oil" | Nordic Naturals | Supplements	C: "Oil and Vinegar Dispenser" | Tablecraft | Kitchen
+file-0099-0888	E: "Omega-3 Fish Oil" | Nordic Naturals | Supplements	C: "Omega-3 Fish Oil" | Nordic Naturals | Supplements
+file-0100-0879	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Pre-Workout Supplement" | C4 | Supplements
+file-0100-0884	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Meal Replacement Shake" | Orgain | Supplements
+file-0100-0889	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Magnesium Supplement" | Nature Made | Supplements
+file-0100-0900	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Iron Supplement Gentle" | Slow Fe | Supplements
+file-0100-0904	E: "Magnesium Supplement" | Nature Made | Supplements	C: "Fiber Supplement Powder" | Metamucil | Supplements
+file-0101-0885	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0101-0887	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0101-0890	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0101-0891	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0101-0898	E: "Vitamin C 1000mg" | Nature Made | Supplements	C: "Biotin 10000mcg" | Natures Bounty | Supplements
+file-0102-0885	E: "Calcium with Vitamin D" | Citracal | Supplements	C: "Multivitamin Men" | Centrum | Supplements
+file-0102-0886	E: "Calcium with Vitamin D" | Citracal | Supplements	C: "Multivitamin Women" | One A Day | Supplements
+file-0102-0887	E: "Calcium with Vitamin D" | Citracal | Supplements	C: "Vitamin D3 5000 IU" | NOW Foods | Supplements
+file-0102-0890	E: "Calcium with Vitamin D" | Citracal | Supplements	C: "Vitamin C 1000mg" | Nature Made | Supplements
+file-0102-0891	E: "Calcium with Vitamin D" | Citracal | Supplements	C: "Calcium with Vitamin D" | Citracal | Supplements
+file-0103-0130	E: "Probiotics 50 Billion" | Garden of Life | Supplements	C: "Projector Epson Home Cinema" | Epson | Electronics
+file-0103-0740	E: "Probiotics 50 Billion" | Garden of Life | Supplements	C: "Lens Filter UV Protection" | Tiffen | Photography
+file-0103-0774	E: "Probiotics 50 Billion" | Garden of Life | Supplements	C: "Pool Table 7 Foot Billiard" | Barrington | Sports
+file-0103-0892	E: "Probiotics 50 Billion" | Garden of Life | Supplements	C: "Probiotics 50 Billion" | Garden of Life | Supplements
+file-0103-0898	E: "Probiotics 50 Billion" | Garden of Life | Supplements	C: "Biotin 10000mcg" | Natures Bounty | Supplements
+file-0104-0878	E: "Collagen Peptides Powder" | Vital Proteins | Supplements	C: "Protein Powder Whey 5lb" | Optimum Nutrition | Supplements
+file-0104-0880	E: "Collagen Peptides Powder" | Vital Proteins | Supplements	C: "BCAA Powder" | Scivation | Supplements
+file-0104-0882	E: "Collagen Peptides Powder" | Vital Proteins | Supplements	C: "Mass Gainer Powder" | Optimum Nutrition | Supplements
+file-0104-0893	E: "Collagen Peptides Powder" | Vital Proteins | Supplements	C: "Collagen Peptides Powder" | Vital Proteins | Supplements
+file-0104-0906	E: "Collagen Peptides Powder" | Vital Proteins | Supplements	C: "Green Superfood Powder" | Amazing Grass | Supplements
+file-0105-0297	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0105-0299	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0105-0301	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0105-0654	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0105-0852	E: "Running Shoes Nike Air Zoom" | Nike | Footwear	C: "Speed Parachute Running" | - | -
+file-0106-0298	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Basketball Shoes Jordan Retro" | Jordan | Footwear
+file-0106-0781	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Basketball Spalding Official" | Spalding | Sports
+file-0106-0782	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0106-0792	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0106-0793	E: "Basketball Shoes Jordan Retro" | Jordan | Footwear	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+file-0107-0297	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Running Shoes Nike Air Zoom" | Nike | Footwear
+file-0107-0299	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0107-0301	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0107-0844	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Training Shield Kick" | - | Sports
+file-0107-0850	E: "Trail Running Shoes Salomon" | Salomon | Footwear	C: "Hurdles Training Set" | SKLZ | Fitness
+file-0108-0106	E: "Soccer Cleats Adidas Predator" | Adidas | Footwear	C: "Gaming Monitor Acer Predator" | Acer | Monitors
+file-0108-0300	E: "Soccer Cleats Adidas Predator" | Adidas | Footwear	C: "Soccer Cleats Adidas Predator" | Adidas | Footwear
+file-0108-0783	E: "Soccer Cleats Adidas Predator" | Adidas | Footwear	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0108-0784	E: "Soccer Cleats Adidas Predator" | Adidas | Footwear	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0108-0785	E: "Soccer Cleats Adidas Predator" | Adidas | Footwear	C: "Soccer Shin Guards" | Adidas | Sports
+file-0109-0299	E: "Tennis Shoes Wilson" | Wilson | Footwear	C: "Trail Running Shoes Salomon" | Salomon | Footwear
+file-0109-0301	E: "Tennis Shoes Wilson" | Wilson | Footwear	C: "Tennis Shoes Wilson" | Wilson | Footwear
+file-0109-0762	E: "Tennis Shoes Wilson" | Wilson | Footwear	C: "Tennis Racket Adult" | Wilson | Sports
+file-0109-0763	E: "Tennis Shoes Wilson" | Wilson | Footwear	C: "Tennis Balls Can of 3" | Wilson | Sports
+file-0109-0764	E: "Tennis Shoes Wilson" | Wilson | Footwear	C: "Tennis Racket Bag" | Wilson | Sports
+file-0110-0159	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Backpack Hiking 50L" | Osprey | Outdoor
+file-0110-0302	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Hiking Boots Merrell" | Merrell | Footwear
+file-0110-0311	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Rain Boots Rubber" | Hunter | Footwear
+file-0110-0368	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Socks Wool Hiking" | Smartwool | Apparel
+file-0110-0428	E: "Hiking Boots Merrell" | Merrell | Footwear	C: "Ironing Board Folding" | Homz | Home
+file-0111-0309	E: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Slippers Memory Foam" | Dearfoams | Footwear
+file-0111-0393	E: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture
+file-0111-0401	E: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding
+file-0111-0440	E: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Bath Mat Memory Foam" | Gorilla Grip | Bathroom
+file-0111-0975	E: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture	C: "Seat Cushion Memory Foam" | ComfiLife | Furniture
+file-0112-0393	E: "Mattress Hybrid King" | Sealy | Furniture	C: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture
+file-0112-0394	E: "Mattress Hybrid King" | Sealy | Furniture	C: "Mattress Hybrid King" | Sealy | Furniture
+file-0112-0398	E: "Mattress Hybrid King" | Sealy | Furniture	C: "Bed Frame Wood King" | - | Furniture
+file-0112-0401	E: "Mattress Hybrid King" | Sealy | Furniture	C: "Mattress Topper Gel Memory Foam" | Linenspa | Bedding
+file-0112-0402	E: "Mattress Hybrid King" | Sealy | Furniture	C: "Mattress Protector Waterproof" | SafeRest | Bedding
+file-0113-0395	E: "Pillow Down Alternative" | Beckham Hotel | Bedding	C: "Pillow Down Alternative" | Beckham Hotel | Bedding
+file-0113-0406	E: "Pillow Down Alternative" | Beckham Hotel | Bedding	C: "Comforter Down Alternative Queen" | Linenspa | Bedding
+file-0113-0412	E: "Pillow Down Alternative" | Beckham Hotel | Bedding	C: "Pillowcases Satin 2-Pack" | Bedsure | Bedding
+file-0113-0415	E: "Pillow Down Alternative" | Beckham Hotel | Bedding	C: "Bed Wedge Pillow" | Brentwood Home | Bedding
+file-0113-0503	E: "Pillow Down Alternative" | Beckham Hotel | Bedding	C: "Decorative Pillows Velvet" | MIULEE | Home Decor
+file-0114-0309	E: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding	C: "Slippers Memory Foam" | Dearfoams | Footwear
+file-0114-0393	E: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding	C: "Mattress Memory Foam Queen" | Tempur-Pedic | Furniture
+file-0114-0396	E: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding	C: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding
+file-0114-0440	E: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding	C: "Bath Mat Memory Foam" | Gorilla Grip | Bathroom
+file-0114-0975	E: "Pillow Memory Foam Contour" | Coop Home Goods | Bedding	C: "Seat Cushion Memory Foam" | ComfiLife | Furniture
+file-0115-0397	E: "Bed Frame Metal Platform Queen" | Zinus | Furniture	C: "Bed Frame Metal Platform Queen" | Zinus | Furniture
+file-0115-0398	E: "Bed Frame Metal Platform Queen" | Zinus | Furniture	C: "Bed Frame Wood King" | - | Furniture
+file-0115-0411	E: "Bed Frame Metal Platform Queen" | Zinus | Furniture	C: "Bed Skirt Queen 15 inch" | - | Bedding
+file-0115-0820	E: "Bed Frame Metal Platform Queen" | Zinus | Furniture	C: "Bike Pedals Platform" | RaceFace | Sports

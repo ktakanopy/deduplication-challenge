@@ -1,0 +1,4218 @@
+{
+  "training_question_counts": {
+    "all": {
+      "p0": {
+        "correct": 734,
+        "total": 998,
+        "bce": 0.538242
+      },
+      "p1": {
+        "correct": 738,
+        "total": 998,
+        "bce": 0.524854
+      }
+    },
+    "manual_wdc": {
+      "p0": {
+        "correct": 177,
+        "total": 200,
+        "bce": 0.323863
+      },
+      "p1": {
+        "correct": 177,
+        "total": 200,
+        "bce": 0.315418
+      }
+    },
+    "weak_wdc": {
+      "p0": {
+        "correct": 510,
+        "total": 722,
+        "bce": 0.577909
+      },
+      "p1": {
+        "correct": 514,
+        "total": 722,
+        "bce": 0.56396
+      }
+    },
+    "synthetic": {
+      "p0": {
+        "correct": 47,
+        "total": 76,
+        "bce": 0.725555
+      },
+      "p1": {
+        "correct": 47,
+        "total": 76,
+        "bce": 0.704498
+      }
+    }
+  },
+  "original_epoch_losses": [
+    0.5360422567242668,
+    0.5226222702435085,
+    0.5257022461247822,
+    0.5175179181590913,
+    0.5181267985275814,
+    0.5185102574409001
+  ],
+  "verified_label_corrections_by_field": {
+    "capacity_gb": 35,
+    "model_number": 14
+  },
+  "confirmed_label_corrections": [
+    {
+      "training_line": 32,
+      "wdc_offer_or_synthetic_id": 31740181,
+      "product_group": 155934,
+      "title": "CORSAIR New 8gb (1x8gb) Ddr4 2666mhz Vengeance CMK8GX4M1A2666C16",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7761,
+      "corrected_yes_probability": 0.7522
+    },
+    {
+      "training_line": 145,
+      "wdc_offer_or_synthetic_id": 48138837,
+      "product_group": 2395112,
+      "title": "Memoire DDR3 Crucial 4GB DDR3 1600 MT/S (PC3-12800)",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7648,
+      "corrected_yes_probability": 0.743
+    },
+    {
+      "training_line": 165,
+      "wdc_offer_or_synthetic_id": 77146001,
+      "product_group": 2058376,
+      "title": "Relógio Swiss Military Hanowa06-6278.04.001.07 Navalus",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-6278",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.4284,
+      "corrected_yes_probability": 0.4275
+    },
+    {
+      "training_line": 167,
+      "wdc_offer_or_synthetic_id": 24200775,
+      "product_group": 2024334,
+      "title": "G.SKILL 16GB (8GBX2) 3600 MHZ DDR4 TRIDENT Z NEO RGB RAM (F4-3600C16D-16GTZNC)",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7365,
+      "corrected_yes_probability": 0.7178
+    },
+    {
+      "training_line": 195,
+      "wdc_offer_or_synthetic_id": 81157886,
+      "product_group": 155934,
+      "title": "Corsair Vengeance Lpx 8 Gb (1x8 Gb) Ddr4 Dram Dimm 2666 M Hz Unbuffered 16 18 18 35 Black Heat Spreader 1.2 V Xmp 2.0",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.759,
+      "corrected_yes_probability": 0.7371
+    },
+    {
+      "training_line": 202,
+      "wdc_offer_or_synthetic_id": 8482438,
+      "product_group": 187912,
+      "title": "Life Extension Super Ubiquinol COQ10 with Enhanced Mitochondrial Support 100 mg, 60 Count",
+      "field": "model_number",
+      "proposed_value": "COQ10",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.4952,
+      "corrected_yes_probability": 0.4911
+    },
+    {
+      "training_line": 217,
+      "wdc_offer_or_synthetic_id": 63871716,
+      "product_group": 2395112,
+      "title": "Crucial 4GB (1x4GB) Single Channel (DDR3L 1600, 11.0, 1.35v)",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7963,
+      "corrected_yes_probability": 0.7637
+    },
+    {
+      "training_line": 227,
+      "wdc_offer_or_synthetic_id": 81218849,
+      "product_group": 1249448,
+      "title": "Kingston HyperX Predator 32GB (2x16GB) DDR4 PC4-24000 3000MHz Dual Channel Kit",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8058,
+      "corrected_yes_probability": 0.7785
+    },
+    {
+      "training_line": 257,
+      "wdc_offer_or_synthetic_id": 23598269,
+      "product_group": 499316,
+      "title": "HyperX Predator XMP 16GB [2x8GB 3333MHz DDR4 CL16 DIMM]",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8912,
+      "corrected_yes_probability": 0.8654
+    },
+    {
+      "training_line": 264,
+      "wdc_offer_or_synthetic_id": 63565434,
+      "product_group": 1824443,
+      "title": "4GB DDR3-1600MHz Kingston HyperX Fury Black",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8808,
+      "corrected_yes_probability": 0.8547
+    },
+    {
+      "training_line": 267,
+      "wdc_offer_or_synthetic_id": 79378758,
+      "product_group": 1892167,
+      "title": "Crucial 4GB DDR4 2666MHz SODIMM (CT4G4SFS8266) (Warranty Limited Lifetime with Convergent)",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8823,
+      "corrected_yes_probability": 0.8568
+    },
+    {
+      "training_line": 289,
+      "wdc_offer_or_synthetic_id": 16899666,
+      "product_group": 50573,
+      "title": "Elixir Nanoweb Coated 12-String Guitar String Set, 80/20 Bronze, .010-.047",
+      "field": "model_number",
+      "proposed_value": "12-String",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.3054,
+      "corrected_yes_probability": 0.31
+    },
+    {
+      "training_line": 334,
+      "wdc_offer_or_synthetic_id": 54500223,
+      "product_group": 288081,
+      "title": "HyperX 8GB (2x4GB) 1600MHz CL10 Fury Blue",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8961,
+      "corrected_yes_probability": 0.8705
+    },
+    {
+      "training_line": 381,
+      "wdc_offer_or_synthetic_id": 67274293,
+      "product_group": 1026272,
+      "title": "Crucial 8GB (1x8GB) 1600MHz DDR3 ECC UDIMM 1.35v",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8635,
+      "corrected_yes_probability": 0.8389
+    },
+    {
+      "training_line": 390,
+      "wdc_offer_or_synthetic_id": 30336988,
+      "product_group": 150984,
+      "title": "16GB Vengeance LPX DDR4 2400MHz, CL14, Black, DIMM Memory",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8943,
+      "corrected_yes_probability": 0.8698
+    },
+    {
+      "training_line": 408,
+      "wdc_offer_or_synthetic_id": 24412073,
+      "product_group": 1877306,
+      "title": "4GB HyperX Fury Black DDR3, 1866MHz, CL10, 1.5V, 240-pin DIMM",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8728,
+      "corrected_yes_probability": 0.8494
+    },
+    {
+      "training_line": 419,
+      "wdc_offer_or_synthetic_id": 60810690,
+      "product_group": 1892167,
+      "title": "Crucial 4GB (1x4GB) DDR4 SODIMM 2666MHz CL19 Single Stick Notebook Laptop Memory RAM",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7862,
+      "corrected_yes_probability": 0.7622
+    },
+    {
+      "training_line": 464,
+      "wdc_offer_or_synthetic_id": 92734144,
+      "product_group": 836466,
+      "title": "Kingston DDR3 4GB 1600MHz HX316C10F/4",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8458,
+      "corrected_yes_probability": 0.8163
+    },
+    {
+      "training_line": 466,
+      "wdc_offer_or_synthetic_id": 68657959,
+      "product_group": 4246715,
+      "title": "Swiss Military Hanowa06-4307.30.007 Undercover Multifunction Uhr",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-4307",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.6001,
+      "corrected_yes_probability": 0.5846
+    },
+    {
+      "training_line": 476,
+      "wdc_offer_or_synthetic_id": 84965377,
+      "product_group": 5860529,
+      "title": "Swiss Military Hanowa06-5161.2.04.007 Flagship Watch",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-5161",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.6861,
+      "corrected_yes_probability": 0.6644
+    },
+    {
+      "training_line": 526,
+      "wdc_offer_or_synthetic_id": 27253326,
+      "product_group": 2861749,
+      "title": "Corsair CMV8GX4M1A2133C15, Value Select 8GB (1x 8GB) DDR4 2133MHz Memory",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8726,
+      "corrected_yes_probability": 0.8446
+    },
+    {
+      "training_line": 527,
+      "wdc_offer_or_synthetic_id": 43780660,
+      "product_group": 5673093,
+      "title": "Jabra BIZ 2400 II 3-in-1 Mono IP Headset top only",
+      "field": "model_number",
+      "proposed_value": "3-in-1",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.3147,
+      "corrected_yes_probability": 0.3207
+    },
+    {
+      "training_line": 542,
+      "wdc_offer_or_synthetic_id": 33646066,
+      "product_group": 4246715,
+      "title": "Swiss Military Hanowa06-4307.30.007 Undercover Multifunction montre",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-4307",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.5451,
+      "corrected_yes_probability": 0.5342
+    },
+    {
+      "training_line": 565,
+      "wdc_offer_or_synthetic_id": 93507880,
+      "product_group": 5673093,
+      "title": "Jabra Biz 2400 II QD Mono 3-in-1 | 2486-820-209",
+      "field": "model_number",
+      "proposed_value": "3-in-1",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.2139,
+      "corrected_yes_probability": 0.2215
+    },
+    {
+      "training_line": 586,
+      "wdc_offer_or_synthetic_id": 36133874,
+      "product_group": 1026272,
+      "title": "CRUCIAL - DDR3 8GB 1600Hz CL11 Unbuffered CT102472BD160B",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8899,
+      "corrected_yes_probability": 0.8613
+    },
+    {
+      "training_line": 592,
+      "wdc_offer_or_synthetic_id": 45952488,
+      "product_group": 133673,
+      "title": "Kingston HyperX Fury Refresh 16GB DDR4 3200MHz CL16",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8775,
+      "corrected_yes_probability": 0.8538
+    },
+    {
+      "training_line": 620,
+      "wdc_offer_or_synthetic_id": 1575940,
+      "product_group": 150984,
+      "title": "Corsair Vengeance LPX RAM 16GB 2400MHz DDR4 UDIMM 288 Pin Desktop Memory",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7479,
+      "corrected_yes_probability": 0.727
+    },
+    {
+      "training_line": 626,
+      "wdc_offer_or_synthetic_id": 37268276,
+      "product_group": 861125,
+      "title": "Corsair Vengeance LPX DDR4 2666MHz 32GB",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7441,
+      "corrected_yes_probability": 0.7226
+    },
+    {
+      "training_line": 638,
+      "wdc_offer_or_synthetic_id": 40256697,
+      "product_group": 2080188,
+      "title": "Swiss Military Hanowa06-4226.30.003.03 Immersion watch",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-4226",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.5934,
+      "corrected_yes_probability": 0.5774
+    },
+    {
+      "training_line": 671,
+      "wdc_offer_or_synthetic_id": 54934990,
+      "product_group": 893407,
+      "title": "Crucial 4GB (1x4GB) DDR3l PC3-12800 1600MHz SODIMM Module",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8403,
+      "corrected_yes_probability": 0.814
+    },
+    {
+      "training_line": 707,
+      "wdc_offer_or_synthetic_id": 90857902,
+      "product_group": 735114,
+      "title": "Kingston Technology ValueRAM 4GB DDR3-1600 módulo de memoria 1600 MHz",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8343,
+      "corrected_yes_probability": 0.8068
+    },
+    {
+      "training_line": 732,
+      "wdc_offer_or_synthetic_id": 50492036,
+      "product_group": 56750,
+      "title": "Whisky Johnnie Walker Blue Label 700ml",
+      "field": "model_number",
+      "proposed_value": "700ml",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.3137,
+      "corrected_yes_probability": 0.3166
+    },
+    {
+      "training_line": 748,
+      "wdc_offer_or_synthetic_id": 84875057,
+      "product_group": 2861749,
+      "title": "8GB Corsair ValueSelect DDR4-2133 DIMM CL15 Single",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8657,
+      "corrected_yes_probability": 0.8404
+    },
+    {
+      "training_line": 803,
+      "wdc_offer_or_synthetic_id": 46987821,
+      "product_group": 352020,
+      "title": "SO-DDR4 4GB 2400 KINGSTON KVR24S17S6/4",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7802,
+      "corrected_yes_probability": 0.7563
+    },
+    {
+      "training_line": 820,
+      "wdc_offer_or_synthetic_id": 37007640,
+      "product_group": 187912,
+      "title": "Super Ubiquinol CoQ10 with Enhanced Mitochondrial Support 100 mg",
+      "field": "model_number",
+      "proposed_value": "CoQ10",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.2997,
+      "corrected_yes_probability": 0.2897
+    },
+    {
+      "training_line": 822,
+      "wdc_offer_or_synthetic_id": 39203102,
+      "product_group": 893407,
+      "title": "Crucial RAM 4GB DDR3L 1600 MT/s (PC3-12800) CL11 SODIMM 204pin 1.35V/1.5V Single Ranked",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8158,
+      "corrected_yes_probability": 0.7891
+    },
+    {
+      "training_line": 835,
+      "wdc_offer_or_synthetic_id": 52993309,
+      "product_group": 133673,
+      "title": "HyperX 16GB (1x16GB) 3200MHz CL16 Fury",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8885,
+      "corrected_yes_probability": 0.8639
+    },
+    {
+      "training_line": 838,
+      "wdc_offer_or_synthetic_id": 45145764,
+      "product_group": 836466,
+      "title": "MEMORIA DDR3 KINGSTON HYPERX FURY BLUE 4GB 1600MHZ",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8139,
+      "corrected_yes_probability": 0.7868
+    },
+    {
+      "training_line": 892,
+      "wdc_offer_or_synthetic_id": 21463573,
+      "product_group": 1824443,
+      "title": "Kingston HyperX Fury 4GB DDR3 1600MHz CL10 Ram",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.6824,
+      "corrected_yes_probability": 0.6627
+    },
+    {
+      "training_line": 903,
+      "wdc_offer_or_synthetic_id": 50783014,
+      "product_group": 1249448,
+      "title": "Kingston HyperX 32GB (2-KIT) DDR4 3000MHz Predator Black",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8844,
+      "corrected_yes_probability": 0.8586
+    },
+    {
+      "training_line": 919,
+      "wdc_offer_or_synthetic_id": 68806630,
+      "product_group": 2682919,
+      "title": "Relógio Swiss Military Hanowa06-5161.2.04.003 Flagship",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-5161",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.5572,
+      "corrected_yes_probability": 0.5453
+    },
+    {
+      "training_line": 925,
+      "wdc_offer_or_synthetic_id": 55185097,
+      "product_group": 499316,
+      "title": "KINGSTON 16GB RAMKit 2x8GB DDR4 3300MHz CL16 XMP HyperX Predator Black",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8791,
+      "corrected_yes_probability": 0.8511
+    },
+    {
+      "training_line": 940,
+      "wdc_offer_or_synthetic_id": 77347015,
+      "product_group": 2080188,
+      "title": "Relógio Swiss Military Hanowa06-4226.30.003.03 Immersion",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-4226",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.5043,
+      "corrected_yes_probability": 0.4985
+    },
+    {
+      "training_line": 941,
+      "wdc_offer_or_synthetic_id": 78196838,
+      "product_group": 288081,
+      "title": "KINGSTON 8GB 1600MHz DDR3 CL10 DIMM (Kit of 2) HyperX Fury Series",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8871,
+      "corrected_yes_probability": 0.8604
+    },
+    {
+      "training_line": 944,
+      "wdc_offer_or_synthetic_id": 66264990,
+      "product_group": 5860529,
+      "title": "Swiss Military Hanowa06-5161.2.04.007 Flagship Uhr",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-5161",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "specification_or_fragment",
+      "control_yes_probability": 0.6482,
+      "corrected_yes_probability": 0.6285
+    },
+    {
+      "training_line": 951,
+      "wdc_offer_or_synthetic_id": 18785308,
+      "product_group": 1877306,
+      "title": "KINGSTON - HyperX/4GB 1866MHz DDR3 CL10 DIMM HyperX Fury Black Series",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7489,
+      "corrected_yes_probability": 0.7272
+    },
+    {
+      "training_line": 957,
+      "wdc_offer_or_synthetic_id": 38344216,
+      "product_group": 861125,
+      "title": "Corsair Vengeance LPX 32GB (2x16GB) DDR4 2666MHz(CMK32GX4M2A2666C16)",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.743,
+      "corrected_yes_probability": 0.7194
+    },
+    {
+      "training_line": 993,
+      "wdc_offer_or_synthetic_id": 47188511,
+      "product_group": 735114,
+      "title": "Memória RAM Kingston_ValueRAM DDR3 1600MHZ KVR16N11S8/4",
+      "field": "capacity_gb",
+      "proposed_value": "4 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.7156,
+      "corrected_yes_probability": 0.6919
+    },
+    {
+      "training_line": 995,
+      "wdc_offer_or_synthetic_id": 4225266,
+      "product_group": 1857840,
+      "title": "Corsair Vengeance RGB Pro 16GB 2x8GB 288-Pin DDR4 DRAM DDR4 3000 (PC4 24000) Desktop Memory Model - White | CMW16GX4M2C3000C15W",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "weak_wdc",
+      "original_label": true,
+      "corrected_label": false,
+      "reason": "system_memory",
+      "control_yes_probability": 0.8234,
+      "corrected_yes_probability": 0.8
+    }
+  ],
+  "disagreements_with_stored_training_label": [
+    {
+      "training_line": 2,
+      "wdc_offer_or_synthetic_id": 96982489,
+      "product_group": 213319,
+      "title": "Gigabyte GeForce GTX 1650 GDDR6 OC 4GB Single Fan Graphics Card",
+      "field": "capacity_gb",
+      "proposed_value": "1650 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8224
+    },
+    {
+      "training_line": 4,
+      "wdc_offer_or_synthetic_id": 25440891,
+      "product_group": 104011,
+      "title": "Cooler Master MasterLiquid ML120R RGB All In One Liquid Cooler",
+      "field": "model_number",
+      "proposed_value": "ML120R",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3515
+    },
+    {
+      "training_line": 6,
+      "wdc_offer_or_synthetic_id": 11665937,
+      "product_group": 489587,
+      "title": "Hydro Flask 32 oz Wide Mouth Flex Cap Bottle in Sunflower",
+      "field": "brand",
+      "proposed_value": "Hydro",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8513
+    },
+    {
+      "training_line": 7,
+      "wdc_offer_or_synthetic_id": 93256232,
+      "product_group": 844661,
+      "title": "Razer Basilisk V2 Ergonomic Wired Gaming Mouse (RZ01-03160100-R3M1) (Warranty 2years with Ban Leong)",
+      "field": "model_number",
+      "proposed_value": "2years",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7028
+    },
+    {
+      "training_line": 12,
+      "wdc_offer_or_synthetic_id": 31585097,
+      "product_group": 900968,
+      "title": "Sigma Sigma 35mm F1.4 ART DG HSM - Nikon AF mount",
+      "field": "brand",
+      "proposed_value": "This",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5686
+    },
+    {
+      "training_line": 29,
+      "wdc_offer_or_synthetic_id": 32682669,
+      "product_group": 1524442,
+      "title": "WD Red Plus WD10JFCX 1TB",
+      "field": "capacity_gb",
+      "proposed_value": "48000 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.728
+    },
+    {
+      "training_line": 30,
+      "wdc_offer_or_synthetic_id": 13205010,
+      "product_group": 249337,
+      "title": "Casti DJ Audio-Technica ATH-PRO7x",
+      "field": "brand",
+      "proposed_value": "Casti",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8691
+    },
+    {
+      "training_line": 33,
+      "wdc_offer_or_synthetic_id": 23211539,
+      "product_group": 327893,
+      "title": "Samsung Portable SSD T7 Touch 2TB - Zwart",
+      "field": "capacity_gb",
+      "proposed_value": "1000 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7871
+    },
+    {
+      "training_line": 42,
+      "wdc_offer_or_synthetic_id": 45798790,
+      "product_group": 192208,
+      "title": "Jabra EVOLVE 80 Stereo Headset with Active Noise-Cancellation (ANC) - For Microsoft Lync",
+      "field": "brand",
+      "proposed_value": "Stereo",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.67
+    },
+    {
+      "training_line": 48,
+      "wdc_offer_or_synthetic_id": -14,
+      "product_group": -14,
+      "title": "Lunaro LN-536 flash drive",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7608
+    },
+    {
+      "training_line": 51,
+      "wdc_offer_or_synthetic_id": 78223883,
+      "product_group": 941703,
+      "title": "Corsair DDR4 Vengeance LPX 16GB/2133(2*8GB) CL13-15-15-28 1,20V XMP2.0",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8454
+    },
+    {
+      "training_line": 53,
+      "wdc_offer_or_synthetic_id": 24580765,
+      "product_group": 3851409,
+      "title": "DANIEL WELLINGTON Classic Sheffield 40mm DW00100007",
+      "field": "brand",
+      "proposed_value": "DANIEL",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7616
+    },
+    {
+      "training_line": 59,
+      "wdc_offer_or_synthetic_id": 80102860,
+      "product_group": 767463,
+      "title": "Canon 6448B001 (CLI-251XL) Ink Cartridge, HY Black, OEM",
+      "field": "brand",
+      "proposed_value": "OEM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5501
+    },
+    {
+      "training_line": 66,
+      "wdc_offer_or_synthetic_id": 15396241,
+      "product_group": 939822,
+      "title": "Asus® TUF X470-PLUS GAMING - AMD® X470 Chipset - Ryzen, Athlon and A-series AMD® Processors for Socket AM4",
+      "field": "model_number",
+      "proposed_value": "X470-PLUS",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.332
+    },
+    {
+      "training_line": 70,
+      "wdc_offer_or_synthetic_id": -2,
+      "product_group": -2,
+      "title": "Protective sleeve fits Lenovo ThinkPad X13",
+      "field": "model_number",
+      "proposed_value": "X13",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6444
+    },
+    {
+      "training_line": 71,
+      "wdc_offer_or_synthetic_id": 46980585,
+      "product_group": 1497038,
+      "title": "Cooler Master MasterBox TD500 Mesh ARGB Computer Case",
+      "field": "model_number",
+      "proposed_value": "TD500",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.2637
+    },
+    {
+      "training_line": 77,
+      "wdc_offer_or_synthetic_id": 7756802,
+      "product_group": 1132050,
+      "title": "Memoire DDR4 CORSAIR 8Go DDR4 3000MHz",
+      "field": "brand",
+      "proposed_value": "Memoire",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7742
+    },
+    {
+      "training_line": 83,
+      "wdc_offer_or_synthetic_id": 66047716,
+      "product_group": 3775297,
+      "title": "HP 900GB 6G SAS 10K 900 SAS 16 MB Cache 2.5-Inch Internal Bare or OEM Drives 619291-B21",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7252
+    },
+    {
+      "training_line": 85,
+      "wdc_offer_or_synthetic_id": 93033011,
+      "product_group": 34768783,
+      "title": "Audemars Piguet Royal Oak Offshore Selfwinding Chronograph Watch - 26470ST.OO.A099CR.01",
+      "field": "brand",
+      "proposed_value": "Audemars",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8094
+    },
+    {
+      "training_line": 86,
+      "wdc_offer_or_synthetic_id": 47948274,
+      "product_group": 149318,
+      "title": "Diadema Logitech H390 USB Computer ...",
+      "field": "brand",
+      "proposed_value": "Diadema",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8003
+    },
+    {
+      "training_line": 97,
+      "wdc_offer_or_synthetic_id": 12176070,
+      "product_group": 2694265,
+      "title": "Speed Dome IP, 2 MP, IR 150m, Hikvision DS-2DE5225IW-AE",
+      "field": "model_number",
+      "proposed_value": "DS-2DE5225IW-AE",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.429
+    },
+    {
+      "training_line": 102,
+      "wdc_offer_or_synthetic_id": 27923177,
+      "product_group": 2002887,
+      "title": "Western digital wd blue - hdd - 2 tb - interno - 3.5 - sata 6Gb/s - 5400 rpm - buffer: 64 mb",
+      "field": "capacity_gb",
+      "proposed_value": "0.064 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7716
+    },
+    {
+      "training_line": 106,
+      "wdc_offer_or_synthetic_id": 33078108,
+      "product_group": 456079,
+      "title": "Corsair ML140 140mm PWM Premium Magnetic Levitation Fan - Twin Pack",
+      "field": "model_number",
+      "proposed_value": "ML140",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4898
+    },
+    {
+      "training_line": 113,
+      "wdc_offer_or_synthetic_id": 5108805,
+      "product_group": 356251,
+      "title": "Cooler Master MasterCase H500 RGB Case",
+      "field": "brand",
+      "proposed_value": "Cooler",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8645
+    },
+    {
+      "training_line": 114,
+      "wdc_offer_or_synthetic_id": -19,
+      "product_group": -19,
+      "title": "Flash media reader",
+      "field": "brand",
+      "proposed_value": "Flash",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8064
+    },
+    {
+      "training_line": 119,
+      "wdc_offer_or_synthetic_id": 34392540,
+      "product_group": 2268487,
+      "title": "RAM Mounts RAM-B-309-7U Motorcycle Handlebar Combination Base For Brake/Clutch Reservoir",
+      "field": "model_number",
+      "proposed_value": "RAM-B-309-7U",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3895
+    },
+    {
+      "training_line": 120,
+      "wdc_offer_or_synthetic_id": 74819288,
+      "product_group": 2628369,
+      "title": "TAG Heuer Formula 1 Calibre 5 Automatic Grey Dial Men's Watch - WAZ2011.BA0842",
+      "field": "brand",
+      "proposed_value": "TAG",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8009
+    },
+    {
+      "training_line": 127,
+      "wdc_offer_or_synthetic_id": 79552463,
+      "product_group": 4823047,
+      "title": "SRAM Cassette Pg -1170 11/25 11 Speed",
+      "field": "brand",
+      "proposed_value": "Features",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6575
+    },
+    {
+      "training_line": 129,
+      "wdc_offer_or_synthetic_id": 70632726,
+      "product_group": 233795,
+      "title": "TP-Link AC1200Wireless MU-MIMO Gig In/Outdoor AP",
+      "field": "model_number",
+      "proposed_value": "AC1200Wireless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5524
+    },
+    {
+      "training_line": 132,
+      "wdc_offer_or_synthetic_id": 53928428,
+      "product_group": 24792,
+      "title": "Logitech H151 Binaural Head-band Black headset (981-000587)",
+      "field": "brand",
+      "proposed_value": "Item",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6839
+    },
+    {
+      "training_line": 134,
+      "wdc_offer_or_synthetic_id": 5108806,
+      "product_group": 1473407,
+      "title": "Cooler Master MasterCase H500 ARGB Case",
+      "field": "brand",
+      "proposed_value": "Cooler",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8216
+    },
+    {
+      "training_line": 135,
+      "wdc_offer_or_synthetic_id": 75431386,
+      "product_group": 279005,
+      "title": "Hewlett Packard Enterprise HDD 146GB 10K SAS 2,5INCH (507125-B21)",
+      "field": "brand",
+      "proposed_value": "Hewlett",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8341
+    },
+    {
+      "training_line": 140,
+      "wdc_offer_or_synthetic_id": 16490330,
+      "product_group": 982918,
+      "title": "Garmin - 010-02173-12 - Venu™ Black with Slate Hardware",
+      "field": "brand",
+      "proposed_value": "Venu",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5041
+    },
+    {
+      "training_line": 143,
+      "wdc_offer_or_synthetic_id": 36842883,
+      "product_group": 3240283,
+      "title": "Originln toner Samsung CLT-K406S (ern)",
+      "field": "model_number",
+      "proposed_value": "CLT-K406S",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.448
+    },
+    {
+      "training_line": 144,
+      "wdc_offer_or_synthetic_id": 96521974,
+      "product_group": 34768783,
+      "title": "Audemars Piguet Royal Oak Offshore Chronograph 26470ST.OO.A099CR.01",
+      "field": "brand",
+      "proposed_value": "Audemars",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7501
+    },
+    {
+      "training_line": 146,
+      "wdc_offer_or_synthetic_id": 50007186,
+      "product_group": 603762,
+      "title": "Hard disk server HP Hot-Plug SC Enterprise SAS 6G 900GB 10000 RPM 2.5\"",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6899
+    },
+    {
+      "training_line": 148,
+      "wdc_offer_or_synthetic_id": 35630494,
+      "product_group": 707463,
+      "title": "Western Digital My Book disque dur externe 3000 Go Noir",
+      "field": "brand",
+      "proposed_value": "Western",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6222
+    },
+    {
+      "training_line": 149,
+      "wdc_offer_or_synthetic_id": 14296399,
+      "product_group": 3775297,
+      "title": "619291-B21 HP 900-GB 6G 10K 2.5 DP SAS HDD",
+      "field": "brand",
+      "proposed_value": "Description",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5334
+    },
+    {
+      "training_line": 165,
+      "wdc_offer_or_synthetic_id": 77146001,
+      "product_group": 2058376,
+      "title": "Relógio Swiss Military Hanowa06-6278.04.001.07 Navalus",
+      "field": "model_number",
+      "proposed_value": "Hanowa06-6278",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4303
+    },
+    {
+      "training_line": 172,
+      "wdc_offer_or_synthetic_id": 94512766,
+      "product_group": 193507,
+      "title": "Epson Cartouche d'encre C13T865140 (T8651)",
+      "field": "model_number",
+      "proposed_value": "C13T865140",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4486
+    },
+    {
+      "training_line": 177,
+      "wdc_offer_or_synthetic_id": 92165480,
+      "product_group": 1889634,
+      "title": "Audio-Technica ATH-M50x Professional Headphones",
+      "field": "model_number",
+      "proposed_value": "ATH-M50",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5461
+    },
+    {
+      "training_line": 178,
+      "wdc_offer_or_synthetic_id": 30675144,
+      "product_group": 2961644,
+      "title": "RAM Triple 1\\\" Ball Adapter - RAM-B-289U",
+      "field": "model_number",
+      "proposed_value": "RAM-B-289U",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.317
+    },
+    {
+      "training_line": 191,
+      "wdc_offer_or_synthetic_id": -1,
+      "product_group": -1,
+      "title": "PicoTone PT-204 ink pack fits Canon MG3620",
+      "field": "model_number",
+      "proposed_value": "PT-204",
+      "source": "synthetic",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4434
+    },
+    {
+      "training_line": 194,
+      "wdc_offer_or_synthetic_id": 20737266,
+      "product_group": 2442999,
+      "title": "AMD Ryzen 5 1500X Wraith Spire Cooler",
+      "field": "brand",
+      "proposed_value": "Ryzen",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8606
+    },
+    {
+      "training_line": 196,
+      "wdc_offer_or_synthetic_id": 19498533,
+      "product_group": 2957018,
+      "title": "DJI Mavic 2 Pro Quadcopter w/ 20MP Hasselblad Camera",
+      "field": "brand",
+      "proposed_value": "DescriptionThe",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5467
+    },
+    {
+      "training_line": 199,
+      "wdc_offer_or_synthetic_id": 90893220,
+      "product_group": 2533164,
+      "title": "Daniel Wellington Classic Black Cornwall Watch | Rose Gold 36mm",
+      "field": "brand",
+      "proposed_value": "Daniel",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7629
+    },
+    {
+      "training_line": 200,
+      "wdc_offer_or_synthetic_id": 54536046,
+      "product_group": 1144246,
+      "title": "APC RBC140 Replacement Battery Cartridge",
+      "field": "brand",
+      "proposed_value": "APC",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4621
+    },
+    {
+      "training_line": 202,
+      "wdc_offer_or_synthetic_id": 8482438,
+      "product_group": 187912,
+      "title": "Life Extension Super Ubiquinol COQ10 with Enhanced Mitochondrial Support 100 mg, 60 Count",
+      "field": "model_number",
+      "proposed_value": "COQ10",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4916
+    },
+    {
+      "training_line": 215,
+      "wdc_offer_or_synthetic_id": 84528711,
+      "product_group": 1476532,
+      "title": "Omega Seamaster Planet Ocean Automatic Chronograph Two-Tone Rubber Watch 215.32.46.51.01.001",
+      "field": "brand",
+      "proposed_value": "stainless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7515
+    },
+    {
+      "training_line": 218,
+      "wdc_offer_or_synthetic_id": 12476892,
+      "product_group": 416703,
+      "title": "MZ-V7S500B/AM Samsung Evo Plus Series 500GB M.2 PCIE Express 3.0 X4 Nvme Internal Solid State Drive. New Retail Factory Sealed With Full Manufacturer Warranty.",
+      "field": "capacity_gb",
+      "proposed_value": "300000 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7718
+    },
+    {
+      "training_line": 221,
+      "wdc_offer_or_synthetic_id": 22934815,
+      "product_group": 1435805,
+      "title": "Blaze Lte 32-inch 4-burner Built-in Natural Gas Grill With Rear Infrared Burner & Grill Lights - Blz-4lte2-ng",
+      "field": "brand",
+      "proposed_value": "Blaze",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8346
+    },
+    {
+      "training_line": 222,
+      "wdc_offer_or_synthetic_id": 62807515,
+      "product_group": 675848,
+      "title": "Bosch KGN34NWEAG 60cm Frost Free Fridge Freezer",
+      "field": "model_number",
+      "proposed_value": "KGN34NWEAG",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4554
+    },
+    {
+      "training_line": 224,
+      "wdc_offer_or_synthetic_id": 7666864,
+      "product_group": 1385673,
+      "title": "Shimano Shimano PD-R550 SPD-SL Pedal",
+      "field": "model_number",
+      "proposed_value": "PD-R550",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3941
+    },
+    {
+      "training_line": 225,
+      "wdc_offer_or_synthetic_id": 46276597,
+      "product_group": 6766905,
+      "title": "Blaze 2 Burner Professional Built-In Propane Gas Grill",
+      "field": "brand",
+      "proposed_value": "Blaze",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8234
+    },
+    {
+      "training_line": 226,
+      "wdc_offer_or_synthetic_id": 85803940,
+      "product_group": 199603,
+      "title": "Sandisk 16gb Cruzer Force Flash Drive",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7235
+    },
+    {
+      "training_line": 232,
+      "wdc_offer_or_synthetic_id": 71716796,
+      "product_group": 2682919,
+      "title": "Swiss Military Hanowa Flagship 06-5161.2.04.003",
+      "field": "brand",
+      "proposed_value": "Swiss",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8864
+    },
+    {
+      "training_line": 239,
+      "wdc_offer_or_synthetic_id": -20,
+      "product_group": -20,
+      "title": "External USB-C SSD",
+      "field": "brand",
+      "proposed_value": "Manufacturer",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7182
+    },
+    {
+      "training_line": 240,
+      "wdc_offer_or_synthetic_id": 12843578,
+      "product_group": 1059522,
+      "title": "Cartucho Canon PFI-101 C Cian",
+      "field": "brand",
+      "proposed_value": "Cartucho",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6038
+    },
+    {
+      "training_line": 242,
+      "wdc_offer_or_synthetic_id": 271415,
+      "product_group": 1554234,
+      "title": "Epson Premium Glossy Photo Paper- 25 Sheets",
+      "field": "brand",
+      "proposed_value": "Media",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6395
+    },
+    {
+      "training_line": 244,
+      "wdc_offer_or_synthetic_id": 15918413,
+      "product_group": 1842162,
+      "title": "HP Color LaserJet Pro CP5225dn - A3",
+      "field": "model_number",
+      "proposed_value": "PCL6/PS3",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5306
+    },
+    {
+      "training_line": 245,
+      "wdc_offer_or_synthetic_id": -14,
+      "product_group": -14,
+      "title": "Lunaro LN-536 flash drive",
+      "field": "capacity_gb",
+      "proposed_value": "16 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8153
+    },
+    {
+      "training_line": 246,
+      "wdc_offer_or_synthetic_id": 48124573,
+      "product_group": 3656260,
+      "title": "RAP-B-201U-A - RAM Composite Short Double Socket Arm for 1\\\" Balls",
+      "field": "model_number",
+      "proposed_value": "RAP-B-201U-A-RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5064
+    },
+    {
+      "training_line": 247,
+      "wdc_offer_or_synthetic_id": 31966474,
+      "product_group": 3747560,
+      "title": "HP 300GB 6G 10K 2.5\\\" SAS SFF Dual Port Server Hard Disk",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6441
+    },
+    {
+      "training_line": 263,
+      "wdc_offer_or_synthetic_id": 86917365,
+      "product_group": 549556,
+      "title": "Western Digital SSD 2,5\" 1TB Blue 3D NAND",
+      "field": "brand",
+      "proposed_value": "Western",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8143
+    },
+    {
+      "training_line": 265,
+      "wdc_offer_or_synthetic_id": 69541495,
+      "product_group": 1889634,
+      "title": "Audio-Technica ATH-M50X Professional Monitor Headphones - Black",
+      "field": "model_number",
+      "proposed_value": "ATH-M50",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5338
+    },
+    {
+      "training_line": 276,
+      "wdc_offer_or_synthetic_id": -15,
+      "product_group": -15,
+      "title": "Mirotek MT-103 SSD 256GB selected",
+      "field": "capacity_gb",
+      "proposed_value": "512 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6243
+    },
+    {
+      "training_line": 289,
+      "wdc_offer_or_synthetic_id": 16899666,
+      "product_group": 50573,
+      "title": "Elixir Nanoweb Coated 12-String Guitar String Set, 80/20 Bronze, .010-.047",
+      "field": "model_number",
+      "proposed_value": "12-String",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3161
+    },
+    {
+      "training_line": 292,
+      "wdc_offer_or_synthetic_id": 1523226,
+      "product_group": 645102,
+      "title": "FLUID VIDEO SYSTEM MVH502A HEAD & MVT502AM ALUMINUM TRIPOD",
+      "field": "brand",
+      "proposed_value": "FLUID",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6963
+    },
+    {
+      "training_line": 293,
+      "wdc_offer_or_synthetic_id": 9611156,
+      "product_group": 2024334,
+      "title": "DDR4 16GB 3600 G.Skill Trident Z Neo F4-3600C16D-16GTZNC (2x8GB)",
+      "field": "capacity_gb",
+      "proposed_value": "3600 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7517
+    },
+    {
+      "training_line": 298,
+      "wdc_offer_or_synthetic_id": 88810551,
+      "product_group": 704991,
+      "title": "SIGMA 35 mm f/1.4 DG HSM A Standard Prime Lens - for Canon",
+      "field": "brand",
+      "proposed_value": "Canon",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6922
+    },
+    {
+      "training_line": 304,
+      "wdc_offer_or_synthetic_id": 43481409,
+      "product_group": 279005,
+      "title": "507125-B21 HP 146-GB 6G 10K 2.5 DP SAS HDD",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6335
+    },
+    {
+      "training_line": 307,
+      "wdc_offer_or_synthetic_id": 91705133,
+      "product_group": 1794890,
+      "title": "Evolis Primacy Zenius Ribbon Black RCT023NAA",
+      "field": "model_number",
+      "proposed_value": "RCT023NAA",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4027
+    },
+    {
+      "training_line": 310,
+      "wdc_offer_or_synthetic_id": 82803590,
+      "product_group": 319607,
+      "title": "Maxxis Minion DHR II 29\" x 2.4\" 60TPI Tire - 3C MG DH",
+      "field": "brand",
+      "proposed_value": "With",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6063
+    },
+    {
+      "training_line": 315,
+      "wdc_offer_or_synthetic_id": 7897927,
+      "product_group": 3692108,
+      "title": "RAM-B-408-75-1-UN7U - RAM® Torque™ 3/4\\\" - 1\\\" Diameter Handlebar/Rail Base with 1\\\" Ball, Standard Arm and X-Grip® for Phones",
+      "field": "model_number",
+      "proposed_value": "RAM-B-408-75-1-UN7U-RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.681
+    },
+    {
+      "training_line": 318,
+      "wdc_offer_or_synthetic_id": 68774761,
+      "product_group": 1124550,
+      "title": "Shimano BICYCLE CHAIN,CN-HG601-11,QL 11-SPD(RD/MTB/E-BIKE)QUICK-LNK",
+      "field": "model_number",
+      "proposed_value": "11-SPD",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5697
+    },
+    {
+      "training_line": 320,
+      "wdc_offer_or_synthetic_id": 45633828,
+      "product_group": 5409130,
+      "title": "Omega Seamaster Planet Ocean Automatic Chronograph Stainless Steel Watch 232.30.46.51.01.002",
+      "field": "brand",
+      "proposed_value": "stainless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7913
+    },
+    {
+      "training_line": 322,
+      "wdc_offer_or_synthetic_id": 79709520,
+      "product_group": 31594,
+      "title": "Audemars Piguet Royal Oak Chronograph Black Dial 41mm Steel",
+      "field": "brand",
+      "proposed_value": "Audemars",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7372
+    },
+    {
+      "training_line": 324,
+      "wdc_offer_or_synthetic_id": 3024917,
+      "product_group": 435008,
+      "title": "KINGSTON 64GB USB 3.0 DataTraveler SE9 G2 (Kovový) DTSE9G2/64GB",
+      "field": "capacity_gb",
+      "proposed_value": "128 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7607
+    },
+    {
+      "training_line": 329,
+      "wdc_offer_or_synthetic_id": 84000278,
+      "product_group": 323596,
+      "title": "Brother HL-L8360CDW Wireless Colour Laser + LCD",
+      "field": "model_number",
+      "proposed_value": "HL-L8360CDW",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4031
+    },
+    {
+      "training_line": 331,
+      "wdc_offer_or_synthetic_id": 40616484,
+      "product_group": 4560116,
+      "title": "Brother printer HL-L5200DW (HLL5200DWG1)",
+      "field": "model_number",
+      "proposed_value": "HLL5200DWG1",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6409
+    },
+    {
+      "training_line": 332,
+      "wdc_offer_or_synthetic_id": 80394711,
+      "product_group": 760884,
+      "title": "Corsair Vengeance 16GB RAM 2 X 8GB, DDR4, 3200MHz 16GB 2 x 288 DIMM, Unbuffered, 16-18-18-36, LPX Black Heat spreader, 1.35V",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8305
+    },
+    {
+      "training_line": 333,
+      "wdc_offer_or_synthetic_id": -8,
+      "product_group": -8,
+      "title": "Oriel OR-184 workstation, 8GB DDR4 RAM, 256GB SSD",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8614
+    },
+    {
+      "training_line": 341,
+      "wdc_offer_or_synthetic_id": 61964427,
+      "product_group": 3052278,
+      "title": "Toner Brother original amarillo TN135Y",
+      "field": "model_number",
+      "proposed_value": "4070cdwBrother",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8304
+    },
+    {
+      "training_line": 342,
+      "wdc_offer_or_synthetic_id": -5,
+      "product_group": -5,
+      "title": "Mouse and cable",
+      "field": "brand",
+      "proposed_value": "Mouse",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5792
+    },
+    {
+      "training_line": 344,
+      "wdc_offer_or_synthetic_id": 89025128,
+      "product_group": 217603,
+      "title": "Epson T2982 (29) Inktcartridge - Cyaan",
+      "field": "brand",
+      "proposed_value": "Singlepack",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.794
+    },
+    {
+      "training_line": 348,
+      "wdc_offer_or_synthetic_id": 12294566,
+      "product_group": 982918,
+      "title": "Relógio Garmin Venu 010-02173-12 Venu",
+      "field": "brand",
+      "proposed_value": "Relógio",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8028
+    },
+    {
+      "training_line": 364,
+      "wdc_offer_or_synthetic_id": 43951434,
+      "product_group": 1423051,
+      "title": "HIK 8-CH TURBO 4.0 DVR, DS-7208HQHI-K1",
+      "field": "model_number",
+      "proposed_value": "8-CH",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5414
+    },
+    {
+      "training_line": 366,
+      "wdc_offer_or_synthetic_id": 51241325,
+      "product_group": 1508649,
+      "title": "TISSOT SEASTAR 1000 QUARTZ T120.417.11.051.00",
+      "field": "brand",
+      "proposed_value": "DESCRIPTIONThe",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6643
+    },
+    {
+      "training_line": 371,
+      "wdc_offer_or_synthetic_id": -15,
+      "product_group": -15,
+      "title": "Mirotek MT-103 SSD 256GB selected",
+      "field": "capacity_gb",
+      "proposed_value": "128 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7288
+    },
+    {
+      "training_line": 373,
+      "wdc_offer_or_synthetic_id": 30500904,
+      "product_group": 2284784,
+      "title": "Cartus toner Epson Discproducer PP-100AP, magenta",
+      "field": "brand",
+      "proposed_value": "Cartus",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6294
+    },
+    {
+      "training_line": 378,
+      "wdc_offer_or_synthetic_id": 77755482,
+      "product_group": 1769614,
+      "title": "Canon PGI-72 PBK/GY/PM/PC/CO 5 Ink Cartridge Multipack",
+      "field": "brand",
+      "proposed_value": "Save",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7533
+    },
+    {
+      "training_line": 379,
+      "wdc_offer_or_synthetic_id": 96502370,
+      "product_group": 877442,
+      "title": "TP-Link TL-WA901ND Wireless N Access Point 300Mbps",
+      "field": "brand",
+      "proposed_value": "TP-Link",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4972
+    },
+    {
+      "training_line": 382,
+      "wdc_offer_or_synthetic_id": 32931015,
+      "product_group": 2161920,
+      "title": "Sigma 105mm f1.4 DG HSM Art Lens for Canon",
+      "field": "brand",
+      "proposed_value": "Canon",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7222
+    },
+    {
+      "training_line": 383,
+      "wdc_offer_or_synthetic_id": 87410064,
+      "product_group": 404077,
+      "title": "Samyang 24mm f1.4 ED AS IF UMC Lens - Nikon Fit",
+      "field": "brand",
+      "proposed_value": "Image",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6285
+    },
+    {
+      "training_line": 384,
+      "wdc_offer_or_synthetic_id": 30012034,
+      "product_group": 2957018,
+      "title": "DJI Mavic 2 Pro Drone Quadcopter with Hasselblad Camera HDR Video UAV Adjustable Aperture 20MP 1",
+      "field": "brand",
+      "proposed_value": "Take",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5002
+    },
+    {
+      "training_line": 386,
+      "wdc_offer_or_synthetic_id": 60946583,
+      "product_group": 1558854,
+      "title": "Hydro Flask 21oz. Standard Mouth Flex Cap Black",
+      "field": "brand",
+      "proposed_value": "Hydro",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8477
+    },
+    {
+      "training_line": 404,
+      "wdc_offer_or_synthetic_id": 45703720,
+      "product_group": 249337,
+      "title": "Audio-Technica ATH-PRO7X Professional DJ Headphones",
+      "field": "brand",
+      "proposed_value": "Designed",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6613
+    },
+    {
+      "training_line": 407,
+      "wdc_offer_or_synthetic_id": 17172533,
+      "product_group": 2738637,
+      "title": "Deore XT RD-M786-SGS - Shadow - rear derailleur",
+      "field": "brand",
+      "proposed_value": "Deore",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6319
+    },
+    {
+      "training_line": 410,
+      "wdc_offer_or_synthetic_id": 47182346,
+      "product_group": 666306,
+      "title": "Casque Micro Jabra BIZ 2300 USB UC Duo",
+      "field": "brand",
+      "proposed_value": "Casque",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8642
+    },
+    {
+      "training_line": 421,
+      "wdc_offer_or_synthetic_id": 49322605,
+      "product_group": 895823,
+      "title": "Cassette 105 CS-R7000 11 vitesses",
+      "field": "brand",
+      "proposed_value": "Cassette",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8578
+    },
+    {
+      "training_line": 423,
+      "wdc_offer_or_synthetic_id": 6972787,
+      "product_group": 2039173,
+      "title": "RAM Motorcycle Fork Stem Base with 1\\\" Ball",
+      "field": "brand",
+      "proposed_value": "RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7469
+    },
+    {
+      "training_line": 425,
+      "wdc_offer_or_synthetic_id": 76749302,
+      "product_group": 973707,
+      "title": "Tissot Mens T-Sport Seastar Black Watch T120.407.17.041.00",
+      "field": "brand",
+      "proposed_value": "SEASTAR",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7149
+    },
+    {
+      "training_line": 436,
+      "wdc_offer_or_synthetic_id": 80922263,
+      "product_group": 4560747,
+      "title": "Tissot T-Touch Expert Solar Men's Watch T091.420.46.051.01",
+      "field": "brand",
+      "proposed_value": "Titanium",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7869
+    },
+    {
+      "training_line": 440,
+      "wdc_offer_or_synthetic_id": 7031536,
+      "product_group": 472648,
+      "title": "BIZ 2400 II IP Duo NC",
+      "field": "brand",
+      "proposed_value": "BIZ",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7667
+    },
+    {
+      "training_line": 441,
+      "wdc_offer_or_synthetic_id": -6,
+      "product_group": -6,
+      "title": "USB wall charger CP-411",
+      "field": "brand",
+      "proposed_value": "USB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7568
+    },
+    {
+      "training_line": 446,
+      "wdc_offer_or_synthetic_id": 72137556,
+      "product_group": 1857840,
+      "title": "16GB Kit (2 x 8GB) Vengeance RGB Pro DDR4 3000MHz, CL15, White, RGB LED, DIMM Memory",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8086
+    },
+    {
+      "training_line": 459,
+      "wdc_offer_or_synthetic_id": 42341716,
+      "product_group": 1929047,
+      "title": "Samsung 970 Evo 500GB NVME M.2 High Speed Solid State Drive with V-Nand",
+      "field": "capacity_gb",
+      "proposed_value": "300000 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7052
+    },
+    {
+      "training_line": 465,
+      "wdc_offer_or_synthetic_id": -7,
+      "product_group": -7,
+      "title": "Netprim NP-73 10 GB/s switch, 256MB cache",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6189
+    },
+    {
+      "training_line": 475,
+      "wdc_offer_or_synthetic_id": 93612494,
+      "product_group": 763994,
+      "title": "Sandisk 64gb Cruzer Glide USB Flash Drive",
+      "field": "capacity_gb",
+      "proposed_value": "128 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7145
+    },
+    {
+      "training_line": 478,
+      "wdc_offer_or_synthetic_id": 38255762,
+      "product_group": 1550300,
+      "title": "Fotopapier Epson A4 Prem s.gloss/pk20v",
+      "field": "brand",
+      "proposed_value": "Fotopapier",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6982
+    },
+    {
+      "training_line": 479,
+      "wdc_offer_or_synthetic_id": 81424577,
+      "product_group": 335396,
+      "title": "Kingston Technology SA400S37/240G A400 SSD Solid State Drive 2.5 Inch SATA-3 - 240GB",
+      "field": "brand",
+      "proposed_value": "Supplied",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5543
+    },
+    {
+      "training_line": 482,
+      "wdc_offer_or_synthetic_id": 32586695,
+      "product_group": 498972,
+      "title": "SEAGATE IRONWOLF 6TB 3.5 Inch SATA HDD 7200rpm 256MB Cache (ST6000VN0033)",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7869
+    },
+    {
+      "training_line": 484,
+      "wdc_offer_or_synthetic_id": 18843058,
+      "product_group": 489587,
+      "title": "Hydro Flask 32oz Wide Mouth Flex Cap Sunflower",
+      "field": "brand",
+      "proposed_value": "Hydro",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8159
+    },
+    {
+      "training_line": 491,
+      "wdc_offer_or_synthetic_id": 11655051,
+      "product_group": 943488,
+      "title": "Manfrotto Befree Advanced Travel Tripod",
+      "field": "brand",
+      "proposed_value": "Making",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5773
+    },
+    {
+      "training_line": 492,
+      "wdc_offer_or_synthetic_id": -4,
+      "product_group": -4,
+      "title": "Wexlin WX-405 250GB internal SSD",
+      "field": "brand",
+      "proposed_value": "Daily Deals",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.816
+    },
+    {
+      "training_line": 494,
+      "wdc_offer_or_synthetic_id": 13913419,
+      "product_group": 97189,
+      "title": "Wireless TP-LINK Wireless Lan TL-WN725N",
+      "field": "brand",
+      "proposed_value": "Wireless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7664
+    },
+    {
+      "training_line": 495,
+      "wdc_offer_or_synthetic_id": 26857322,
+      "product_group": 964313,
+      "title": "GeForce® GTX 1660 SUPER™ DUAL EVO OC, 1530 - 1860MHz, 6GB GDDR6, Graphics Card",
+      "field": "brand",
+      "proposed_value": "GeForce",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8607
+    },
+    {
+      "training_line": 497,
+      "wdc_offer_or_synthetic_id": 61966290,
+      "product_group": 408446,
+      "title": "IMPRESORA BROTHER HL-L6300DW MFC LASER MONOCROMO DUPLEX WLAN WIFI NFC",
+      "field": "brand",
+      "proposed_value": "IMPRESORA",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7672
+    },
+    {
+      "training_line": 499,
+      "wdc_offer_or_synthetic_id": 84336913,
+      "product_group": 75017,
+      "title": "Shimano Dura-Ace CS-R9100 11-25T 11sp Cassette",
+      "field": "brand",
+      "proposed_value": "Match",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5546
+    },
+    {
+      "training_line": 510,
+      "wdc_offer_or_synthetic_id": 44872481,
+      "product_group": 32777,
+      "title": "AMD Ryzen 9 3900XT 12 Cores Turbo 4.6GHz 64MB Cache CPU Without Wraith Prism | 100-100000277WOF",
+      "field": "model_number",
+      "proposed_value": "100-100000277WOF",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5796
+    },
+    {
+      "training_line": 511,
+      "wdc_offer_or_synthetic_id": -2,
+      "product_group": -2,
+      "title": "Protective sleeve fits Lenovo ThinkPad X13",
+      "field": "brand",
+      "proposed_value": "Protective",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8506
+    },
+    {
+      "training_line": 520,
+      "wdc_offer_or_synthetic_id": 55136447,
+      "product_group": 335396,
+      "title": "Kingston Technology A400 2.5 \\\"240 GB Serial ATA III TLC",
+      "field": "capacity_gb",
+      "proposed_value": "0.5 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7805
+    },
+    {
+      "training_line": 527,
+      "wdc_offer_or_synthetic_id": 43780660,
+      "product_group": 5673093,
+      "title": "Jabra BIZ 2400 II 3-in-1 Mono IP Headset top only",
+      "field": "model_number",
+      "proposed_value": "3-in-1",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3223
+    },
+    {
+      "training_line": 529,
+      "wdc_offer_or_synthetic_id": 71471222,
+      "product_group": 1374090,
+      "title": "Fujifilm Instax Mini Instant Film - Rainbow (10 Shots)",
+      "field": "brand",
+      "proposed_value": "Instant",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5285
+    },
+    {
+      "training_line": 531,
+      "wdc_offer_or_synthetic_id": 29464910,
+      "product_group": 2427670,
+      "title": "Sandisk 128GB Extreme SDXC card U3, V30, 150MB/s",
+      "field": "capacity_gb",
+      "proposed_value": "256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7663
+    },
+    {
+      "training_line": 532,
+      "wdc_offer_or_synthetic_id": 83418921,
+      "product_group": 1578824,
+      "title": "8TB - Seagate Enterprise Ironwolf Pro SATA - ST8000NE001",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6668
+    },
+    {
+      "training_line": 534,
+      "wdc_offer_or_synthetic_id": 55307387,
+      "product_group": 4275566,
+      "title": "Ubiquiti UniFi AC Mesh Pro Access Point - 5 Pack (UAP-AC-M-PRO-5)",
+      "field": "brand",
+      "proposed_value": "TheUbiquiti",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5416
+    },
+    {
+      "training_line": 538,
+      "wdc_offer_or_synthetic_id": 26670555,
+      "product_group": 1106750,
+      "title": "Canon PGI-29GY Grey Ink Cartridge",
+      "field": "brand",
+      "proposed_value": "Grey",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7762
+    },
+    {
+      "training_line": 539,
+      "wdc_offer_or_synthetic_id": 40581935,
+      "product_group": 215872,
+      "title": "NEW SRAM PG-730 Cassette - 7 Speed, 12-32t, Silver",
+      "field": "model_number",
+      "proposed_value": "PG-730",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3064
+    },
+    {
+      "training_line": 548,
+      "wdc_offer_or_synthetic_id": 47814705,
+      "product_group": 1524442,
+      "title": "Western Digital WD10JFCX RED 1000 GB SATA3 1TB",
+      "field": "capacity_gb",
+      "proposed_value": "0.016 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7877
+    },
+    {
+      "training_line": 549,
+      "wdc_offer_or_synthetic_id": 75128379,
+      "product_group": 21809,
+      "title": "Nikon AF-S 24-85mm f/3.5-4.5G ED VR Lens",
+      "field": "brand",
+      "proposed_value": "Highly",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5632
+    },
+    {
+      "training_line": 552,
+      "wdc_offer_or_synthetic_id": 49634763,
+      "product_group": 40783,
+      "title": "Seagate IronWolf Pro ST16000NE000 - Hard drive - 16 TB - internal - 3.5\\\" - SATA 6Gb/s - 7200 rpm - buffer_ 256 MB - with 2 years Rescue Data Recovery Service Plan",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6617
+    },
+    {
+      "training_line": 553,
+      "wdc_offer_or_synthetic_id": 3473766,
+      "product_group": 2628369,
+      "title": "TAG Heuer Formula 1 Calibre 5 Automatic Steel Watch",
+      "field": "brand",
+      "proposed_value": "TAG",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8351
+    },
+    {
+      "training_line": 556,
+      "wdc_offer_or_synthetic_id": 36027066,
+      "product_group": 1761376,
+      "title": "Orologio Garmin Fenix 6 010-02157-11 Fēnix 6X Sapphire",
+      "field": "brand",
+      "proposed_value": "Orologio",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8496
+    },
+    {
+      "training_line": 558,
+      "wdc_offer_or_synthetic_id": 30143469,
+      "product_group": 397565,
+      "title": "Apple iPad Air Wi-Fi 256 GB Silver - 10.5\\\" Tablet - A12 26.67cm-Display",
+      "field": "capacity_gb",
+      "proposed_value": "456 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8338
+    },
+    {
+      "training_line": 559,
+      "wdc_offer_or_synthetic_id": 35737919,
+      "product_group": 91172,
+      "title": "Cooler Master MasterLiquid ML120L V2 RGB All In One Liquid CPU Cooler",
+      "field": "model_number",
+      "proposed_value": "ML120L",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.24
+    },
+    {
+      "training_line": 560,
+      "wdc_offer_or_synthetic_id": 13848100,
+      "product_group": 122031,
+      "title": "Headset Logitech H151 (981-000589)",
+      "field": "brand",
+      "proposed_value": "Headset",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7878
+    },
+    {
+      "training_line": 565,
+      "wdc_offer_or_synthetic_id": 93507880,
+      "product_group": 5673093,
+      "title": "Jabra Biz 2400 II QD Mono 3-in-1 | 2486-820-209",
+      "field": "model_number",
+      "proposed_value": "3-in-1",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.2244
+    },
+    {
+      "training_line": 569,
+      "wdc_offer_or_synthetic_id": 32347478,
+      "product_group": 1223297,
+      "title": "Apple AirPods with Charging Case (2nd Generation) - White",
+      "field": "brand",
+      "proposed_value": "AirPods",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7529
+    },
+    {
+      "training_line": 570,
+      "wdc_offer_or_synthetic_id": 38939872,
+      "product_group": 2161920,
+      "title": "Sigma 105mm F1.4 DG HSM Canon [ART]",
+      "field": "brand",
+      "proposed_value": "Canon",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8432
+    },
+    {
+      "training_line": 571,
+      "wdc_offer_or_synthetic_id": 25538622,
+      "product_group": 279005,
+      "title": "146GB Sas 10K Rpm 6G 2.5 Dp HDD",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6634
+    },
+    {
+      "training_line": 581,
+      "wdc_offer_or_synthetic_id": 87959627,
+      "product_group": 1709252,
+      "title": "DJI - Mavic Mini - Portable and easy to fly drone from DJI",
+      "field": "brand",
+      "proposed_value": "Lightweight",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.809
+    },
+    {
+      "training_line": 585,
+      "wdc_offer_or_synthetic_id": 47887901,
+      "product_group": 1994510,
+      "title": "Apple AirPods (2nd Generation) Bluetooth Earbuds w/ Wireless Charging Case, White (MRXJ2AM/A)",
+      "field": "brand",
+      "proposed_value": "Staples",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7437
+    },
+    {
+      "training_line": 591,
+      "wdc_offer_or_synthetic_id": 14296399,
+      "product_group": 3775297,
+      "title": "619291-B21 HP 900-GB 6G 10K 2.5 DP SAS HDD",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6416
+    },
+    {
+      "training_line": 596,
+      "wdc_offer_or_synthetic_id": 82672282,
+      "product_group": 645102,
+      "title": "Manfrotto Tripod with fluid video head Lightweight with Side Lock MVK500AM",
+      "field": "model_number",
+      "proposed_value": "MVK500AM",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.423
+    },
+    {
+      "training_line": 598,
+      "wdc_offer_or_synthetic_id": 62172007,
+      "product_group": 387671,
+      "title": "Corsair ML Series ML140 PRO LED Premium Magnetic Levitation",
+      "field": "model_number",
+      "proposed_value": "ML140",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.32
+    },
+    {
+      "training_line": 600,
+      "wdc_offer_or_synthetic_id": -12,
+      "product_group": -12,
+      "title": "Savia SV-814 camera with included 32GB SD card",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8012
+    },
+    {
+      "training_line": 604,
+      "wdc_offer_or_synthetic_id": 48676771,
+      "product_group": 1442607,
+      "title": "CPU AMD Ryzen 5 2400G Desktop Processor of 4 Core with speed upto 3.9GHz and AM4 Socket",
+      "field": "brand",
+      "proposed_value": "CPU",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6917
+    },
+    {
+      "training_line": 605,
+      "wdc_offer_or_synthetic_id": 48368736,
+      "product_group": 399319,
+      "title": "RAM Handlebar U-Bolt Mount for Rails from 0.5\\\" to 1.25\\\" in Diameter - RAM-B-149ZU",
+      "field": "brand",
+      "proposed_value": "RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5066
+    },
+    {
+      "training_line": 607,
+      "wdc_offer_or_synthetic_id": 1280202,
+      "product_group": 2074244,
+      "title": "Cooler Master N300 Mid Tower PC Case",
+      "field": "brand",
+      "proposed_value": "Cooler",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8347
+    },
+    {
+      "training_line": 608,
+      "wdc_offer_or_synthetic_id": -20,
+      "product_group": -20,
+      "title": "External USB-C SSD",
+      "field": "brand",
+      "proposed_value": "External",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7891
+    },
+    {
+      "training_line": 609,
+      "wdc_offer_or_synthetic_id": 3474924,
+      "product_group": 1382225,
+      "title": "Ernie Ball Hybrid Slinky Electric Strings 9-46",
+      "field": "brand",
+      "proposed_value": "Ernie",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7883
+    },
+    {
+      "training_line": 610,
+      "wdc_offer_or_synthetic_id": 41987114,
+      "product_group": 3851409,
+      "title": "Daniel Wellington Mens Classic Sheffield 40mm Rose Gold Black DW00100007",
+      "field": "brand",
+      "proposed_value": "Daniel",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7953
+    },
+    {
+      "training_line": 612,
+      "wdc_offer_or_synthetic_id": 65392801,
+      "product_group": 758825,
+      "title": "Used Cisco Ws-c2960x-24td-l 24 Port 10/100/1000base-t 2 X Sfp+ 2 Layer 1u High",
+      "field": "brand",
+      "proposed_value": "Used",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6963
+    },
+    {
+      "training_line": 616,
+      "wdc_offer_or_synthetic_id": 25536211,
+      "product_group": 89058,
+      "title": "1TB, M.2, 2280 PCIe Gen3x2, SSD, SX6000NP Lite",
+      "field": "capacity_gb",
+      "proposed_value": "1.2 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6482
+    },
+    {
+      "training_line": 622,
+      "wdc_offer_or_synthetic_id": -9,
+      "product_group": -9,
+      "title": "Rivaro RV-34 memory kit, 64GB DDR5",
+      "field": "capacity_gb",
+      "proposed_value": "64 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.849
+    },
+    {
+      "training_line": 624,
+      "wdc_offer_or_synthetic_id": 43409810,
+      "product_group": 1435805,
+      "title": "Blaze 4 Burner LTE Grill Built-In Natural Gas Grill with Lights",
+      "field": "brand",
+      "proposed_value": "Blaze",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8092
+    },
+    {
+      "training_line": 634,
+      "wdc_offer_or_synthetic_id": 47193415,
+      "product_group": 2618454,
+      "title": "Epson Tower of Pisa Tanica Magenta",
+      "field": "brand",
+      "proposed_value": "Tanica",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8393
+    },
+    {
+      "training_line": 635,
+      "wdc_offer_or_synthetic_id": 89961053,
+      "product_group": 32010,
+      "title": "Fujifilm XF 56mm F/1.2 R APD Lens",
+      "field": "brand",
+      "proposed_value": "Maximum",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6705
+    },
+    {
+      "training_line": 642,
+      "wdc_offer_or_synthetic_id": 95721809,
+      "product_group": 103881,
+      "title": "DYMO Black on Yellow Label Printer Tape, 24 mm Width, 7 m Length",
+      "field": "brand",
+      "proposed_value": "Machine",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5873
+    },
+    {
+      "training_line": 645,
+      "wdc_offer_or_synthetic_id": 47613152,
+      "product_group": 3775297,
+      "title": "619291-B21 HP 900GB 6G SAS 10K rpm SFF (2.5-inch) Enterprise Hard Drive",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.732
+    },
+    {
+      "training_line": 658,
+      "wdc_offer_or_synthetic_id": 458928,
+      "product_group": 413734,
+      "title": "Epson Photo Black Ink Cartridge 220ml",
+      "field": "model_number",
+      "proposed_value": "C13T603100",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4637
+    },
+    {
+      "training_line": 659,
+      "wdc_offer_or_synthetic_id": 22845347,
+      "product_group": 79238,
+      "title": "SanDisk Cruzer Extreme PRO 128GB USB 3.1 SDCZ880-128G-G46",
+      "field": "capacity_gb",
+      "proposed_value": "256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7697
+    },
+    {
+      "training_line": 660,
+      "wdc_offer_or_synthetic_id": 45676063,
+      "product_group": 595102,
+      "title": "Kingston 32GB microSD Canvas Select, Class 10 + SD adapter",
+      "field": "capacity_gb",
+      "proposed_value": "256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6895
+    },
+    {
+      "training_line": 663,
+      "wdc_offer_or_synthetic_id": 61964427,
+      "product_group": 3052278,
+      "title": "Toner Brother original amarillo TN135Y",
+      "field": "model_number",
+      "proposed_value": "hl-4040cnBrother",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8302
+    },
+    {
+      "training_line": 672,
+      "wdc_offer_or_synthetic_id": -16,
+      "product_group": -16,
+      "title": "Coastline wall clock 22cm, 12-hour dial",
+      "field": "model_number",
+      "proposed_value": "12-hour",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6304
+    },
+    {
+      "training_line": 674,
+      "wdc_offer_or_synthetic_id": -11,
+      "product_group": -11,
+      "title": "Tovex TX-272 dash camera supports cards up to 256GB",
+      "field": "capacity_gb",
+      "proposed_value": "256 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8715
+    },
+    {
+      "training_line": 676,
+      "wdc_offer_or_synthetic_id": -24,
+      "product_group": -24,
+      "title": "Replacement screen mounting screws, 6 pieces for AU-124",
+      "field": "brand",
+      "proposed_value": "Replacement",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7706
+    },
+    {
+      "training_line": 681,
+      "wdc_offer_or_synthetic_id": 95568345,
+      "product_group": 929657,
+      "title": "Hydro Flask 32 oz Wide Mouth Flex Cap Bottle in Hibiscus",
+      "field": "brand",
+      "proposed_value": "Hydro",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8425
+    },
+    {
+      "training_line": 684,
+      "wdc_offer_or_synthetic_id": 25769,
+      "product_group": 32777,
+      "title": "AMD Ryzen 9 3900XT / 3.8 GHz processor",
+      "field": "model_number",
+      "proposed_value": "3900XT",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3814
+    },
+    {
+      "training_line": 685,
+      "wdc_offer_or_synthetic_id": 82180666,
+      "product_group": 1805681,
+      "title": "Sandisk Cruzer Glide Flash Drive",
+      "field": "brand",
+      "proposed_value": "Flash",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7254
+    },
+    {
+      "training_line": 686,
+      "wdc_offer_or_synthetic_id": 23228684,
+      "product_group": 1203171,
+      "title": "Lunette Oakley Jawbreaker Matte Black Prizm Road",
+      "field": "brand",
+      "proposed_value": "Lunette",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7535
+    },
+    {
+      "training_line": 688,
+      "wdc_offer_or_synthetic_id": 46918,
+      "product_group": 161548,
+      "title": "Epson T1285 Multipack Standard capacity patronok (Eredeti)",
+      "field": "brand",
+      "proposed_value": "Kompatibilis",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6278
+    },
+    {
+      "training_line": 694,
+      "wdc_offer_or_synthetic_id": 44729677,
+      "product_group": 68127,
+      "title": "UAP-AC-PRO_ 5 PACK UniFi AP, AC PRO World",
+      "field": "brand",
+      "proposed_value": "UniFi",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6855
+    },
+    {
+      "training_line": 696,
+      "wdc_offer_or_synthetic_id": -15,
+      "product_group": -15,
+      "title": "Mirotek MT-103 SSD 256GB selected",
+      "field": "brand",
+      "proposed_value": "Other",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6464
+    },
+    {
+      "training_line": 701,
+      "wdc_offer_or_synthetic_id": 16362919,
+      "product_group": 215872,
+      "title": "SRAM PG-730 7 speed 12-32 Cassette",
+      "field": "model_number",
+      "proposed_value": "PG-730",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.483
+    },
+    {
+      "training_line": 702,
+      "wdc_offer_or_synthetic_id": 14296399,
+      "product_group": 3775297,
+      "title": "619291-B21 HP 900-GB 6G 10K 2.5 DP SAS HDD",
+      "field": "model_number",
+      "proposed_value": "619291-B21",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3267
+    },
+    {
+      "training_line": 704,
+      "wdc_offer_or_synthetic_id": 48742674,
+      "product_group": 2533164,
+      "title": "Daniel WellingtonDW00100150 Classic Cornwall watch",
+      "field": "brand",
+      "proposed_value": "Daniel",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7255
+    },
+    {
+      "training_line": 710,
+      "wdc_offer_or_synthetic_id": 30033163,
+      "product_group": 1671509,
+      "title": "8CH POC 8MP HIKVISION DVR HDMI TURBO DS-7208HUHI-K2/P",
+      "field": "model_number",
+      "proposed_value": "DS-7208HUHI-K2/P",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.448
+    },
+    {
+      "training_line": 712,
+      "wdc_offer_or_synthetic_id": 13829035,
+      "product_group": 104011,
+      "title": "Watercooling COOLER MASTER ML120R RGB (addressable)",
+      "field": "model_number",
+      "proposed_value": "ML120R",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3594
+    },
+    {
+      "training_line": 713,
+      "wdc_offer_or_synthetic_id": 33206318,
+      "product_group": 1453810,
+      "title": "Sony - FE 50mm F1.8 Standard Lens (SEL50F18F)",
+      "field": "brand",
+      "proposed_value": "description",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6361
+    },
+    {
+      "training_line": 716,
+      "wdc_offer_or_synthetic_id": 24360041,
+      "product_group": 6766905,
+      "title": "Blaze 2 Burner Professional Built-In Propane Gas Outdoor Grill, BLZ-2PRO-LP",
+      "field": "brand",
+      "proposed_value": "Blaze",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8644
+    },
+    {
+      "training_line": 718,
+      "wdc_offer_or_synthetic_id": 7931274,
+      "product_group": 1068570,
+      "title": "ASUS Scheda Madre ROG STRIX Z390-I GAMING Intel Z390",
+      "field": "model_number",
+      "proposed_value": "Intel Z390",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.767
+    },
+    {
+      "training_line": 722,
+      "wdc_offer_or_synthetic_id": 48803391,
+      "product_group": 165928,
+      "title": "Fuji Instax Mini Monochrome BLACK AND WHITE Instant Film - 10 Shot Pack",
+      "field": "brand",
+      "proposed_value": "Fuji",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8253
+    },
+    {
+      "training_line": 727,
+      "wdc_offer_or_synthetic_id": 76195289,
+      "product_group": 2058376,
+      "title": "Swiss Military Hanowa Navalus Day-Date 06-6278.04.001.07",
+      "field": "brand",
+      "proposed_value": "Swiss",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8368
+    },
+    {
+      "training_line": 731,
+      "wdc_offer_or_synthetic_id": 77427895,
+      "product_group": 84984,
+      "title": "Seagate IronWolf Pro 6 To",
+      "field": "brand",
+      "proposed_value": "Disque",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.738
+    },
+    {
+      "training_line": 732,
+      "wdc_offer_or_synthetic_id": 50492036,
+      "product_group": 56750,
+      "title": "Whisky Johnnie Walker Blue Label 700ml",
+      "field": "model_number",
+      "proposed_value": "700ml",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.322
+    },
+    {
+      "training_line": 733,
+      "wdc_offer_or_synthetic_id": 64446755,
+      "product_group": 5223239,
+      "title": "TN-200 sort lasertoner, original Brother TN200 (2200 sider)",
+      "field": "model_number",
+      "proposed_value": "TN-200",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3387
+    },
+    {
+      "training_line": 734,
+      "wdc_offer_or_synthetic_id": 35590985,
+      "product_group": 1382225,
+      "title": "Ernie Ball 2222 Hybrid Slinky Electric Guitar Strings 9-46",
+      "field": "brand",
+      "proposed_value": "Ernie",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7241
+    },
+    {
+      "training_line": 742,
+      "wdc_offer_or_synthetic_id": 57643285,
+      "product_group": 1223297,
+      "title": "Apple AirPods with Charging Case - 2nd Gen",
+      "field": "brand",
+      "proposed_value": "NOTE",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6702
+    },
+    {
+      "training_line": 747,
+      "wdc_offer_or_synthetic_id": 11178569,
+      "product_group": 709380,
+      "title": "Monitor Samsung 27\" C27F390FHUX VA 4ms HDMI VGA Curved",
+      "field": "brand",
+      "proposed_value": "Monitor",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7603
+    },
+    {
+      "training_line": 752,
+      "wdc_offer_or_synthetic_id": 86820843,
+      "product_group": 1037461,
+      "title": "Shimano DURA ACE CN-HG900-11 HG901 HG-X SIL-TEC CHAIN",
+      "field": "brand",
+      "proposed_value": "FEATURES",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8019
+    },
+    {
+      "training_line": 758,
+      "wdc_offer_or_synthetic_id": 31420404,
+      "product_group": 2193117,
+      "title": "Seamaster Planet Ocean 600 M Omega Co-Axial Master Chronometer Chronograph 215.30.46.51.03.001",
+      "field": "brand",
+      "proposed_value": "Seamaster",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8176
+    },
+    {
+      "training_line": 760,
+      "wdc_offer_or_synthetic_id": 39417365,
+      "product_group": 1764013,
+      "title": "RAM Long Length Double Socket Arm for 1.5\\\" Balls",
+      "field": "model_number",
+      "proposed_value": "RAM-201U-D",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3425
+    },
+    {
+      "training_line": 766,
+      "wdc_offer_or_synthetic_id": 76024362,
+      "product_group": 266703,
+      "title": "Ubiquiti UniFi Video Camera G3 FLEX 3-Pack UVC-G3-FLEX-3 Ubiquiti",
+      "field": "model_number",
+      "proposed_value": "3-Pack",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6106
+    },
+    {
+      "training_line": 768,
+      "wdc_offer_or_synthetic_id": 74521759,
+      "product_group": 2268487,
+      "title": "RAM-B-309-7U - RAM Motorcycle Combination Base for Handlebar or Brake/Clutch Reservoir with 1\\\" Ball",
+      "field": "model_number",
+      "proposed_value": "RAM-B-309-7U-RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6631
+    },
+    {
+      "training_line": 776,
+      "wdc_offer_or_synthetic_id": 45014189,
+      "product_group": 1412234,
+      "title": "Catalyst 2960-X 24 GigE PoE 370W, 2 x 10G SFP+, LAN Base",
+      "field": "brand",
+      "proposed_value": "Catalyst",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7737
+    },
+    {
+      "training_line": 777,
+      "wdc_offer_or_synthetic_id": 32308545,
+      "product_group": 149318,
+      "title": "Logitech H390 USB Headset with Microphone",
+      "field": "brand",
+      "proposed_value": "USB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7538
+    },
+    {
+      "training_line": 780,
+      "wdc_offer_or_synthetic_id": 14636068,
+      "product_group": 665327,
+      "title": "2000GB Seagate FireCuda ST2000DX002 7200rpm 64MB 8GB SSD",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8163
+    },
+    {
+      "training_line": 782,
+      "wdc_offer_or_synthetic_id": 51919374,
+      "product_group": 1571647,
+      "title": "RAM 2.25\\\" Ball with 2 U-Bolts (RAM-D-235U)",
+      "field": "model_number",
+      "proposed_value": "RAM-D-235U",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4865
+    },
+    {
+      "training_line": 783,
+      "wdc_offer_or_synthetic_id": 37085293,
+      "product_group": 44290,
+      "title": "Sony FE 24mm F1.4 GM Lens",
+      "field": "brand",
+      "proposed_value": "Combining",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.618
+    },
+    {
+      "training_line": 785,
+      "wdc_offer_or_synthetic_id": 70233715,
+      "product_group": 1764013,
+      "title": "RAM Mount Double Socket Clamp Arm - LONG - for 1.5\\\" C Size Balls",
+      "field": "model_number",
+      "proposed_value": "RAM-201U-D",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4479
+    },
+    {
+      "training_line": 788,
+      "wdc_offer_or_synthetic_id": 24681395,
+      "product_group": 310518,
+      "title": "Intel Core i7-10700KF Comet Lake CPU - 8 Kerne 3.8 GHz - Intel LGA1200 - Intel Boxed without heatsink/fan",
+      "field": "brand",
+      "proposed_value": "Prozessor",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6649
+    },
+    {
+      "training_line": 798,
+      "wdc_offer_or_synthetic_id": 50920560,
+      "product_group": 1423051,
+      "title": "HIKVISION DS-7208HQHI-K1 2 MEGAPIXEL HYBRID 8 CHANNEL (8CH) DVR",
+      "field": "model_number",
+      "proposed_value": "DS-7208HQHI-K1",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4214
+    },
+    {
+      "training_line": 799,
+      "wdc_offer_or_synthetic_id": 34259452,
+      "product_group": 793378,
+      "title": "Switch D-Link - Web smart - switch - 24 porte - gestito dgs-1210-24",
+      "field": "brand",
+      "proposed_value": "Switch",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7599
+    },
+    {
+      "training_line": 800,
+      "wdc_offer_or_synthetic_id": 3699761,
+      "product_group": 1558854,
+      "title": "HYDRO FLASK 21 oz Standard Mouth Bottle",
+      "field": "brand",
+      "proposed_value": "HYDRO",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.791
+    },
+    {
+      "training_line": 804,
+      "wdc_offer_or_synthetic_id": -6,
+      "product_group": -6,
+      "title": "USB wall charger CP-411",
+      "field": "brand",
+      "proposed_value": "Manufacturer",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6274
+    },
+    {
+      "training_line": 809,
+      "wdc_offer_or_synthetic_id": 31490589,
+      "product_group": 213496,
+      "title": "Sony SEL30M35 Macro lens - 30 mm - f/3.5 - Sony E-mount",
+      "field": "brand",
+      "proposed_value": "See",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5795
+    },
+    {
+      "training_line": 810,
+      "wdc_offer_or_synthetic_id": 25431697,
+      "product_group": 4060886,
+      "title": "Seiko Prospex Diver Sumo Green Mens Stainless Steel SPB103J1",
+      "field": "model_number",
+      "proposed_value": "SPB103J1",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4657
+    },
+    {
+      "training_line": 812,
+      "wdc_offer_or_synthetic_id": 53170157,
+      "product_group": 779562,
+      "title": "Intel Core i7 9700F 8 Core LGA 1151 3.0Ghz CPU Processor BX80684I79700F | PCByte",
+      "field": "brand",
+      "proposed_value": "CPU",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8183
+    },
+    {
+      "training_line": 813,
+      "wdc_offer_or_synthetic_id": 231364,
+      "product_group": 416703,
+      "title": "500GB - Samsung 970 EVO Plus NVMe M.2 Internal SSD",
+      "field": "capacity_gb",
+      "proposed_value": "1000 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.715
+    },
+    {
+      "training_line": 818,
+      "wdc_offer_or_synthetic_id": 10297758,
+      "product_group": 443612,
+      "title": "Intel Core i3-7100 - Boxed",
+      "field": "brand",
+      "proposed_value": "Socket",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8048
+    },
+    {
+      "training_line": 820,
+      "wdc_offer_or_synthetic_id": 37007640,
+      "product_group": 187912,
+      "title": "Super Ubiquinol CoQ10 with Enhanced Mitochondrial Support 100 mg",
+      "field": "model_number",
+      "proposed_value": "CoQ10",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3102
+    },
+    {
+      "training_line": 825,
+      "wdc_offer_or_synthetic_id": -5,
+      "product_group": -5,
+      "title": "Mouse and cable",
+      "field": "brand",
+      "proposed_value": "Manufacturer",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6902
+    },
+    {
+      "training_line": 828,
+      "wdc_offer_or_synthetic_id": 10049858,
+      "product_group": 87840,
+      "title": "Audio Technica ATH-AD500X Headphones",
+      "field": "brand",
+      "proposed_value": "Audio",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8303
+    },
+    {
+      "training_line": 840,
+      "wdc_offer_or_synthetic_id": 23092374,
+      "product_group": 1588415,
+      "title": "Jabra EVOLVE 20 UC Mono (USB)",
+      "field": "brand",
+      "proposed_value": "Corded",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5464
+    },
+    {
+      "training_line": 846,
+      "wdc_offer_or_synthetic_id": 25409167,
+      "product_group": 1978071,
+      "title": "SRT6KRMXLIAPC Smart-UPS SRT 6000VA RM 230V",
+      "field": "model_number",
+      "proposed_value": "SRT6KRMXLIAPC",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7409
+    },
+    {
+      "training_line": 847,
+      "wdc_offer_or_synthetic_id": 73960273,
+      "product_group": 157548,
+      "title": "Epson - Premium Glossy Photo Paper - 13x18cm - 30 Fogli - C13S042154",
+      "field": "brand",
+      "proposed_value": "Carta",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6047
+    },
+    {
+      "training_line": 848,
+      "wdc_offer_or_synthetic_id": 14505369,
+      "product_group": 1856741,
+      "title": "ADATA 256GB XPG SX8200 Pro PCIe Gen3x4 M.2 2280 Solid State Drive",
+      "field": "capacity_gb",
+      "proposed_value": "3 GB",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5588
+    },
+    {
+      "training_line": 849,
+      "wdc_offer_or_synthetic_id": 14224876,
+      "product_group": 356251,
+      "title": "Cooler Master MasterCase H500 IRON GREY ATX Mid-Tower, Tempered Glass Panel, two 200mm RGB fans with Controller and Case Handle for Transport",
+      "field": "brand",
+      "proposed_value": "Cooler",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8086
+    },
+    {
+      "training_line": 850,
+      "wdc_offer_or_synthetic_id": -23,
+      "product_group": -23,
+      "title": "Pack of 24 plain gift bags 10 x 20 cm",
+      "field": "brand",
+      "proposed_value": "Pack",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6819
+    },
+    {
+      "training_line": 852,
+      "wdc_offer_or_synthetic_id": 96691496,
+      "product_group": 1695227,
+      "title": "Evolve 20 Special Edition Mono MS",
+      "field": "brand",
+      "proposed_value": "Evolve",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7566
+    },
+    {
+      "training_line": 855,
+      "wdc_offer_or_synthetic_id": 51157325,
+      "product_group": 199460,
+      "title": "652611-B21 HP G8 G9 300-GB 6G 15K 2.5 SAS SC",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7244
+    },
+    {
+      "training_line": 859,
+      "wdc_offer_or_synthetic_id": 63241419,
+      "product_group": 1313785,
+      "title": "Intel CPU ® Core™ i3-8300 8th /3.7Ghz / Quad Core/ LGA1151v2",
+      "field": "brand",
+      "proposed_value": "CPU",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8801
+    },
+    {
+      "training_line": 867,
+      "wdc_offer_or_synthetic_id": 73925902,
+      "product_group": 697270,
+      "title": "ASUS GeForce RTX 2060 DUAL EVO OC",
+      "field": "brand",
+      "proposed_value": "Grafikkort",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.762
+    },
+    {
+      "training_line": 869,
+      "wdc_offer_or_synthetic_id": 94512766,
+      "product_group": 193507,
+      "title": "Epson Cartouche d'encre C13T865140 (T8651)",
+      "field": "brand",
+      "proposed_value": "Epson",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.2639
+    },
+    {
+      "training_line": 873,
+      "wdc_offer_or_synthetic_id": 19248380,
+      "product_group": 139209,
+      "title": "Garmin Watch - fēnix® 5 - Slate Gray with Black Band (47mm)",
+      "field": "brand",
+      "proposed_value": "Get",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.501
+    },
+    {
+      "training_line": 881,
+      "wdc_offer_or_synthetic_id": 31469161,
+      "product_group": 213496,
+      "title": "Sony 30mm f/3.5 Macro Lens",
+      "field": "brand",
+      "proposed_value": "Offers",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7736
+    },
+    {
+      "training_line": 882,
+      "wdc_offer_or_synthetic_id": 63080272,
+      "product_group": 79866,
+      "title": "Corsair 570X RGB 3x 120mm RGB LED Fan ATX Gaming Case White Trim | Discount Computer Needs",
+      "field": "brand",
+      "proposed_value": "View",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8379
+    },
+    {
+      "training_line": 883,
+      "wdc_offer_or_synthetic_id": 5185359,
+      "product_group": 1980656,
+      "title": "Kingston Canvas Select Plus 32GB Class 10 UHS-I SDHC Memory Card",
+      "field": "capacity_gb",
+      "proposed_value": "512 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.709
+    },
+    {
+      "training_line": 884,
+      "wdc_offer_or_synthetic_id": 78504449,
+      "product_group": 1252906,
+      "title": "LOGITECH UC Corded Stereo USB Headset H570e (Leatherette Pad) - Business EMEA",
+      "field": "model_number",
+      "proposed_value": "H570e",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4828
+    },
+    {
+      "training_line": 889,
+      "wdc_offer_or_synthetic_id": 33609155,
+      "product_group": 484404,
+      "title": "Maintenance Unit Epson T6190 35000Pgs (C13T619000)",
+      "field": "brand",
+      "proposed_value": "Maintenance",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8297
+    },
+    {
+      "training_line": 890,
+      "wdc_offer_or_synthetic_id": 57251836,
+      "product_group": 180905,
+      "title": "Switch TP-Link 24p TL-SG1024DE Rack",
+      "field": "brand",
+      "proposed_value": "Switch",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8099
+    },
+    {
+      "training_line": 891,
+      "wdc_offer_or_synthetic_id": 98604797,
+      "product_group": 31594,
+      "title": "Audemars Piguet Royal Oak Chronograph Watch - 26331ST.OO.1220ST.02",
+      "field": "brand",
+      "proposed_value": "Audemars",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8393
+    },
+    {
+      "training_line": 910,
+      "wdc_offer_or_synthetic_id": 79577197,
+      "product_group": 1068570,
+      "title": "Motherboard Asus ROG STRIX Z390-I GAMING",
+      "field": "model_number",
+      "proposed_value": "Z390-I",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.3582
+    },
+    {
+      "training_line": 914,
+      "wdc_offer_or_synthetic_id": -22,
+      "product_group": -22,
+      "title": "Nordell ND-417 SSD interne 750 Go",
+      "field": "model_number",
+      "proposed_value": "ND-417",
+      "source": "synthetic",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4855
+    },
+    {
+      "training_line": 918,
+      "wdc_offer_or_synthetic_id": 59536106,
+      "product_group": 498972,
+      "title": "Seagate IronWolf 6TB 3,5'' 256MB ST6000VN0033",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.85
+    },
+    {
+      "training_line": 922,
+      "wdc_offer_or_synthetic_id": 55645397,
+      "product_group": 163669,
+      "title": "Original Epson T1571 Photo Black Ink Cartridge",
+      "field": "model_number",
+      "proposed_value": "Epson T1571",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6348
+    },
+    {
+      "training_line": 923,
+      "wdc_offer_or_synthetic_id": 12748766,
+      "product_group": 3739198,
+      "title": "Catalyst 2960 Plus-48TC-L",
+      "field": "brand",
+      "proposed_value": "Catalyst",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7313
+    },
+    {
+      "training_line": 924,
+      "wdc_offer_or_synthetic_id": 59210446,
+      "product_group": 1497038,
+      "title": "Cooler Master MasterBox TD500 Mesh Airflow ATX Mid-Tower w/ E-ATX Support, Polygonal Mesh Front Panel,Crystalline Tempered Glass &3 ARGB Fans w/ Controller",
+      "field": "model_number",
+      "proposed_value": "TD500",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4314
+    },
+    {
+      "training_line": 931,
+      "wdc_offer_or_synthetic_id": 18480165,
+      "product_group": 84984,
+      "title": "Seagate 6TB 7200rpm SATA-600 256MB NAS HDD ST6000NE000",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8294
+    },
+    {
+      "training_line": 935,
+      "wdc_offer_or_synthetic_id": 26425849,
+      "product_group": 40783,
+      "title": "16TB IronWolf Pro ST16000NE000, 7200 RPM, SATA 6Gb/s, 256MB cache, 3.5-Inch HDD",
+      "field": "capacity_gb",
+      "proposed_value": "0.256 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8473
+    },
+    {
+      "training_line": 936,
+      "wdc_offer_or_synthetic_id": -1,
+      "product_group": -1,
+      "title": "PicoTone PT-204 ink pack fits Canon MG3620",
+      "field": "brand",
+      "proposed_value": "Canon",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6936
+    },
+    {
+      "training_line": 937,
+      "wdc_offer_or_synthetic_id": 71951116,
+      "product_group": 760884,
+      "title": "Corsair CMK16GX4M2B3200C16, Vengeance LPX 16GB (2x 8GB) DDR4 3200MHz Memory Black",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.777
+    },
+    {
+      "training_line": 939,
+      "wdc_offer_or_synthetic_id": 57950854,
+      "product_group": 941703,
+      "title": "Corsair Vengeance LPX 16GB Kit (2 x 8GB), DDR4, 2133MHz (PC4-17000), CL13, XMP 2.0, DIMM Memory",
+      "field": "capacity_gb",
+      "proposed_value": "8 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7938
+    },
+    {
+      "training_line": 947,
+      "wdc_offer_or_synthetic_id": 61505203,
+      "product_group": 1292504,
+      "title": "Canon - Cartuccia ink - Ciano - 6706B001 - 130ml",
+      "field": "brand",
+      "proposed_value": "Ink",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5274
+    },
+    {
+      "training_line": 949,
+      "wdc_offer_or_synthetic_id": 22567466,
+      "product_group": 466493,
+      "title": "Wireless n network adapter 150Mbs PCI Express with Low Profile Bracket",
+      "field": "brand",
+      "proposed_value": "Wireless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7493
+    },
+    {
+      "training_line": 950,
+      "wdc_offer_or_synthetic_id": 25462564,
+      "product_group": 2039173,
+      "title": "RAM Motorbike Stem 25mm (1 Inch) Ball",
+      "field": "brand",
+      "proposed_value": "RAM",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7712
+    },
+    {
+      "training_line": 955,
+      "wdc_offer_or_synthetic_id": 96677424,
+      "product_group": 1106750,
+      "title": "Genuine Canon PGI-29 Grey Ink Cartridge (PGI29GOEM)",
+      "field": "model_number",
+      "proposed_value": "PGI29GOEM",
+      "source": "manual_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7526
+    },
+    {
+      "training_line": 956,
+      "wdc_offer_or_synthetic_id": -14,
+      "product_group": -14,
+      "title": "Lunaro LN-536 flash drive",
+      "field": "brand",
+      "proposed_value": "Choose",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6007
+    },
+    {
+      "training_line": 970,
+      "wdc_offer_or_synthetic_id": -10,
+      "product_group": -10,
+      "title": "Maviko MV-501 GPU, 6GB GDDR6; 32GB system RAM required",
+      "field": "capacity_gb",
+      "proposed_value": "32 GB",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.8198
+    },
+    {
+      "training_line": 971,
+      "wdc_offer_or_synthetic_id": 11102231,
+      "product_group": 1155981,
+      "title": "TP-Link AC1900 Dual Band High Gain Wireless USB Adapter/Archer T9UH",
+      "field": "model_number",
+      "proposed_value": "T9UH",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.559
+    },
+    {
+      "training_line": 975,
+      "wdc_offer_or_synthetic_id": 61964427,
+      "product_group": 3052278,
+      "title": "Toner Brother original amarillo TN135Y",
+      "field": "model_number",
+      "proposed_value": "TN135Y",
+      "source": "manual_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4706
+    },
+    {
+      "training_line": 976,
+      "wdc_offer_or_synthetic_id": 50408756,
+      "product_group": 135735,
+      "title": "ASUS AMD B550 ROG STRIX B550-E GAMING (Ryzen AM4) ATX MB, Dual M2, PCIe 4.0, 2.5Gb LAN, WiFi 6, BT 5.1, 2x SLI, 3x CrossFireX, USB 3.2 Gen2 A&C, AuraS",
+      "field": "model_number",
+      "proposed_value": "Strix B550",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.6934
+    },
+    {
+      "training_line": 977,
+      "wdc_offer_or_synthetic_id": 34746615,
+      "product_group": 616115,
+      "title": "Tissot Heritage Visodate Analog Swiss Quartz Sapphire Crystal Men's Watch",
+      "field": "brand",
+      "proposed_value": "Stainless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7613
+    },
+    {
+      "training_line": 984,
+      "wdc_offer_or_synthetic_id": 25113988,
+      "product_group": 740038,
+      "title": "Sony FE 24-240mm f3.5-6.3 OSS Lens",
+      "field": "model_number",
+      "proposed_value": "SEL24240",
+      "source": "weak_wdc",
+      "stored_label": true,
+      "predicted_yes_probability": 0.4609
+    },
+    {
+      "training_line": 987,
+      "wdc_offer_or_synthetic_id": 12416419,
+      "product_group": 199460,
+      "title": "Dysk HPE 300GB 6G SAS 15K 2.5in SC ENT HDD",
+      "field": "capacity_gb",
+      "proposed_value": "6 GB",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5496
+    },
+    {
+      "training_line": 988,
+      "wdc_offer_or_synthetic_id": 43789069,
+      "product_group": 2193117,
+      "title": "Omega Seamaster Planet Ocean Automatic Chronograph Stainless Steel Watch 215.30.46.51.03.001",
+      "field": "brand",
+      "proposed_value": "stainless",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7956
+    },
+    {
+      "training_line": 990,
+      "wdc_offer_or_synthetic_id": -19,
+      "product_group": -19,
+      "title": "Flash media reader",
+      "field": "model_number",
+      "proposed_value": "5Gbps",
+      "source": "synthetic",
+      "stored_label": false,
+      "predicted_yes_probability": 0.5037
+    },
+    {
+      "training_line": 998,
+      "wdc_offer_or_synthetic_id": 67977820,
+      "product_group": 767463,
+      "title": "Canon CLI251XL High Yield Black Inkjet Cartridge Remanufactured",
+      "field": "brand",
+      "proposed_value": "Crazy",
+      "source": "weak_wdc",
+      "stored_label": false,
+      "predicted_yes_probability": 0.7396
+    }
+  ],
+  "one_epoch_comparison": {
+    "control": {
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 108,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 107,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 70,
+          "total": 153
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 138,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 134,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 172,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 88,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 27,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 29,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 22,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 23,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 61,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 58,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 84,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 28,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 4,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 115,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 108,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 144,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 74,
+            "total": 156
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 143,
+            "labeled": 174
+          },
+          "model_number": {
+            "available": 94,
+            "labeled": 108
+          },
+          "capacity_gb": {
+            "available": 31,
+            "labeled": 34
+          }
+        }
+      },
+      "verified_wrong_positives": {
+        "rejected": 7,
+        "total": 49,
+        "mean_yes_probability": 0.720234693877551
+      }
+    },
+    "corrected": {
+      "validation_cross_fitted": {
+        "brand": {
+          "correct": 108,
+          "total": 153
+        },
+        "model_number": {
+          "correct": 108,
+          "total": 153
+        },
+        "capacity_gb": {
+          "correct": 143,
+          "total": 153
+        },
+        "all_fields": {
+          "correct": 71,
+          "total": 153
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 137,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 134,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 172,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 87,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 27,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 29,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 22,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 23,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 32,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 60,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 58,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 84,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 27,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 13,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 3,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 114,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 108,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 74,
+            "total": 156
+          }
+        }
+      },
+      "verified_wrong_positives": {
+        "rejected": 8,
+        "total": 49,
+        "mean_yes_probability": 0.7004938775510203
+      }
+    },
+    "ram_cases": [
+      {
+        "offer_id": 88944870,
+        "title": "Crucial Memorie Ballistix Black 16GB(2x8GB) DDR4 2666MHz CL16 Dual Channel Kit",
+        "expected_capacity": null,
+        "original_sweep_prediction": "16",
+        "corrected_prediction": "16"
+      },
+      {
+        "offer_id": 85074682,
+        "title": "RAM DDR4 32GB Kit (2x16) PC4-25600 3200MT/s CL16 1.35V Crucial BX White RGB",
+        "expected_capacity": null,
+        "original_sweep_prediction": "32",
+        "corrected_prediction": "32"
+      },
+      {
+        "offer_id": 54656829,
+        "title": "16GB DDR4-2666MHz CL13 Kings. XMP HyperX Predator",
+        "expected_capacity": null,
+        "original_sweep_prediction": "16",
+        "corrected_prediction": "16"
+      },
+      {
+        "offer_id": -52,
+        "title": "Klyro KL-972 DDR5 kit, 48GB (2 x 24GB), 6800MT/s",
+        "expected_capacity": null,
+        "original_sweep_prediction": "48",
+        "corrected_prediction": "48"
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0193-0091	different	Watch versus a kitchen scale.
+file-0193-0093	different	Watch versus a kitchen timer.
+file-0193-0125	different	Casio watch versus a Casio digital piano.
+file-0193-0328	match	Identical name, brand and category.
+file-0193-0329	different	Casio G-Shock versus Citizen dive watch.
+file-0194-0441	different	Broom set versus bathroom rugs.
+file-0194-0465	different	Broom set versus cookware.
+file-0194-0470	different	Broom set versus cake pans.
+file-0194-0601	match	Same broom set; only an extra space differs.
+file-0194-0602	different	Broom and dustpan versus mop and bucket.
+file-0195-0090	different	Vacuum cleaner versus a vacuum sealer.
+file-0195-0282	different	Upright vacuum versus a car vacuum.
+file-0195-0605	match	Same Shark upright; only an extra space differs.
+file-0195-0606	different	Shark upright versus Dyson cordless.
+file-0195-0705	different	Home vacuum versus a pool vacuum.
+file-0196-0282	different	Cordless vacuum versus a car vacuum.
+file-0196-0605	different	Dyson cordless versus Shark upright.
+file-0196-0606	match	Same Dyson cordless; only an extra space differs.
+file-0196-0607	different	Dyson cordless versus Black+Decker handheld.
+file-0196-0705	different	Home vacuum versus a pool vacuum.
+file-0197-0303	match	Same boots; only an extra space differs.
+file-0197-0311	different	Winter boots versus rain boots.
+file-0197-0333	different	Boots versus a beanie.
+file-0197-0339	different	Boots versus a parka.
+file-0197-0646	different	Boots versus a planter.
+file-0198-0075	different	Sandals versus a sandwich press.
+file-0198-0304	match	Same sandals; only an extra space differs.
+file-0198-0576	different	Sandals versus tea cups.
+file-0198-0717	different	Sandals versus sand toys.
+file-0198-0820	different	Sandals versus bike pedals.
+file-0199-0026	different	Flip flops versus a speaker.
+file-0199-0178	different	Flip flops versus a bike pump.
+file-0199-0305	match	Same flip flops; only an extra space differs.
+file-0199-0563	different	Flip flops versus a flour container.
+file-0199-0642	different	Flip flops versus vases.
+file-0200-0099	different	Sneakers versus a cocktail shaker.
+file-0200-0306	match	Same sneakers; only an extra space differs.
+file-0200-0480	different	Sneakers versus a can opener.
+file-0200-0543	different	Sneakers versus a bakers rack.
+file-0200-0677	different	Sneakers versus a chiminea.
+file-0201-0301	different	Dress shoes versus tennis shoes.
+file-0201-0307	match	Same dress shoes; only an extra space differs.
+file-0201-0348	different	Shoes versus an Oxford shirt.
+file-0201-0349	different	Shoes versus a dress shirt.
+file-0201-0377	different	Shoes versus a vest.
+file-0202-0310	match	Same work boots; only an extra space differs.
+file-0202-0373	different	Boots versus cufflinks.
+file-0202-0467	different	Boots versus a wok.
+file-0202-0555	different	Boots versus a bread box.
+file-0202-0779	different	Boots versus darts.
+file-0203-0302	different	Rain boots versus hiking boots.
+file-0203-0303	different	Rain boots versus winter boots.
+file-0203-0310	different	Rain boots versus work boots.
+file-0203-0311	match	Same rain boots; only an extra space differs.
+file-0203-0340	different	Boots versus a rain jacket.
+file-0204-0650	match	Identical name, brand and category.
+file-0204-0653	different	Hose versus a tool set.
+file-0204-0658	different	Hose versus a garden cart.
+file-0204-0666	different	Hose versus a shed.
+file-0204-0686	different	Hose versus a flag stand.
+file-0205-0119	different	Hose nozzle versus a speaker.
+file-0205-0618	different	Hose nozzle versus a cleaner spray.
+file-0205-0624	different	Hose nozzle versus stain remover.
+file-0205-0632	different	Hose nozzle versus air freshener.
+file-0205-0651	match	Identical name, brand and category.
+file-0206-0144	different	Sprinkler versus an oscilloscope.
+file-0206-0207	different	Sprinkler versus a smart controller.
+file-0206-0400	different	Sprinkler versus a box spring.
+file-0206-0603	different	Sprinkler versus a spin mop.
+file-0206-0652	match	Identical name, brand and category.
+file-0207-0149	different	10-piece garden tools versus 200-piece Craftsman tool set.
+file-0207-0442	different	Tools versus towels.
+file-0207-0540	different	Tools versus bar stools.
+file-0207-0578	different	Tools versus dinnerware.
+file-0207-0653	match	Identical name, brand and category.
+file-0208-0297	different	Shears versus running shoes.
+file-0208-0299	different	Shears versus trail shoes.
+file-0208-0483	different	Pruning shears versus kitchen shears.
+file-0208-0514	different	Shears versus a shelf.
+file-0208-0654	match	Identical name, brand and category.
+file-0209-0336	different	Garden gloves versus winter gloves.
+file-0209-0655	match	Identical name, brand and category.
+file-0209-0686	different	Gloves versus a flag stand.
+file-0209-0786	different	Garden gloves versus goalkeeper gloves.
+file-0209-0806	different	Garden gloves versus hockey gloves.
+file-0210-0657	match	Identical name, brand and category.
+file-0210-0812	different	Wheelbarrow versus skateboard wheels.
+file-0210-0863	different	Wheelbarrow versus a barbell.
+file-0210-0864	different	Wheelbarrow versus a barbell.
+file-0210-0935	different	Wheelbarrow versus a wheelchair.
+file-0211-0141	different	Mower versus a laser engraver.
+file-0211-0659	match	Identical name, brand and category.
+file-0211-0660	different	Push reel mower versus cordless electric mower.
+file-0211-0856	different	Mower versus a dip station.
+file-0211-0874	different	Mower versus a lat machine.
+file-0212-0076	different	Mower versus an electric wok.
+file-0212-0087	different	Mower versus an electric knife.
+file-0212-0175	different	Mower versus an e-bike.
+file-0212-0660	match	Identical name, brand and category.
+file-0212-0662	different	Mower versus a leaf blower.
+file-0213-0123	different	Trimmer versus a guitar.
+file-0213-0457	different	Trimmer versus a towel holder.
+file-0213-0661	match	Identical name, brand and category.
+file-0213-0663	different	String trimmer versus hedge trimmer.
+file-0213-0678	different	Trimmer versus string lights.
+file-0214-0145	different	Leaf blower versus a drill.
+file-0214-0499	different	Leaf blower versus blinds.
+file-0214-0606	different	Leaf blower versus a vacuum.
+file-0214-0660	different	Leaf blower versus a mower.
+file-0214-0662	match	Identical name, brand and category.
+file-0215-0076	different	Hedge trimmer versus a wok.
+file-0215-0086	different	Hedge trimmer versus a can opener.
+file-0215-0098	different	Hedge trimmer versus a wine opener.
+file-0215-0639	different	Hedge trimmer versus a wax warmer.
+file-0215-0663	match	Identical name, brand and category.
+file-0216-0076	different	Chainsaw versus a wok.
+file-0216-0086	different	Chainsaw versus a can opener.
+file-0216-0087	different	Chainsaw versus an electric knife.
+file-0216-0663	different	Chainsaw versus a hedge trimmer.
+file-0216-0664	match	Identical name, brand and category.
+file-0217-0076	different	Pressure washer versus a wok.
+file-0217-0077	different	Pressure washer versus a pressure cooker.
+file-0217-0086	different	Pressure washer versus a can opener.
+file-0217-0639	different	Pressure washer versus a wax warmer.
+file-0217-0665	match	Identical name, brand and category.
+file-0218-0524	different	Shed versus an ottoman.
+file-0218-0566	different	Shed versus food storage.
+file-0218-0666	match	Identical name, brand and category.
+file-0218-0684	different	Shed versus a gnome.
+file-0218-0686	different	Shed versus a flag stand.
+file-0219-0425	different	Deck box versus vacuum bags.
+file-0219-0524	different	Deck box versus an ottoman.
+file-0219-0616	different	Deck box versus a bucket.
+file-0219-0666	different	Keter deck box versus Suncast shed.
+file-0219-0667	match	Identical name, brand and category.
+file-0220-0149	different	Patio set versus a tool set.
+file-0220-0442	different	Patio set versus towels.
+file-0220-0536	different	Patio set versus a dining set, different brand.
+file-0220-0578	different	Patio set versus dinnerware.
+file-0220-0668	match	Identical name, brand and category.
+file-0221-0493	different	Sofa versus a door mat.
+file-0221-0528	different	Outdoor sectional versus an indoor L-shaped couch, different brand.
+file-0221-0669	match	Identical name, brand and category.
+file-0221-0678	different	Sofa versus string lights.
+file-0221-0680	different	Sofa versus a motion light.
+file-0222-0520	different	Adirondack chairs versus end tables.
+file-0222-0539	different	Adirondack chairs versus dining chairs.
+file-0222-0540	different	Adirondack chairs versus bar stools.
+file-0222-0670	match	Identical name, brand and category.
+file-0222-0698	different	Adirondack chairs versus beach chairs.
+file-0223-0384	different	Patio umbrella versus a travel umbrella.
+file-0223-0385	different	Patio umbrella versus a golf umbrella.
+file-0223-0668	different	Umbrella versus a furniture set.
+file-0223-0672	match	Identical name, brand and category.
+file-0223-0673	different	Umbrella versus an umbrella base.
+file-0224-0096	different	Heater versus a water pitcher.
+file-0224-0161	different	Heater versus a water filter.
+file-0224-0672	different	Heater versus an umbrella.
+file-0224-0674	match	Identical name, brand and category.
+file-0224-0676	different	Patio heater versus a propane fire pit table.
+file-0225-0493	different	Fire pit versus a door mat.
+file-0225-0675	match	Identical name, brand and category.
+file-0225-0676	different	Wood-burning fire pit versus propane fire pit table.
+file-0225-0678	different	Fire pit versus string lights.
+file-0225-0680	different	Fire pit versus a motion light.
+file-0226-0674	different	Fire pit table versus a patio heater.
+file-0226-0675	different	Propane table versus wood-burning fire pit.
+file-0226-0676	match	Identical name, brand and category.
+file-0226-0771	different	Fire pit table versus a table tennis net.
+file-0226-0960	different	Fire pit table versus a massage table.
+file-0227-0650	match	Same hose; only an extra space differs.
+file-0227-0653	different	Hose versus a tool set.
+file-0227-0658	different	Hose versus a cart.
+file-0227-0666	different	Hose versus a shed.
+file-0227-0686	different	Hose versus a flag stand.
+file-0228-0119	different	Nozzle versus a speaker.
+file-0228-0618	different	Nozzle versus a cleaner spray.
+file-0228-0624	different	Nozzle versus stain remover.
+file-0228-0632	different	Nozzle versus air freshener.
+file-0228-0651	match	Same nozzle; only an extra space differs.
+file-0229-0144	different	Sprinkler versus an oscilloscope.
+file-0229-0207	different	Sprinkler versus a smart controller.
+file-0229-0400	different	Sprinkler versus a box spring.
+file-0229-0603	different	Sprinkler versus a mop.
+file-0229-0652	match	Same sprinkler; only an extra space differs.
+file-0230-0149	different	Garden tools versus a 200-piece tool set.
+file-0230-0442	different	Tools versus towels.
+file-0230-0540	different	Tools versus bar stools.
+file-0230-0578	different	Tools versus dinnerware.
+file-0230-0653	match	Same tool set; only an extra space differs.
+file-0231-0297	different	Shears versus running shoes.
+file-0231-0299	different	Shears versus trail shoes.
+file-0231-0483	different	Pruning shears versus kitchen shears.

@@ -1,0 +1,90 @@
+{
+  "development_set": "small",
+  "train": {
+    "file": "wdcproducts80cc20rnd000un_train_small.json.gz",
+    "sha256": "1915a92de76ddbf63a6c4d7ff3162df98f505033a8ad12ee7072b78b083d77c6",
+    "pairs": 2500,
+    "offers": 1000,
+    "clusters": 500,
+    "labels": {
+      "1": 500,
+      "0": 2000
+    }
+  },
+  "validation": {
+    "file": "wdcproducts80cc20rnd000un_valid_small.json.gz",
+    "sha256": "892e8d39cc8230dce5039a4bded16be1237d5c5c37b94a37404226d349ef3df8",
+    "pairs": 2500,
+    "offers": 1000,
+    "clusters": 500,
+    "labels": {
+      "0": 2000,
+      "1": 500
+    }
+  },
+  "tests": {
+    "0": {
+      "file": "wdcproducts80cc20rnd000un_gs.json.gz",
+      "sha256": "da61541a1a53f427af40b1c3f72009ddf12b3a194a424695cf825ae97d1894c7",
+      "pairs": 4500,
+      "offers": 1000,
+      "clusters": 500,
+      "labels": {
+        "0": 4000,
+        "1": 500
+      },
+      "overlap_train": {
+        "pairs": 0,
+        "offers": 0,
+        "clusters": 500
+      },
+      "overlap_development": {
+        "pairs": 0,
+        "offers": 4,
+        "clusters": 500
+      }
+    },
+    "50": {
+      "file": "wdcproducts80cc20rnd050un_gs.json.gz",
+      "sha256": "54608e9400cccb7cd46f923996323d92f72f6b205eaee5a99b542c32b23c2f72",
+      "pairs": 4500,
+      "offers": 1000,
+      "clusters": 500,
+      "labels": {
+        "0": 4000,
+        "1": 500
+      },
+      "overlap_train": {
+        "pairs": 18,
+        "offers": 110,
+        "clusters": 250
+      },
+      "overlap_development": {
+        "pairs": 37,
+        "offers": 213,
+        "clusters": 250
+      }
+    },
+    "100": {
+      "file": "wdcproducts80cc20rnd100un_gs.json.gz",
+      "sha256": "258f9b408e715410f07480bf4ad39788a10d5cee1512e322091de43dafae1297",
+      "pairs": 4500,
+      "offers": 1000,
+      "clusters": 500,
+      "labels": {
+        "0": 4000,
+        "1": 500
+      },
+      "overlap_train": {
+        "pairs": 0,
+        "offers": 0,
+        "clusters": 0
+      },
+      "overlap_development": {
+        "pairs": 0,
+        "offers": 0,
+        "clusters": 0
+      }
+    }
+  }
+}

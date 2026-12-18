@@ -1,0 +1,200 @@
+import json
+import shutil
+
+import pytest
+from conftest import DATA, entry, rows
+from typer.testing import CliRunner
+
+from catalog import consolidate, db
+from catalog.cli import app
+
+runner = CliRunner()
+MATCHER = DATA.parent / "artifacts" / "matcher.json"
+
+
+def ingest(db_path, input_path, *extra):
+    args = ["ingest", "--db", str(db_path), "--input", str(input_path), "--json", *extra]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0, result.output
+    return json.loads(result.stdout)
+
+
+def statuses(report):
+    return [(e["status"], e["product_id"]) for e in report["entries"]]
+
+
+@pytest.mark.parametrize(
+    ("catalog_name", "seller_name"),
+    [
+        ("Garden Hose 50 Feet", "Garden  Hose   50 Feet"),
+        ('iPad Pro 12.9"', "iPad Pro 12.9''"),
+        ("Camera Canon EOS R6", "Câmera Canon EOS R6"),
+    ],
+)
+def test_spelling_variants_link_to_the_existing_product(
+    make_catalog, write_entries, catalog_name, seller_name
+):
+    catalog = make_catalog([("Unrelated Thing", None), (catalog_name, "Brand")])
+    report = ingest(catalog, write_entries([entry(seller_name, brand="Brand")]))
+    assert statuses(report) == [("LINKED", 2)]
+    assert rows(catalog, "SELECT COUNT(*) FROM Product") == [(2,)]
+
+
+def test_brand_punctuation_links_but_a_different_brand_creates(make_catalog, write_entries):
+    catalog = make_catalog([("Jeans 501 Original", "Levi's")])
+    entries = [
+        entry("Jeans 501 Original", id="a", brand="Levis"),
+        entry("Jeans 501 Original", id="b", brand="Wrangler"),
+    ]
+    assert statuses(ingest(catalog, write_entries(entries))) == [("LINKED", 1), ("CREATED", 2)]
+
+
+def test_missing_brand_matching_two_products_goes_to_review(make_catalog, write_entries):
+    catalog = make_catalog([("Jeans 501 Original", "Levi's"), ("Jeans 501 Original", "Wrangler")])
+    report = ingest(catalog, write_entries([entry("Jeans 501 Original", brand=None)]))
+    assert [e["status"] for e in report["entries"]] == ["NEEDS_REVIEW"]
+    assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(0,)]
+
+
+def test_sql_in_brand_is_stored_verbatim(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None)])
+    probe = "TestBrand'; SELECT 1; --"
+    report = ingest(catalog, write_entries([entry("Security Test Product", brand=probe)]))
+    assert statuses(report) == [("CREATED", 2)]
+    assert rows(catalog, "SELECT Brand FROM Product WHERE Id = 2") == [(probe,)]
+    assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(1,)]
+
+
+def test_repeated_entries(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None), ("Soccer Ball", None)])
+    entries = [
+        entry("Garden Hose", seller="A", id="x"),
+        # Same seller, same Id, same product: nothing new.
+        entry("Garden  hose", seller="A", id="x"),
+        # Same seller, same Id, another product: review, no write.
+        entry("Soccer Ball", seller="A", id="x"),
+        # Same seller, same Id, would create a product: review, no write.
+        entry("Brand New Thing", seller="A", id="x"),
+        # Same Id from another seller: unrelated.
+        entry("Soccer Ball", seller="B", id="x"),
+        # Same seller, same product, another Id: a second listing.
+        entry("Garden Hose", seller="A", id="y"),
+    ]
+    report = ingest(catalog, write_entries(entries))
+    assert [e["status"] for e in report["entries"]] == [
+        "LINKED",
+        "ALREADY_LINKED",
+        "NEEDS_REVIEW",
+        "NEEDS_REVIEW",
+        "LINKED",
+        "LINKED",
+    ]
+    assert "linked to 1" in report["entries"][2]["reason"]
+    assert rows(catalog, "SELECT COUNT(*) FROM Product") == [(2,)]
+    assert rows(
+        catalog, "SELECT SellerName, SellerProductId, ProductId FROM SellerProduct ORDER BY Id"
+    ) == [("A", "x", 1), ("B", "x", 2), ("A", "y", 1)]
+
+
+def test_created_product_is_found_by_a_later_entry(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None)])
+    entries = [
+        entry("Roteador WiFi 6", seller="A", id="1"),
+        entry("Roteador  WiFi 6", seller="B", id="2"),
+    ]
+    assert statuses(ingest(catalog, write_entries(entries))) == [("CREATED", 2), ("LINKED", 2)]
+
+
+def test_invalid_element_does_not_stop_the_run(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None)])
+    report = ingest(catalog, write_entries([entry("   "), "not an object", entry("Garden Hose")]))
+    assert [e["status"] for e in report["entries"]] == ["INVALID", "INVALID", "LINKED"]
+    assert report["counts"]["INVALID"] == 2
+
+
+def test_input_that_is_not_an_array_is_an_error(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None)])
+    path = write_entries({"Name": "x"})
+    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path)])
+    assert result.exit_code == 1
+    assert "JSON array" in result.stderr
+
+
+def test_failure_midway_leaves_the_database_unchanged(make_catalog, write_entries, monkeypatch):
+    catalog = make_catalog([("Garden Hose", None)])
+    entries = [entry("Garden Hose", id="1"), entry("Brand New Thing", id="2")]
+
+    def broken_create(*args):
+        raise RuntimeError("disk full")
+
+    monkeypatch.setattr(db, "create_product", broken_create)
+    with pytest.raises(RuntimeError):
+        consolidate.consolidate_file(catalog, write_entries(entries))
+    assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(0,)]
+    assert rows(catalog, "SELECT COUNT(*) FROM Product") == [(1,)]
+
+
+def test_human_readable_report(make_catalog, write_entries):
+    catalog = make_catalog([("Garden Hose", None)])
+    path = write_entries([entry("Garden Hose", id="1"), entry("Brand New Thing", id="2")])
+    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path)])
+    assert result.exit_code == 0, result.output
+    assert "LINKED         1" in result.stdout
+    assert "Product: 1 -> 2" in result.stdout
+    assert "'Brand New Thing'" in result.stdout
+
+
+def test_supplied_files_end_to_end(tmp_path):
+    catalog = tmp_path / "catalog.db"
+    shutil.copyfile(DATA / "catalog.db", catalog)
+    entries = DATA / "ProductEntry.json"
+
+    first = ingest(catalog, entries)
+    created = [e["name"] for e in first["entries"] if e["status"] == "CREATED"]
+    assert sorted(created) == [
+        "Processador AMD Ryzen 9 7950X",
+        "Roteador WiFi 6 TP-Link",
+        "Security Test Product",
+    ]
+    assert first["counts"] == {
+        "LINKED": 265, "ALREADY_LINKED": 1, "CREATED": 3, "NEEDS_REVIEW": 0, "INVALID": 0,
+    }  # fmt: skip
+    assert first["after"] == {"Product": 978, "SellerProduct": 268}
+
+    second = ingest(catalog, entries)
+    assert second["counts"]["ALREADY_LINKED"] == 269
+    assert second["after"] == first["after"]
+
+
+@pytest.mark.skipif(not MATCHER.exists(), reason="artifacts/matcher.json not built")
+def test_supplied_files_end_to_end_with_the_matcher(tmp_path):
+    catalog = tmp_path / "catalog.db"
+    shutil.copyfile(DATA / "catalog.db", catalog)
+    entries = DATA / "ProductEntry.json"
+
+    first = ingest(catalog, entries, "--matcher", str(MATCHER))
+    # The two Portuguese cognates now link; only the genuinely new product is created.
+    by_name = {e["name"]: e for e in first["entries"]}
+    assert [e["name"] for e in first["entries"] if e["status"] == "CREATED"] == [
+        "Security Test Product"
+    ]
+    assert by_name["Roteador WiFi 6 TP-Link"]["status"] == "LINKED"
+    assert by_name["Processador AMD Ryzen 9 7950X"]["status"] == "LINKED"
+    assert first["counts"]["LINKED"] == 267
+    assert first["after"] == {"Product": 976, "SellerProduct": 268}
+
+    second = ingest(catalog, entries, "--matcher", str(MATCHER))
+    assert second["counts"]["ALREADY_LINKED"] == 269
+    assert second["after"] == first["after"]
+
+
+def test_malformed_matcher_is_an_error(make_catalog, write_entries, tmp_path):
+    catalog = make_catalog([("Garden Hose", None)])
+    bad = tmp_path / "matcher.json"
+    bad.write_text(json.dumps({"model": {"type": "nope"}, "policy": {}}), encoding="utf-8")
+    path = write_entries([entry("Garden Hose")])
+    args = ["ingest", "--db", str(catalog), "--input", str(path), "--matcher", str(bad)]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 1
+    assert "model.type" in result.stderr
+    assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(0,)]

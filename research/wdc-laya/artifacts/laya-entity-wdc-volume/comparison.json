@@ -1,0 +1,2222 @@
+{
+  "labels_sha256": {
+    "entity-extraction-labels.jsonl": "25dd6a30b712b167b8ef4bca50008abf8de816775ccb751f01194004f4e7e762",
+    "entity-extraction-wdc-holdout.jsonl": "2cae1790957936db01ed7ba8470dc88c81bc056ecd7a0e482086fc7b534cbc76",
+    "entity-extraction-wdc-extension.jsonl": "a12bacceb8f85b8f0f0849c0afc39d4be06f7b9e5daa7c7669fc4cb5c539f4b9",
+    "entity-extraction-synthetic.jsonl": "bb38dbdd07841d15b94c89e734b66004e1c7df324824ae940f07c7175d300052"
+  },
+  "models": {
+    "recalibrated": {
+      "checkpoint": "artifacts/laya-entity-verifier/unfrozen/checkpoint",
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.52405
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.44984999999999997
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.750525
+        }
+      },
+      "validation": {
+        "all": {
+          "brand": {
+            "correct": 117,
+            "total": 165
+          },
+          "model_number": {
+            "correct": 122,
+            "total": 165
+          },
+          "capacity_gb": {
+            "correct": 155,
+            "total": 165
+          },
+          "all_fields": {
+            "correct": 83,
+            "total": 165
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 30,
+            "total": 33
+          },
+          "model_number": {
+            "correct": 30,
+            "total": 33
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 33
+          },
+          "all_fields": {
+            "correct": 26,
+            "total": 33
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 25,
+            "total": 32
+          },
+          "model_number": {
+            "correct": 17,
+            "total": 32
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 32
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 32
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 55,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 65,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 84,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 7,
+            "total": 12
+          },
+          "model_number": {
+            "correct": 10,
+            "total": 12
+          },
+          "capacity_gb": {
+            "correct": 10,
+            "total": 12
+          },
+          "all_fields": {
+            "correct": 5,
+            "total": 12
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 2
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 1,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 2
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": false,
+            "total": 1
+          },
+          "model_number": {
+            "correct": false,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": false,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 110,
+            "total": 153
+          },
+          "model_number": {
+            "correct": 112,
+            "total": 153
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 153
+          },
+          "all_fields": {
+            "correct": 78,
+            "total": 153
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 124,
+            "labeled": 147
+          },
+          "model_number": {
+            "available": 82,
+            "labeled": 97
+          },
+          "capacity_gb": {
+            "available": 25,
+            "labeled": 26
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 138,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 135,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 174,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 90,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 27,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 23,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 22,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 13,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 61,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 60,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 85,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 41,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 28,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 13,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 3,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 3,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 115,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 109,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 146,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 77,
+            "total": 156
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 143,
+            "labeled": 174
+          },
+          "model_number": {
+            "available": 94,
+            "labeled": 108
+          },
+          "capacity_gb": {
+            "available": 31,
+            "labeled": 34
+          }
+        }
+      }
+    },
+    "deployed": {
+      "checkpoint": "artifacts/laya-entity-verifier/unfrozen/checkpoint",
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.52405
+        },
+        "model_number": {
+          "laya_weight": 1,
+          "cutoff": 0.2998
+        },
+        "capacity_gb": {
+          "laya_weight": 1,
+          "cutoff": 0.7007
+        }
+      },
+      "validation": {
+        "all": {
+          "brand": {
+            "correct": 117,
+            "total": 165
+          },
+          "model_number": {
+            "correct": 113,
+            "total": 165
+          },
+          "capacity_gb": {
+            "correct": 154,
+            "total": 165
+          },
+          "all_fields": {
+            "correct": 80,
+            "total": 165
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 30,
+            "total": 33
+          },
+          "model_number": {
+            "correct": 28,
+            "total": 33
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 33
+          },
+          "all_fields": {
+            "correct": 25,
+            "total": 33
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 25,
+            "total": 32
+          },
+          "model_number": {
+            "correct": 15,
+            "total": 32
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 32
+          },
+          "all_fields": {
+            "correct": 12,
+            "total": 32
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 55,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 61,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 83,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 7,
+            "total": 12
+          },
+          "model_number": {
+            "correct": 9,
+            "total": 12
+          },
+          "capacity_gb": {
+            "correct": 10,
+            "total": 12
+          },
+          "all_fields": {
+            "correct": 5,
+            "total": 12
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 2
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 1,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 2
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": false,
+            "total": 1
+          },
+          "model_number": {
+            "correct": false,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": false,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 110,
+            "total": 153
+          },
+          "model_number": {
+            "correct": 104,
+            "total": 153
+          },
+          "capacity_gb": {
+            "correct": 144,
+            "total": 153
+          },
+          "all_fields": {
+            "correct": 75,
+            "total": 153
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 124,
+            "labeled": 147
+          },
+          "model_number": {
+            "available": 82,
+            "labeled": 97
+          },
+          "capacity_gb": {
+            "available": 25,
+            "labeled": 26
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 138,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 130,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 173,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 85,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 27,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 23,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 21,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 12,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 61,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 56,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 85,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 27,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 12,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 3,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 115,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 104,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 146,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 73,
+            "total": 156
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 143,
+            "labeled": 174
+          },
+          "model_number": {
+            "available": 94,
+            "labeled": 108
+          },
+          "capacity_gb": {
+            "available": 31,
+            "labeled": 34
+          }
+        }
+      }
+    },
+    "weak_240": {
+      "checkpoint": "artifacts/laya-entity-expanded/checkpoint",
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.48465
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.39192499999999997
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.809175
+        }
+      },
+      "validation": {
+        "all": {
+          "brand": {
+            "correct": 117,
+            "total": 165
+          },
+          "model_number": {
+            "correct": 121,
+            "total": 165
+          },
+          "capacity_gb": {
+            "correct": 155,
+            "total": 165
+          },
+          "all_fields": {
+            "correct": 83,
+            "total": 165
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 30,
+            "total": 33
+          },
+          "model_number": {
+            "correct": 30,
+            "total": 33
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 33
+          },
+          "all_fields": {
+            "correct": 24,
+            "total": 33
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 25,
+            "total": 32
+          },
+          "model_number": {
+            "correct": 18,
+            "total": 32
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 32
+          },
+          "all_fields": {
+            "correct": 15,
+            "total": 32
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 55,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 64,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 85,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 39,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 7,
+            "total": 12
+          },
+          "model_number": {
+            "correct": 9,
+            "total": 12
+          },
+          "capacity_gb": {
+            "correct": 10,
+            "total": 12
+          },
+          "all_fields": {
+            "correct": 5,
+            "total": 12
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 2
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 1,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 2
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": false,
+            "total": 1
+          },
+          "model_number": {
+            "correct": false,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": false,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 110,
+            "total": 153
+          },
+          "model_number": {
+            "correct": 112,
+            "total": 153
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 153
+          },
+          "all_fields": {
+            "correct": 78,
+            "total": 153
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 124,
+            "labeled": 147
+          },
+          "model_number": {
+            "available": 82,
+            "labeled": 97
+          },
+          "capacity_gb": {
+            "available": 25,
+            "labeled": 26
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 138,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 134,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 172,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 88,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 29,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 22,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 23,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 32,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 61,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 59,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 84,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 39,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 27,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 13,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 3,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 115,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 108,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 75,
+            "total": 156
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 143,
+            "labeled": 174
+          },
+          "model_number": {
+            "available": 94,
+            "labeled": 108
+          },
+          "capacity_gb": {
+            "available": 31,
+            "labeled": 34
+          }
+        }
+      }
+    },
+    "weak_722": {
+      "checkpoint": "artifacts/laya-entity-all-weak/checkpoint",
+      "policy": {
+        "brand": {
+          "laya_weight": 0.5,
+          "cutoff": 0.4879
+        },
+        "model_number": {
+          "laya_weight": 0.75,
+          "cutoff": 0.399875
+        },
+        "capacity_gb": {
+          "laya_weight": 0.75,
+          "cutoff": 0.7908749999999999
+        }
+      },
+      "validation": {
+        "all": {
+          "brand": {
+            "correct": 117,
+            "total": 165
+          },
+          "model_number": {
+            "correct": 120,
+            "total": 165
+          },
+          "capacity_gb": {
+            "correct": 155,
+            "total": 165
+          },
+          "all_fields": {
+            "correct": 82,
+            "total": 165
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 30,
+            "total": 33
+          },
+          "model_number": {
+            "correct": 30,
+            "total": 33
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 33
+          },
+          "all_fields": {
+            "correct": 24,
+            "total": 33
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 25,
+            "total": 32
+          },
+          "model_number": {
+            "correct": 17,
+            "total": 32
+          },
+          "capacity_gb": {
+            "correct": 30,
+            "total": 32
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 32
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 55,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 64,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 85,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 39,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 7,
+            "total": 12
+          },
+          "model_number": {
+            "correct": 9,
+            "total": 12
+          },
+          "capacity_gb": {
+            "correct": 10,
+            "total": 12
+          },
+          "all_fields": {
+            "correct": 5,
+            "total": 12
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 2
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 2,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 1,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 2
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": false,
+            "total": 1
+          },
+          "model_number": {
+            "correct": false,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": true,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": true,
+            "total": 1
+          },
+          "model_number": {
+            "correct": true,
+            "total": 1
+          },
+          "capacity_gb": {
+            "correct": false,
+            "total": 1
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 1
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 0,
+            "total": 2
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 2
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 2
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 110,
+            "total": 153
+          },
+          "model_number": {
+            "correct": 111,
+            "total": 153
+          },
+          "capacity_gb": {
+            "correct": 145,
+            "total": 153
+          },
+          "all_fields": {
+            "correct": 77,
+            "total": 153
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 124,
+            "labeled": 147
+          },
+          "model_number": {
+            "available": 82,
+            "labeled": 97
+          },
+          "capacity_gb": {
+            "available": 25,
+            "labeled": 26
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "brand": {
+            "correct": 138,
+            "total": 192
+          },
+          "model_number": {
+            "correct": 134,
+            "total": 192
+          },
+          "capacity_gb": {
+            "correct": 172,
+            "total": 192
+          },
+          "all_fields": {
+            "correct": 88,
+            "total": 192
+          }
+        },
+        "wdc_original": {
+          "brand": {
+            "correct": 32,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 27,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 29,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 22,
+            "total": 34
+          }
+        },
+        "wdc_unseen": {
+          "brand": {
+            "correct": 22,
+            "total": 34
+          },
+          "model_number": {
+            "correct": 23,
+            "total": 34
+          },
+          "capacity_gb": {
+            "correct": 31,
+            "total": 34
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 34
+          }
+        },
+        "wdc_extension": {
+          "brand": {
+            "correct": 61,
+            "total": 88
+          },
+          "model_number": {
+            "correct": 58,
+            "total": 88
+          },
+          "capacity_gb": {
+            "correct": 84,
+            "total": 88
+          },
+          "all_fields": {
+            "correct": 38,
+            "total": 88
+          }
+        },
+        "synthetic": {
+          "brand": {
+            "correct": 23,
+            "total": 36
+          },
+          "model_number": {
+            "correct": 26,
+            "total": 36
+          },
+          "capacity_gb": {
+            "correct": 28,
+            "total": 36
+          },
+          "all_fields": {
+            "correct": 14,
+            "total": 36
+          }
+        },
+        "synthetic/compatibility": {
+          "brand": {
+            "correct": 3,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 5
+          }
+        },
+        "synthetic/declared_brand": {
+          "brand": {
+            "correct": 1,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 1,
+            "total": 4
+          }
+        },
+        "synthetic/storage_vs_specs": {
+          "brand": {
+            "correct": 7,
+            "total": 7
+          },
+          "model_number": {
+            "correct": 7,
+            "total": 7
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 7
+          },
+          "all_fields": {
+            "correct": 4,
+            "total": 7
+          }
+        },
+        "synthetic/multiple_values": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/measurements": {
+          "brand": {
+            "correct": 4,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 3,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 4,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 3,
+            "total": 4
+          }
+        },
+        "synthetic/description_only": {
+          "brand": {
+            "correct": 0,
+            "total": 3
+          },
+          "model_number": {
+            "correct": 2,
+            "total": 3
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 3
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 3
+          }
+        },
+        "synthetic/locale": {
+          "brand": {
+            "correct": 3,
+            "total": 4
+          },
+          "model_number": {
+            "correct": 4,
+            "total": 4
+          },
+          "capacity_gb": {
+            "correct": 2,
+            "total": 4
+          },
+          "all_fields": {
+            "correct": 2,
+            "total": 4
+          }
+        },
+        "synthetic/abstention": {
+          "brand": {
+            "correct": 1,
+            "total": 5
+          },
+          "model_number": {
+            "correct": 1,
+            "total": 5
+          },
+          "capacity_gb": {
+            "correct": 5,
+            "total": 5
+          },
+          "all_fields": {
+            "correct": 0,
+            "total": 5
+          }
+        },
+        "wdc_all": {
+          "brand": {
+            "correct": 115,
+            "total": 156
+          },
+          "model_number": {
+            "correct": 108,
+            "total": 156
+          },
+          "capacity_gb": {
+            "correct": 144,
+            "total": 156
+          },
+          "all_fields": {
+            "correct": 74,
+            "total": 156
+          }
+        },
+        "candidate_coverage": {
+          "brand": {
+            "available": 143,
+            "labeled": 174
+          },
+          "model_number": {
+            "available": 94,
+            "labeled": 108
+          },
+          "capacity_gb": {
+            "available": 31,
+            "labeled": 34
+          }
+        }
+      }
+    }
+  }
+}

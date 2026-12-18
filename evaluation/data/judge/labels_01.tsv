@@ -1,0 +1,194 @@
+pair_id	label	rationale
+file-0000-0002	match	Identical name, brand and category.
+file-0000-0015	different	Galaxy S23 phone versus Galaxy Tab S9 tablet.
+file-0000-0046	different	A smartphone versus Philips smart bulbs.
+file-0000-0270	different	A phone versus an iPhone case.
+file-0000-0271	different	A phone versus a phone case.
+file-0001-0003	match	Identical name, brand and category.
+file-0001-0034	different	A phone versus a USB microphone.
+file-0001-0270	different	The iPhone itself versus a case for it.
+file-0001-0730	different	A phone versus a waterproof pouch.
+file-0001-0833	different	A phone versus a bike mount.
+file-0002-0004	match	Identical name, brand and category.
+file-0002-0038	different	Dell Inspiron versus HP Chromebook, different brand and model.
+file-0002-0112	different	A laptop versus a Dell docking station.
+file-0002-0327	different	A laptop versus a Fitbit tracker.
+file-0002-0811	different	A laptop versus a skateboard deck.
+file-0003-0005	match	Identical name, brand and category.
+file-0003-0038	different	Apple MacBook versus HP Chromebook.
+file-0003-0209	different	A laptop versus an air quality monitor.
+file-0003-0249	different	A laptop versus a serger sewing machine.
+file-0003-0959	different	A laptop versus a massage chair.
+file-0004-0006	match	Identical name, brand and category.
+file-0004-0033	different	A mouse versus a webcam, same brand only.
+file-0004-0107	different	Logitech MX Master versus a Razer mouse.
+file-0004-0134	different	A mouse versus a universal remote.
+file-0004-0882	different	A mouse versus mass gainer powder.
+file-0005-0007	match	Identical name, brand and category.
+file-0005-0108	different	Corsair keyboard versus Razer BlackWidow, different brand and model.
+file-0005-0122	different	Computer keyboard versus a MIDI keyboard.
+file-0005-0718	different	A keyboard versus a bodyboard.
+file-0005-0971	different	Corsair RGB keyboard versus Kinesis split keyboard.
+file-0006-0008	match	Identical name, brand and category.
+file-0006-0106	different	LG UltraWide versus Acer Predator monitor.
+file-0006-0225	different	Computer monitor versus a baby monitor.
+file-0006-0908	different	Computer monitor versus a blood pressure monitor.
+file-0006-0972	different	A monitor versus a monitor arm.
+file-0007-0009	match	Identical name, brand and category.
+file-0007-0115	different	Sony WH-1000XM5 versus Bose headphones.
+file-0007-0118	different	Headphones versus a Sony soundbar.
+file-0007-0270	different	Headphones versus a phone case.
+file-0007-0842	different	Headphones versus boxing headgear.
+file-0008-0010	match	Identical name, brand and category.
+file-0008-0015	different	A TV versus a tablet.
+file-0008-0042	different	A TV versus a video doorbell.
+file-0008-0046	different	A TV versus smart bulbs.
+file-0008-0268	different	A TV versus a stylus.
+file-0009-0011	match	Identical name, brand and category.
+file-0009-0142	different	Game console versus a soldering station.
+file-0009-0518	different	Game console versus a media console furniture piece.
+file-0009-0521	different	Game console versus a console table.
+file-0009-0877	different	Game console versus a gym system.
+file-0010-0012	match	Identical name, brand and category.
+file-0010-0016	different	Xbox versus an Apple Watch.
+file-0010-0049	different	Xbox versus an electric shaver.
+file-0010-0400	different	Xbox versus a box spring.
+file-0010-0584	different	Xbox versus serving bowls.
+file-0011-0013	match	Identical name, brand and category.
+file-0011-0133	different	Game console versus a TV antenna.
+file-0011-0203	different	Nintendo Switch versus a light switch.
+file-0011-0468	different	Game console versus a Dutch oven.
+file-0011-0728	different	Game console versus swim fins.
+file-0012-0014	match	Identical name, brand and category.
+file-0012-0102	different	iPad Pro versus Microsoft Surface Pro.
+file-0012-0264	different	iPad versus a Wacom drawing tablet.
+file-0012-0769	different	A tablet versus table tennis paddles.
+file-0012-0771	different	A tablet versus a table tennis net.
+file-0013-0010	different	A tablet versus a TV.
+file-0013-0015	match	Identical name, brand and category.
+file-0013-0117	different	A tablet versus Galaxy Buds earbuds.
+file-0013-0268	different	A tablet versus an S Pen stylus.
+file-0013-0271	different	A tablet versus a phone case.
+file-0014-0016	match	Identical name, brand and category.
+file-0014-0203	different	A smartwatch versus a light switch.
+file-0014-0325	different	Apple Watch versus a Seiko automatic watch.
+file-0014-0326	different	Apple Watch versus Garmin Fenix.
+file-0014-0329	different	Apple Watch versus a Citizen dive watch.
+file-0015-0017	match	Identical name, brand and category.
+file-0015-0272	different	Fitness tracker versus a wireless charger.
+file-0015-0273	different	Fitness tracker versus a charger stand.
+file-0015-0327	different	Fitbit Charge 6 versus Fitbit Inspire, different model.
+file-0015-0744	different	Fitness tracker versus a camera battery charger.
+file-0016-0018	match	Identical name, brand and category.
+file-0016-0277	different	Canon mirrorless camera versus an Insta360 action camera.
+file-0016-0732	different	Canon EOS R6 versus an AKASO action camera.
+file-0016-0746	different	A camera versus a camera strap.
+file-0016-0747	different	A camera versus a camera bag.
+file-0017-0014	different	GoPro versus an iPad.
+file-0017-0019	match	Identical name, brand and category.
+file-0017-0734	different	Camera versus a chest mount accessory.
+file-0017-0735	different	Camera versus a head strap accessory.
+file-0017-0755	different	Camera versus golf balls.
+file-0018-0020	match	Identical name, brand and category.
+file-0018-0126	different	Drone versus an electronic drum set.
+file-0018-0270	different	Drone versus a phone case.
+file-0018-0484	different	Drone versus kitchen tongs.
+file-0018-0949	different	Drone versus a CPAP machine.
+file-0019-0021	match	Identical name, brand and category.
+file-0019-0202	different	Router versus a TP-Link smart plug pack.
+file-0019-0219	different	Router versus a fish tank filter.
+file-0019-0492	different	Router versus a rug.
+file-0019-0834	different	Router versus a bike computer.
+file-0020-0010	different	SSD versus a TV.
+file-0020-0015	different	SSD versus a tablet.
+file-0020-0022	match	Identical name, brand and category.
+file-0020-0105	different	SSD versus a monitor.
+file-0020-0268	different	SSD versus a stylus.
+file-0021-0023	match	Identical name, brand and category.
+file-0021-0110	different	Flash drive versus a USB hub.
+file-0021-0146	different	Flash drive versus an impact driver.
+file-0021-0152	different	Flash drive versus a flashlight.
+file-0021-0742	different	USB flash drive versus an SD memory card.
+file-0022-0024	match	Identical name, brand and category.
+file-0022-0161	different	Power bank versus a water filter.
+file-0022-0166	different	Power bank versus a grill.
+file-0022-0232	different	Power bank versus a playpen.
+file-0022-0784	different	Power bank versus a soccer goal.
+file-0023-0025	match	Identical name, brand and category.
+file-0023-0107	different	Earbuds versus a mouse.
+file-0023-0117	different	AirPods Pro versus Samsung Galaxy Buds.
+file-0023-0272	different	Earbuds versus a charger pad.
+file-0023-0273	different	Earbuds versus a charger stand.
+file-0024-0026	match	Identical name, brand and category.
+file-0024-0198	different	JBL Flip 6 versus Google Nest Audio.
+file-0024-0253	different	Speaker versus a label maker.
+file-0024-0280	different	Speaker versus a car Bluetooth adapter.
+file-0024-0281	different	Speaker versus an FM transmitter.
+file-0025-0027	match	Identical name, brand and category.
+file-0025-0265	different	Graphics card versus a drawing tablet.
+file-0025-0478	different	Graphics card versus a grater.
+file-0025-0658	different	Graphics card versus a garden cart.
+file-0025-0743	different	Graphics card versus a card reader.
+file-0026-0028	match	Identical name, brand and category.
+file-0026-0059	different	CPU versus a food processor.
+file-0026-0130	different	CPU versus a projector.
+file-0026-0131	different	CPU versus a projector screen.
+file-0026-0402	different	CPU versus a mattress protector.
+file-0027-0029	match	Identical name, brand and category.
+file-0027-0104	different	Motherboard versus an ASUS portable monitor.
+file-0027-0122	different	Motherboard versus a MIDI keyboard.
+file-0027-0181	different	Motherboard versus a longboard.
+file-0027-0718	different	Motherboard versus a bodyboard.
+file-0028-0030	match	Identical name, brand and category.
+file-0028-0209	different	RAM versus an air quality monitor.
+file-0028-0530	different	RAM versus an armchair.
+file-0028-0532	different	RAM versus a rocking chair.
+file-0028-0671	different	RAM versus a porch rocking chair.
+file-0029-0031	match	Identical name, brand and category.
+file-0029-0145	different	Power supply versus a cordless drill.
+file-0029-0856	different	Power supply versus a dip station.
+file-0029-0870	different	Power supply versus a squat rack.
+file-0029-0904	different	Power supply versus fiber supplement.
+file-0030-0002	match	Same phone; only an extra space differs.
+file-0030-0015	different	Galaxy S23 phone versus Galaxy Tab S9 tablet.
+file-0030-0046	different	A smartphone versus smart bulbs.
+file-0030-0270	different	A phone versus an iPhone case.
+file-0030-0271	different	A phone versus a phone case.
+file-0031-0003	match	Same phone; only an extra space differs.
+file-0031-0034	different	A phone versus a microphone.
+file-0031-0270	different	The iPhone itself versus a case for it.
+file-0031-0730	different	A phone versus a waterproof pouch.
+file-0031-0833	different	A phone versus a bike mount.
+file-0032-0037	different	ASUS ZenBook versus Lenovo ThinkPad.
+file-0032-0100	match	Identical name, brand and category.
+file-0032-0101	different	ASUS ZenBook versus MSI Raider.
+file-0032-0111	different	A laptop versus a laptop stand.
+file-0032-0312	different	A laptop versus a laptop backpack.
+file-0033-0039	different	Gaming laptop versus a gaming chair.
+file-0033-0101	match	Identical name, brand and category.
+file-0033-0106	different	Gaming laptop versus a gaming monitor.
+file-0033-0108	different	Gaming laptop versus a gaming keyboard.
+file-0033-0111	different	A laptop versus a laptop stand.
+file-0034-0014	different	Surface Pro versus iPad Pro.
+file-0034-0102	match	Identical name, brand and category.
+file-0034-0404	different	Tablet versus a sheet set.
+file-0034-0676	different	Tablet versus a fire pit table.
+file-0034-0771	different	Tablet versus a table tennis net.
+file-0035-0103	match	Identical name, brand and category.
+file-0035-0255	different	E-reader versus a paper shredder.
+file-0035-0257	different	E-reader versus a paper cutter.
+file-0035-0448	different	E-reader versus a toilet paper holder.
+file-0035-0457	different	E-reader versus a paper towel holder.
+file-0036-0104	match	Identical name, brand and category.
+file-0036-0166	different	Monitor versus a grill.
+file-0036-0232	different	Monitor versus a playpen.
+file-0036-0283	different	Monitor versus a tire inflator.
+file-0036-0960	different	Monitor versus a massage table.
+file-0037-0022	different	Monitor versus an SSD.
+file-0037-0063	different	Monitor versus a refrigerator.
+file-0037-0105	match	Identical name, brand and category.
+file-0037-0106	different	Samsung curved monitor versus Acer Predator.
+file-0037-0972	different	Monitor versus a monitor arm.
+file-0038-0106	match	Identical name, brand and category.
+file-0038-0225	different	Gaming monitor versus a baby monitor.
+file-0038-0300	different	Monitor versus Adidas Predator soccer cleats.

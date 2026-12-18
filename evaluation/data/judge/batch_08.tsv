@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+nbr-0005-0209	E: "MacBook Air M2" | Apple | Computers	C: "Air Quality Monitor Awair" | Awair | Smart Home
+nbr-0006-0033	E: "Mouse Logitech MX Master" | Logitech | Accessories	C: "Webcam Logitech C920" | Logitech | Accessories
+nbr-0007-0122	E: "Keyboard Mechanical RGB" | Corsair | Accessories	C: "MIDI Keyboard Akai" | Akai | Audio
+nbr-0008-0972	E: "Monitor LG UltraWide 34\"" | LG | Monitors	C: "Monitor Arm Dual Mount" | VIVO | Accessories
+nbr-0009-0115	E: "Headphones Sony WH-1000XM5" | Sony | Audio	C: "Noise Cancelling Headphones Bose" | Bose | Audio
+nbr-0010-0268	E: "Smart TV Samsung 55\"" | Samsung | Electronics	C: "Stylus Samsung S Pen" | Samsung | Accessories
+nbr-0011-0521	E: "PlayStation 5 Console" | Sony | Gaming	C: "Console Table Narrow" | Nathan James | Furniture
+nbr-0011-0877	E: "PlayStation 5 Console" | Sony | Gaming	C: "Multi-Station Gym System" | Body-Solid | Fitness
+nbr-0012-0049	E: "Xbox Series X" | Microsoft | Gaming	C: "Electric Shaver Braun Series 9" | Braun | Personal Care
+nbr-0013-0203	E: "Nintendo Switch OLED" | Nintendo | Gaming	C: "Smart Switch Lutron" | Lutron | Smart Home
+nbr-0014-0102	E: "Tablet iPad Pro 12.9\"" | Apple | Tablets	C: "Tablet Microsoft Surface Pro" | Microsoft | Tablets
+nbr-0015-0271	E: "Samsung Galaxy Tab S9" | Samsung | Tablets	C: "Phone Case Samsung Galaxy" | Spigen | Accessories
+nbr-0016-0326	E: "Smartwatch Apple Watch Series 9" | Apple | Wearables	C: "Smartwatch Garmin Fenix" | Garmin | Watches
+nbr-0016-0329	E: "Smartwatch Apple Watch Series 9" | Apple | Wearables	C: "Dive Watch Citizen" | Citizen | Watches
+nbr-0016-0330	E: "Smartwatch Apple Watch Series 9" | Apple | Wearables	C: "Pocket Watch Vintage Style" | - | Watches
+nbr-0017-0327	E: "Fitbit Charge 6" | Fitbit | Wearables	C: "Fitness Tracker Fitbit Inspire" | Fitbit | Wearables
+nbr-0017-0358	E: "Fitbit Charge 6" | Fitbit | Wearables	C: "Chinos Slim Fit" | Dockers | Apparel
+nbr-0018-0732	E: "Camera Canon EOS R6" | Canon | Photography	C: "Action Camera 4K" | AKASO | Photography
+nbr-0018-0746	E: "Camera Canon EOS R6" | Canon | Photography	C: "Camera Strap Neck" | Altura Photo | Accessories
+nbr-0019-0734	E: "GoPro Hero 12" | GoPro | Photography	C: "GoPro Chest Mount" | GoPro | Accessories
+nbr-0019-0735	E: "GoPro Hero 12" | GoPro | Photography	C: "GoPro Head Strap" | GoPro | Accessories
+nbr-0020-0126	E: "Drone DJI Mavic 3" | DJI | Photography	C: "Drum Set Electronic Roland" | Roland | Musical Instruments
+nbr-0021-0202	E: "Router WiFi 6 TP-Link" | TP-Link | Networking	C: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home
+nbr-0022-0105	E: "External SSD Samsung 2TB" | Samsung | Storage	C: "Curved Monitor Samsung 27\"" | Samsung | Monitors
+nbr-0023-0110	E: "USB Flash Drive 128GB" | SanDisk | Storage	C: "USB Hub 7-Port" | Anker | Accessories
+nbr-0023-0742	E: "USB Flash Drive 128GB" | SanDisk | Storage	C: "Memory Card SD 128GB" | SanDisk | Electronics
+nbr-0024-0161	E: "Portable Charger Anker 20000mAh" | Anker | Accessories	C: "Water Filter Portable" | LifeStraw | Outdoor
+nbr-0025-0117	E: "Wireless Earbuds AirPods Pro" | Apple | Audio	C: "Wireless Earbuds Samsung Galaxy Buds" | Samsung | Audio
+nbr-0026-0253	E: "Bluetooth Speaker JBL Flip 6" | JBL | Audio	C: "Label Maker Bluetooth" | Brother | Office
+nbr-0027-0265	E: "Graphics Card RTX 4080" | NVIDIA | Components	C: "Graphics Tablet XP-Pen" | XP-Pen | Electronics
+nbr-0028-0059	E: "Processor AMD Ryzen 9 7950X" | AMD | Components	C: "Food Processor Cuisinart" | Cuisinart | Kitchen
+nbr-0029-0122	E: "Motherboard ASUS ROG" | ASUS | Components	C: "MIDI Keyboard Akai" | Akai | Audio
+nbr-0030-0209	E: "RAM Corsair 32GB DDR5" | Corsair | Components	C: "Air Quality Monitor Awair" | Awair | Smart Home
+nbr-0031-0904	E: "Power Supply EVGA 850W" | EVGA | Components	C: "Fiber Supplement Powder" | Metamucil | Supplements
+nbr-0032-0271	E: "PC Case NZXT H510" | NZXT | Components	C: "Phone Case Samsung Galaxy" | Spigen | Accessories
+nbr-0034-0270	E: "Microphone Blue Yeti" | Blue | Audio	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+nbr-0035-0242	E: "Ring Light 18 inch" | Neewer | Photography	C: "Night Light Projector" | - | -
+nbr-0037-0111	E: "Laptop Lenovo ThinkPad X1" | Lenovo | Computers	C: "Laptop Stand Aluminum" | Rain Design | Accessories
+nbr-0039-0116	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Gaming Headset HyperX Cloud" | HyperX | Audio
+nbr-0039-0167	E: "Gaming Chair Secretlab" | Secretlab | Furniture	C: "Camping Chair Folding" | ALPS | Outdoor
+nbr-0040-0132	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Streaming Device Roku Ultra" | Roku | Electronics
+nbr-0040-0683	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Bird Bath Standing" | Alpine Corporation | Garden
+nbr-0040-0969	E: "Standing Desk FlexiSpot" | FlexiSpot | Furniture	C: "Standing Desk Converter" | VIVO | Furniture
+nbr-0041-0204	E: "LED Strip Lights Philips Hue" | Philips | Smart Home	C: "Motion Sensor Philips Hue" | Philips | Smart Home
+nbr-0041-0437	E: "LED Strip Lights Philips Hue" | Philips | Smart Home	C: "Vanity Mirror LED Lights" | Impressions | Home Decor
+nbr-0042-0201	E: "Smart Doorbell Ring" | Ring | Smart Home	C: "Video Doorbell Arlo" | Arlo | Smart Home
+nbr-0042-0205	E: "Smart Doorbell Ring" | Ring | Smart Home	C: "Smart Garage Door Opener Chamberlain" | Chamberlain | Smart Home
+nbr-0043-0746	E: "Security Camera Nest" | Google | Smart Home	C: "Camera Strap Neck" | Altura Photo | Accessories
+nbr-0044-0092	E: "Smart Thermostat Ecobee" | Ecobee | Smart Home	C: "Thermometer Meat ThermoWorks" | ThermoWorks | Kitchen
+nbr-0045-0486	E: "Voice Assistant Echo Dot" | Amazon | Smart Home	C: "Spatula Set Heat Resistant" | Di Oro | Kitchen
+nbr-0046-0200	E: "Smart Bulb Pack" | Philips | Smart Home	C: "Smart Lock August Wi-Fi" | August | Smart Home
+nbr-0046-0202	E: "Smart Bulb Pack" | Philips | Smart Home	C: "Smart Plug TP-Link 4-Pack" | TP-Link | Smart Home
+nbr-0046-0210	E: "Smart Bulb Pack" | Philips | Smart Home	C: "Smart Pet Feeder" | Petnet | Pet Care
+nbr-0047-0076	E: "Electric Toothbrush Oral-B" | Oral-B | Personal Care	C: "Electric Wok" | - | Kitchen
+nbr-0048-0054	E: "Hair Dryer Dyson Supersonic" | Dyson | Personal Care	C: "Air Purifier Dyson" | Dyson | Home Appliances
+nbr-0049-0076	E: "Electric Shaver Braun Series 9" | Braun | Personal Care	C: "Electric Wok" | - | Kitchen
+nbr-0050-0081	E: "Coffee Maker Nespresso" | Nespresso | Kitchen	C: "Crepe Maker" | - | -
+nbr-0052-0082	E: "Air Fryer Philips XXL" | Philips | Kitchen	C: "Pasta Maker Philips" | Philips | Kitchen
+nbr-0053-0282	E: "Robot Vacuum Roomba i7" | iRobot | Home Appliances	C: "Car Vacuum Cleaner" | ThisWorx | Automotive
+nbr-0055-0947	E: "Humidifier Levoit" | Levoit | Home Appliances	C: "Humidifier Cool Mist Large" | Honeywell | Home Appliances
+nbr-0056-0087	E: "Electric Kettle Bosch" | Bosch | Kitchen	C: "Electric Knife" | - | -
+nbr-0056-0187	E: "Electric Kettle Bosch" | Bosch | Kitchen	C: "Kettlebell 35lb" | - | Fitness
+nbr-0057-0070	E: "Toaster Breville" | Breville | Kitchen	C: "Juicer Breville" | Breville | Kitchen
+nbr-0058-0645	E: "Instant Pot Duo 8Qt" | Instant Pot | Kitchen	C: "Plant Pot with Drainage" | Mkono | Garden
+nbr-0059-0083	E: "Food Processor Cuisinart" | Cuisinart | Kitchen	C: "Ice Cream Maker Cuisinart" | Cuisinart | Kitchen
+nbr-0060-0088	E: "Stand Mixer KitchenAid" | KitchenAid | Kitchen	C: "Meat Grinder KitchenAid" | KitchenAid | Kitchen
+nbr-0061-0075	E: "Espresso Machine Breville" | Breville | Kitchen	C: "Sandwich Press Breville" | Breville | Kitchen
+nbr-0061-0577	E: "Espresso Machine Breville" | Breville | Kitchen	C: "Espresso Cups Demitasse" | Nuova Point | Kitchen
+nbr-0061-0873	E: "Espresso Machine Breville" | Breville | Kitchen	C: "Leg Press Machine" | Body-Solid | Fitness
+nbr-0062-0165	E: "Wine Cooler Frigidaire" | Frigidaire | Kitchen	C: "Cooler 50-Quart" | YETI | Outdoor
+nbr-0063-0105	E: "Refrigerator Samsung French Door" | Samsung | Home Appliances	C: "Curved Monitor Samsung 27\"" | Samsung | Monitors
+nbr-0064-0797	E: "Washing Machine LG Front Load" | LG | Home Appliances	C: "Pitching Machine Automatic" | Louisville Slugger | Sports
+nbr-0065-0073	E: "Dryer Whirlpool" | Whirlpool | Home Appliances	C: "Popcorn Maker Whirley Pop" | Whirley Pop | Kitchen
+nbr-0065-0623	E: "Dryer Whirlpool" | Whirlpool | Home Appliances	C: "Dryer Sheets Bounce" | Bounce | Cleaning
+nbr-0066-0148	E: "Dishwasher Bosch" | Bosch | Home Appliances	C: "Angle Grinder Bosch" | Bosch | Tools
+nbr-0067-0544	E: "Microwave Panasonic Inverter" | Panasonic | Kitchen	C: "Microwave Cart Stand" | - | Furniture
+nbr-0068-0076	E: "Electric Grill George Foreman" | George Foreman | Kitchen	C: "Electric Wok" | - | Kitchen
+nbr-0069-0118	E: "Sous Vide Anova" | Anova | Kitchen	C: "Soundbar Sony HT-S350" | Sony | Audio
+nbr-0071-0083	E: "Ice Maker Countertop" | Igloo | Kitchen	C: "Ice Cream Maker Cuisinart" | Cuisinart | Kitchen
+nbr-0071-0589	E: "Ice Maker Countertop" | Igloo | Kitchen	C: "Wine Rack Countertop" | Sorbus | Kitchen
+nbr-0072-0079	E: "Bread Maker Zojirushi" | Zojirushi | Kitchen	C: "Rice Cooker Zojirushi" | Zojirushi | Kitchen
+nbr-0074-0081	E: "Waffle Maker Belgian" | Cuisinart | Kitchen	C: "Crepe Maker" | - | -
+nbr-0076-0080	E: "Electric Wok" | - | Kitchen	C: "Fondue Set Electric" | - | Kitchen
+nbr-0076-0087	E: "Electric Wok" | - | Kitchen	C: "Electric Knife" | - | -
+nbr-0076-0095	E: "Electric Wok" | - | Kitchen	C: "Electric Pepper Mill" | - | Kitchen
+nbr-0076-0123	E: "Electric Wok" | - | Kitchen	C: "Electric Guitar Fender Stratocaster" | Fender | Musical Instruments
+nbr-0076-0175	E: "Electric Wok" | - | Kitchen	C: "Electric Bike Rad Power" | Rad Power | Sports
+nbr-0076-0231	E: "Electric Wok" | - | Kitchen	C: "Baby Swing Electric" | Fisher-Price | Baby Products
+nbr-0076-0238	E: "Electric Wok" | - | Kitchen	C: "Breast Pump Electric" | Medela | Baby Products
+nbr-0076-0410	E: "Electric Wok" | - | Kitchen	C: "Electric Blanket Heated" | Sunbeam | Bedding
+nbr-0076-0664	E: "Electric Wok" | - | Kitchen	C: "Chainsaw Electric" | OREGON | Garden
+nbr-0077-0665	E: "Pressure Cooker Presto" | Presto | Kitchen	C: "Pressure Washer Electric" | Sun Joe | Garden
+nbr-0078-0553	E: "Slow Cooker Crock-Pot" | Crock-Pot | Kitchen	C: "Utensil Holder Crock" | Tinte | Kitchen
+nbr-0080-0126	E: "Fondue Set Electric" | - | Kitchen	C: "Drum Set Electronic Roland" | Roland | Musical Instruments
+nbr-0081-0084	E: "Crepe Maker" | - | -	C: "Yogurt Maker" | - | Kitchen
+nbr-0081-0881	E: "Crepe Maker" | - | -	C: "Creatine Monohydrate" | MuscleTech | Supplements
+nbr-0082-0581	E: "Pasta Maker Philips" | Philips | Kitchen	C: "Pasta Bowls Wide Shallow" | - | Kitchen
+nbr-0083-0097	E: "Ice Cream Maker Cuisinart" | Cuisinart | Kitchen	C: "Soda Maker SodaStream" | SodaStream | Kitchen
+nbr-0085-0881	E: "Dehydrator Excalibur" | Excalibur | Kitchen	C: "Creatine Monohydrate" | MuscleTech | Supplements
+nbr-0086-0098	E: "Can Opener Electric" | Hamilton Beach | Kitchen	C: "Wine Opener Electric" | - | -
+nbr-0086-0480	E: "Can Opener Electric" | Hamilton Beach | Kitchen	C: "Can Opener Manual" | OXO | Kitchen
+nbr-0087-0554	E: "Electric Knife" | - | -	C: "Knife Block Magnetic" | Modern Innovations | Kitchen
+nbr-0089-0611	E: "Sausage Stuffer" | - | Kitchen	C: "Floor Polisher Buffer" | Oreck | Cleaning
+nbr-0090-0605	E: "Vacuum Sealer FoodSaver" | FoodSaver | Kitchen	C: "Vacuum Cleaner Upright" | Shark | Home Appliances
+nbr-0091-0093	E: "Kitchen Scale Digital" | Etekcity | Kitchen	C: "Timer Digital Kitchen" | - | -
+nbr-0091-0144	E: "Kitchen Scale Digital" | Etekcity | Kitchen	C: "Oscilloscope Digital" | Rigol | Tools
+nbr-0091-0542	E: "Kitchen Scale Digital" | Etekcity | Kitchen	C: "Kitchen Island Cart" | HOMCOM | Furniture
+nbr-0092-0909	E: "Thermometer Meat ThermoWorks" | ThermoWorks | Kitchen	C: "Thermometer Digital Forehead" | iHealth | Medical
+nbr-0094-0258	E: "Milk Frother Aeroccino" | Nespresso | Kitchen	C: "Printer Laser Brother" | Brother | Office
+nbr-0096-0161	E: "Water Filter Pitcher Brita" | Brita | Kitchen	C: "Water Filter Portable" | LifeStraw | Outdoor
+nbr-0098-0482	E: "Wine Opener Electric" | - | -	C: "Corkscrew Wine Opener" | Rabbit | Kitchen
+nbr-0098-0639	E: "Wine Opener Electric" | - | -	C: "Wax Warmer Electric" | Candle Warmers Etc | Home Decor
+nbr-0099-0405	E: "Cocktail Shaker Set" | Bartesian | Kitchen	C: "Duvet Cover Set King" | Stone & Beam | Bedding
+nbr-0099-0559	E: "Cocktail Shaker Set" | Bartesian | Kitchen	C: "Salt and Pepper Shakers" | OXO | Kitchen
+nbr-0100-0111	E: "Laptop ASUS ZenBook 14" | ASUS | Computers	C: "Laptop Stand Aluminum" | Rain Design | Accessories
+nbr-0101-0108	E: "Gaming Laptop MSI Raider" | MSI | Computers	C: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories
+nbr-0103-0448	E: "E-Reader Kindle Paperwhite" | Amazon | Electronics	C: "Toilet Paper Holder" | - | -
+nbr-0104-0166	E: "Portable Monitor ASUS 15.6\"" | ASUS | Monitors	C: "Portable Grill" | Weber | Outdoor
+nbr-0106-0279	E: "Gaming Monitor Acer Predator" | Acer | Monitors	C: "GPS Navigator Garmin" | Garmin | Electronics
+nbr-0106-0300	E: "Gaming Monitor Acer Predator" | Acer | Monitors	C: "Soccer Cleats Adidas Predator" | Adidas | Footwear
+nbr-0106-0908	E: "Gaming Monitor Acer Predator" | Acer | Monitors	C: "Blood Pressure Monitor" | Omron | Medical
+nbr-0107-0272	E: "Wireless Mouse Razer" | Razer | Accessories	C: "Wireless Charger Pad" | Anker | Accessories
+nbr-0108-0122	E: "Gaming Keyboard Razer BlackWidow" | Razer | Accessories	C: "MIDI Keyboard Akai" | Akai | Audio
+nbr-0109-0613	E: "Mousepad Extended RGB" | SteelSeries | Accessories	C: "Duster Extendable" | Swiffer | Cleaning
+nbr-0111-0792	E: "Laptop Stand Aluminum" | Rain Design | Accessories	C: "Baseball Bat Aluminum" | Easton | Sports
+nbr-0112-0142	E: "Docking Station Dell" | Dell | Accessories	C: "Soldering Station" | Hakko | Tools
+nbr-0113-0289	E: "Cable Organizer Kit" | - | Accessories	C: "Trunk Organizer Collapsible" | - | Automotive
+nbr-0113-0548	E: "Cable Organizer Kit" | - | Accessories	C: "Cabinet Shelf Organizer" | Simple Trending | Kitchen
+nbr-0113-0549	E: "Cable Organizer Kit" | - | Accessories	C: "Drawer Organizer Expandable" | OXO | Kitchen
+nbr-0113-0551	E: "Cable Organizer Kit" | - | Accessories	C: "Lid Organizer Adjustable" | YouCopia | Kitchen
+nbr-0114-0162	E: "Desk Lamp LED" | BenQ | Lighting	C: "Headlamp LED Rechargeable" | Petzl | Outdoor
+nbr-0114-0973	E: "Desk Lamp LED" | BenQ | Lighting	C: "Footrest Under Desk" | Humanscale | Furniture
+nbr-0115-0964	E: "Noise Cancelling Headphones Bose" | Bose | Audio	C: "Ear Plugs Noise Cancelling" | Macks | Personal Care
+nbr-0118-0965	E: "Soundbar Sony HT-S350" | Sony | Audio	C: "Sound Machine White Noise" | LectroFan | Electronics
+nbr-0119-0262	E: "Portable Speaker Bose SoundLink" | Bose | Audio	C: "Portable Scanner Handheld" | VuPoint | Office
+nbr-0120-0225	E: "Studio Monitors KRK Rokit" | KRK | Audio	C: "Baby Monitor Video Motorola" | Motorola | Baby Products
+nbr-0121-0294	E: "Audio Interface Focusrite" | Focusrite | Audio	C: "Subwoofer Car Audio" | Rockford Fosgate | Automotive
+nbr-0123-0124	E: "Electric Guitar Fender Stratocaster" | Fender | Musical Instruments	C: "Acoustic Guitar Yamaha" | Yamaha | Musical Instruments
+nbr-0125-0328	E: "Digital Piano Casio" | Casio | Musical Instruments	C: "Digital Watch Casio G-Shock" | Casio | Watches
+nbr-0127-0195	E: "Ukulele Concert" | Kala | Musical Instruments	C: "Rowing Machine Concept2" | Concept2 | Fitness
+nbr-0128-0800	E: "Violin 4/4 Full Size" | - | Musical Instruments	C: "Volleyball Official Size" | Mikasa | Sports
+nbr-0129-0270	E: "Saxophone Alto Yamaha" | Yamaha | Musical Instruments	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+nbr-0130-0131	E: "Projector Epson Home Cinema" | Epson | Electronics	C: "Projector Screen 120 inch" | Elite Screens | Electronics
+nbr-0131-0269	E: "Projector Screen 120 inch" | Elite Screens | Electronics	C: "Screen Protector Tempered Glass" | - | -
+nbr-0133-0533	E: "TV Antenna Indoor" | Mohu | Electronics	C: "Chaise Lounge Indoor" | - | Furniture
+nbr-0133-0644	E: "TV Antenna Indoor" | Mohu | Electronics	C: "Fake Plants Indoor" | Velener | Home Decor
+nbr-0134-0287	E: "Universal Remote Logitech Harmony" | Logitech | Electronics	C: "Seat Covers Universal" | FH Group | Automotive
+nbr-0135-0138	E: "HDMI Cable 10ft" | AmazonBasics | Cables	C: "Ethernet Cable Cat8" | - | Cables
+nbr-0136-0138	E: "USB-C Cable Braided" | Anker | Cables	C: "Ethernet Cable Cat8" | - | Cables
+nbr-0137-0681	E: "Lightning Cable MFi Certified" | Anker | Cables	C: "Landscape Lighting Spotlights" | LITOM | Outdoor
+nbr-0138-0139	E: "Ethernet Cable Cat8" | - | Cables	C: "DisplayPort Cable" | Cable Matters | Cables
+nbr-0139-0232	E: "DisplayPort Cable" | Cable Matters | Cables	C: "Playpen Portable" | Baby Trend | Baby Products
+nbr-0139-0515	E: "DisplayPort Cable" | Cable Matters | Cables	C: "Display Cabinet Glass" | - | Furniture
+nbr-0140-0258	E: "3D Printer Creality Ender" | Creality | Electronics	C: "Printer Laser Brother" | Brother | Office
+nbr-0141-0153	E: "Laser Engraver" | Ortur | Electronics	C: "Laser Level Bosch" | Bosch | Tools
+nbr-0141-0258	E: "Laser Engraver" | Ortur | Electronics	C: "Printer Laser Brother" | Brother | Office
+nbr-0142-0871	E: "Soldering Station" | Hakko | Tools	C: "Bench Press Station" | Marcy | Fitness
+nbr-0142-0917	E: "Soldering Station" | Hakko | Tools	C: "Hydrogen Peroxide Solution" | - | Medical
+nbr-0142-0945	E: "Soldering Station" | Hakko | Tools	C: "Syringe Oral Medication" | NeilMed | Medical
+nbr-0143-0909	E: "Multimeter Digital Fluke" | Fluke | Tools	C: "Thermometer Digital Forehead" | iHealth | Medical
+nbr-0144-0952	E: "Oscilloscope Digital" | Rigol | Tools	C: "Stethoscope Dual Head" | Littmann | Medical
+nbr-0144-0953	E: "Oscilloscope Digital" | Rigol | Tools	C: "Otoscope Ear Examination" | Welch Allyn | Medical
+nbr-0145-0662	E: "Power Drill Cordless DeWalt" | DeWalt | Tools	C: "Leaf Blower Cordless" | WORX | Garden
+nbr-0146-0365	E: "Impact Driver Makita" | Makita | Tools	C: "Sports Bra High Impact" | Nike | Apparel
+nbr-0147-0748	E: "Circular Saw Milwaukee" | Milwaukee | Tools	C: "Binocular Case Protective" | - | Outdoor
+nbr-0149-0442	E: "Tool Set 200-Piece" | Craftsman | Tools	C: "Towel Set 8-Piece" | Utopia Towels | Bathroom
+nbr-0149-0653	E: "Tool Set 200-Piece" | Craftsman | Tools	C: "Garden Tools Set 10-Piece" | Jardineer | Garden
+nbr-0150-0960	E: "Workbench Portable" | - | Tools	C: "Massage Table Portable" | BestMassage | Furniture
+nbr-0151-0514	E: "Ladder Folding 5-Step" | Little Giant | Tools	C: "Ladder Shelf Leaning" | Nathan James | Furniture
+nbr-0152-0357	E: "Flashlight Tactical LED" | Streamlight | Tools	C: "Cargo Pants Tactical" | 5.11 | Apparel
+nbr-0154-0751	E: "Stud Finder Electronic" | Zircon | Tools	C: "Star Finder Planisphere" | - | Outdoor
+nbr-0154-0778	E: "Stud Finder Electronic" | Zircon | Tools	C: "Electronic Dart Board" | Arachnid | Sports
+nbr-0155-0748	E: "Binoculars 10x42" | Bushnell | Outdoor	C: "Binocular Case Protective" | - | Outdoor
+nbr-0156-0750	E: "Telescope Celestron" | Celestron | Outdoor	C: "Telescope Eyepiece Kit" | Celestron | Outdoor
+nbr-0157-0167	E: "Camping Tent 4-Person" | Coleman | Outdoor	C: "Camping Chair Folding" | ALPS | Outdoor
+nbr-0157-0691	E: "Camping Tent 4-Person" | Coleman | Outdoor	C: "Porch Swing 2-Person" | Best Choice Products | Outdoor
+nbr-0158-0837	E: "Sleeping Bag 20F" | The North Face | Outdoor	C: "Punching Bag Stand" | Everlast | Fitness
+nbr-0159-0230	E: "Backpack Hiking 50L" | Osprey | Outdoor	C: "Diaper Bag Backpack" | Skip Hop | Baby Products
+nbr-0159-0315	E: "Backpack Hiking 50L" | Osprey | Outdoor	C: "Travel Backpack 40L" | Osprey | Bags
+nbr-0160-0615	E: "Camping Stove Portable" | Coleman | Outdoor	C: "Cleaning Caddy Portable" | - | Cleaning
+nbr-0161-0219	E: "Water Filter Portable" | LifeStraw | Outdoor	C: "Fish Tank Filter Canister" | Fluval | Pet Care
+nbr-0161-0284	E: "Water Filter Portable" | LifeStraw | Outdoor	C: "Jump Starter Portable" | NOCO | Automotive
+nbr-0161-0704	E: "Water Filter Portable" | LifeStraw | Outdoor	C: "Pool Filter Pump" | Intex | Outdoor
+nbr-0161-0726	E: "Water Filter Portable" | LifeStraw | Outdoor	C: "Water Shoes Quick Dry" | Speedo | Footwear
+nbr-0162-0224	E: "Headlamp LED Rechargeable" | Petzl | Outdoor	C: "Heat Lamp Reptile" | Zoo Med | Pet Care
+nbr-0163-0671	E: "Trekking Poles Pair" | Black Diamond | Outdoor	C: "Rocking Chair Porch" | Mainstays | Outdoor
+nbr-0164-0293	E: "Hammock Double with Straps" | ENO | Outdoor	C: "Car Stereo Double Din" | Pioneer | Automotive
+nbr-0164-0692	E: "Hammock Double with Straps" | ENO | Outdoor	C: "Hammock with Stand" | Vivere | Outdoor
+nbr-0166-0232	E: "Portable Grill" | Weber | Outdoor	C: "Playpen Portable" | Baby Trend | Baby Products
+nbr-0166-0262	E: "Portable Grill" | Weber | Outdoor	C: "Portable Scanner Handheld" | VuPoint | Office
+nbr-0166-0782	E: "Portable Grill" | Weber | Outdoor	C: "Basketball Hoop Portable" | Lifetime | Sports
+nbr-0167-0658	E: "Camping Chair Folding" | ALPS | Outdoor	C: "Garden Cart Folding" | - | Garden
+nbr-0167-0699	E: "Camping Chair Folding" | ALPS | Outdoor	C: "Camping Chair Heavy Duty" | KingCamp | Outdoor

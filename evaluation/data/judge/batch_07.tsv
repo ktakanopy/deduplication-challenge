@@ -1,0 +1,194 @@
+pair_id	E: entry name | brand | category	C: candidate name | brand | category
+file-0231-0514	E: "Pruning Shears  Bypass" | Fiskars | Garden	C: "Ladder Shelf Leaning" | Nathan James | Furniture
+file-0231-0654	E: "Pruning Shears  Bypass" | Fiskars | Garden	C: "Pruning Shears Bypass" | Fiskars | Garden
+file-0232-0336	E: "Garden Gloves  Grippy" | COOLJOB | Garden	C: "Gloves Winter Touchscreen" | Columbia | Apparel
+file-0232-0655	E: "Garden Gloves  Grippy" | COOLJOB | Garden	C: "Garden Gloves Grippy" | COOLJOB | Garden
+file-0232-0686	E: "Garden Gloves  Grippy" | COOLJOB | Garden	C: "Garden Flag Stand" | - | Garden
+file-0232-0786	E: "Garden Gloves  Grippy" | COOLJOB | Garden	C: "Goalkeeper Gloves" | Adidas | Sports
+file-0232-0806	E: "Garden Gloves  Grippy" | COOLJOB | Garden	C: "Hockey Gloves" | Bauer | Sports
+file-0233-0657	E: "Wheelbarrow  4 Cubic Feet" | Gorilla Carts | Garden	C: "Wheelbarrow 4 Cubic Feet" | Gorilla Carts | Garden
+file-0233-0812	E: "Wheelbarrow  4 Cubic Feet" | Gorilla Carts | Garden	C: "Skateboard Wheels Set" | Spitfire | Sports
+file-0233-0863	E: "Wheelbarrow  4 Cubic Feet" | Gorilla Carts | Garden	C: "Barbell Standard 5 Feet" | CAP Barbell | Fitness
+file-0233-0864	E: "Wheelbarrow  4 Cubic Feet" | Gorilla Carts | Garden	C: "Olympic Barbell 7 Feet" | Rogue | Fitness
+file-0233-0935	E: "Wheelbarrow  4 Cubic Feet" | Gorilla Carts | Garden	C: "Wheelchair Transport" | Drive Medical | Medical
+file-0234-0141	E: "Lawn Mower  Push Reel" | Fiskars | Garden	C: "Laser Engraver" | Ortur | Electronics
+file-0234-0659	E: "Lawn Mower  Push Reel" | Fiskars | Garden	C: "Lawn Mower Push Reel" | Fiskars | Garden
+file-0234-0660	E: "Lawn Mower  Push Reel" | Fiskars | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+file-0234-0856	E: "Lawn Mower  Push Reel" | Fiskars | Garden	C: "Power Tower Dip Station" | Sportsroyals | Fitness
+file-0234-0874	E: "Lawn Mower  Push Reel" | Fiskars | Garden	C: "Lat Pulldown Machine" | Valor Fitness | Fitness
+file-0235-0076	E: "Electric Lawn Mower  Cordless" | Greenworks | Garden	C: "Electric Wok" | - | Kitchen
+file-0235-0087	E: "Electric Lawn Mower  Cordless" | Greenworks | Garden	C: "Electric Knife" | - | -
+file-0235-0175	E: "Electric Lawn Mower  Cordless" | Greenworks | Garden	C: "Electric Bike Rad Power" | Rad Power | Sports
+file-0235-0660	E: "Electric Lawn Mower  Cordless" | Greenworks | Garden	C: "Electric Lawn Mower Cordless" | Greenworks | Garden
+file-0235-0662	E: "Electric Lawn Mower  Cordless" | Greenworks | Garden	C: "Leaf Blower Cordless" | WORX | Garden
+file-0236-0123	E: "Grass Trimmer  String" | BLACK+DECKER | Garden	C: "Electric Guitar Fender Stratocaster" | Fender | Musical Instruments
+file-0236-0457	E: "Grass Trimmer  String" | BLACK+DECKER | Garden	C: "Paper Towel Holder Standing" | Spectrum | Kitchen
+file-0236-0661	E: "Grass Trimmer  String" | BLACK+DECKER | Garden	C: "Grass Trimmer String" | BLACK+DECKER | Garden
+file-0236-0663	E: "Grass Trimmer  String" | BLACK+DECKER | Garden	C: "Hedge Trimmer Electric" | BLACK+DECKER | Garden
+file-0236-0678	E: "Grass Trimmer  String" | BLACK+DECKER | Garden	C: "Outdoor String Lights 48 Feet" | Brightech | Outdoor
+file-0237-0298	E: "Basketball Spalding Official" | Spalding | Sports	C: "Basketball Shoes Jordan Retro" | Jordan | Footwear
+file-0237-0781	E: "Basketball Spalding Official" | Spalding | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0237-0782	E: "Basketball Spalding Official" | Spalding | Sports	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0237-0787	E: "Basketball Spalding Official" | Spalding | Sports	C: "Football Official Size" | Wilson | Sports
+file-0237-0800	E: "Basketball Spalding Official" | Spalding | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0238-0166	E: "Basketball Hoop Portable" | Lifetime | Sports	C: "Portable Grill" | Weber | Outdoor
+file-0238-0771	E: "Basketball Hoop Portable" | Lifetime | Sports	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0238-0781	E: "Basketball Hoop Portable" | Lifetime | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0238-0782	E: "Basketball Hoop Portable" | Lifetime | Sports	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0238-0960	E: "Basketball Hoop Portable" | Lifetime | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+file-0239-0783	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0239-0784	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0239-0785	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Soccer Shin Guards" | Adidas | Sports
+file-0239-0787	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Football Official Size" | Wilson | Sports
+file-0239-0800	E: "Soccer Ball Size 5" | Adidas | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0240-0166	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Portable Grill" | Weber | Outdoor
+file-0240-0610	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Spot Cleaner Portable" | Bissell | Home Appliances
+file-0240-0771	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0240-0784	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0240-0960	E: "Soccer Goal Portable" | Franklin Sports | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+file-0241-0245	E: "Soccer Shin Guards" | Adidas | Sports	C: "Corner Guards Safety Kit" | - | Baby Products
+file-0241-0721	E: "Soccer Shin Guards" | Adidas | Sports	C: "Rash Guard Swim Shirt" | Kanu Surf | Apparel
+file-0241-0783	E: "Soccer Shin Guards" | Adidas | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0241-0784	E: "Soccer Shin Guards" | Adidas | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0241-0785	E: "Soccer Shin Guards" | Adidas | Sports	C: "Soccer Shin Guards" | Adidas | Sports
+file-0242-0336	E: "Goalkeeper Gloves" | Adidas | Sports	C: "Gloves Winter Touchscreen" | Columbia | Apparel
+file-0242-0655	E: "Goalkeeper Gloves" | Adidas | Sports	C: "Garden Gloves Grippy" | COOLJOB | Garden
+file-0242-0757	E: "Goalkeeper Gloves" | Adidas | Sports	C: "Golf Glove Leather" | FootJoy | Sports
+file-0242-0786	E: "Goalkeeper Gloves" | Adidas | Sports	C: "Goalkeeper Gloves" | Adidas | Sports
+file-0242-0806	E: "Goalkeeper Gloves" | Adidas | Sports	C: "Hockey Gloves" | Bauer | Sports
+file-0243-0781	E: "Football Official Size" | Wilson | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0243-0783	E: "Football Official Size" | Wilson | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0243-0787	E: "Football Official Size" | Wilson | Sports	C: "Football Official Size" | Wilson | Sports
+file-0243-0789	E: "Football Official Size" | Wilson | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0243-0800	E: "Football Official Size" | Wilson | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0244-0787	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Football Official Size" | Wilson | Sports
+file-0244-0788	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Football Gloves Receiver" | Under Armour | Sports
+file-0244-0789	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0244-0790	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Shoulder Pads Football" | Schutt | Sports
+file-0244-0795	E: "Football Gloves Receiver" | Under Armour | Sports	C: "Softball Glove 12 Inch" | Wilson | Sports
+file-0245-0176	E: "Football Helmet Adult" | Riddell | Sports	C: "Bike Helmet Adult" | Giro | Sports
+file-0245-0787	E: "Football Helmet Adult" | Riddell | Sports	C: "Football Official Size" | Wilson | Sports
+file-0245-0788	E: "Football Helmet Adult" | Riddell | Sports	C: "Football Gloves Receiver" | Under Armour | Sports
+file-0245-0789	E: "Football Helmet Adult" | Riddell | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0245-0794	E: "Football Helmet Adult" | Riddell | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+file-0246-0332	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Hat Baseball Cap" | New Era | Apparel
+file-0246-0791	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Baseball Glove Adult" | Rawlings | Sports
+file-0246-0792	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0246-0793	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+file-0246-0794	E: "Baseball Glove Adult" | Rawlings | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+file-0247-0332	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Hat Baseball Cap" | New Era | Apparel
+file-0247-0791	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Baseball Glove Adult" | Rawlings | Sports
+file-0247-0792	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0247-0793	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+file-0247-0794	E: "Baseball Bat Aluminum" | Easton | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+file-0248-0772	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Foosball Table 48 Inch" | Best Choice Products | Sports
+file-0248-0788	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Football Gloves Receiver" | Under Armour | Sports
+file-0248-0791	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Baseball Glove Adult" | Rawlings | Sports
+file-0248-0795	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Softball Glove 12 Inch" | Wilson | Sports
+file-0248-0796	E: "Softball Glove 12 Inch" | Wilson | Sports	C: "Softball Bat Composite" | DeMarini | Sports
+file-0249-0781	E: "Volleyball Official Size" | Mikasa | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0249-0787	E: "Volleyball Official Size" | Mikasa | Sports	C: "Football Official Size" | Wilson | Sports
+file-0249-0800	E: "Volleyball Official Size" | Mikasa | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0249-0801	E: "Volleyball Official Size" | Mikasa | Sports	C: "Volleyball Net System" | Park & Sun Sports | Sports
+file-0249-0802	E: "Volleyball Official Size" | Mikasa | Sports	C: "Knee Pads Volleyball" | Mizuno | Sports
+file-0250-0420	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Closet Organizer System" | ClosetMaid | Storage
+file-0250-0799	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Baseball Net Practice" | GoSports | Sports
+file-0250-0800	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0250-0801	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Volleyball Net System" | Park & Sun Sports | Sports
+file-0250-0802	E: "Volleyball Net System" | Park & Sun Sports | Sports	C: "Knee Pads Volleyball" | Mizuno | Sports
+file-0251-0803	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Stick Ice" | Bauer | Sports
+file-0251-0804	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Skates Ice" | Bauer | Sports
+file-0251-0805	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Helmet with Cage" | CCM | Sports
+file-0251-0806	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Gloves" | Bauer | Sports
+file-0251-0807	E: "Hockey Stick Ice" | Bauer | Sports	C: "Hockey Puck Official" | Inglasco | Sports
+file-0252-0803	E: "Hockey Skates Ice" | Bauer | Sports	C: "Hockey Stick Ice" | Bauer | Sports
+file-0252-0804	E: "Hockey Skates Ice" | Bauer | Sports	C: "Hockey Skates Ice" | Bauer | Sports
+file-0252-0806	E: "Hockey Skates Ice" | Bauer | Sports	C: "Hockey Gloves" | Bauer | Sports
+file-0252-0807	E: "Hockey Skates Ice" | Bauer | Sports	C: "Hockey Puck Official" | Inglasco | Sports
+file-0252-0810	E: "Hockey Skates Ice" | Bauer | Sports	C: "Ice Skates Figure" | Jackson Ultima | Sports
+file-0253-0500	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Roller Shades Blackout" | Achim Home | Home Decor
+file-0253-0804	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Hockey Skates Ice" | Bauer | Sports
+file-0253-0808	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Roller Skates Quad" | Chicago Skates | Sports
+file-0253-0809	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Inline Skates Rollerblades" | Rollerblade | Sports
+file-0253-0858	E: "Roller Skates Quad" | Chicago Skates | Sports	C: "Ab Roller Wheel" | Perfect Fitness | Fitness
+file-0254-0500	E: "Inline Skates Rollerblades" | Rollerblade | Sports	C: "Roller Shades Blackout" | Achim Home | Home Decor
+file-0254-0804	E: "Inline Skates Rollerblades" | Rollerblade | Sports	C: "Hockey Skates Ice" | Bauer | Sports
+file-0254-0808	E: "Inline Skates Rollerblades" | Rollerblade | Sports	C: "Roller Skates Quad" | Chicago Skates | Sports
+file-0254-0809	E: "Inline Skates Rollerblades" | Rollerblade | Sports	C: "Inline Skates Rollerblades" | Rollerblade | Sports
+file-0254-0810	E: "Inline Skates Rollerblades" | Rollerblade | Sports	C: "Ice Skates Figure" | Jackson Ultima | Sports
+file-0255-0180	E: "Skateboard Deck 8 Inch" | Powell Peralta | Sports	C: "Skateboard Complete" | Element | Sports
+file-0255-0811	E: "Skateboard Deck 8 Inch" | Powell Peralta | Sports	C: "Skateboard Deck 8 Inch" | Powell Peralta | Sports
+file-0255-0812	E: "Skateboard Deck 8 Inch" | Powell Peralta | Sports	C: "Skateboard Wheels Set" | Spitfire | Sports
+file-0255-0813	E: "Skateboard Deck 8 Inch" | Powell Peralta | Sports	C: "Skateboard Trucks Pair" | Independent | Sports
+file-0255-0815	E: "Skateboard Deck 8 Inch" | Powell Peralta | Sports	C: "Skateboard Grip Tape" | Mob Grip | Sports
+file-0256-0819	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "BMX Bike 20 Inch" | Mongoose | Sports
+file-0256-0823	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "Bike Tire 26 Inch" | Schwinn | Sports
+file-0256-0824	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "Bike Tube Inner Tire" | Bell | Sports
+file-0256-0827	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "Bike Brake Pads" | Kool Stop | Sports
+file-0256-0835	E: "BMX Bike 20 Inch" | Mongoose | Sports	C: "Bike Trainer Indoor" | Alpcour | Fitness
+file-0257-0298	E: "Basketball Spalding  Official" | Spalding | Sports	C: "Basketball Shoes Jordan Retro" | Jordan | Footwear
+file-0257-0781	E: "Basketball Spalding  Official" | Spalding | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0257-0782	E: "Basketball Spalding  Official" | Spalding | Sports	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0257-0787	E: "Basketball Spalding  Official" | Spalding | Sports	C: "Football Official Size" | Wilson | Sports
+file-0257-0800	E: "Basketball Spalding  Official" | Spalding | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0258-0166	E: "Basketball Hoop  Portable" | Lifetime | Sports	C: "Portable Grill" | Weber | Outdoor
+file-0258-0771	E: "Basketball Hoop  Portable" | Lifetime | Sports	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0258-0781	E: "Basketball Hoop  Portable" | Lifetime | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0258-0782	E: "Basketball Hoop  Portable" | Lifetime | Sports	C: "Basketball Hoop Portable" | Lifetime | Sports
+file-0258-0960	E: "Basketball Hoop  Portable" | Lifetime | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+file-0259-0783	E: "Soccer Ball  Size 5" | Adidas | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0259-0784	E: "Soccer Ball  Size 5" | Adidas | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0259-0785	E: "Soccer Ball  Size 5" | Adidas | Sports	C: "Soccer Shin Guards" | Adidas | Sports
+file-0259-0787	E: "Soccer Ball  Size 5" | Adidas | Sports	C: "Football Official Size" | Wilson | Sports
+file-0259-0800	E: "Soccer Ball  Size 5" | Adidas | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0260-0166	E: "Soccer Goal  Portable" | Franklin Sports | Sports	C: "Portable Grill" | Weber | Outdoor
+file-0260-0610	E: "Soccer Goal  Portable" | Franklin Sports | Sports	C: "Spot Cleaner Portable" | Bissell | Home Appliances
+file-0260-0771	E: "Soccer Goal  Portable" | Franklin Sports | Sports	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0260-0784	E: "Soccer Goal  Portable" | Franklin Sports | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0260-0960	E: "Soccer Goal  Portable" | Franklin Sports | Sports	C: "Massage Table Portable" | BestMassage | Furniture
+file-0261-0245	E: "Soccer Shin  Guards" | Adidas | Sports	C: "Corner Guards Safety Kit" | - | Baby Products
+file-0261-0721	E: "Soccer Shin  Guards" | Adidas | Sports	C: "Rash Guard Swim Shirt" | Kanu Surf | Apparel
+file-0261-0783	E: "Soccer Shin  Guards" | Adidas | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0261-0784	E: "Soccer Shin  Guards" | Adidas | Sports	C: "Soccer Goal Portable" | Franklin Sports | Sports
+file-0261-0785	E: "Soccer Shin  Guards" | Adidas | Sports	C: "Soccer Shin Guards" | Adidas | Sports
+file-0262-0336	E: "Goalkeeper  Gloves" | Adidas | Sports	C: "Gloves Winter Touchscreen" | Columbia | Apparel
+file-0262-0655	E: "Goalkeeper  Gloves" | Adidas | Sports	C: "Garden Gloves Grippy" | COOLJOB | Garden
+file-0262-0757	E: "Goalkeeper  Gloves" | Adidas | Sports	C: "Golf Glove Leather" | FootJoy | Sports
+file-0262-0786	E: "Goalkeeper  Gloves" | Adidas | Sports	C: "Goalkeeper Gloves" | Adidas | Sports
+file-0262-0806	E: "Goalkeeper  Gloves" | Adidas | Sports	C: "Hockey Gloves" | Bauer | Sports
+file-0263-0781	E: "Football Official  Size" | Wilson | Sports	C: "Basketball Spalding Official" | Spalding | Sports
+file-0263-0783	E: "Football Official  Size" | Wilson | Sports	C: "Soccer Ball Size 5" | Adidas | Sports
+file-0263-0787	E: "Football Official  Size" | Wilson | Sports	C: "Football Official Size" | Wilson | Sports
+file-0263-0789	E: "Football Official  Size" | Wilson | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0263-0800	E: "Football Official  Size" | Wilson | Sports	C: "Volleyball Official Size" | Mikasa | Sports
+file-0264-0787	E: "Football Gloves  Receiver" | Under Armour | Sports	C: "Football Official Size" | Wilson | Sports
+file-0264-0788	E: "Football Gloves  Receiver" | Under Armour | Sports	C: "Football Gloves Receiver" | Under Armour | Sports
+file-0264-0789	E: "Football Gloves  Receiver" | Under Armour | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0264-0790	E: "Football Gloves  Receiver" | Under Armour | Sports	C: "Shoulder Pads Football" | Schutt | Sports
+file-0264-0795	E: "Football Gloves  Receiver" | Under Armour | Sports	C: "Softball Glove 12 Inch" | Wilson | Sports
+file-0265-0176	E: "Football Helmet  Adult" | Riddell | Sports	C: "Bike Helmet Adult" | Giro | Sports
+file-0265-0787	E: "Football Helmet  Adult" | Riddell | Sports	C: "Football Official Size" | Wilson | Sports
+file-0265-0788	E: "Football Helmet  Adult" | Riddell | Sports	C: "Football Gloves Receiver" | Under Armour | Sports
+file-0265-0789	E: "Football Helmet  Adult" | Riddell | Sports	C: "Football Helmet Adult" | Riddell | Sports
+file-0265-0794	E: "Football Helmet  Adult" | Riddell | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+file-0266-0332	E: "Baseball Glove  Adult" | Rawlings | Sports	C: "Hat Baseball Cap" | New Era | Apparel
+file-0266-0791	E: "Baseball Glove  Adult" | Rawlings | Sports	C: "Baseball Glove Adult" | Rawlings | Sports
+file-0266-0792	E: "Baseball Glove  Adult" | Rawlings | Sports	C: "Baseball Bat Aluminum" | Easton | Sports
+file-0266-0793	E: "Baseball Glove  Adult" | Rawlings | Sports	C: "Baseball Batting Gloves" | Franklin Sports | Sports
+file-0266-0794	E: "Baseball Glove  Adult" | Rawlings | Sports	C: "Baseball Helmet Batting" | Rawlings | Sports
+file-0267-0014	E: "Tablet iPad Pro 12.9" | Apple | Tablets	C: "Tablet iPad Pro 12.9\"" | Apple | Tablets
+file-0267-0102	E: "Tablet iPad Pro 12.9" | Apple | Tablets	C: "Tablet Microsoft Surface Pro" | Microsoft | Tablets
+file-0267-0264	E: "Tablet iPad Pro 12.9" | Apple | Tablets	C: "Drawing Tablet Wacom" | Wacom | Electronics
+file-0267-0769	E: "Tablet iPad Pro 12.9" | Apple | Tablets	C: "Table Tennis Paddle Set" | Stiga | Sports
+file-0267-0771	E: "Tablet iPad Pro 12.9" | Apple | Tablets	C: "Table Tennis Net Portable" | PRO SPIN | Sports
+file-0268-0010	E: "Smart TV Samsung 55" | Samsung | Electronics	C: "Smart TV Samsung 55\"" | Samsung | Electronics
+file-0268-0015	E: "Smart TV Samsung 55" | Samsung | Electronics	C: "Samsung Galaxy Tab S9" | Samsung | Tablets
+file-0268-0042	E: "Smart TV Samsung 55" | Samsung | Electronics	C: "Smart Doorbell Ring" | Ring | Smart Home
+file-0268-0046	E: "Smart TV Samsung 55" | Samsung | Electronics	C: "Smart Bulb Pack" | Philips | Smart Home
+file-0268-0268	E: "Smart TV Samsung 55" | Samsung | Electronics	C: "Stylus Samsung S Pen" | Samsung | Accessories
+nbr-0001-0036	E: "Knife Set Professional" | Wusthof | Kitchen	C: "Tripod Manfrotto Professional" | Manfrotto | Photography
+nbr-0001-0051	E: "Knife Set Professional" | Wusthof | Kitchen	C: "Blender Vitamix Professional" | Vitamix | Kitchen
+nbr-0002-0271	E: "Smartphone Galaxy S23" | Samsung | Electronics	C: "Phone Case Samsung Galaxy" | Spigen | Accessories
+nbr-0003-0270	E: "iPhone 15 Pro" | Apple | Electronics	C: "Phone Case iPhone 15 Pro" | OtterBox | Accessories
+nbr-0004-0038	E: "Notebook Dell Inspiron" | Dell | Computers	C: "Chromebook HP" | HP | Computers
+nbr-0004-0112	E: "Notebook Dell Inspiron" | Dell | Computers	C: "Docking Station Dell" | Dell | Accessories
