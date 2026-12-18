@@ -11,7 +11,7 @@ import pandas as pd
 from catalog import db
 from catalog.consolidate import Catalog, SellerEntry, consolidate_file, match
 from catalog.db import Product
-from catalog.matcher import Matcher
+from catalog.matcher import SplinkMatcher
 from evaluation.dataset import DATA, text_or_none
 
 
@@ -71,7 +71,7 @@ def outcome(
 
 
 def replay_decisions(
-    entries: pd.DataFrame, products: Iterable[Product], matcher: Matcher
+    entries: pd.DataFrame, products: Iterable[Product], matcher: SplinkMatcher
 ) -> pd.DataFrame:
     """Match each entry against the fixed catalog, without writing.
 
@@ -110,7 +110,7 @@ def retrieval_recall(entries: pd.DataFrame, products: Iterable[Product], top_k: 
 
 
 def run_importer(
-    matcher: Matcher | None,
+    matcher: SplinkMatcher | None,
     gold: pd.DataFrame,
     catalog_db: Path = DATA / "catalog.db",
     entries: Path = DATA / "ProductEntry.json",

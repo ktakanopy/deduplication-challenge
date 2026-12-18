@@ -20,6 +20,15 @@ evaluation = [
     "scikit-learn>=1.5",
     "splink==4.0.17",
 ]
+# The browser app (app/main.py): try one product, browse the catalog.
+app = [
+    "streamlit>=1.40",
+]
+# Only for --retriever labse and --matcher laya.
+language = [
+    "laya==0.5.12",
+    "sentence-transformers>=5",
+]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
@@ -45,3 +54,4 @@ select = ["E", "F", "I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", "app"]  # the `evaluation` package, and the app modules

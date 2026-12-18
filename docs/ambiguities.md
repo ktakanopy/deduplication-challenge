@@ -1,127 +1,42 @@
 # Ambiguities and decisions
 
-A marketplace receives products from many sellers. The importer must decide, for each seller
-entry, whether it is a product the catalog already has (link the seller to it) or a new one
-(create it). The challenge statement leaves parts of that decision open on purpose, and the
-supplied files contain cases that force a choice.
-
-This page lists each open question, what the data shows, what I decided, and the option I
-rejected. The counts come from `data/ProductEntry.json` (269 seller entries) and
-`data/catalog.db` (975 products, no seller links).
+The challenge leaves some points open on purpose. This page lists each one, an example from the supplied
+files (269 seller entries, 975 catalog products), what I decided, and what I rejected.
 
 Two assumptions guide every decision (the full list is in [assumptions.md](assumptions.md)):
 
-- **A wrong link is worse than a duplicate.** A duplicate product can be merged later. A wrong
-  link shows a seller under a product they do not sell, and is hard to notice.
-- **The catalog belongs to the marketplace.** Sellers add links and new products. They do not
-  edit products that already exist.
+- **A wrong link is worse than a duplicate.** A duplicate can be merged later. A wrong link shows a
+  seller under a product they do not sell, and is hard to notice.
+- **The catalog belongs to the marketplace.** Sellers add links and new products. They do not edit
+  products that already exist.
 
 ## Is it the same product?
 
-### When do two different names mean the same product?
-
-Sellers write the same product in slightly different ways. Three sellers offer the same tablet:
-
-| Seller | Name in the file | Catalog product |
-| --- | --- | --- |
-| OutdoorGear | `Tablet iPad Pro 12.9"` | `Tablet iPad Pro 12.9"` |
-| KitchenPlus | `Tablet iPad Pro 12.9''` | same |
-| GadgetZone | `Tablet iPad Pro 12.9` | same |
-
-- **Decision:** ignore accents, letter case, quote marks and extra spaces when comparing names.
-  This alone matches 266 of the 269 entries.
-- **Rejected:** comparing the raw text. 64 of those 266 entries would become duplicates.
-
-### What about names in Portuguese?
-
-Two entries are partly in Portuguese: "Roteador WiFi 6 TP-Link" (catalog: "Router WiFi 6
-TP-Link") and "Processador AMD Ryzen 9 7950X" (catalog: "Processor AMD Ryzen 9 7950X").
-
-- **Decision:** when no name matches exactly, a trained model scores the nearest products. It
-  links both.
-- **Rejected:** calling a translation service or an LLM during the import. It adds a network
-  dependency for 2 of 269 entries.
-- **Limit:** it works because the words look alike. A translation that looks nothing like the
-  English name is usually missed and becomes a duplicate.
-
-### Does a different brand or category mean a different product?
-
-One entry says "Levi's" where the catalog says "Levis". Another says category "Photo" where the
-catalog says "Photography". Also, 3 entries and 119 catalog products have no brand.
-
-- **Decision:** compare brands without punctuation. A missing brand is unknown, not different. If
-  both brands are present and differ, it is not an exact match. The exact step ignores category;
-  the model uses it as one signal.
-- **Rejected:** requiring brand and category to be equal. Both entries above would be duplicated.
-
-### What if the importer is not sure?
-
-The statement describes two results, duplicate or new. Some scores fall in between.
-
-- **Decision:** a third result, `NEEDS_REVIEW`. The entry is printed in the report with its best
-  candidate, and nothing is written. The supplied file produces none.
-- **Rejected:** always linking to the best candidate, because of the first assumption above.
+| Question | Example | Decision | Rejected |
+| --- | --- | --- | --- |
+| Is it the same name if the spelling differs a little? | `Tablet iPad Pro 12.9''` and `Tablet iPad Pro 12.9"` | Yes. Ignore accents, letter case, quote marks and extra spaces. This settles 266 of the 269 entries | Comparing the raw text: 64 of those 266 would become duplicates |
+| What about names in Portuguese? | "Roteador WiFi 6 TP-Link" and "Router WiFi 6 TP-Link" | A trained model scores the nearest products. It links both cases in the file. The default models, `labse` and `laya`, also find many translations that look nothing like the English name, but not all ([experiments](training.md)) | A translation service or an LLM during the import: a network dependency for 2 entries |
+| Does a different brand mean a different product? | "Levi's" and "Levis"; 119 catalog products have no brand | Compare brands without punctuation. A missing brand is unknown, not different. Two different brands are not an exact match | Requiring equal brands: "Levi's" would be duplicated |
+| Does a different category? | "Photo" and "Photography" | Not by itself. The exact step ignores it; the model uses it as one signal | Requiring equal categories: this entry would be duplicated |
+| What if the importer is not sure? | With `splink`, "Celular iPhone 15 Pro" scores 0.357 (my example; the file has none) | With `splink`, `NEEDS_REVIEW`: reported with its best candidate, nothing is written. `laya` has no middle range: below its limit, it creates a product | Always linking to the best candidate: it risks a wrong link |
 
 ## What identifies a seller's entry?
 
-### The file's Id does not fit the column
-
-`SellerProduct.SellerProductId` is an `INTEGER` column, but every `Id` in the file is text, such
-as `e7f8a9b0-c1d2-4e5f-4a5b-6c7d8e9f0a1b`. Three are not even valid UUIDs, for example
-`uddd0000-eeee-4111-ffff-aaaa22223333`.
-
-- **Decision:** change the column to `TEXT` and store the Id exactly as received. It is the
-  seller's own key, so its format is not ours to judge.
-- **Rejected:** generating our own integers, which loses the seller's key; or refusing the three
-  malformed Ids, which drops valid products.
-
-### The same Id appears more than once
-
-| Case | Example | Decision |
-| --- | --- | --- |
-| Two sellers use the same Id (13 Ids) | GardenStore's "Curtain Rod Adjustable" and SportsHub's "Bookshelf 5-Shelf" | Unrelated. An Id only has meaning inside one seller, so both are linked |
-| One seller repeats an Id for the same product (1 Id) | GardenStore sends "Câmera Canon EOS R6", then "Camera Canon EOS R6" | `ALREADY_LINKED`. No second row |
-| One seller repeats an Id for a different product (not in the file) | | `NEEDS_REVIEW`. Nothing is written, because the two entries contradict each other |
-
-- **Rejected:** making the Id unique across all sellers (it would refuse 13 valid entries), or
-  letting the last entry win (it would silently move a link).
-
-### One seller lists the same product twice
-
-In 11 cases a seller sends one product under two different Ids. For example, OfficeSupply sends
-"Basketball Spalding Official" twice, the second time with an extra space.
-
-- **Decision:** one product, two link rows. The seller has two listings, and each Id is kept.
-- **Rejected:** one row per seller and product. One of the seller's Ids would be lost.
+| Question | Example | Decision | Rejected |
+| --- | --- | --- | --- |
+| The `Id` is text, but the column is `INTEGER` | `uddd0000-eeee-4111-ffff-aaaa22223333`, not even a valid UUID | Change the column to `TEXT` and store the Id as received. It is the seller's own key | Generating integers loses that key; refusing the 3 malformed Ids drops valid products |
+| Two sellers use the same Id (13 Ids) | GardenStore's "Curtain Rod Adjustable" and SportsHub's "Bookshelf 5-Shelf" | Unrelated. Both are linked, because an Id only has meaning inside one seller | An Id unique across all sellers: it would refuse 13 valid entries |
+| One seller repeats an Id, same product (1 Id) | GardenStore sends "Câmera Canon EOS R6", then "Camera Canon EOS R6" | `ALREADY_LINKED`, no second row | Adding a second row for the same listing |
+| One seller repeats an Id, different product | Not in the file | `NEEDS_REVIEW`, nothing is written: the entries contradict each other | Letting the last one win: it would silently move a link |
+| One seller lists a product under two Ids (11 cases) | OfficeSupply sends "Basketball Spalding Official" twice | One product, two link rows: the seller has two listings | One row per seller and product: one Id would be lost |
 
 ## What may be written?
 
-### Can a seller change an existing product?
+| Question | Example | Decision | Rejected |
+| --- | --- | --- | --- |
+| Can a seller change an existing product? | "Levi's" links to a product with brand "Levis" | No. Existing `Product` rows are never modified | Taking the seller's values: one spelling would change the product for everyone |
+| Is the odd-looking brand an attack? | "Security Test Product", brand `TestBrand'; SELECT 1; --` | Store it as ordinary text. Every SQL statement uses parameters, so it cannot run. It is the only new product in the file | Refusing suspicious text: real names contain quotes too |
+| What if the same file is imported again? | The second run reports 269 `ALREADY_LINKED` | Seller name plus seller Id is unique in the database, so nothing changes | Checking only in the code: another program could still write duplicates |
 
-When "Levi's" links to the product with brand "Levis", one of the two spellings could win.
-
-- **Decision:** no. Existing `Product` rows are never modified.
-- **Rejected:** taking the seller's values. One seller's spelling would change the product for
-  everyone.
-
-### Is the odd-looking brand an attack?
-
-One entry, "Security Test Product", has the brand `TestBrand'; SELECT 1; --`. It looks like an
-attempt to inject SQL.
-
-- **Decision:** treat it as ordinary text. Every SQL statement uses parameters, so it cannot run.
-  Nothing in the catalog matches it, so it is created, the only new product in the file.
-- **Rejected:** removing or refusing it. That means guessing which text is suspicious, and real
-  names contain quotes too.
-
-### What happens if the same file is imported again?
-
-The supplied `SellerProduct` table has no unique rule, so a second import could repeat every link.
-
-- **Decision:** seller name plus seller Id must be unique in the database. A second run reports
-  269 `ALREADY_LINKED` and changes nothing.
-- **Rejected:** checking only in the code. Another program writing to the table could still create
-  duplicates.
-
-The resulting tables are described in [data-model.md](data-model.md), and the matching steps in
-[matching.md](matching.md).
+The resulting tables are in [data-model.md](data-model.md), and the matching steps in
+[models.md](models.md).

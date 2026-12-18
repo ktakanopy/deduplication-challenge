@@ -1,0 +1,320 @@
+{"product_id": 2, "name": "Celular Samsung Galaxy S23", "brand": "Samsung", "category": "Electronics", "catalog_name": "Smartphone Galaxy S23", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 3, "name": "Celular iPhone 15 Pro Apple", "brand": "Apple", "category": "Electronics", "catalog_name": "iPhone 15 Pro", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 7, "name": "Teclado Mecânico RGB", "brand": "Corsair", "category": "Accessories", "catalog_name": "Keyboard Mechanical RGB", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 8, "name": "Monitor UltraWide LG 34 Polegadas", "brand": "LG", "category": "Monitors", "catalog_name": "Monitor LG UltraWide 34\"", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 9, "name": "Fone de Ouvido Sony WH-1000XM5", "brand": "Sony", "category": "Audio", "catalog_name": "Headphones Sony WH-1000XM5", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 13, "name": "Console Nintendo Switch OLED", "brand": "Nintendo", "category": "Gaming", "catalog_name": "Nintendo Switch OLED", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 15, "name": "Tablet Samsung Galaxy Tab S9", "brand": null, "category": "Tablets", "catalog_name": "Samsung Galaxy Tab S9", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 16, "name": "Relógio Inteligente Apple Watch Series 9", "brand": "Apple", "category": "Wearables", "catalog_name": "Smartwatch Apple Watch Series 9", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 19, "name": "Câmera de Ação GoPro Hero 12", "brand": null, "category": "Photography", "catalog_name": "GoPro Hero 12", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 22, "name": "SSD Externo Samsung 2TB", "brand": "Samsung", "category": "Storage", "catalog_name": "External SSD Samsung 2TB", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 23, "name": "Pen Drive USB 128GB", "brand": "SanDisk", "category": "Storage", "catalog_name": "USB Flash Drive 128GB", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 27, "name": "Placa de Vídeo RTX 4080", "brand": "NVIDIA", "category": "Components", "catalog_name": "Graphics Card RTX 4080", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 28, "name": "Processador Ryzen 9 7950X AMD", "brand": "AMD", "category": "Components", "catalog_name": "Processor AMD Ryzen 9 7950X", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 31, "name": "Fonte de Alimentação EVGA 850W", "brand": "EVGA", "category": "Components", "catalog_name": "Power Supply EVGA 850W", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 32, "name": "Gabinete Gamer NZXT H510", "brand": "NZXT", "category": "Components", "catalog_name": "PC Case NZXT H510", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 35, "name": "Iluminador Circular Ring Light 18 Polegadas", "brand": "Neewer", "category": "Photography", "catalog_name": "Ring Light 18 inch", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 36, "name": "Tripé Profissional Manfrotto", "brand": "Manfrotto", "category": "Photography", "catalog_name": "Tripod Manfrotto Professional", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 38, "name": "Notebook Chromebook HP", "brand": null, "category": "Computers", "catalog_name": "Chromebook HP", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 41, "name": "Fita de LED Philips Hue", "brand": "Philips", "category": "Smart Home", "catalog_name": "LED Strip Lights Philips Hue", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 48, "name": "Secador de Cabelo Dyson Supersonic", "brand": "Dyson", "category": "Personal Care", "catalog_name": "Hair Dryer Dyson Supersonic", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 49, "name": "Barbeador Elétrico Braun Series 9", "brand": "Braun", "category": "Personal Care", "catalog_name": "Electric Shaver Braun Series 9", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 53, "name": "Robô Aspirador Roomba i7", "brand": null, "category": "Home Appliances", "catalog_name": "Robot Vacuum Roomba i7", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 55, "name": "Umidificador de Ar Levoit", "brand": null, "category": "Home Appliances", "catalog_name": "Humidifier Levoit", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 57, "name": "Torradeira Breville", "brand": null, "category": "Kitchen", "catalog_name": "Toaster Breville", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 60, "name": "Batedeira Planetária KitchenAid", "brand": "KitchenAid", "category": "Kitchen", "catalog_name": "Stand Mixer KitchenAid", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 64, "name": "Máquina de Lavar LG Abertura Frontal", "brand": "LG", "category": "Home Appliances", "catalog_name": "Washing Machine LG Front Load", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 67, "name": "Micro-ondas Panasonic Inverter", "brand": "Panasonic", "category": "Kitchen", "catalog_name": "Microwave Panasonic Inverter", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 68, "name": "Grill Elétrico George Foreman", "brand": "George Foreman", "category": "Kitchen", "catalog_name": "Electric Grill George Foreman", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 70, "name": "Espremedor de Frutas Breville", "brand": "Breville", "category": "Kitchen", "catalog_name": "Juicer Breville", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 73, "name": "Pipoqueira Whirley Pop", "brand": "Whirley Pop", "category": "Kitchen", "catalog_name": "Popcorn Maker Whirley Pop", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 76, "name": "Panela Wok Elétrica", "brand": null, "category": "Kitchen", "catalog_name": "Electric Wok", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 80, "name": "Aparelho de Fondue Elétrico", "brand": null, "category": "Kitchen", "catalog_name": "Fondue Set Electric", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 85, "name": "Desidratador de Alimentos Excalibur", "brand": null, "category": "Kitchen", "catalog_name": "Dehydrator Excalibur", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 86, "name": "Abridor de Latas Elétrico", "brand": "Hamilton Beach", "category": "Kitchen", "catalog_name": "Can Opener Electric", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 91, "name": "Balança Digital de Cozinha", "brand": "Etekcity", "category": "Kitchen", "catalog_name": "Kitchen Scale Digital", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 93, "name": "Cronômetro Digital de Cozinha", "brand": null, "category": null, "catalog_name": "Timer Digital Kitchen", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 96, "name": "Jarra com Filtro de Água Brita", "brand": "Brita", "category": "Kitchen", "catalog_name": "Water Filter Pitcher Brita", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 99, "name": "Kit Coqueteleira para Drinks", "brand": "Bartesian", "category": "Kitchen", "catalog_name": "Cocktail Shaker Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 100, "name": "Notebook ASUS ZenBook 14", "brand": "ASUS", "category": "Computers", "catalog_name": "Laptop ASUS ZenBook 14", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 101, "name": "Notebook Gamer MSI Raider", "brand": null, "category": "Computers", "catalog_name": "Gaming Laptop MSI Raider", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 102, "name": "Tablet Microsoft Surface Pro", "brand": null, "category": "Tablets", "catalog_name": "Tablet Microsoft Surface Pro", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 110, "name": "Hub USB 7 Portas", "brand": "Anker", "category": "Accessories", "catalog_name": "USB Hub 7-Port", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 117, "name": "Fone de Ouvido Sem Fio Samsung Galaxy Buds", "brand": "Samsung", "category": "Audio", "catalog_name": "Wireless Earbuds Samsung Galaxy Buds", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 118, "name": "Barra de Som Sony HT-S350", "brand": "Sony", "category": "Audio", "catalog_name": "Soundbar Sony HT-S350", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 119, "name": "Caixa de Som Portátil Bose SoundLink", "brand": "Bose", "category": "Audio", "catalog_name": "Portable Speaker Bose SoundLink", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 130, "name": "Projetor Epson Home Cinema", "brand": null, "category": "Electronics", "catalog_name": "Projector Epson Home Cinema", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 131, "name": "Tela de Projeção 120 Polegadas", "brand": "Elite Screens", "category": "Electronics", "catalog_name": "Projector Screen 120 inch", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 132, "name": "Aparelho de Streaming Roku Ultra", "brand": "Roku", "category": "Electronics", "catalog_name": "Streaming Device Roku Ultra", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 134, "name": "Controle Remoto Universal Logitech Harmony", "brand": null, "category": "Electronics", "catalog_name": "Universal Remote Logitech Harmony", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 136, "name": "Cabo USB-C Trançado", "brand": null, "category": "Cables", "catalog_name": "USB-C Cable Braided", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 137, "name": "Cabo Lightning Certificado MFi", "brand": "Anker", "category": "Cables", "catalog_name": "Lightning Cable MFi Certified", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 141, "name": "Gravadora a Laser", "brand": null, "category": "Electronics", "catalog_name": "Laser Engraver", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 144, "name": "Osciloscópio Digital", "brand": null, "category": "Tools", "catalog_name": "Oscilloscope Digital", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 145, "name": "Furadeira a Bateria DeWalt", "brand": "DeWalt", "category": "Tools", "catalog_name": "Power Drill Cordless DeWalt", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 149, "name": "Jogo de Ferramentas 200 Peças", "brand": "Craftsman", "category": "Tools", "catalog_name": "Tool Set 200-Piece", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 153, "name": "Nível a Laser Bosch", "brand": "Bosch", "category": "Tools", "catalog_name": "Laser Level Bosch", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 161, "name": "Filtro de Água Portátil", "brand": "LifeStraw", "category": "Outdoor", "catalog_name": "Water Filter Portable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 164, "name": "Rede de Descanso Casal com Tiras", "brand": "ENO", "category": "Outdoor", "catalog_name": "Hammock Double with Straps", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 167, "name": "Cadeira de Camping Dobrável", "brand": "ALPS", "category": "Outdoor", "catalog_name": "Camping Chair Folding", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 169, "name": "Prancha de Stand Up Paddle Inflável", "brand": null, "category": "Outdoor", "catalog_name": "Paddleboard Inflatable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 170, "name": "Kit Snorkel Adulto", "brand": "Cressi", "category": "Outdoor", "catalog_name": "Snorkel Set Adult", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 171, "name": "Kit Vara de Pesca com Molinete", "brand": "Ugly Stik", "category": "Outdoor", "catalog_name": "Fishing Rod Combo", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 175, "name": "Bicicleta Elétrica Rad Power", "brand": "Rad Power", "category": "Sports", "catalog_name": "Electric Bike Rad Power", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 182, "name": "Patinete Elétrico Xiaomi", "brand": "Xiaomi", "category": "Sports", "catalog_name": "Scooter Electric Xiaomi", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 191, "name": "Corda de Pular Speed", "brand": "Rogue", "category": "Fitness", "catalog_name": "Jump Rope Speed", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 192, "name": "Banco de Musculação Ajustável", "brand": "Bowflex", "category": "Fitness", "catalog_name": "Weight Bench Adjustable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 193, "name": "Esteira Ergométrica Dobrável", "brand": "NordicTrack", "category": "Fitness", "catalog_name": "Treadmill Folding", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 197, "name": "Luvas de Boxe 16oz", "brand": "Everlast", "category": "Sports", "catalog_name": "Boxing Gloves 16oz", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 204, "name": "Sensor de Movimento Philips Hue", "brand": "Philips", "category": "Smart Home", "catalog_name": "Motion Sensor Philips Hue", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 206, "name": "Detector de Fumaça Inteligente Nest", "brand": null, "category": "Smart Home", "catalog_name": "Smart Smoke Detector Nest", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 214, "name": "Rastreador GPS para Cachorro", "brand": "Whistle", "category": "Pet Care", "catalog_name": "Dog GPS Tracker", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 215, "name": "Kit de Tosa para Pets", "brand": "Wahl", "category": "Pet Care", "catalog_name": "Pet Grooming Kit", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 217, "name": "Arranhador para Gatos com Vários Andares", "brand": "Go Pet Club", "category": "Pet Care", "catalog_name": "Cat Tree Multi-Level", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 223, "name": "Terrário para Répteis 40 Galões", "brand": "Exo Terra", "category": "Pet Care", "catalog_name": "Reptile Terrarium 40 Gallon", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 224, "name": "Lâmpada de Aquecimento para Répteis", "brand": "Zoo Med", "category": "Pet Care", "catalog_name": "Heat Lamp Reptile", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 227, "name": "Bebê Conforto para Carro", "brand": "Chicco", "category": "Baby Products", "catalog_name": "Car Seat Infant", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 232, "name": "Cercadinho Portátil para Bebê", "brand": "Baby Trend", "category": "Baby Products", "catalog_name": "Playpen Portable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 238, "name": "Bomba Tira-Leite Elétrica", "brand": "Medela", "category": "Baby Products", "catalog_name": "Breast Pump Electric", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 242, "name": "Projetor Luz Noturna", "brand": null, "category": null, "catalog_name": "Night Light Projector", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 243, "name": "Máquina de Ruído Branco", "brand": null, "category": "Baby Products", "catalog_name": "White Noise Machine", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 245, "name": "Kit Protetor de Quinas", "brand": null, "category": "Baby Products", "catalog_name": "Corner Guards Safety Kit", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 248, "name": "Máquina de Costura Computadorizada", "brand": "Brother", "category": "Crafts", "catalog_name": "Sewing Machine Computerized", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 251, "name": "Máquina de Corte Cricut Maker", "brand": null, "category": "Crafts", "catalog_name": "Cutting Machine Cricut Maker", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 252, "name": "Prensa Térmica para Estampar", "brand": "PowerPress", "category": "Crafts", "catalog_name": "Heat Press Machine", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 254, "name": "Plastificadora Térmica A4", "brand": null, "category": "Office", "catalog_name": "Laminator Thermal A4", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 256, "name": "Encadernadora para Espiral Plástico", "brand": "Fellowes", "category": "Office", "catalog_name": "Binding Machine Comb", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 261, "name": "Scanner de Documentos Fujitsu", "brand": null, "category": "Office", "catalog_name": "Scanner Document Fujitsu", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 265, "name": "Mesa Digitalizadora XP-Pen", "brand": null, "category": "Electronics", "catalog_name": "Graphics Tablet XP-Pen", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 268, "name": "Caneta Samsung S Pen", "brand": "Samsung", "category": "Accessories", "catalog_name": "Stylus Samsung S Pen", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 275, "name": "Bastão de Selfie com Tripé", "brand": null, "category": "Accessories", "catalog_name": "Selfie Stick Tripod", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 276, "name": "Estabilizador Gimbal para Celular", "brand": "DJI", "category": "Photography", "catalog_name": "Phone Gimbal Stabilizer", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 277, "name": "Câmera de Ação Insta360", "brand": "Insta360", "category": "Photography", "catalog_name": "Action Camera Insta360", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 282, "name": "Aspirador de Pó Automotivo", "brand": "ThisWorx", "category": "Automotive", "catalog_name": "Car Vacuum Cleaner", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 283, "name": "Calibrador de Pneus Portátil", "brand": "Viair", "category": "Automotive", "catalog_name": "Tire Inflator Portable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 292, "name": "Câmera de Ré Sem Fio", "brand": null, "category": "Automotive", "catalog_name": "Backup Camera Wireless", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 298, "name": "Tênis de Basquete Jordan Retro", "brand": "Jordan", "category": "Footwear", "catalog_name": "Basketball Shoes Jordan Retro", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 299, "name": "Tênis de Corrida em Trilha Salomon", "brand": null, "category": "Footwear", "catalog_name": "Trail Running Shoes Salomon", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 306, "name": "Tênis Casual Vans", "brand": null, "category": "Footwear", "catalog_name": "Casual Sneakers Vans", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 308, "name": "Mocassim de Couro", "brand": null, "category": "Footwear", "catalog_name": "Loafers Leather", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 310, "name": "Bota de Trabalho com Bico de Aço", "brand": null, "category": "Footwear", "catalog_name": "Work Boots Steel Toe", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 312, "name": "Mochila para Notebook North Face", "brand": "The North Face", "category": "Bags", "catalog_name": "Backpack Laptop North Face", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 313, "name": "Bolsa Carteiro de Lona", "brand": null, "category": "Bags", "catalog_name": "Messenger Bag Canvas", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 315, "name": "Mochila de Viagem 40L", "brand": "Osprey", "category": "Bags", "catalog_name": "Travel Backpack 40L", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 319, "name": "Nécessaire de Viagem com Gancho", "brand": null, "category": "Bags", "catalog_name": "Toiletry Bag Hanging", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 325, "name": "Relógio Automático Seiko", "brand": "Seiko", "category": "Watches", "catalog_name": "Watch Automatic Seiko", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 326, "name": "Relógio Inteligente Garmin Fenix", "brand": "Garmin", "category": "Watches", "catalog_name": "Smartwatch Garmin Fenix", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 327, "name": "Pulseira Fitness Fitbit Inspire", "brand": "Fitbit", "category": "Wearables", "catalog_name": "Fitness Tracker Fitbit Inspire", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 330, "name": "Relógio de Bolso Estilo Vintage", "brand": null, "category": "Watches", "catalog_name": "Pocket Watch Vintage Style", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 331, "name": "Caixa Automática para Dar Corda em Relógios", "brand": null, "category": null, "catalog_name": "Watch Winder Automatic", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 333, "name": "Gorro de Tricô para Inverno", "brand": "Carhartt", "category": "Apparel", "catalog_name": "Beanie Winter Knit", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 334, "name": "Chapéu Bucket", "brand": null, "category": "Apparel", "catalog_name": "Bucket Hat", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 344, "name": "Moletom com Capuz", "brand": "Champion", "category": "Apparel", "catalog_name": "Hoodie Pullover", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 347, "name": "Camisa Polo Piquê", "brand": "Lacoste", "category": "Apparel", "catalog_name": "Polo Shirt Pique", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 352, "name": "Regata Esportiva", "brand": "Under Armour", "category": "Apparel", "catalog_name": "Tank Top Athletic", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 353, "name": "Camiseta de Compressão", "brand": null, "category": "Apparel", "catalog_name": "Compression Shirt", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 363, "name": "Legging Cintura Alta", "brand": "Lululemon", "category": "Apparel", "catalog_name": "Leggings High Waist", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 364, "name": "Calça de Yoga Bootcut", "brand": "Athleta", "category": "Apparel", "catalog_name": "Yoga Pants Bootcut", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 370, "name": "Gravata de Seda Listrada", "brand": null, "category": "Accessories", "catalog_name": "Tie Silk Striped", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 374, "name": "Paletó Blazer Esportivo", "brand": "Hugo Boss", "category": "Apparel", "catalog_name": "Blazer Sport Coat", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 376, "name": "Smoking Traje de Gala", "brand": null, "category": "Apparel", "catalog_name": "Tuxedo Formal", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 380, "name": "Roupão de Banho Felpudo", "brand": "Turkish Towel Company", "category": "Home", "catalog_name": "Robe Bathrobe Plush", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 387, "name": "Aquecedor de Mãos Reutilizável", "brand": null, "category": "Outdoor", "catalog_name": "Hand Warmers Reusable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 388, "name": "Garrafa Térmica Aço Inox 40oz", "brand": "Stanley", "category": "Outdoor", "catalog_name": "Thermos Stainless Steel 40oz", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 390, "name": "Caneca Térmica de Café à Prova de Vazamento", "brand": "Contigo", "category": "Kitchen", "catalog_name": "Coffee Mug Travel Leak-Proof", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 392, "name": "Jogo de Potes de Vidro para Alimentos", "brand": "Pyrex", "category": "Kitchen", "catalog_name": "Food Container Set Glass", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 394, "name": "Colchão Híbrido King", "brand": "Sealy", "category": "Furniture", "catalog_name": "Mattress Hybrid King", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 397, "name": "Cama Queen com Estrutura de Metal", "brand": "Zinus", "category": "Furniture", "catalog_name": "Bed Frame Metal Platform Queen", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 401, "name": "Pillow Top para Colchão Espuma Viscoelástica com Gel", "brand": "Linenspa", "category": "Bedding", "catalog_name": "Mattress Topper Gel Memory Foam", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 407, "name": "Colcha King Kit 3 Peças", "brand": null, "category": "Bedding", "catalog_name": "Quilt Set King 3-Piece", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 412, "name": "Fronhas de Cetim 2 Unidades", "brand": null, "category": "Bedding", "catalog_name": "Pillowcases Satin 2-Pack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 414, "name": "Travesseiro para Gestante em Formato C", "brand": "PharMeDoc", "category": "Bedding", "catalog_name": "Pregnancy Pillow C-Shaped", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 415, "name": "Travesseiro Triangular Antirrefluxo", "brand": "Brentwood Home", "category": "Bedding", "catalog_name": "Bed Wedge Pillow", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 425, "name": "Sacos a Vácuo para Roupas 20 Unidades", "brand": null, "category": "Storage", "catalog_name": "Vacuum Storage Bags 20-Pack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 429, "name": "Ferro a Vapor Rowenta", "brand": "Rowenta", "category": "Home Appliances", "catalog_name": "Steam Iron Rowenta", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 432, "name": "Espelho de Chão Corpo Inteiro", "brand": "Neutype", "category": "Furniture", "catalog_name": "Mirror Full Length Floor", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 443, "name": "Toalhas de Banho Algodão Turco", "brand": "Chakir", "category": "Bathroom", "catalog_name": "Bath Towels Turkish Cotton", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 446, "name": "Toalheiro de Parede", "brand": "Moen", "category": "Bathroom", "catalog_name": "Towel Bar Wall Mount", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 452, "name": "Porta-Escovas de Dente de Parede", "brand": null, "category": "Bathroom", "catalog_name": "Toothbrush Holder Wall Mount", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 454, "name": "Lixeira com Pedal", "brand": "simplehuman", "category": "Kitchen", "catalog_name": "Trash Can Step Pedal", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 455, "name": "Lixeira de Reciclagem 3 Compartimentos", "brand": null, "category": "Kitchen", "catalog_name": "Recycling Bin 3-Compartment", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 456, "name": "Lixeira de Compostagem para Bancada de Cozinha", "brand": null, "category": "Kitchen", "catalog_name": "Compost Bin Kitchen Counter", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 458, "name": "Escorredor de Louça Grande", "brand": "Simplehuman", "category": "Kitchen", "catalog_name": "Dish Drying Rack Large", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 460, "name": "Suporte para Esponja de Pia", "brand": null, "category": "Kitchen", "catalog_name": "Sponge Holder Sink Caddy", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 461, "name": "Kit Utensílios de Cozinha em Silicone", "brand": "Home Hero", "category": "Kitchen", "catalog_name": "Kitchen Utensil Set Silicone", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 466, "name": "Frigideira de Ferro Fundido 12 Polegadas", "brand": "Lodge", "category": "Kitchen", "catalog_name": "Cast Iron Skillet 12 inch", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 469, "name": "Jogo de Assadeiras 3 Peças", "brand": "Nordic Ware", "category": "Kitchen", "catalog_name": "Baking Sheet Set 3-Piece", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 472, "name": "Forma de Pão de Vidro", "brand": "Pyrex", "category": "Kitchen", "catalog_name": "Loaf Pan Glass", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 473, "name": "Jogo de Tigelas Inox para Preparo", "brand": null, "category": "Kitchen", "catalog_name": "Mixing Bowls Set Stainless", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 477, "name": "Centrífuga de Salada Grande", "brand": "OXO", "category": "Kitchen", "catalog_name": "Salad Spinner Large", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 481, "name": "Abridor de Garrafas de Parede", "brand": null, "category": "Kitchen", "catalog_name": "Bottle Opener Wall Mount", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 482, "name": "Saca-Rolhas para Vinho", "brand": "Rabbit", "category": "Kitchen", "catalog_name": "Corkscrew Wine Opener", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 489, "name": "Pincel de Silicone para Confeitaria", "brand": "OXO", "category": "Kitchen", "catalog_name": "Pastry Brush Silicone", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 499, "name": "Persiana Sem Cordão", "brand": "Bali Blinds", "category": "Home Decor", "catalog_name": "Window Blinds Cordless", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 504, "name": "Almofada de Chão Quadrada Grande", "brand": null, "category": null, "catalog_name": "Floor Cushion Large Square", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 505, "name": "Quadro Decorativo em Tela 3 Peças", "brand": null, "category": "Home Decor", "catalog_name": "Wall Art Canvas 3-Piece", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 506, "name": "Kit de Quadros com Moldura", "brand": "Americanflat", "category": "Home Decor", "catalog_name": "Framed Prints Set", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 508, "name": "Porta-Retrato Colagem de Fotos", "brand": "Adeco", "category": "Home Decor", "catalog_name": "Photo Frame Collage", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 512, "name": "Prateleira de Canto 5 Níveis", "brand": null, "category": "Furniture", "catalog_name": "Corner Shelf 5-Tier", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 514, "name": "Estante Escada de Encostar", "brand": "Nathan James", "category": "Furniture", "catalog_name": "Ladder Shelf Leaning", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 518, "name": "Rack para TV Estilo Fazenda", "brand": null, "category": "Furniture", "catalog_name": "Media Console Farmhouse", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 529, "name": "Poltrona Reclinável de Couro", "brand": "Homall", "category": "Furniture", "catalog_name": "Recliner Chair Leather", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 531, "name": "Puff Gigante Adulto", "brand": "Sofa Sack", "category": "Furniture", "catalog_name": "Bean Bag Chair Adult", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 535, "name": "Sofá-Cama Queen", "brand": "Novogratz", "category": "Furniture", "catalog_name": "Sleeper Sofa Queen", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 538, "name": "Mesa de Jantar Redonda", "brand": null, "category": "Furniture", "catalog_name": "Round Dining Table", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 539, "name": "Cadeiras de Jantar Jogo com 4", "brand": "Furmax", "category": "Furniture", "catalog_name": "Dining Chairs Set of 4", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 540, "name": "Banquetas Altas Kit com 2", "brand": null, "category": "Furniture", "catalog_name": "Bar Stools Set of 2", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 543, "name": "Estante de Cozinha 4 Prateleiras", "brand": null, "category": "Furniture", "catalog_name": "Bakers Rack 4-Tier", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 554, "name": "Suporte Magnético para Facas", "brand": "Modern Innovations", "category": "Kitchen", "catalog_name": "Knife Block Magnetic", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 555, "name": "Porta-Pão Aço Inox", "brand": "Home-it", "category": "Kitchen", "catalog_name": "Bread Box Stainless Steel", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 558, "name": "Galheteiro para Azeite e Vinagre", "brand": "Tablecraft", "category": "Kitchen", "catalog_name": "Oil and Vinegar Dispenser", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 562, "name": "Açucareiro com Bico Dosador", "brand": "Buddeez", "category": "Kitchen", "catalog_name": "Sugar Dispenser Pour Spout", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 565, "name": "Jogo de Potes para Macarrão", "brand": "Vtopmart", "category": "Kitchen", "catalog_name": "Pasta Containers Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 569, "name": "Taças de Vinho Jogo com 6", "brand": "Libbey", "category": "Kitchen", "catalog_name": "Wine Glasses Set of 6", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 570, "name": "Jogo de Copos de Cerveja Pint", "brand": "Libbey", "category": "Kitchen", "catalog_name": "Beer Glasses Pint Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 574, "name": "Copos de Shot Jogo com 6", "brand": null, "category": null, "catalog_name": "Shot Glasses Set of 6", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 576, "name": "Xícaras de Chá com Pires", "brand": "Tealyra", "category": "Kitchen", "catalog_name": "Tea Cups and Saucers", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 582, "name": "Jogo de Pratos de Salada", "brand": "Elama", "category": "Kitchen", "catalog_name": "Salad Plates Set", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 584, "name": "Jogo de 3 Tigelas para Servir", "brand": "Dowan", "category": "Kitchen", "catalog_name": "Serving Bowls Set of 3", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 587, "name": "Tábua de Queijos de Bambu", "brand": "Picnic at Ascot", "category": "Kitchen", "catalog_name": "Cheese Board Bamboo", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 590, "name": "Decantador de Vinho em Cristal", "brand": "Godinger", "category": "Kitchen", "catalog_name": "Wine Decanter Crystal", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 592, "name": "Jogo Americano Lavável 6 Peças", "brand": "SHACOS", "category": "Kitchen", "catalog_name": "Placemats Set of 6 Washable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 593, "name": "Caminho de Mesa 72 Polegadas", "brand": null, "category": "Kitchen", "catalog_name": "Table Runner 72 Inch", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 594, "name": "Toalha de Mesa Retangular 60x102", "brand": "LinenTablecloth", "category": "Kitchen", "catalog_name": "Tablecloth Rectangle 60x102", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 595, "name": "Panos de Prato Kit com 8", "brand": null, "category": "Kitchen", "catalog_name": "Kitchen Towels Set of 8", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 597, "name": "Avental com Bolsos", "brand": "Chef Works", "category": "Kitchen", "catalog_name": "Apron with Pockets", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 601, "name": "Kit Vassoura e Pá de Lixo", "brand": "O-Cedar", "category": "Cleaning", "catalog_name": "Broom and Dustpan Set", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 604, "name": "Vassoura a Vapor Bissell", "brand": "Bissell", "category": "Cleaning", "catalog_name": "Steam Mop Bissell", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 608, "name": "Aspirador de Pó e Água para Oficina", "brand": "Vacmaster", "category": "Tools", "catalog_name": "Shop Vac Wet Dry", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 609, "name": "Lavadora de Carpetes", "brand": null, "category": "Home Appliances", "catalog_name": "Carpet Cleaner Machine", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 610, "name": "Extratora Portátil para Manchas", "brand": null, "category": "Home Appliances", "catalog_name": "Spot Cleaner Portable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 611, "name": "Enceradeira Polidora de Piso", "brand": "Oreck", "category": "Cleaning", "catalog_name": "Floor Polisher Buffer", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 619, "name": "Limpa Vidros Windex", "brand": null, "category": "Cleaning", "catalog_name": "Glass Cleaner Windex", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 622, "name": "Amaciante de Roupas Líquido", "brand": "Downy", "category": "Cleaning", "catalog_name": "Fabric Softener Liquid", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 624, "name": "Tira Manchas em Spray", "brand": "Shout", "category": "Cleaning", "catalog_name": "Stain Remover Spray", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 626, "name": "Lenços Desinfetantes Lysol", "brand": null, "category": "Cleaning", "catalog_name": "Disinfecting Wipes Lysol", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 627, "name": "Limpador de Vaso Sanitário", "brand": null, "category": "Cleaning", "catalog_name": "Toilet Bowl Cleaner", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 629, "name": "Limpa Forno Easy-Off", "brand": "Easy-Off", "category": "Cleaning", "catalog_name": "Oven Cleaner Easy-Off", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 630, "name": "Lustra Móveis Pledge", "brand": "Pledge", "category": "Cleaning", "catalog_name": "Wood Polish Pledge", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 631, "name": "Limpador de Aço Inox", "brand": null, "category": "Cleaning", "catalog_name": "Stainless Steel Cleaner", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 632, "name": "Aromatizador de Ambientes em Spray", "brand": "Febreze", "category": "Home", "catalog_name": "Air Freshener Spray", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 636, "name": "Kit Óleos Essenciais Top 6", "brand": "Plant Therapy", "category": "Home", "catalog_name": "Essential Oils Set Top 6", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 639, "name": "Aquecedor Elétrico de Cera Aromática", "brand": "Candle Warmers Etc", "category": "Home Decor", "catalog_name": "Wax Warmer Electric", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 640, "name": "Cubos de Cera Perfumada", "brand": "Scentsy", "category": "Home Decor", "catalog_name": "Wax Melts Scented Cubes", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 642, "name": "Conjunto de Vasos de Vidro para Flores", "brand": "CYS EXCEL", "category": "Home Decor", "catalog_name": "Flower Vase Glass Set", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 645, "name": "Vaso de Planta com Furo de Drenagem", "brand": null, "category": "Garden", "catalog_name": "Plant Pot with Drainage", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 647, "name": "Suporte de Macramê para Vaso Suspenso", "brand": null, "category": "Garden", "catalog_name": "Hanging Planter Macrame", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 649, "name": "Regador Aço Inox", "brand": "Bloem", "category": "Garden", "catalog_name": "Watering Can Stainless Steel", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 650, "name": "Mangueira de Jardim 50 Pés", "brand": "Flexzilla", "category": "Garden", "catalog_name": "Garden Hose 50 Feet", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 656, "name": "Almofada para Ajoelhar no Jardim", "brand": "Fiskars", "category": "Garden", "catalog_name": "Kneeling Pad Garden", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 659, "name": "Cortador de Grama Manual", "brand": null, "category": "Garden", "catalog_name": "Lawn Mower Push Reel", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 661, "name": "Aparador de Grama com Fio de Nylon", "brand": "BLACK+DECKER", "category": "Garden", "catalog_name": "Grass Trimmer String", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 665, "name": "Lavadora de Alta Pressão Elétrica", "brand": null, "category": "Garden", "catalog_name": "Pressure Washer Electric", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 670, "name": "Cadeiras Adirondack Conjunto com 2", "brand": "Keter", "category": "Outdoor", "catalog_name": "Adirondack Chair Set of 2", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 672, "name": "Guarda-Sol para Pátio 9 Pés", "brand": "Abba Patio", "category": "Outdoor", "catalog_name": "Patio Umbrella 9 Feet", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 676, "name": "Mesa com Lareira a Gás Propano", "brand": "Endless Summer", "category": "Outdoor", "catalog_name": "Fire Pit Table Propane", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 678, "name": "Varal de Luzes para Área Externa 48 Pés", "brand": "Brightech", "category": "Outdoor", "catalog_name": "Outdoor String Lights 48 Feet", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 679, "name": "Luzes Solares para Caminho 12 Unidades", "brand": "BAXIA", "category": "Outdoor", "catalog_name": "Solar Lights Pathway 12-Pack", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 686, "name": "Suporte para Bandeira de Jardim", "brand": null, "category": "Garden", "catalog_name": "Garden Flag Stand", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 695, "name": "Barraca de Praia com Proteção Solar", "brand": "Pacific Breeze", "category": "Outdoor", "catalog_name": "Beach Tent Sun Shelter", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 702, "name": "Macarrão de Piscina Espuma 6 Unidades", "brand": null, "category": "Outdoor", "catalog_name": "Pool Noodles Foam 6-Pack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 705, "name": "Aspirador de Piscina", "brand": "Zodiac", "category": "Outdoor", "catalog_name": "Pool Vacuum Cleaner", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 706, "name": "Peneira para Limpar Piscina", "brand": "U.S. Pool Supply", "category": "Outdoor", "catalog_name": "Pool Skimmer Net", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 707, "name": "Pastilhas de Cloro para Piscina", "brand": "Clorox", "category": "Outdoor", "catalog_name": "Pool Chlorine Tablets", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 708, "name": "Fitas de Teste para Piscina", "brand": "AquaChek", "category": "Outdoor", "catalog_name": "Pool Test Strips", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 712, "name": "Prancha de Natação", "brand": "TYR", "category": "Sports", "catalog_name": "Kickboard Swimming", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 715, "name": "Toalha de Praia Grande", "brand": "Dock & Bay", "category": "Beach", "catalog_name": "Beach Towel Large", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 717, "name": "Brinquedos de Areia Kit Baldinho", "brand": "Click N Play", "category": "Toys", "catalog_name": "Sand Toys Bucket Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 718, "name": "Prancha de Bodyboard", "brand": "Morey", "category": "Sports", "catalog_name": "Boogie Board Bodyboard", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 721, "name": "Camiseta de Lycra com Proteção UV", "brand": "Kanu Surf", "category": "Apparel", "catalog_name": "Rash Guard Swim Shirt", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 728, "name": "Nadadeiras para Treino de Natação", "brand": "Speedo", "category": "Sports", "catalog_name": "Fins Swim Training", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 733, "name": "Caixa Estanque para Câmera", "brand": null, "category": "Photography", "catalog_name": "Underwater Camera Housing", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 735, "name": "Suporte de Cabeça para GoPro", "brand": null, "category": "Accessories", "catalog_name": "GoPro Head Strap", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 736, "name": "Tripé Leve para Viagem", "brand": "AmazonBasics", "category": "Photography", "catalog_name": "Tripod Travel Lightweight", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 737, "name": "Mochila para Câmera DSLR", "brand": "AmazonBasics", "category": "Photography", "catalog_name": "Camera Backpack DSLR", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 740, "name": "Filtro UV para Lente", "brand": "Tiffen", "category": "Photography", "catalog_name": "Lens Filter UV Protection", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 742, "name": "Cartão de Memória SD 128GB", "brand": "SanDisk", "category": "Electronics", "catalog_name": "Memory Card SD 128GB", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 744, "name": "Carregador de Bateria para Câmera", "brand": null, "category": null, "catalog_name": "Camera Battery Charger", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 746, "name": "Alça de Pescoço para Câmera", "brand": null, "category": "Accessories", "catalog_name": "Camera Strap Neck", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 751, "name": "Planisfério Localizador de Estrelas", "brand": null, "category": "Outdoor", "catalog_name": "Star Finder Planisphere", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 753, "name": "Telêmetro a Laser para Golfe", "brand": "TecTecTec", "category": "Sports", "catalog_name": "Rangefinder Laser Golf", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 754, "name": "Kit Completo de Tacos de Golfe", "brand": "Callaway", "category": "Sports", "catalog_name": "Golf Club Set Complete", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 755, "name": "Bolas de Golfe 12 Unidades", "brand": "Titleist", "category": "Sports", "catalog_name": "Golf Balls Pack of 12", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 757, "name": "Luva de Golfe em Couro", "brand": "FootJoy", "category": "Sports", "catalog_name": "Golf Glove Leather", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 760, "name": "Tapete para Treino de Putting", "brand": "SKLZ", "category": "Sports", "catalog_name": "Putting Mat Practice Green", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 763, "name": "Bolas de Tênis Tubo com 3", "brand": "Wilson", "category": "Sports", "catalog_name": "Tennis Balls Can of 3", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 765, "name": "Kit Completo de Badminton", "brand": null, "category": "Sports", "catalog_name": "Badminton Set Complete", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 769, "name": "Kit Raquetes de Tênis de Mesa", "brand": "Stiga", "category": "Sports", "catalog_name": "Table Tennis Paddle Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 770, "name": "Bolinhas de Ping Pong 50 Unidades", "brand": "PRO SPIN", "category": "Sports", "catalog_name": "Ping Pong Balls 50-Pack", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 774, "name": "Mesa de Sinuca 7 Pés", "brand": "Barrington", "category": "Sports", "catalog_name": "Pool Table 7 Foot Billiard", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 776, "name": "Jogo de Bolas de Sinuca Oficial", "brand": null, "category": "Sports", "catalog_name": "Pool Balls Set Regulation", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 778, "name": "Alvo de Dardos Eletrônico", "brand": "Arachnid", "category": "Sports", "catalog_name": "Electronic Dart Board", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 782, "name": "Tabela de Basquete Portátil", "brand": null, "category": "Sports", "catalog_name": "Basketball Hoop Portable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 785, "name": "Caneleira de Futebol", "brand": null, "category": "Sports", "catalog_name": "Soccer Shin Guards", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 791, "name": "Luva de Beisebol Adulto", "brand": null, "category": "Sports", "catalog_name": "Baseball Glove Adult", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 792, "name": "Taco de Beisebol Alumínio", "brand": "Easton", "category": "Sports", "catalog_name": "Baseball Bat Aluminum", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 797, "name": "Máquina Lançadora de Bolas de Beisebol", "brand": "Louisville Slugger", "category": "Sports", "catalog_name": "Pitching Machine Automatic", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 806, "name": "Luvas de Hóquei", "brand": "Bauer", "category": "Sports", "catalog_name": "Hockey Gloves", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 811, "name": "Shape de Skate 8 Polegadas", "brand": null, "category": "Sports", "catalog_name": "Skateboard Deck 8 Inch", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 813, "name": "Par de Trucks para Skate", "brand": "Independent", "category": "Sports", "catalog_name": "Skateboard Trucks Pair", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 814, "name": "Rolamentos para Skate ABEC 9", "brand": null, "category": "Sports", "catalog_name": "Skateboard Bearings ABEC 9", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 816, "name": "Capacete para Skate e BMX", "brand": "Triple Eight", "category": "Sports", "catalog_name": "Helmet Skateboard BMX", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 819, "name": "Bicicleta BMX Aro 20", "brand": null, "category": "Sports", "catalog_name": "BMX Bike 20 Inch", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 821, "name": "Selim de Bicicleta Confortável", "brand": "Bikeroo", "category": "Sports", "catalog_name": "Bike Seat Comfortable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 825, "name": "Kit de Reparo para Bicicleta Multiferramenta", "brand": "DAWAY", "category": "Sports", "catalog_name": "Bike Repair Kit Multi-Tool", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 829, "name": "Campainha de Bicicleta Som Alto", "brand": "Spurcycle", "category": "Sports", "catalog_name": "Bike Bell Loud", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 831, "name": "Cesta Dianteira para Bicicleta", "brand": "Colorbasket", "category": "Sports", "catalog_name": "Bike Basket Front", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 833, "name": "Suporte de Celular para Bicicleta", "brand": null, "category": "Accessories", "catalog_name": "Bike Phone Mount", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 834, "name": "Velocímetro Digital para Bicicleta", "brand": "CatEye", "category": "Electronics", "catalog_name": "Bike Computer Speedometer", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 837, "name": "Suporte para Saco de Pancada", "brand": "Everlast", "category": "Fitness", "catalog_name": "Punching Bag Stand", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 840, "name": "Bandagem para Boxe", "brand": null, "category": "Sports", "catalog_name": "Hand Wraps Boxing", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 841, "name": "Protetor Bucal Esportivo", "brand": "Shock Doctor", "category": "Sports", "catalog_name": "Mouth Guard Sports", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 842, "name": "Capacete de Boxe", "brand": null, "category": "Sports", "catalog_name": "Headgear Boxing", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 845, "name": "Bola Medicinal 20lb", "brand": "AmazonBasics", "category": "Fitness", "catalog_name": "Medicine Ball 20lb", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 847, "name": "Corda Naval 40 Pés", "brand": "Zeny", "category": "Fitness", "catalog_name": "Battle Rope 40 Feet", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 849, "name": "Escada de Agilidade para Treino de Velocidade", "brand": null, "category": "Fitness", "catalog_name": "Agility Ladder Speed Training", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 851, "name": "Cones de Treinamento 50 Unidades", "brand": "Crown Sporting Goods", "category": "Sports", "catalog_name": "Cones Training 50-Pack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 855, "name": "Colete de Peso Ajustável 40lb", "brand": null, "category": "Fitness", "catalog_name": "Weight Vest Adjustable 40lb", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 859, "name": "Kit Apoios para Flexão", "brand": null, "category": "Fitness", "catalog_name": "Push-Up Bars Set", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 863, "name": "Barra Reta para Anilhas 5 Pés", "brand": null, "category": "Fitness", "catalog_name": "Barbell Standard 5 Feet", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 865, "name": "Anilhas de Ferro Fundido", "brand": null, "category": "Fitness", "catalog_name": "Weight Plates Cast Iron", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 867, "name": "Presilhas para Barra", "brand": "Rogue", "category": "Fitness", "catalog_name": "Barbell Collars Clamps", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 868, "name": "Barra W para Rosca", "brand": null, "category": "Fitness", "catalog_name": "EZ Curl Bar", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 870, "name": "Gaiola de Agachamento", "brand": "Fitness Reality", "category": "Fitness", "catalog_name": "Squat Rack Power Cage", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 871, "name": "Estação de Supino", "brand": "Marcy", "category": "Fitness", "catalog_name": "Bench Press Station", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 879, "name": "Suplemento Pré-Treino", "brand": "C4", "category": "Supplements", "catalog_name": "Pre-Workout Supplement", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 883, "name": "Barras de Proteína Caixa com 12", "brand": "Quest Nutrition", "category": "Supplements", "catalog_name": "Protein Bars Box of 12", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 884, "name": "Shake Substituto de Refeição", "brand": "Orgain", "category": "Supplements", "catalog_name": "Meal Replacement Shake", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 886, "name": "Multivitamínico Feminino", "brand": null, "category": "Supplements", "catalog_name": "Multivitamin Women", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 891, "name": "Cálcio com Vitamina D", "brand": "Citracal", "category": "Supplements", "catalog_name": "Calcium with Vitamin D", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 895, "name": "Cúrcuma Curcumina", "brand": "Qunol", "category": "Supplements", "catalog_name": "Turmeric Curcumin", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 898, "name": "Biotina 10000mcg", "brand": null, "category": "Supplements", "catalog_name": "Biotin 10000mcg", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 899, "name": "Zinco 50mg", "brand": "Nature Made", "category": "Supplements", "catalog_name": "Zinc 50mg", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 902, "name": "Coenzima Q10 200mg", "brand": "Qunol", "category": "Supplements", "catalog_name": "CoQ10 200mg", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 906, "name": "Suplemento Verde em Pó Superalimento", "brand": "Amazing Grass", "category": "Supplements", "catalog_name": "Green Superfood Powder", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 909, "name": "Termômetro Digital de Testa", "brand": "iHealth", "category": "Medical", "catalog_name": "Thermometer Digital Forehead", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 912, "name": "Kit Completo de Primeiros Socorros", "brand": "Johnson & Johnson", "category": "Medical", "catalog_name": "First Aid Kit Complete", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 913, "name": "Curativos Tamanhos Variados", "brand": null, "category": "Medical", "catalog_name": "Bandages Assorted Sizes", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 918, "name": "Álcool Isopropílico", "brand": "Swan", "category": "Medical", "catalog_name": "Rubbing Alcohol Isopropyl", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 919, "name": "Bolas de Algodão Estéreis", "brand": "Swisspers", "category": "Medical", "catalog_name": "Cotton Balls Sterile", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 920, "name": "Hastes Flexíveis Q-Tips", "brand": "Q-tips", "category": "Personal Care", "catalog_name": "Cotton Swabs Q-Tips", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 922, "name": "Bolsa de Gelo Reutilizável", "brand": "FlexiKold", "category": "Medical", "catalog_name": "Ice Pack Reusable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 923, "name": "Bolsa de Água Quente", "brand": null, "category": "Medical", "catalog_name": "Hot Water Bottle", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 925, "name": "Joelheira de Compressão", "brand": null, "category": "Medical", "catalog_name": "Knee Brace Support", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 929, "name": "Colar Cervical", "brand": "Velpeau", "category": "Medical", "catalog_name": "Neck Brace Cervical Collar", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 941, "name": "Porta-Comprimidos Semanal", "brand": null, "category": "Medical", "catalog_name": "Pill Organizer Weekly", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 943, "name": "Triturador de Comprimidos", "brand": null, "category": null, "catalog_name": "Pill Crusher Grinder", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 945, "name": "Seringa para Medicação Oral", "brand": null, "category": "Medical", "catalog_name": "Syringe Oral Medication", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 948, "name": "Vaporizador de Vapor Quente", "brand": "Vicks", "category": "Medical", "catalog_name": "Vaporizer Warm Mist", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 953, "name": "Otoscópio para Exame de Ouvido", "brand": null, "category": "Medical", "catalog_name": "Otoscope Ear Examination", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 955, "name": "Bola de Massagem Lacrosse", "brand": "TriggerPoint", "category": "Fitness", "catalog_name": "Massage Ball Lacrosse", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 960, "name": "Maca de Massagem Portátil", "brand": "BestMassage", "category": "Furniture", "catalog_name": "Massage Table Portable", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 961, "name": "Bolsa Térmica Elétrica para Pescoço e Ombros", "brand": null, "category": "Medical", "catalog_name": "Heating Pad Neck and Shoulder", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 962, "name": "Máscara Aquecida para os Olhos", "brand": null, "category": "Personal Care", "catalog_name": "Eye Mask Heated", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 965, "name": "Aparelho de Som Ruído Branco", "brand": null, "category": "Electronics", "catalog_name": "Sound Machine White Noise", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 966, "name": "Despertador com Simulação de Nascer do Sol", "brand": null, "category": "Electronics", "catalog_name": "Sunrise Alarm Clock", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 967, "name": "Luminária de Terapia de Luz", "brand": "Verilux", "category": "Medical", "catalog_name": "Light Therapy Lamp SAD", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 968, "name": "Corretor de Postura", "brand": "Marakym", "category": "Medical", "catalog_name": "Posture Corrector Brace", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 972, "name": "Suporte Articulado para 2 Monitores", "brand": "VIVO", "category": "Accessories", "catalog_name": "Monitor Arm Dual Mount", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 974, "name": "Almofada de Apoio Lombar", "brand": "Everlasting Comfort", "category": "Furniture", "catalog_name": "Lumbar Support Cushion", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 975, "name": "Almofada de Assento em Espuma Viscoelástica", "brand": "ComfiLife", "category": "Furniture", "catalog_name": "Seat Cushion Memory Foam", "part": "report", "written_by": "claude-opus-5-5"}

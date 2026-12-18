@@ -203,3 +203,19 @@ def test_unreadable_artifact_is_a_clear_error(tmp_path):
     bad.write_text("{not json", encoding="utf-8")
     with pytest.raises(MatcherError, match="cannot read"):
         load_matcher(bad)
+
+
+IPHONE = product("iPhone 15 Pro", "Apple", "Electronics")
+
+
+@pytest.mark.parametrize("name", ["Apple iPhone 15 Pro", "iPhone  15 pro", "Celular iPhone 15 Pro"])
+def test_the_same_iphone_written_another_way_links(matcher, name):
+    assert match(entry(name, "Apple", "Electronics"), Catalog([IPHONE]), matcher).status == "LINKED"
+
+
+@pytest.mark.xfail(strict=True, reason="known defect: a sibling product links to the wrong one")
+@pytest.mark.parametrize(
+    "name", ["iPhone 14 Pro", "iPhone 16 Pro", "iPhone 15", "iPhone 15 Pro Max"]
+)
+def test_another_iphone_does_not_link(matcher, name):
+    assert match(entry(name, "Apple", "Electronics"), Catalog([IPHONE]), matcher).status != "LINKED"

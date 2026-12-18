@@ -1,67 +1,74 @@
 # Architecture
 
-The importer is four Python modules and one JSON file of fitted numbers. It runs as one process
-against one SQLite file. Fitting the model is a separate, offline step in `evaluation/`; the
-importer does not import anything from there.
+How the code is organized, how one file goes through it, and the decisions behind that shape.
 
-## Modules
+## Overview
 
-| Module | Lines | What it owns |
-| --- | ---: | --- |
-| [`cli.py`](../src/catalog/cli.py) | 70 | `catalog ingest --db --input [--matcher] [--json]`: loads the matcher, calls `consolidate_file`, prints the report. |
-| [`consolidate.py`](../src/catalog/consolidate.py) | 239 | The algorithm top to bottom: read and validate entries, the in-memory `Catalog`, `match` (steps 1 to 3), `consolidate` (step 4, the write), one transaction per file. |
-| [`matcher.py`](../src/catalog/matcher.py) | 230 | Text normalization, trigrams and cosine, Jaro-Winkler, comparison levels, the Fellegi-Sunter score, `decide`. No database, no I/O except reading `matcher.json`. |
-| [`db.py`](../src/catalog/db.py) | 85 | The SQL: connect, migrate, read products, look up a link, insert a link, insert a product. Every statement is parameterized. |
+![cli.py and app/ call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and catalog.db. The evaluation folder trains the models offline](images/architecture.svg)
+
+The importer runs as one process against one SQLite file. Training is separate: it runs by hand, and the
+importer only reads what it produces.
+
+| Part | What it does |
+| --- | --- |
+| [`cli.py`](../src/catalog/cli.py) | Reads the command's options, starts the import and prints the report |
+| [`consolidate.py`](../src/catalog/consolidate.py) | Runs the steps: validate, exact name, find and score, decide, write |
+| [`retrieval.py`](../src/catalog/retrieval.py) | Finds the 5 nearest products. The `labse` model is downloaded; the `tfidf` one is built from the catalog names at each import |
+| [`matcher.py`](../src/catalog/matcher.py) | Cleans names, scores each candidate with `splink` or `laya`, and applies the limits |
+| [`db.py`](../src/catalog/db.py) | Holds the importer's SQL. Every value from a seller is sent as a parameter |
+| [`app/`](../app/main.py) | The browser app. It runs the same steps on a temporary copy of the catalog |
 
 ## Data flow
 
-```text
-ProductEntry.json ──► read_entries ──► SellerEntry or an error message per element
-catalog.db ──► connect (mode=rw) ──► migrate ──► Catalog(products)   (by normalized name + trigrams)
+![Flow from the JSON file through the five steps to the five statuses and the tables each one writes](images/flow.svg)
 
-for each entry, inside one transaction:
-    match(entry)        exact step ─► nearest 5 ─► match_probability ─► decide
-    consolidate(entry)  already linked? ─► create product? ─► insert link
-                        a created product is added to Catalog, so a later entry can link to it
+- `NEEDS_REVIEW` and `INVALID` exist only in the report. There is no review table yet
+  ([next steps](next-steps.md)).
+- A created product joins the catalog in memory at once, so a later entry of the same file can link to it.
+- With `--json`, the report also has the reason, the score and the candidates of each entry.
 
-Report(results, table sizes before and after) ──► text or --json
-```
+## Decisions
 
-## Decisions that shape the code
+### The models can be swapped
 
-- **Load the whole catalog into memory.** 975 products fit easily, and the nearest-neighbour
-  search is a full scan that computes TF-IDF weights from the current catalog each time. This is the first thing to change for a large
-  catalog (see the README's next steps).
-- **One transaction per file.** Either every entry is written or nothing is. An exception in
-  the middle of a file rolls back all of it (`test_failure_midway_leaves_the_database_unchanged`).
-  An invalid element is not an exception: it is reported as `INVALID` and the run continues.
-- **The model is data, not code.** `matcher.json` holds the prior, `m` and `u` for every
-  comparison level, and the thresholds. `match_probability` in `matcher.py` turns them into a
-  score with a sum and a sigmoid, so the importer does not need Splink, DuckDB or numpy. The notebook checks
-  that this reproduces Splink's own probabilities (largest difference 1.11e-16 over 1,493
-  pairs), and `tests/test_matching.py` checks it against reference pairs stored in the artifact.
-- **Without `--matcher` the importer still works.** Only the exact step runs, and anything that
-  is not an exact match creates a product. This is the precision-first fallback.
-- **`mode=rw` on connect.** A mistyped `--db` path fails instead of creating an empty catalog.
+![consolidate.py depends on two contracts, Retriever and Matcher. TF-IDF and LaBSE follow the first, Splink and Laya the second](images/strategies.svg)
 
-## Output
+`consolidate.py` does not know which model it is using. A third way to search or to score is one new class
+and one line in `RETRIEVERS` or `MATCHERS`.
 
-Each entry gets one `Result`: `status`, `reason`, `product_id` (the linked or created product,
-or the best candidate for review), `score`, and the entry's name and seller keys.
+- **Each matcher brings its own limits.** Splink links from 0.5 and Laya from 0.9043, because their scores
+  are on different scales.
+- **The large libraries load only when chosen.** `tfidf` with `splink` needs only `pydantic` and `typer`.
+- **With `--matcher none`, only exact names link.** Every other valid entry creates a product.
 
-| Status | Meaning | Writes |
+What each model does is in [models.md](models.md).
+
+### All of a file is saved, or none of it
+
+![When all entries are processed the rows are committed. When an error happens midway, all rows are rolled back](images/transaction.svg)
+
+A file imported halfway would be hard to repair. With one transaction, an error leaves the catalog's rows
+as they were, and the file can simply be imported again.
+
+### Smaller decisions
+
+| Decision | Why | Cost |
 | --- | --- | --- |
-| `LINKED` | Matched an existing product | One `SellerProduct` row |
-| `ALREADY_LINKED` | This seller already linked this `Id` to the same product | Nothing |
-| `CREATED` | No product matches | One `Product` row and one `SellerProduct` row |
-| `NEEDS_REVIEW` | Unsure, or contradicts an existing link | Nothing |
-| `INVALID` | Missing or blank required field | Nothing |
-
-Review and invalid entries exist only in the output. There is no review table: a review queue
-is a next step, not part of this assessment.
+| The whole catalog is loaded into memory | 975 products fit easily, and the code stays short | The first thing to change for a large catalog |
+| The trained Splink model is a JSON file | The importer needs no Splink installed. It gives the same scores: largest difference 1.11e-16 over 1,493 pairs | The scoring code exists twice, so a test compares it with reference pairs |
+| A wrong `--db` path is an error | SQLite would otherwise create an empty catalog | None |
 
 ## Tests
 
-`uv run pytest -q` runs 48 tests in under a second: the migration (`test_db.py`), matching
-and scoring (`test_matching.py`), and the importer end to end, including both supplied-file runs
-(`test_ingest.py`).
+`uv run pytest -q` takes a few seconds. No test loads LaBSE or Laya: small fakes take their place.
+
+| File in [`tests/`](../tests/) | What it checks |
+| --- | --- |
+| `test_db.py` | The migration |
+| `test_matching.py` | Cleaning names, scoring and deciding |
+| `test_strategies.py` | Swapping retrievers and matchers |
+| `test_ingest.py` | The whole import, including the supplied file |
+| `test_workspace.py`, `test_app.py` | The browser app. Skipped without the `app` extra |
+| `test_portuguese.py`, `test_balanced.py` | The experiments. Skipped without the `evaluation` extra |
+
+Four tests are marked as known failures: other iPhones that Splink links to "iPhone 15 Pro".

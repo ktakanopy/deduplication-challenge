@@ -57,3 +57,15 @@ def importance(ax: plt.Axes, weights: pd.DataFrame):
     ax.invert_yaxis()
     ax.axvline(0, color="black", lw=0.8)
     ax.set(title="Splink: match weight log2(m/u) per level", xlabel="bits")
+
+
+def share_grid(ax: plt.Axes, shares: pd.DataFrame, title: str):
+    """A table of shares (0 to 1) with one column per system: the lighter, the worse."""
+    ax.imshow(shares, cmap="Blues", vmin=0, vmax=2, aspect="auto")
+    for (row, column), value in np.ndenumerate(shares.to_numpy()):
+        ax.text(column, row, f"{value:.0%}", ha="center", va="center", color="black")
+    ax.set_xticks(range(len(shares.columns)), [c.replace(" / ", "\n") for c in shares.columns])
+    ax.set_yticks(range(len(shares)), shares.index)
+    ax.tick_params(length=0)
+    ax.spines[:].set_visible(False)
+    ax.set_title(title)

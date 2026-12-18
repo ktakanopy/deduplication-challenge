@@ -1,0 +1,45 @@
+# Next steps
+
+What I would do after this version. The problems behind these items are in the
+[limitations](../README.md#limitations).
+
+- **Check the labels:** fill the 52-pair audit.
+- **Review queue:** a screen for `NEEDS_REVIEW`, whose decisions come back as labels.
+- **Two rules for the model's links:** numbers must agree, and a brand conflict blocks the link.
+- **Keep SQL injection out as the code grows:** move the SQL to an ORM, such as SQLAlchemy. The
+  supplied file has an entry that looks like an injection test:
+
+  ```json
+  {"Name": "Security Test Product", "Brand": "TestBrand'; SELECT 1; --"}
+  ```
+
+  If the code pasted this brand into a command, the `'` would close the text and `SELECT 1` would
+  run as a second command. A real attack could use `DROP TABLE Product` instead. Today it is stored
+  as plain text, because every seller value is sent as a parameter (`?`), and
+  [a test](../tests/test_ingest.py) checks it. An ORM uses the same parameters, but by default, so a new
+  query is less likely to forget them. A length limit on each field would also help.
+- **Number words:** turn "doze" and "twelve" into "12" before comparing.
+- **Doubtful cases only:** an LLM judge or a translation step for the review band.
+- **Richer products:** complete catalog products with seller data, after a review.
+
+## Scaling
+
+Finding candidates is the first thing that breaks: its time grows with the catalog, while deciding always reads 5
+products ([measurements](../README.md#which-models-to-use)). At the same rate, one million products would take about
+18 seconds per entry with LaBSE. That is an estimate, not a measurement.
+
+In the order I would do it:
+
+1. **Keep the exact name first.** It costs almost nothing, and settled 266 of the 269 supplied entries.
+2. **Use a vector index for LaBSE,** such as FAISS or pgvector, so that a search does not read every product.
+3. **Save the product vectors.** Now every import computes them all again: 0.4 seconds for 975 products, 4.5 for
+   9,750.
+4. **Send many entries to Laya at once, on a GPU.** Now each entry goes alone.
+5. **Move from SQLite to PostgreSQL** when several imports must run at the same time. Now one file is one
+   transaction.
+6. **Add a review range to Laya.** With millions of entries, even few errors are many, so doubtful ones should go to
+   a person.
+
+For the light option, SQLite's own text index, FTS5, can replace the TF-IDF scan. In a quick test it was more than 10
+times faster, with the same links. It still misses translations, and Splink still links similar products wrongly, so
+at scale it would make more mistakes, faster.

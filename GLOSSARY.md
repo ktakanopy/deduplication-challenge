@@ -21,10 +21,13 @@ no brand conflict, links without the model.
 **Brand conflict.** Both brands present and different after removing punctuation. A missing brand
 is never a conflict.
 
-**Candidate.** One of the 5 catalog products with the name most similar to the
-entry's, by TF-IDF on trigrams.
+**Candidate.** One of the 5 catalog products that the retriever finds for an entry.
 
 **Trigram.** A piece of 3 letters in a row. "Router" contains `rou`, `out`, `ute` and `ter`.
+
+**Similarity.** The retriever's number: how close two names are. It only orders the candidates.
+
+**Score.** The matcher's number: how likely it is the same product. It decides.
 
 **TF-IDF.** A way to weight those pieces: one found in few product names counts more than one
 found in many.
@@ -38,10 +41,15 @@ non-matching pairs (u). Its weight is log2(m/u).
 **Fellegi-Sunter model.** The scorer: prior log-odds plus the weight of each field's level,
 turned into a match probability. Fitted with Splink, scored in plain Python.
 
-**Matcher.** The fitted model plus the policy, stored in `artifacts/matcher.json`.
+**Retriever.** The strategy that finds the nearest catalog products to an entry: `labse` (default)
+or `tfidf`.
+
+**Matcher.** The strategy that scores each candidate: `laya` (default) or `splink`. With `none`, only exact names
+link. Each reads its
+fitted numbers and policy from a file in `artifacts/` (`matcher.json`, `laya.json`).
 
 **Link threshold, new-product threshold.** The policy: link when the best score is at least 0.5;
-create when it is below 0.1729; otherwise review.
+create when it is below 0.1729; otherwise review. These are Splink's. Laya uses 0.9043 for both.
 
 **False merge.** Linking an entry to a different product. Treated as worse than a duplicate.
 

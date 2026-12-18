@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "t0",
+    "SellerName": "Demo",
+    "Name": "iPhone 14 Pro",
+    "Brand": "Apple",
+    "Category": "Electronics"
+  },
+  {
+    "Id": "t1",
+    "SellerName": "Demo",
+    "Name": "iPhone 16 Pro",
+    "Brand": "Apple",
+    "Category": "Smartphones"
+  },
+  {
+    "Id": "t2",
+    "SellerName": "Demo",
+    "Name": "iPhone 15 Pro Max",
+    "Brand": "Apple",
+    "Category": "Smartphones"
+  },
+  {
+    "Id": "t3",
+    "SellerName": "Demo",
+    "Name": "Celular iPhone 15 Pro",
+    "Brand": "Apple",
+    "Category": "Smartphones"
+  },
+  {
+    "Id": "t4",
+    "SellerName": "Demo",
+    "Name": "iPhone  15 pro 256",
+    "Brand": "Apple",
+    "Category": "Smartphones"
+  }
+]

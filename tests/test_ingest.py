@@ -10,10 +10,12 @@ from catalog.cli import app
 
 runner = CliRunner()
 MATCHER = DATA.parent / "artifacts" / "matcher.json"
+SPLINK = ("--retriever", "tfidf", "--matcher", "splink", "--matcher-file", str(MATCHER))
+EXACT = ("--matcher", "none")  # exact names only
 
 
 def ingest(db_path, input_path, *extra):
-    args = ["ingest", "--db", str(db_path), "--input", str(input_path), "--json", *extra]
+    args = ["ingest", "--db", str(db_path), "--input", str(input_path), "--json", *(extra or EXACT)]
     result = runner.invoke(app, args)
     assert result.exit_code == 0, result.output
     return json.loads(result.stdout)
@@ -115,7 +117,7 @@ def test_invalid_element_does_not_stop_the_run(make_catalog, write_entries):
 def test_input_that_is_not_an_array_is_an_error(make_catalog, write_entries):
     catalog = make_catalog([("Garden Hose", None)])
     path = write_entries({"Name": "x"})
-    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path)])
+    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path), *EXACT])
     assert result.exit_code == 1
     assert "JSON array" in result.stderr
 
@@ -137,7 +139,7 @@ def test_failure_midway_leaves_the_database_unchanged(make_catalog, write_entrie
 def test_human_readable_report(make_catalog, write_entries):
     catalog = make_catalog([("Garden Hose", None)])
     path = write_entries([entry("Garden Hose", id="1"), entry("Brand New Thing", id="2")])
-    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path)])
+    result = runner.invoke(app, ["ingest", "--db", str(catalog), "--input", str(path), *EXACT])
     assert result.exit_code == 0, result.output
     assert "LINKED         1" in result.stdout
     assert "Product: 1 -> 2" in result.stdout
@@ -172,7 +174,7 @@ def test_supplied_files_end_to_end_with_the_matcher(tmp_path):
     shutil.copyfile(DATA / "catalog.db", catalog)
     entries = DATA / "ProductEntry.json"
 
-    first = ingest(catalog, entries, "--matcher", str(MATCHER))
+    first = ingest(catalog, entries, *SPLINK)
     # The two Portuguese cognates now link; only the genuinely new product is created.
     by_name = {e["name"]: e for e in first["entries"]}
     assert [e["name"] for e in first["entries"] if e["status"] == "CREATED"] == [
@@ -183,7 +185,7 @@ def test_supplied_files_end_to_end_with_the_matcher(tmp_path):
     assert first["counts"]["LINKED"] == 267
     assert first["after"] == {"Product": 976, "SellerProduct": 268}
 
-    second = ingest(catalog, entries, "--matcher", str(MATCHER))
+    second = ingest(catalog, entries, *SPLINK)
     assert second["counts"]["ALREADY_LINKED"] == 269
     assert second["after"] == first["after"]
 
@@ -193,7 +195,8 @@ def test_malformed_matcher_is_an_error(make_catalog, write_entries, tmp_path):
     bad = tmp_path / "matcher.json"
     bad.write_text(json.dumps({"model": {"type": "nope"}, "policy": {}}), encoding="utf-8")
     path = write_entries([entry("Garden Hose")])
-    args = ["ingest", "--db", str(catalog), "--input", str(path), "--matcher", str(bad)]
+    args = ["ingest", "--db", str(catalog), "--input", str(path)]
+    args += ["--retriever", "tfidf", "--matcher", "splink", "--matcher-file", str(bad)]
     result = runner.invoke(app, args)
     assert result.exit_code == 1
     assert "model.type" in result.stderr

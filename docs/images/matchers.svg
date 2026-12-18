@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Two ways to score a candidate</title>
+<desc id="d">For the new product iPhone 14 Pro against iPhone 15 Pro, splink adds the weights of each field and gives 0.9996, a wrong link. laya reads both records and gives 0.0416, so a new product is created.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
+<rect width="1000" height="530" rx="12" fill="#ffffff"/>
+<rect x="510" y="24" width="460" height="446" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="530" y="54" font-size="17" fill="#1d4ed8" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">splink</text>
+<text x="530" y="76" font-size="13" fill="#526071" text-anchor="start" font-weight="400">Statistical: adds one weight per field</text>
+<text x="950" y="54" font-size="13" fill="#526071" text-anchor="end" font-weight="600">light option</text>
+<rect x="530" y="94" width="420" height="34" rx="8" fill="#eff6ff" stroke="#93b4f5"/>
+<text x="740" y="116" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">“iPhone 14 Pro” against “iPhone 15 Pro”</text>
+<path d="M740 128V146" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="24" width="460" height="446" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="50" y="54" font-size="17" fill="#1d4ed8" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">laya</text>
+<text x="50" y="76" font-size="13" fill="#526071" text-anchor="start" font-weight="400">Neural network: reads both records</text>
+<text x="470" y="54" font-size="13" fill="#526071" text-anchor="end" font-weight="600">default</text>
+<rect x="50" y="94" width="420" height="34" rx="8" fill="#eff6ff" stroke="#93b4f5"/>
+<text x="260" y="116" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">“iPhone 14 Pro” against “iPhone 15 Pro”</text>
+<path d="M260 128V146" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530" y="150" width="420" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="544" y="174" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Starting value</text>
+<text x="644" y="174" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">26% of candidate pairs match</text>
+<text x="936" y="174" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">−1.51</text>
+<path d="M530 186H950" stroke="#e2e8f0"/>
+<text x="544" y="208" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Name</text>
+<text x="644" y="208" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">equal once numbers are removed</text>
+<text x="936" y="208" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">+13.03</text>
+<path d="M530 220H950" stroke="#e2e8f0"/>
+<text x="544" y="242" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Numbers</text>
+<text x="644" y="242" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">14 is not 15</text>
+<text x="936" y="242" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">−5.94</text>
+<path d="M530 254H950" stroke="#e2e8f0"/>
+<text x="544" y="276" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Brand</text>
+<text x="644" y="276" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">Apple, the same</text>
+<text x="936" y="276" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">+3.96</text>
+<path d="M530 288H950" stroke="#e2e8f0"/>
+<text x="544" y="310" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Category</text>
+<text x="644" y="310" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">Electronics, the same</text>
+<text x="936" y="310" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">+1.59</text>
+<path d="M530 322H950" stroke="#e2e8f0"/>
+<text x="544" y="344" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">Total</text>
+<text x="644" y="344" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400"></text>
+<text x="936" y="344" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">11.13</text>
+<rect x="50" y="150" width="420" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="64" y="174" font-size="13" fill="#526071" text-anchor="start" font-weight="600">What the model reads</text>
+<text x="64" y="196" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">Seller product: iPhone 14 Pro</text>
+<text x="64" y="218" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">| brand: Apple | category: Electronics</text>
+<text x="64" y="240" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">Catalog product: iPhone 15 Pro</text>
+<text x="64" y="262" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">| brand: Apple | category: Electronics</text>
+<path d="M50 282H470" stroke="#e2e8f0"/>
+<text x="64" y="306" font-size="13" fill="#526071" text-anchor="start" font-weight="600">What it is asked</text>
+<text x="64" y="328" font-size="13" fill="#1f2937" text-anchor="start" font-weight="400">Is the seller&#x27;s product the same product</text>
+<text x="64" y="346" font-size="13" fill="#1f2937" text-anchor="start" font-weight="400">as the catalog product?</text>
+<path d="M740 360V378" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="530" y="382" width="420" height="68" rx="8" fill="#fee2e2" stroke="#eba3a3"/>
+<text x="740" y="410" font-size="15" fill="#991b1b" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">0.9996: LINKED</text>
+<text x="740" y="434" font-size="13" fill="#374151" text-anchor="middle" font-weight="400">Wrong. The equal name outweighs the number.</text>
+<path d="M260 360V378" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="50" y="382" width="420" height="68" rx="8" fill="#dcfce7" stroke="#86c99b"/>
+<text x="260" y="410" font-size="15" fill="#166534" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">0.0416: CREATED</text>
+<text x="260" y="434" font-size="13" fill="#374151" text-anchor="middle" font-weight="400">Right. It sees that 14 and 15 are two products.</text>
+<text x="30" y="504" font-size="13" fill="#526071" text-anchor="start" font-weight="400">Limit to link: 0.9043 with laya, 0.5 with splink.</text>
+</svg>

@@ -6,7 +6,13 @@ from pathlib import Path
 import typer
 
 from catalog.consolidate import Report, consolidate_file
-from catalog.matcher import MatcherError, load_matcher
+from catalog.matcher import DEFAULT_MATCHER, MatcherError, make_matcher
+from catalog.retrieval import DEFAULT_RETRIEVER, RetrieverError, make_retriever
+
+SETUP_HINT = (
+    "labse and laya need a setup step, described in docs/models.md. "
+    "To import without them: --retriever tfidf --matcher splink"
+)
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -20,15 +26,33 @@ def main() -> None:
 def ingest(
     db: Path = typer.Option(..., exists=True, dir_okay=False, help="Copy of the catalog."),
     input: Path = typer.Option(..., exists=True, dir_okay=False, help="JSON array of entries."),
-    matcher: Path | None = typer.Option(None, help="Fitted matcher (artifacts/matcher.json)."),
+    matcher: str = typer.Option(
+        DEFAULT_MATCHER,
+        help="How to score the candidates: laya or splink. With none, only exact names link.",
+    ),
+    matcher_file: Path | None = typer.Option(
+        None, help="Fitted numbers of the matcher. Default: artifacts/<matcher>.json."
+    ),
+    retriever: str | None = typer.Option(
+        None,
+        help="How to find the candidates: labse or tfidf.",
+        show_default=DEFAULT_RETRIEVER,
+    ),
     as_json: bool = typer.Option(False, "--json", help="Print the report as one JSON object."),
 ) -> None:
     """Migrate the catalog, consolidate every entry and print a report."""
+    exact_only = matcher == "none"
+    if exact_only and (matcher_file or retriever):
+        raise typer.BadParameter("--matcher-file and --retriever need a matcher, not none")
+    retriever = retriever or DEFAULT_RETRIEVER
     try:
-        fitted = load_matcher(matcher) if matcher else None
-        report = consolidate_file(db, input, fitted)
-    except (OSError, ValueError, sqlite3.Error, MatcherError) as error:
+        scorer = None if exact_only else make_matcher(matcher, matcher_file)
+        finder = None if exact_only else make_retriever(retriever)
+        report = consolidate_file(db, input, scorer, finder)
+    except (OSError, ValueError, sqlite3.Error, MatcherError, RetrieverError) as error:
         typer.echo(f"error: {error}", err=True)
+        if isinstance(error, (MatcherError, RetrieverError)):
+            typer.echo(SETUP_HINT, err=True)
         raise typer.Exit(1) from error
     if as_json:
         typer.echo(json.dumps(to_json(report), ensure_ascii=False))

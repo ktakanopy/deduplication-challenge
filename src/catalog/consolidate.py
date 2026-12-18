@@ -3,7 +3,8 @@
 For each entry:
 1. Exact step: look the normalized name up in the catalog. One product with a compatible brand
    links; two go to review. When an exact match exists the model is not consulted.
-2. Otherwise score the nearest catalog products with the fitted model (when there is one).
+2. Otherwise the retriever finds the nearest catalog products and the matcher scores them (when
+   there is a matcher). Both are strategies you can swap: see retrieval.py and matcher.py.
 3. Decide: link, create a new product, or send the entry to review.
 4. Write the link (and the new product), unless this seller Id is already linked.
 
@@ -11,24 +12,16 @@ The whole file is one transaction: either every entry is written or nothing chan
 """
 
 import json
-import math
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from catalog import db
 from catalog.db import Product
-from catalog.matcher import (
-    Matcher,
-    brands_conflict,
-    cosine,
-    decide,
-    match_probability,
-    normalize_name,
-    trigrams,
-)
+from catalog.matcher import Matcher, brands_conflict, decide, normalize_name
+from catalog.retrieval import Hit, Retriever, TfidfRetriever
 
 STATUSES = ("LINKED", "ALREADY_LINKED", "CREATED", "NEEDS_REVIEW", "INVALID")
 
@@ -53,6 +46,15 @@ class SellerEntry(BaseModel):
 
 
 @dataclass
+class Candidate:
+    """A product the retriever found, with its similarity and the matcher's score."""
+
+    product: Product
+    similarity: float  # the retriever's: how close the names are
+    score: float  # the matcher's: how likely it is the same product
+
+
+@dataclass
 class Result:
     status: str
     reason: str
@@ -61,6 +63,9 @@ class Result:
     name: str | None = None
     seller_name: str | None = None
     seller_product_id: str | None = None
+    # What the retriever found and the matcher scored, in the retriever's order. Empty when the
+    # exact step decided, or when there is no matcher.
+    candidates: list[Candidate] = field(default_factory=list)
 
 
 @dataclass
@@ -75,50 +80,34 @@ class Report:
 
 
 class Catalog:
-    """The catalog products in memory, indexed by normalized name and by character trigrams.
+    """The catalog products in memory, indexed by normalized name and by a retriever.
 
-    `product_counts` holds, for each trigram, how many products contain it. TF-IDF needs it to
-    give rare trigrams more weight than common ones.
+    The name index serves the exact step. The retriever (TF-IDF unless told otherwise) serves
+    the nearest-products search.
     """
 
-    def __init__(self, products: list[Product]):
+    def __init__(self, products: list[Product], retriever: Retriever | None = None):
         self.by_name: defaultdict[str, list[Product]] = defaultdict(list)
-        self.trigrams: list[tuple[Product, Counter[str]]] = []
-        self.product_counts: Counter[str] = Counter()
+        self.retriever = retriever or TfidfRetriever()
         for product in products:
-            self.add(product)
+            self.by_name[normalize_name(product.name)].append(product)
+        self.retriever.add(products)
 
     def add(self, product: Product) -> None:
         self.by_name[normalize_name(product.name)].append(product)
-        grams = trigrams(product.name)
-        self.trigrams.append((product, grams))
-        self.product_counts.update(grams.keys())
+        self.retriever.add([product])
 
     def exact_matches(self, entry: SellerEntry) -> list[Product]:
         """Products with the same normalized name and no conflicting brand."""
         same_name = self.by_name.get(normalize_name(entry.name), [])
         return [p for p in same_name if not brands_conflict(entry.brand, p.brand)]
 
+    def search(self, name: str, k: int) -> list[Hit]:
+        """The k products most similar to the name, as the retriever sees it, with similarity."""
+        return self.retriever.nearest(name, k)
+
     def nearest(self, name: str, k: int) -> list[Product]:
-        """The k products with the most similar name: cosine of TF-IDF trigram vectors.
-
-        Ties go to the lower product id.
-        """
-        query = trigrams(name)
-        total = len(self.trigrams)
-        # A trigram in few products says more about the name than one found everywhere.
-        idf = {
-            gram: math.log((1 + total) / (1 + self.product_counts[gram])) + 1
-            for gram in self.product_counts.keys() | query.keys()
-        }
-
-        def tf_idf(grams: Counter[str]) -> dict[str, float]:
-            return {gram: count * idf[gram] for gram, count in grams.items()}
-
-        query_vector = tf_idf(query)
-        scored = [(cosine(query_vector, tf_idf(g)), p.id, p) for p, g in self.trigrams]
-        scored = sorted((s for s in scored if s[0] > 0), key=lambda s: (-s[0], s[1]))
-        return [product for _, _, product in scored[:k]]
+        return [product for product, _ in self.search(name, k)]
 
 
 def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Result:
@@ -153,11 +142,15 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
     if matcher is None:
         return Result(status="CREATED", reason="no exact name match", **seller)
 
-    # 2. Score the nearest products with the fitted model, best first (ties: lower id).
-    candidates = catalog.nearest(entry.name, matcher.top_k)
+    # 2. The retriever finds the nearest products, the matcher scores them, best first (ties:
+    # lower id).
+    hits = catalog.search(entry.name, matcher.top_k)
+    scores = matcher.score(entry, [product for product, _ in hits])
+    candidates = [
+        Candidate(product, similarity, score) for (product, similarity), score in zip(hits, scores)
+    ]
     ranked = sorted(
-        ((match_probability(entry, product, matcher), product.id) for product in candidates),
-        key=lambda pair: (-pair[0], pair[1]),
+        ((c.score, c.product.id) for c in candidates), key=lambda pair: (-pair[0], pair[1])
     )
     # 3. Link, create or review.
     status, reason = decide(ranked, matcher)
@@ -168,6 +161,7 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
         reason=reason,
         product_id=product_id,
         score=best_score,
+        candidates=candidates,
         **seller,
     )
 
@@ -219,13 +213,18 @@ def read_entries(path: Path) -> list[SellerEntry | str]:
     return entries
 
 
-def consolidate_file(db_path: Path, input_path: Path, matcher: Matcher | None = None) -> Report:
+def consolidate_file(
+    db_path: Path,
+    input_path: Path,
+    matcher: Matcher | None = None,
+    retriever: Retriever | None = None,
+) -> Report:
     entries = read_entries(input_path)
     connection = db.connect(db_path)
     try:
         db.migrate(connection)
         before = {table: db.count(connection, table) for table in ("Product", "SellerProduct")}
-        catalog = Catalog(db.products(connection))
+        catalog = Catalog(db.products(connection), retriever)
         results = []
         with connection:  # one transaction: commit at the end, roll back on any error
             for entry in entries:

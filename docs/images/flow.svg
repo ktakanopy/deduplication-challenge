@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">Catalog consolidation flow</title>
-<desc id="d">ProductEntry.json goes through cli.py into consolidate.py, which validates each entry, looks for an exact name, scores the nearest products, decides and writes. LINKED adds a SellerProduct row. CREATED adds a Product row and a SellerProduct row. ALREADY_LINKED, NEEDS_REVIEW and INVALID write nothing.</desc>
+<desc id="d">ProductEntry.json goes through cli.py into consolidate.py, which validates each entry, looks for an exact name, finds the nearest products (retrieval.py) and scores them (matcher.py), decides and writes. LINKED adds a SellerProduct row. CREATED adds a Product row and a SellerProduct row. ALREADY_LINKED, NEEDS_REVIEW and INVALID write nothing.</desc>
 <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
 <rect width="1000" height="700" rx="12" fill="#ffffff"/>
 <rect x="56" y="28" width="160" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
@@ -11,7 +11,7 @@
 <text x="318.0" y="74" font-size="12.5" fill="#526071" text-anchor="middle" font-weight="400">reads the arguments</text>
 <rect x="420" y="28" width="160" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
 <text x="500.0" y="54" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">matcher.json</text>
-<text x="500.0" y="74" font-size="12.5" fill="#526071" text-anchor="middle" font-weight="400">fitted weights</text>
+<text x="500.0" y="74" font-size="12.5" fill="#526071" text-anchor="middle" font-weight="400">or laya.json</text>
 <rect x="784" y="28" width="160" height="60" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
 <text x="864.0" y="54" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">catalog.db</text>
 <text x="864.0" y="74" font-size="12.5" fill="#526071" text-anchor="middle" font-weight="400">the SQLite catalog</text>
@@ -36,9 +36,10 @@
 <text x="250" y="250" font-size="13" fill="#374151" text-anchor="start" font-weight="400">compatible brand?</text>
 <text x="250" y="284" font-size="12.5" fill="#1d4ed8" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">matcher.py</text>
 <rect x="420" y="186" width="160" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-<text x="432" y="210" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">3. Score</text>
-<text x="432" y="232" font-size="13" fill="#374151" text-anchor="start" font-weight="400">Compare with the 5</text>
-<text x="432" y="250" font-size="13" fill="#374151" text-anchor="start" font-weight="400">nearest products</text>
+<text x="432" y="210" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">3. Find and score</text>
+<text x="432" y="232" font-size="13" fill="#374151" text-anchor="start" font-weight="400">5 nearest products,</text>
+<text x="432" y="250" font-size="13" fill="#374151" text-anchor="start" font-weight="400">a score for each</text>
+<text x="432" y="269" font-size="12.5" fill="#1d4ed8" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">retrieval.py</text>
 <text x="432" y="284" font-size="12.5" fill="#1d4ed8" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">matcher.py</text>
 <rect x="602" y="186" width="160" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="614" y="210" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">4. Decide</text>
