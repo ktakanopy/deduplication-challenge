@@ -1,7 +1,14 @@
-"""Text normalization, string similarity and the fitted Fellegi-Sunter pair scorer.
+"""Text normalization, string similarity, and the matchers that score a pair.
 
-Plain Python on purpose: the importer scores pairs from the numbers stored in
-artifacts/matcher.json, without Splink, DuckDB or numpy installed.
+A matcher is a strategy: the importer gives it an entry and the candidate products, and gets one
+score per product (the probability that they are the same product). Two are available:
+
+    splink  Fellegi-Sunter weights fitted with Splink, scored in plain Python from
+            artifacts/matcher.json, without Splink, DuckDB or numpy installed.
+    laya    A fine-tuned Laya model reads both products and answers "same product?". The default.
+            Needs `uv sync --extra language` and the model in models/.
+
+Pick one by name with `make_matcher`, or from the command line with `--matcher`.
 """
 
 import json
@@ -9,9 +16,13 @@ import math
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
+from typing import Protocol
+
+from catalog.db import Product
 
 # Straight and curly quotes, primes and backticks: `12.9''`, `12.9"` and `12.9″` all mean inches.
 QUOTES = re.compile("[\"'`\u2018\u2019\u201c\u201d\u2032\u2033]")
@@ -155,19 +166,48 @@ def comparison_levels(
 
 
 class MatcherError(ValueError):
-    """The matcher artifact is missing or malformed."""
+    """The matcher artifact is missing or malformed, or the matcher cannot be started."""
+
+
+class Matcher(Protocol):
+    """What the importer needs from a matcher. Anything with these four members will do."""
+
+    link_threshold: float  # a best score at or above this links
+    new_threshold: float  # a best score below this creates a product; in between: review
+    top_k: int  # how many of the nearest products to score
+
+    def score(self, entry, products: Sequence[Product]) -> list[float]:
+        """One score in [0, 1] per product, in the same order: how likely it is the same product.
+
+        `entry` is anything with name, brand and category attributes.
+        """
+
+
+def read_policy(policy: dict) -> tuple[float, float, int]:
+    """The link threshold, the new-product threshold and top_k of an artifact's policy."""
+    link, new, top_k = (
+        float(policy["link_threshold"]),
+        float(policy["new_threshold"]),
+        int(policy["top_k"]),
+    )
+    if not 0 <= new <= link <= 1 or top_k < 1:
+        raise MatcherError("matcher policy needs 0 <= new_threshold <= link_threshold <= 1")
+    return link, new, top_k
 
 
 @dataclass(frozen=True)
-class Matcher:
+class SplinkMatcher:
     prior_weight: float  # log2 of the prior odds that a retrieved pair is a match
     weights: dict[str, dict[str, float]]  # field -> level -> log2(m / u)
     link_threshold: float
     new_threshold: float
     top_k: int
 
+    def score(self, entry, products: Sequence[Product]) -> list[float]:
+        return [match_probability(entry, product, self) for product in products]
 
-def parse_matcher(document: dict) -> Matcher:
+
+def parse_matcher(document: dict) -> SplinkMatcher:
     """Read the Fellegi-Sunter parameters and the decision thresholds of matcher.json."""
     try:
         model, policy = document["model"], document["policy"]
@@ -182,28 +222,32 @@ def parse_matcher(document: dict) -> Matcher:
             for level, parameters in fitted.items():
                 weights[field][level] = math.log2(parameters["m"] / parameters["u"])
         prior = model["prior"]
-        matcher = Matcher(
+        link, new, top_k = read_policy(policy)
+        return SplinkMatcher(
             prior_weight=math.log2(prior / (1 - prior)),
             weights=weights,
-            link_threshold=float(policy["link_threshold"]),
-            new_threshold=float(policy["new_threshold"]),
-            top_k=int(policy["top_k"]),
+            link_threshold=link,
+            new_threshold=new,
+            top_k=top_k,
         )
+    except MatcherError:
+        raise
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as error:
         raise MatcherError(f"invalid matcher artifact: {error!r}") from error
-    if not 0 <= matcher.new_threshold <= matcher.link_threshold <= 1 or matcher.top_k < 1:
-        raise MatcherError("matcher policy needs 0 <= new_threshold <= link_threshold <= 1")
-    return matcher
 
 
-def load_matcher(path: Path) -> Matcher:
+def read_json(path: Path) -> dict:
     try:
-        return parse_matcher(json.loads(path.read_text(encoding="utf-8")))
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise MatcherError(f"cannot read matcher artifact {path}: {error}") from error
 
 
-def match_probability(entry, product, matcher: Matcher) -> float:
+def load_matcher(path: Path) -> SplinkMatcher:
+    return parse_matcher(read_json(path))
+
+
+def match_probability(entry, product, matcher: SplinkMatcher) -> float:
     """Fellegi-Sunter: prior log-odds plus the weight log2(m/u) of each field's level.
 
     `entry` and `product` are anything with name, brand and category attributes.
@@ -228,3 +272,93 @@ def decide(ranked: list[tuple[float, int]], matcher: Matcher) -> tuple[str, str]
     if best >= matcher.link_threshold:
         return "LINKED", "best candidate reaches the link threshold"
     return "NEEDS_REVIEW", "best score is between the new-product and link thresholds"
+
+
+# --- The Laya matcher -------------------------------------------------------------------------
+
+# The question the model is trained and asked. Training (evaluation/) imports both from here, so
+# a pair is read the same way when the model learns and when it decides.
+QUESTION = {
+    "same": {
+        "type": "noul",
+        "instructions": "Is the seller's product the same product as the catalog product?",
+    }
+}
+
+
+def pair_text(name: str, brand: str | None, category: str | None, product: Product) -> str:
+    """What Laya reads: both products, one per line."""
+    seller = f"{name} | brand: {brand or 'unknown'} | category: {category or 'unknown'}"
+    catalog = (
+        f"{product.name} | brand: {product.brand or 'unknown'} "
+        f"| category: {product.category or 'unknown'}"
+    )
+    return f"Seller product: {seller}\nCatalog product: {catalog}"
+
+
+@dataclass(frozen=True)
+class LayaMatcher:
+    """Laya's answer to "same product?" for each pair.
+
+    `agent` is a loaded Laya model: anything with `predict_batch`, as the Laya library has.
+    """
+
+    agent: object
+    link_threshold: float
+    new_threshold: float
+    top_k: int
+
+    def score(self, entry, products: Sequence[Product]) -> list[float]:
+        if not products:
+            return []
+        texts = [pair_text(entry.name, entry.brand, entry.category, p) for p in products]
+        answers = self.agent.predict_batch(texts, QUESTION, batch_size=32, sort_by_length=True)
+        return [float(answer["answers"]["same"]["noul"]) for answer in answers]
+
+
+def load_laya(path: Path) -> LayaMatcher:
+    """Read artifacts/laya.json: the folder of the fine-tuned model and the decision policy."""
+    document = read_json(path)
+    try:
+        model = Path(document["model"])
+        link, new, top_k = read_policy(document["policy"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise MatcherError(f"invalid matcher artifact: {error!r}") from error
+    if not model.is_dir():
+        raise MatcherError(
+            f"the Laya model {model} does not exist; "
+            "train it with: python -m evaluation.balanced finetune"
+        )
+    try:
+        agent = laya_agent(str(model))
+    except ImportError as error:
+        raise MatcherError(
+            "matcher 'laya' needs the language extra: uv sync --extra language"
+        ) from error
+    return LayaMatcher(agent, link, new, top_k)
+
+
+@cache
+def laya_agent(model: str):
+    """The fine-tuned Laya model, loaded once per process: loading it takes seconds."""
+    import laya
+
+    return laya.load(model, compile=False)
+
+
+# --- Choosing a matcher -----------------------------------------------------------------------
+
+# name -> (file with the fitted numbers, how to read it)
+MATCHERS: dict[str, tuple[Path, Callable[[Path], Matcher]]] = {
+    "splink": (Path("artifacts/matcher.json"), load_matcher),
+    "laya": (Path("artifacts/laya.json"), load_laya),
+}
+DEFAULT_MATCHER = "laya"  # of the command line and the app
+
+
+def make_matcher(name: str, path: Path | None = None) -> Matcher:
+    """The matcher called `name`, read from `path` (default: its file under artifacts/)."""
+    if name not in MATCHERS:
+        raise MatcherError(f"unknown matcher {name!r}; choose one of: {', '.join(MATCHERS)}")
+    default, load = MATCHERS[name]
+    return load(path or default)

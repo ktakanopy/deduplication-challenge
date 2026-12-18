@@ -1,0 +1,71 @@
+kind	language	name	product_id
+number	en	iPhone 14 Pro	3
+number	en	iPhone 16 Pro	3
+number	pt	Celular iPhone 14 Pro	3
+number	en	Smartphone Galaxy S22	2
+number	en	Smartphone Galaxy S24	2
+number	pt	Celular Galaxy S24	2
+number	en	MacBook Air M3	5
+number	en	Headphones Sony WH-1000XM4	9
+number	pt	Fone de Ouvido Sony WH-1000XM4	9
+number	en	PlayStation 4 Console	11
+number	en	Samsung Galaxy Tab S8	15
+number	en	Smartwatch Apple Watch Series 8	16
+number	pt	Relógio Apple Watch Series 8	16
+number	en	GoPro Hero 11	19
+number	en	Drone DJI Mavic 2	20
+number	en	Bluetooth Speaker JBL Flip 5	26
+number	pt	Caixa de Som Bluetooth JBL Flip 5	26
+number	en	Graphics Card RTX 4070	27
+number	pt	Placa de Vídeo RTX 4070	27
+number	en	Processor AMD Ryzen 7 7700X	28
+number	en	External SSD Samsung 1TB	22
+number	en	RAM Corsair 16GB DDR5	30
+number	en	Phone Case iPhone 14 Pro	270
+number	en	Garden Hose 100 Feet	650
+number	en	Zinc 30mg	899
+word	en	iPhone 15 Pro Max	3
+word	en	iPhone 15	3
+word	en	iPhone 15 Plus	3
+word	pt	Celular iPhone 15 Pro Max	3
+word	en	Smartphone Galaxy S23 Ultra	2
+word	en	Smartphone Galaxy S23 FE	2
+word	en	MacBook Pro M2	5
+word	en	Samsung Galaxy Tab S9 Ultra	15
+word	en	Xbox Series S	12
+word	en	Graphics Card RTX 4080 Super	27
+word	en	Wireless Earbuds AirPods Max	25
+word	en	Phone Case iPhone 15 Pro Max	270
+word	en	Processor AMD Ryzen 9 7950X3D	28
+word	en	Mattress Memory Foam King	393
+word	pt	Colchão de Espuma Viscoelástica King	393
+word	en	Sheet Set Microfiber Twin	404
+word	en	Multivitamin Kids	885
+word	en	Swim Trunks Women	722
+word	en	Orthopedic Dog Bed Small	216
+word	pt	Cama Ortopédica para Cachorro Pequena	216
+same	en	Apple iPhone 15 Pro	3
+same	en	iPhone 15 Pro Smartphone	3
+same	pt	Celular iPhone 15 Pro	3
+same	pt	Celular Samsung Galaxy S23	2
+same	en	Galaxy S23 Smartphone	2
+same	en	Apple MacBook Air M2	5
+same	en	Sony WH-1000XM5 Headphones	9
+same	pt	Fone de Ouvido Sony WH-1000XM5	9
+same	en	PlayStation 5	11
+same	en	Galaxy Tab S9 Samsung	15
+same	en	Apple Watch Series 9	16
+same	pt	Relógio Apple Watch Series 9	16
+same	en	GoPro Hero12	19
+same	en	JBL Flip 6 Bluetooth Speaker	26
+same	pt	Caixa de Som Bluetooth JBL Flip 6	26
+same	en	RTX 4080 Graphics Card	27
+same	pt	Placa de Vídeo RTX 4080	27
+same	en	Samsung External SSD 2 TB	22
+same	en	Corsair DDR5 RAM 32GB	30
+same	en	iPhone 15 Pro Phone Case	270
+same	en	Queen Memory Foam Mattress	393
+same	pt	Colchão de Espuma Viscoelástica Queen	393
+same	en	Men Multivitamin	885
+same	en	Large Orthopedic Dog Bed	216
+same	pt	Cama Ortopédica para Cachorro Grande	216

@@ -1,0 +1,536 @@
+# Hard pairs written by Claude Opus 5.5, before any model was scored on them.
+# Products behind the 70 cases of sibling_products.tsv are not used here.
+#
+# [number] and [word]: NEW products that look like a catalog product. Any link is wrong.
+#     product id : text in the catalog name > replacement | another replacement
+#     "+" adds the text at the end of the name.
+# [same]: the SAME catalog product, written in a difficult way.
+#     product id = name
+
+[number]
+8: 34 > 29 | 38
+10: 55 > 65 | 43
+17: 6 > 5 | 4
+18: R6 > R5 | R8
+21: 6 > 5 | 7
+24: 20000 > 10000 | 5000
+32: H510 > H710 | H210
+33: C920 > C270 | C930
+37: X1 > X13 | T14
+58: 8Qt > 6Qt | 3Qt
+104: 15.6 > 14 | 17.3
+105: 27 > 32 | 24
+110: 7 > 4 | 10
+138: Cat8 > Cat6 | Cat7
+151: 5 > 3 | 4
+155: 10x42 > 8x42 | 12x50
+157: 4 > 2 | 6
+158: 20F > 0F | 40F
+159: 50L > 65L | 35L
+165: 50 > 35 | 65
+187: 35 > 25 | 53
+195: Concept2 > Concept3
+197: 16 > 12 | 14
+246: 50 > 24 | 100
+254: A4 > A3
+295: 4 > 2 | 5
+346: 5 > 3 | 10
+388: 40 > 20 | 30
+411: 15 > 18 | 21
+412: 2 > 4
+416: 2 > 3
+417: 6 > 4 | 8
+418: 5 > 3 | 4
+422: 10 > 5 | 4
+425: 20 > 10 | 6
+442: 8 > 6 | 12
+444: 6 > 4 | 12
+445: 24 > 12 | 6
+455: 3 > 2
+464: 12 > 10 | 8
+466: 12 > 10 | 8
+469: 3 > 2 | 5
+471: 12 > 6 | 24
+478: 4 > 6
+484: 3 > 2 | 4
+490: 8x10 > 5x7 | 9x12
+491: 2x7 > 2x10 | 3x8
+492: 6 > 4 | 8
+496: 2 > 4
+502: 4 > 2 | 6
+507: 8x10 > 5x7 | 11x14
+513: 5 > 3 | 4
+516: 55 > 65 | 70
+520: 2 > 3
+523: 3 > 2
+526: 3 > 2 | 4
+527: 2 > 3
+536: 5 > 3 | 7
+539: 4 > 2 | 6
+557: 3 > 4 | 5
+563: 25 > 10 | 50
+567: 12 > 6 | 24
+568: 16 > 8 | 32
+574: 6 > 4 | 12
+575: 6 > 4 | 8
+578: 16 > 12 | 20
+579: 6 > 4 | 12
+586: 3 > 2
+591: 6 > 4 | 8
+593: 72 > 90 | 108
+616: 5 > 2 | 3.5
+633: 3 > 6 | 12
+653: 10 > 5 | 7
+657: 4 > 6 | 8
+668: 4 > 7 | 3
+691: 2 > 3
+693: 10x10 > 10x12 | 12x12
+696: 6 > 4 | 8
+698: 2 > 4
+702: 6 > 3 | 12
+732: 4K > 5K | 1080p
+738: 50 > 35 | 85
+739: 24-70 > 70-200 | 16-35
+742: 128 > 64 | 256
+755: 12 > 24 | 36
+758: 100 > 50 | 250
+767: 6 > 3 | 12
+772: 48 > 54 | 36
+774: 7 > 8 | 9
+783: 5 > 4 | 3
+795: 12 > 13 | 11
+811: 8 > 7.75 | 8.5
+836: 100 > 70 | 150
+851: 50 > 20 | 25
+854: 2 > 1 | 3
+864: 7 > 6 | 5
+866: 45 > 25 | 35
+878: 5 > 2 | 10
+887: 5000 > 2000 | 10000
+888: 3 > 6
+892: 50 > 30 | 100
+896: 10 > 5 | 3
+898: 10000 > 5000 | 1000
+49: 9 > 7 | 5
+118: S350 > S400 | S100
+128: 4/4 > 3/4 | 1/2
+131: 120 > 100 | 150
+135: 10 > 6 | 25
+189: 65 > 55 | 75
+366: 6 > 3 | 12
+389: 32 > 24 | 40
+409: 15 > 20 | 12
+540: 2 > 4 | 3
+584: 3 > 4 | 5
+617: 16 > 8 | 24
+636: 6 > 8 | 12
+667: 120 > 80 | 150
+672: 9 > 7.5 | 11
+679: 12 > 6 | 8
+749: 20-60x60 > 20-60x80 | 15-45x60
+770: 50 > 24 | 100
+773: 7 > 5 | 8
+819: 20 > 18 | 24
+823: 26 > 24 | 29
+847: 40 > 30 | 50
+853: 5 > 3 | 10
+863: 5 > 6 | 7
+890: 1000 > 500 | 250
+902: 200 > 100 | 400
+14: 12.9 > 11 | 9.7
+23: 128 > 64 | 256
+31: 850 > 750 | 650
+35: 18 > 10 | 14
+100: 14 > 13 | 15
+149: 200 > 150 | 100
+202: 4 > 2 | 3
+218: 55 > 29 | 75
+223: 40 > 20 | 75
+234: 4-in-1 > 3-in-1 | 5-in-1
+285: OBD2 > OBD1
+315: 40 > 30 | 55
+316: 28 > 24 | 20
+369: 5 > 3 | 7
+407: 3 > 5 | 2
+421: 50 > 30 | 100
+427: 3 > 2 | 4
+441: 3 > 2 | 4
+453: 13 > 8 | 16
+505: 3 > 5 | 4
+512: 5 > 3 | 4
+543: 4 > 3 | 5
+569: 6 > 4 | 8
+592: 6 > 4 | 8
+594: 60x102 > 60x84 | 60x120
+595: 8 > 4 | 6
+614: 50 > 24 | 100
+670: 2 > 4
+678: 48 > 24 | 100
+763: 3 > 4
+814: 9 > 7 | 5
+845: 20 > 10 | 14
+846: 30 > 20 | 40
+855: 40 > 20 | 60
+883: 12 > 4 | 24
+
+[word]
+6: MX Master > MX Anywhere | MX Vertical
+8: UltraWide > UltraGear | UltraFine
+17: Charge > Luxe | Versa
+37: ThinkPad > IdeaPad | ThinkBook
+45: Dot > Studio | Spot
+52: XXL > XL | Compact
+63: French Door > Side by Side | Top Freezer
+103: Paperwhite > Oasis | Scribe
+110: + Powered
+115: Headphones > Earbuds
+116: Cloud > Cloud Alpha | Cloud Stinger
+120: Rokit > Classic
+123: Stratocaster > Telecaster | Jaguar
+127: Concert > Soprano | Tenor
+129: Alto > Tenor | Soprano
+140: Ender > Ender Pro | Ender Max
+157: Camping > Backpacking
+176: Adult > Kids | Toddler
+183: Extra Thick > Travel Thin
+186: Adjustable > Fixed
+199: Show > Show Kids
+220: LED > UV
+227: Infant > Convertible | Booster
+241: Cool > Warm
+271: Galaxy > Galaxy Note | Galaxy Fold
+293: Double > Single
+302: Merrell > Merrell Kids
+327: Inspire > Ace
+335: Wool > Straw
+337: Cashmere > Cotton | Silk
+342: Jacket > Vest
+346: Cotton > Polyester
+347: Polo Shirt > Polo Dress
+351: Long > Short
+356: Skinny > Slim | Relaxed
+358: Slim > Straight | Relaxed
+363: High > Low
+367: Compression > Diabetic
+368: Wool > Cotton
+370: Striped > Solid | Dotted
+388: Stainless Steel > Plastic
+391: Adult > Kids
+395: Pillow Down > Pillow Feather
+399: Queen > King | Full
+400: Queen > Twin | Full
+405: King > Queen | Twin
+411: Queen > Twin
+412: Satin > Cotton | Linen
+413: Full Length > U-Shaped
+433: Large > Small | Round
+438: Fabric > Plastic
+447: Freestanding > Over the Door
+458: Large > Small | Compact
+462: Plastic > Wood | Glass
+463: Large > Small | Medium
+465: Stainless Steel > Copper | Ceramic
+467: Carbon Steel > Nonstick | Cast Iron
+472: Glass > Silicone | Ceramic
+478: Grater > Slicer
+484: Silicone > Stainless Steel
+485: Stainless Steel > Silicone | Wooden
+490: Modern > Vintage | Shag
+497: White > Grey | Beige
+499: Cordless > Motorized
+513: Bookshelf > Bookshelf Corner
+519: Lift Top > Glass Top | Round
+525: Round > Square
+535: Queen > Full | Twin
+538: Round > Square | Oval
+541: Counter > Bar
+556: Ceramic > Glass
+571: Crystal > Plastic
+578: Dinnerware > Flatware
+579: White > Black | Blue
+583: Oval > Round
+587: Bamboo > Marble | Acacia
+605: Upright > Canister | Robot
+609: Machine > Shampoo
+635: + Car
+641: Ceramic > Glass | Metal
+647: Macrame > Metal
+662: Cordless > Gas | Corded
+664: Electric > Gas
+676: Propane > Wood
+709: Adult > Kids | Infant
+715: Large > Small | Round
+720: Men > Women | Kids
+738: Prime > Macro
+762: Adult > Junior
+766: Paddle > Net
+787: Official > Junior
+789: Adult > Youth
+791: Adult > Youth
+792: Aluminum > Wood | Composite
+796: Composite > Aluminum
+816: Skateboard BMX > Road Bike
+864: Barbell > Trap Bar
+878: Whey > Casein | Soy
+882: Gainer > Gainer Vegan
+889: Magnesium > Potassium
+893: Peptides Powder > Peptides Capsules | Gummies
+907: Gummies > Syrup
+909: Forehead > Ear | Oral
+932: Adult > Youth
+935: Transport > Bariatric
+947: Cool > Warm
+957: Foot > Calf
+963: Silk > Cotton
+1: Professional > Outdoor
+7: Mechanical > Membrane
+13: OLED > Lite
+107: Wireless > Wired
+119: SoundLink > SoundLink Max | SoundLink Mini
+146: Impact Driver > Impact Wrench
+147: Circular > Reciprocating | Table
+170: Adult > Kids
+222: Large > Small | Medium
+255: Cross-Cut > Strip-Cut | Micro-Cut
+259: Inkjet > Laser
+309: Memory Foam > Wool
+323: Polarized > Kids
+334: Bucket > Trucker
+374: Blazer > Blazer Velvet
+378: Wool > Cashmere
+381: Cotton > Silk | Flannel
+392: Glass > Plastic
+394: King > Queen | Twin
+397: Queen > King | Full
+398: King > Queen | Twin
+408: Fleece > Knit
+440: Memory Foam > Bamboo
+443: Turkish Cotton > Microfiber
+446: Wall Mount > Over Door
+473: Stainless > Glass
+475: Stainless Steel > Plastic | Silicone
+480: Manual > Electric Handheld
+489: Silicone > Boar Bristle
+501: Bamboo > Fabric
+504: Square > Round
+509: Large > Small
+529: Leather > Fabric
+537: Rectangular > Round Extendable | Square
+588: Slate > Wood
+607: Cordless > Corded
+622: Liquid > Beads
+643: Silk > Foam
+663: Electric > Gas | Cordless
+674: Propane > Electric
+757: Leather > Synthetic
+759: Divot > Marker
+820: Platform > Clipless
+868: EZ > Straight
+890: Vitamin C > Vitamin E | Vitamin B12
+894: Gummies > Capsules
+925: Knee > Ankle
+941: Weekly > Monthly
+14: Pro > Air | Mini
+29: ROG > TUF | Prime
+34: Yeti > Yeti Nano | Yeti X
+55: + Mini
+64: Front > Top
+83: Ice Cream > Gelato
+100: ZenBook > VivoBook
+101: Raider > Stealth | Katana
+106: Predator > Nitro
+132: Ultra > Express | Premiere
+143: Digital > Clamp
+167: Folding > Rocking
+192: Adjustable > Flat
+217: Multi-Level > Wall-Mounted
+226: Convertible > Double | Jogging
+277: Insta360 > GoPro
+297: Zoom > Max
+298: Retro > Retro Kids
+306: Vans > Vans Kids
+307: Oxford > Derby | Loafer
+308: Leather > Suede
+316: Hardside > Softside
+326: Fenix > Forerunner | Venu
+344: Pullover > Zip-Up
+348: Oxford > Linen
+355: Straight > Bootcut | Tapered
+364: Bootcut > Capri
+369: Boxer Briefs > Thermal
+396: Contour > Wedge
+403: Egyptian > Organic
+406: Queen > King | Twin
+407: King > Queen
+421: Velvet > Wooden | Plastic
+461: Silicone > Stainless Steel
+470: Round > Square | Heart
+477: Large > Small
+486: Spatula > Spatula Metal
+488: Marble > Wooden | Silicone
+503: Velvet > Linen
+531: Adult > Kids
+555: Stainless Steel > Bamboo | Wood
+569: Wine > Highball
+580: Large > Small
+592: Washable > Disposable
+594: Rectangle > Round
+642: Glass > Ceramic
+648: Indoor > Outdoor
+649: Stainless Steel > Plastic | Copper
+660: Cordless > Corded
+665: Electric > Gas
+723: One-Piece > One-Piece Kids
+806: Hockey > Hockey Goalie
+865: Cast Iron > Rubber
+872: Preacher > Roman
+919: Balls > Pads
+931: Elbow > Wrist
+934: Standard > Rollator
+
+[same]
+8 = LG 34in UltraWide Monitor
+10 = 55 inch Samsung Smart Television
+24 = Anker 20,000 mAh Power Bank Portable Charger
+33 = C920 Logitech HD Web Cam
+58 = InstantPot Duo 8 Quart
+104 = ASUS 15.6 in Portable Screen Monitor
+110 = 7 Port USB Hub Adapter
+138 = Cat 8 Ethernet Cable LAN
+151 = Folding Step Ladder 5 Steps
+157 = 4 Person Tent for Camping
+158 = 20 Degree Sleeping Bag
+159 = 50 Liter Hiking Backpack
+165 = 50 Qt Cooler YETI
+187 = 35 lbs Kettlebell
+197 = Boxing Gloves 16 oz
+246 = Electrical Outlet Covers, Pack of 50
+295 = 4 Channel Car Amp
+346 = Pack of 5 Cotton T-Shirts
+388 = 40 oz Stainless Thermos
+399 = Queen Size Upholstered Headboard
+412 = Set of 2 Satin Pillowcases
+417 = Six Drawer Dresser 6 Drawers
+422 = 10 Tier Shoe Rack
+425 = 20 Pack Vacuum Storage Bags
+442 = 8 Piece Towel Set
+445 = 24 Pack Washcloths
+464 = Nonstick Cookware 12 pc Set
+466 = 12-inch Cast Iron Skillet
+471 = 12 Cup Muffin Pan
+490 = Modern Area Rug 8 x 10
+492 = 6 ft Round Rug
+513 = 5 Tier Shelf Bookshelf
+516 = TV Stand for 55 in TV
+526 = Modern Sofa, 3 Seater
+536 = 5 pc Dining Table Set
+539 = Set of 4 Dining Chairs
+563 = 25 lb Flour Container
+567 = 12 Glass Jars with Lids
+575 = 6 Coffee Mugs Set
+593 = 72 in Table Runner
+616 = 5 Gal Bucket
+633 = Pack of 3 Scented Candles
+657 = 4 cu ft Wheelbarrow
+691 = 2 Person Porch Swing
+696 = 6 ft Folding Table
+732 = 4K Action Cam
+738 = 50 mm Prime Lens for Camera
+742 = 128 GB SD Memory Card
+755 = 12 Pack Golf Balls
+772 = 48 in Foosball Table
+774 = 7 ft Pool Table
+783 = Size 5 Soccer Ball
+811 = 8" Skateboard Deck
+836 = 100 lbs Heavy Punching Bag
+864 = 7 ft Olympic Barbell Bar
+866 = Pair of 45 lb Bumper Plates
+878 = Whey Protein Powder 5 lbs
+887 = Vitamin D-3 5,000 IU
+896 = Melatonin 10 mg Tablets
+898 = Biotin 10,000 mcg
+118 = Sony HTS350 Sound Bar
+128 = Full Size Violin 4/4
+131 = 120" Projection Screen
+135 = 10 ft HDMI Cord
+189 = 65 cm Exercise Ball Yoga Ball
+366 = 6 Pairs Athletic Socks
+389 = 32 oz Insulated Water Bottle
+394 = King Size Hybrid Mattress
+397 = Queen Metal Platform Bed Frame
+409 = 15 lbs Weighted Blanket
+540 = 2 Bar Stools Set
+617 = 16 oz Empty Spray Bottles
+667 = 120 Gal Deck Box
+672 = 9 ft Patio Umbrella
+679 = Pack of 12 Solar Pathway Lights
+770 = 50 Ping Pong Balls
+773 = 7 ft Air Hockey Table
+819 = 20" BMX Bike
+823 = 26" Bike Tire
+847 = 40 ft Battle Rope
+853 = Pair of 5 lb Ankle Weights
+863 = 5 ft Standard Barbell
+890 = Vit C 1,000 mg
+902 = Co-Q10 200 mg
+14 = Apple iPad Pro Tablet 12.9 inch
+23 = 128 GB USB Stick Flash Drive
+31 = EVGA 850 Watt PSU Power Supply
+35 = 18" Ring Light
+60 = KitchenAid Stand Mixer
+64 = LG Front Load Washer
+67 = Panasonic Inverter Microwave Oven
+94 = Aeroccino Milk Frother
+96 = Brita Water Pitcher with Filter
+100 = ASUS ZenBook 14 Laptop Computer
+101 = MSI Raider Gaming Notebook
+126 = Roland Electronic Drum Kit
+132 = Roku Ultra Streaming Player
+149 = 200 Piece Tool Kit Set
+163 = Pair of Trekking Poles
+167 = Foldable Camping Chair
+192 = Adjustable Weight Bench
+193 = Foldable Treadmill
+202 = 4 Pack TP-Link Smart Plugs
+218 = 55 Gal Aquarium Kit
+223 = 40 Gal Reptile Terrarium Tank
+234 = 4 in 1 Convertible Crib
+285 = OBD-2 Car Code Reader Scanner
+297 = Nike Air Zoom Running Shoe
+306 = Vans Casual Sneaker
+315 = 40 Liter Travel Backpack
+316 = 28 in Hardside Suitcase
+325 = Seiko Automatic Watch
+326 = Garmin Fenix Smart Watch
+355 = Straight Fit Jeans
+369 = 5 Pack Boxer Briefs Underwear
+406 = Queen Down Alternative Comforter
+407 = 3 Piece King Quilt Set
+421 = 50 Velvet Hangers
+427 = 3 Section Laundry Hamper
+441 = 3 pc Bathroom Rug Set
+453 = 13 Gal Touchless Trash Can
+477 = Large Salad Spinner
+505 = 3 Piece Canvas Wall Art
+512 = 5 Tier Corner Shelf
+531 = Adult Bean Bag Chair
+543 = 4 Tier Bakers Rack
+555 = Stainless Steel Bread Box
+569 = 6 Wine Glasses Set
+594 = 60 x 102 Rectangle Tablecloth
+595 = 8 Kitchen Towels Set
+614 = 50 Pack Microfiber Cleaning Cloths
+649 = Stainless Watering Can
+670 = 2 Adirondack Chairs Set
+678 = 48 ft Outdoor String Lights
+747 = Camera Shoulder Bag
+763 = Can of 3 Tennis Balls
+781 = Spalding Official Basketball
+814 = ABEC-9 Skateboard Bearings
+845 = 20 lbs Medicine Ball
+846 = 30 lbs Slam Ball
+855 = 40 lb Adjustable Weight Vest
+870 = Power Cage Squat Rack
+883 = 12 Protein Bars Box
+934 = Standard Folding Walker
+956 = Shiatsu Back Massager

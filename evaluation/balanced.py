@@ -1,0 +1,312 @@
+"""The balanced dataset: the same number of pairs for every level of difficulty.
+
+The first dataset (pairs.jsonl) is mostly easy, and has no pair like "iPhone 14 Pro" against
+"iPhone 15 Pro". This one adds hard pairs, then takes the same amount of each level, in train, valid
+and test. Products are split as before, so no product is in two parts.
+
+    uv sync --extra evaluation --extra language
+    uv run python -m evaluation.balanced build      # balanced_pairs.jsonl
+    uv run python -m evaluation.balanced finetune   # trains Laya on it, writes models/laya-balanced
+    uv run python -m evaluation.balanced score      # balanced_candidates.csv, balanced_laya.csv
+
+Splink is trained in the notebook. The importer's Laya matcher reads models/laya-balanced
+(artifacts/laya.json).
+"""
+
+import json
+import random
+import sys
+
+import numpy as np
+import pandas as pd
+
+from catalog.consolidate import Catalog
+from catalog.db import Product
+from catalog.matcher import SplinkMatcher, brands_conflict, match_probability, normalize_name
+from evaluation import dataset, portuguese, replay
+from evaluation.pairs.build import assign_splits
+from evaluation.pairs.candidates import Product as PairProduct
+
+HARD = dataset.LABELS / "judge" / "hard_pairs.txt"
+PAIRS = dataset.LABELS / "balanced_pairs.jsonl"
+CANDIDATES = dataset.LABELS / "balanced_candidates.csv"
+LAYA_SCORES = dataset.LABELS / "balanced_laya.csv"
+LAYA = portuguese.MODELS / "laya-balanced"
+
+LEVELS = (
+    "match 1: same name",
+    "match 2: written another way",
+    "match 3: in Portuguese",
+    "different 1: nothing similar",
+    "different 2: same brand or similar name",
+    "different 3: another number",
+    "different 4: another word",
+)
+NEW_PRODUCT = LEVELS[5:]  # the entry is a product the catalog does not have
+PER_LEVEL = {"train": 150, "valid": 50, "test": 50}  # at most; some levels have a few less
+MISSING_BRAND = 0.15
+WRONG_LINK_COST = 5  # one wrong link is as bad as five missed links: a choice, not a measurement
+
+
+def read_hard_pairs(products: dict) -> list[tuple[str, int, str]]:
+    """(section, product id, entry name) for every line of hard_pairs.txt."""
+    rows, section = [], ""
+    for line in HARD.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("["):
+            section = line.strip("[]")
+        elif section == "same":
+            product_id, name = line.split(" = ", 1)
+            rows.append((section, int(product_id), name))
+        else:
+            product_id, change = line.split(": ", 1)
+            original = products[int(product_id)].name
+            if change.startswith("+ "):
+                names = [f"{original} {change[2:]}"]
+            else:
+                old, new = change.split(" > ")
+                if old not in original:
+                    raise ValueError(f"{old!r} is not in {original!r}")
+                names = [original.replace(old, n.strip(), 1) for n in new.split("|")]
+            rows += [(section, int(product_id), name) for name in names]
+    return rows
+
+
+def vary(name: str, rng: random.Random) -> str:
+    """Write a new product's name as a seller might, so that its style does not give it away."""
+    words = name.split()
+    return rng.choice([name, name.lower(), " ".join(words[1:] + words[:1]), "  ".join(words)])
+
+
+def all_pairs() -> pd.DataFrame:
+    """Every pair available for each level, before taking the same amount of each."""
+    products = {p.id: p for p in replay.catalog_products()}
+    splits = assign_splits(
+        [PairProduct(p.id, p.name, p.brand, p.category) for p in products.values()]
+    )
+    reserved = set(portuguese.load_siblings()["product_id"])  # the 70 cases stay a test only
+    rng = random.Random(f"{dataset.SEED}-balanced")
+    rows = []
+
+    def add(level, name, brand, category, product_id, source):
+        rows.append((splits[product_id], level, name, brand, category, product_id, source))
+
+    old = dataset.load_pairs()
+    for r in old[~old["cross_split"]].itertuples():
+        if r.y:
+            if r.slice == "portuguese":
+                level = LEVELS[2]
+            elif r.exact:
+                level = LEVELS[0]
+            else:
+                level = LEVELS[1]
+        else:
+            alike = r.level_brand == "exact" or r.level_name != "else"
+            level = LEVELS[4] if alike else LEVELS[3]
+        brand, category = (
+            dataset.text_or_none(r.entry_brand),
+            dataset.text_or_none(r.entry_category),
+        )
+        add(level, r.entry_name, brand, category, r.candidate_id, "pairs.jsonl")
+
+    for r in portuguese.load_cases().itertuples():
+        brand = dataset.text_or_none(r.brand)
+        category = dataset.text_or_none(r.category)
+        add(LEVELS[2], r.name, brand, category, r.product_id, "portuguese_cases.jsonl")
+
+    catalog_names = {normalize_name(p.name) for p in products.values()}
+    for section, product_id, name in read_hard_pairs(products):
+        product = products[product_id]
+        if section != "same" and normalize_name(name) in catalog_names:
+            raise ValueError(f"{name!r} is in the catalog, so it is not a new product")
+        level = {"same": LEVELS[1], "number": LEVELS[5], "word": LEVELS[6]}[section]
+        brand = None if rng.random() < MISSING_BRAND else product.brand
+        name = name if section == "same" else vary(name, rng)
+        add(level, name, brand, product.category, product_id, "hard_pairs.txt")
+
+    columns = ["split", "level", "name", "brand", "category", "candidate_id", "source"]
+    frame = pd.DataFrame(rows, columns=columns)
+    frame = frame[~frame["candidate_id"].isin(reserved)]
+    return frame.drop_duplicates(["name", "brand", "candidate_id"])
+
+
+def build() -> None:
+    """Take the same amount of each level. Hand-written pairs come first, then a random sample."""
+    frame = all_pairs().sample(frac=1, random_state=dataset.SEED)
+    frame = frame.sort_values("source", key=lambda s: s == "pairs.jsonl", kind="stable")
+    parts = [rows.head(PER_LEVEL[split]) for (split, _), rows in frame.groupby(["split", "level"])]
+    chosen = pd.concat(parts).sort_values(["split", "level", "candidate_id", "name"])
+    chosen = chosen.astype(object).where(chosen.notna(), None)
+    with PAIRS.open("w", encoding="utf-8") as out:
+        for row in chosen.to_dict(orient="records"):
+            row["y"] = int(row["level"].startswith("match"))
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def same_name(name: str, brand: str | None, product: Product) -> bool:
+    """The importer's first step: equal names after cleaning, and no conflict of brand."""
+    return normalize_name(name) == normalize_name(product.name) and not brands_conflict(
+        brand, product.brand
+    )
+
+
+def load_pairs() -> pd.DataFrame:
+    """One row per pair, with the columns `fit.fit_splink` needs."""
+    products = {p.id: p for p in replay.catalog_products()}
+    frame = pd.DataFrame(dataset.read_jsonl(PAIRS))
+    for field in ("name", "brand", "category"):
+        frame[f"entry_{field}"] = frame[field]
+        frame[f"candidate_{field}"] = [getattr(products[i], field) for i in frame["candidate_id"]]
+    frame["exact"] = [
+        same_name(r.name, dataset.text_or_none(r.brand), products[r.candidate_id])
+        for r in frame.itertuples(index=False)
+    ]
+    frame["shares_word"] = [
+        dataset.shares_a_word(r.name, r.candidate_name) for r in frame.itertuples(index=False)
+    ]
+    return frame.drop(columns=["name", "brand", "category"])
+
+
+def pair_texts(frame: pd.DataFrame) -> list[str]:
+    products = {p.id: p for p in replay.catalog_products()}
+    text = dataset.text_or_none
+    return [
+        portuguese.pair_text(
+            r.entry_name, text(r.entry_brand), text(r.entry_category), products[r.candidate_id]
+        )
+        for r in frame.itertuples()
+    ]
+
+
+def finetune() -> None:
+    train = load_pairs()
+    train = train[train["split"] == "train"]
+    portuguese.train_laya(list(zip(pair_texts(train), train["y"].astype(bool))), LAYA)
+
+
+def test_entries() -> pd.DataFrame:
+    """The entries to decide: those of valid and test, and the 70 iPhone-type cases.
+
+    Only levels where the right answer for the entry is known: the same product, or a new one.
+    """
+    pairs = load_pairs()
+    known = pairs[
+        (pairs["split"] != "train") & ((pairs["y"] == 1) | pairs["level"].isin(NEW_PRODUCT))
+    ]
+    known = known.rename(columns={"split": "part"})
+    cases = portuguese.load_siblings().rename(
+        columns={"name": "entry_name", "brand": "entry_brand", "category": "entry_category"}
+    )
+    cases["level"] = "iPhone cases: " + cases["kind"]
+    cases["part"] = "iphone"
+    cases["y"] = (cases["kind"] == "same").astype(int)
+    cases["candidate_id"] = cases["product_id"]
+    columns = ["part", "level", "entry_name", "entry_brand", "entry_category", "candidate_id", "y"]
+    entries = pd.concat([known[columns], cases[columns]], ignore_index=True)
+    entries["expected_product_id"] = entries["candidate_id"].where(entries["y"] == 1)
+    return entries.drop(columns=["candidate_id", "y"])
+
+
+def score() -> None:
+    """Find the candidates of every entry with both searches, and ask Laya about each one."""
+    products = replay.catalog_products()
+    entries = test_entries()
+    names = entries["entry_name"].tolist()
+    catalog = Catalog(products)
+    found = {"TF-IDF": [[p.id for p in catalog.nearest(n, portuguese.TOP_K)] for n in names]}
+    vectors = portuguese.embed("LaBSE", [*(p.name for p in products), *names])
+    similarity = vectors[len(products) :] @ vectors[: len(products)].T
+    order = np.argsort(-similarity, axis=1, kind="stable")[:, : portuguese.TOP_K]
+    found["LaBSE"] = [[products[i].id for i in row] for row in order]
+    by_id = {p.id: p for p in products}
+    rows = []
+    for i, entry in enumerate(entries.to_dict(orient="records")):
+        for candidate in sorted({*found["TF-IDF"][i], *found["LaBSE"][i]}):
+            rows.append(
+                {
+                    "entry": i,
+                    **entry,
+                    "candidate_id": candidate,
+                    "candidate_name": by_id[candidate].name,
+                    "exact": same_name(
+                        entry["entry_name"],
+                        dataset.text_or_none(entry["entry_brand"]),
+                        by_id[candidate],
+                    ),
+                    "in TF-IDF": candidate in found["TF-IDF"][i],
+                    "in LaBSE": candidate in found["LaBSE"][i],
+                }
+            )
+    frame = pd.DataFrame(rows)
+    frame["Laya"] = portuguese.laya_scores(str(LAYA), pair_texts(frame))
+    frame.round(6).to_csv(CANDIDATES, index=False)
+    pairs = load_pairs()
+    laya = portuguese.laya_scores(str(LAYA), pair_texts(pairs))
+    pd.DataFrame({"Laya": laya}).round(6).to_csv(LAYA_SCORES, index=False)
+    print(f"{len(entries)} entries, {len(frame)} candidates, {len(pairs)} pairs")
+
+
+def splink_scores(frame: pd.DataFrame, matcher: SplinkMatcher) -> list[float]:
+    """The importer's own formula, for pairs or candidates."""
+    products = {p.id: p for p in replay.catalog_products()}
+    text = dataset.text_or_none
+    return [
+        match_probability(
+            Product(0, r.entry_name, text(r.entry_brand), text(r.entry_category)),
+            products[r.candidate_id],
+            matcher,
+        )
+        for r in frame.itertuples()
+    ]
+
+
+def best_candidates(
+    candidates: pd.DataFrame, searches: list[str], column: str, check: str | None = None
+) -> pd.DataFrame:
+    """One row per entry: the candidate with the highest score, and whether it is the right one.
+
+    An equal name scores 1, as in the importer. With `check`, a second model that gives less than
+    0.5 to the best candidate stops the link.
+    """
+    first = candidates.groupby("entry")[["part", "level", "entry_name"]].first()
+    kept = candidates[candidates[[f"in {s}" for s in searches]].any(axis=1)].copy()
+    kept["score"] = kept[column].where(~kept["exact"], 1.0)
+    best = kept.loc[kept.groupby("entry")["score"].idxmax()].set_index("entry")
+    if check:
+        best.loc[~best["exact"] & (best[check] < 0.5), "score"] = 0.0
+    first["score"] = best["score"].reindex(first.index).fillna(0.0)
+    first["linked_to"] = best["candidate_name"].reindex(first.index)
+    right = best["candidate_id"] == best["expected_product_id"]
+    first["right"] = right.reindex(first.index, fill_value=False)
+    first["new"] = candidates.groupby("entry")["expected_product_id"].first().isna()
+    return first
+
+
+def outcomes(best: pd.DataFrame, threshold: float) -> pd.Series:
+    """What each entry gets. "not linked" is right for a new product, and a miss for a known one."""
+    linked = best["score"] >= threshold
+    return pd.Series(
+        np.select(
+            [linked & best["right"], linked, best["new"]],
+            ["correct link", "wrong link", "correct new"],
+            "missed",
+        ),
+        index=best.index,
+    )
+
+
+def choose_threshold(best: pd.DataFrame) -> float:
+    """The threshold with the lowest cost on the entries given. Ties go to the higher one."""
+
+    def cost(threshold: float) -> int:
+        made = outcomes(best, threshold)
+        return WRONG_LINK_COST * (made == "wrong link").sum() + (made == "missed").sum()
+
+    options = sorted({s for s in best["score"] if s > 0}, reverse=True)
+    return min(options, key=cost)
+
+
+if __name__ == "__main__":
+    {"build": build, "finetune": finetune, "score": score}[sys.argv[1]]()

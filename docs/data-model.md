@@ -1,64 +1,65 @@
 # Data model
 
-The catalog keeps the two supplied tables. `Product` is one sellable item. `SellerProduct` says
-that a seller offers a product, under the seller's own `Id`. The importer adds no table.
+The catalog has two tables. `Product` holds what the store sells. `SellerProduct` records which seller
+offers which product. The importer keeps both, and changes only `SellerProduct`.
 
-## Tables after the migration
+![One Product has many SellerProduct rows. In SellerProduct, SellerProductId is now TEXT, the pair SellerName and SellerProductId is unique, and ProductId has an index](images/data-model.svg)
 
-```text
-Product                                   SellerProduct
-  Id        INTEGER PK AUTOINCREMENT  ◄──    ProductId        INTEGER NOT NULL  (FK, indexed)
-  Name      TEXT NOT NULL                    Id               INTEGER PK AUTOINCREMENT
-  Brand     TEXT                             SellerName       TEXT NOT NULL
-  Category  TEXT                             SellerProductId  TEXT NOT NULL     (was INTEGER)
+For example, three sellers offer the same iPad. After the import it is one row in `Product` (Id 14,
+`Tablet iPad Pro 12.9"`) and three in `SellerProduct`:
 
-  UNIQUE (SellerName, SellerProductId)
-```
-
-`Product` is not changed by the migration, and existing `Product` rows are never updated. A
-seller's spelling of the brand or category does not overwrite the catalog's.
-
-## Migration
-
-`db.migrate` runs at the start of every import and is idempotent (`test_migrate_twice_is_a_no_op`).
-
-1. If `SellerProductId` is not `TEXT`: drop and recreate `SellerProduct` with the `TEXT`
-   column. SQLite cannot alter a column type. The supplied table is empty, and the migration
-   refuses to rebuild a table that has rows.
-2. Create `UX_SellerProduct_Seller_SellerProductId` (unique) and `IX_SellerProduct_ProductId`
-   if they do not exist.
-
-Both steps run in one transaction. `PRAGMA foreign_keys = ON` is set on every connection, so a
-link to a product that does not exist fails.
-
-| Change | Why |
-| --- | --- |
-| `SellerProductId` to `TEXT` | Every seller `Id` in the file is a UUID string, 3 of them malformed. It is the seller's key, stored as given. |
-| Unique `(SellerName, SellerProductId)` | The same Id from two sellers is unrelated (13 Ids in the file); from one seller it is one listing. Makes a rerun unable to duplicate links. |
-| Index on `ProductId` | "Which sellers offer this product" is the main query on the table. |
-
-## Repeated entries
-
-| Case | In the supplied file | Result |
+| SellerName | ProductId | SellerProductId |
 | --- | --- | --- |
-| Same seller, same Id, same product | GardenStore `e5e5e5e5-…`, "Câmera Canon EOS R6" then "Camera Canon EOS R6" | First `LINKED`, second `ALREADY_LINKED`; one row |
-| Same seller, same Id, different product | Not in the file | `NEEDS_REVIEW`, nothing written |
-| Same seller, same Id, would create a product | Not in the file | `NEEDS_REVIEW`, nothing written |
-| Same Id, different sellers | 13 Ids | Both `LINKED`; two rows |
-| Same seller, same product, different Ids | 11 (seller, product) pairs | Both `LINKED`; two rows, one per listing |
-| The whole file again | Second run | 269 `ALREADY_LINKED`, no write |
+| OutdoorGear | 14 | `a3b4c5d6-e7f8-4a5b-0c1d-2e3f4a5b6c7d` |
+| KitchenPlus | 14 | `c3c3c3c3-d4d4-4e5e-f6f6-a7a7a7a7a7a7` |
+| GadgetZone | 14 | `addd0000-eeee-4111-ffff-aaaa22223333` |
 
-The two cases not in the file are covered by `test_repeated_entries` in `tests/test_ingest.py`.
+`SellerProductId` is the `Id` the seller sent: the seller's own code for the listing.
 
-## New products
+## What changed, and why
 
-A `CREATED` entry inserts `Product(Name, Brand, Category)` with the seller's name whitespace
-collapsed and the brand and category as given, then the link. The new product is added to the
-in-memory catalog at once, so a later entry in the same file links to it instead of creating it
-again (`test_created_product_is_found_by_a_later_entry`). All SQL is parameterized, so the
-probe brand `TestBrand'; SELECT 1; --` is stored as text.
+| Change | Problem it solves |
+| --- | --- |
+| `SellerProductId` is `TEXT`, not `INTEGER` | The Id must be kept exactly as sent. An `INTEGER` column in SQLite accepts a UUID, but rewrites text that looks like a number: `00123` becomes `123`, so two different Ids could become one. The supplied file has only UUID-like Ids; this protects later files |
+| `SellerName` + `SellerProductId` is unique | Importing a file twice cannot duplicate a link, even if another program writes to the table. The Id alone is not unique: 13 Ids in the file are used by more than one seller |
+| `ProductId` has an index | Finding the sellers of a product does not need to read the whole table |
 
-## What is not stored
+## How the change is applied
 
-Review and invalid entries are reported in the output only. Scores and reasons are not
-persisted. A production version would keep a decision log and a review queue (see the README).
+The supplied `data/catalog.db` is never edited. Each import first checks the copy given in `--db` and
+makes the changes that are missing. This is the function `migrate`, in
+[`db.py`](../src/catalog/db.py):
+
+1. **Column type.** SQLite cannot change the type of a column, so `SellerProduct` is dropped and created
+   again. No data is lost, because the supplied table is empty. If an `INTEGER` table already has rows,
+   the import stops with an error instead.
+2. **Unique rule and index.** Each is created if it does not exist.
+
+Both steps are saved together or not at all. On a catalog that is already up to date, nothing changes.
+
+## What an import writes
+
+| Result | `Product` | `SellerProduct` |
+| --- | --- | --- |
+| `LINKED` | No change | New row |
+| `CREATED` | New row | New row |
+| `ALREADY_LINKED` | No change | No change |
+| `NEEDS_REVIEW`, `INVALID` | No change | No change |
+
+- **Existing products are never edited.** A seller's spelling does not replace the catalog's.
+- **A new product** takes the seller's name, without extra spaces, and the brand and category as sent.
+- **A link must point to a real product.** The importer turns on SQLite's foreign key check.
+- **Reviews, scores and reasons are not saved.** They appear only in the report
+  ([next steps](next-steps.md)).
+
+## When an Id or a product repeats
+
+| The entry has | Result | In the supplied file |
+| --- | --- | --- |
+| Same seller, same Id, same product | `ALREADY_LINKED`: still one row | Once, GardenStore's Canon camera |
+| Same seller, same Id, but another product or a new one | `NEEDS_REVIEW`: nothing is written, because the entries contradict each other | Never |
+| Another seller, same Id | Unrelated: one row for each seller | 13 Ids |
+| Same seller, same product, another Id | Two listings: two rows | 11 cases |
+
+The reasons for these choices are in [ambiguities.md](ambiguities.md#what-identifies-a-sellers-entry).
+The tests are in [`test_db.py`](../tests/test_db.py) and [`test_ingest.py`](../tests/test_ingest.py).

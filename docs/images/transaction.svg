@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">One transaction per file</title>
+<desc id="d">When every entry is processed, all rows are saved together. When an error happens midway, every row of the file is undone and the catalog stays as it was.</desc>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
+<rect width="1000" height="350" rx="12" fill="#ffffff"/>
+<text x="30" y="40" font-size="14" fill="#1f2937" text-anchor="start" font-weight="600">Every entry is processed</text>
+<rect x="30" y="54" width="160" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="110" y="84" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Entry 1</text>
+<text x="110" y="106" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">linked</text>
+<path d="M190 90H216" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="222" y="54" width="160" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="302" y="84" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Entry 2</text>
+<text x="302" y="106" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">created</text>
+<path d="M382 90H408" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="414" y="54" width="160" height="72" rx="8" fill="#fef3c7" stroke="#e5c05b"/>
+<text x="494" y="84" font-size="13.5" fill="#854d0e" text-anchor="middle" font-weight="600">Entry 3</text>
+<text x="494" y="106" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">invalid: reported</text>
+<path d="M574 90H600" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="606" y="54" width="160" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="686" y="84" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Entry 4</text>
+<text x="686" y="106" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">linked</text>
+<path d="M766 90H792" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="798" y="54" width="172" height="72" rx="8" fill="#dcfce7" stroke="#86c99b"/>
+<text x="884.0" y="84" font-size="14" fill="#166534" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">COMMIT</text>
+<text x="884.0" y="106" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">all rows are saved</text>
+<text x="30" y="188" font-size="14" fill="#1f2937" text-anchor="start" font-weight="600">Something breaks midway</text>
+<rect x="30" y="202" width="160" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="110" y="232" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Entry 1</text>
+<text x="110" y="254" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">linked</text>
+<path d="M190 238H216" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="222" y="202" width="160" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="302" y="232" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600">Entry 2</text>
+<text x="302" y="254" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">created</text>
+<path d="M382 238H408" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="414" y="202" width="160" height="72" rx="8" fill="#fee2e2" stroke="#eba3a3"/>
+<text x="494" y="232" font-size="13.5" fill="#991b1b" text-anchor="middle" font-weight="600">Entry 3</text>
+<text x="494" y="254" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">error: disk full</text>
+<path d="M574 238H600" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="606" y="202" width="160" height="72" rx="8" fill="#fee2e2" stroke="#eba3a3"/>
+<text x="686.0" y="232" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">ROLLBACK</text>
+<text x="686.0" y="254" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="400">no row is saved</text>
+<rect x="798" y="202" width="172" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="884" y="243" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">Entry 4: not reached</text>
+<text x="30" y="322" font-size="13" fill="#526071" text-anchor="start" font-weight="400">An invalid entry is not an error: it is reported and the import goes on.</text>
+</svg>

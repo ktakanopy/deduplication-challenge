@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">The catalog tables after the changes</title>
+<desc id="d">One Product has many SellerProduct rows, joined by ProductId. In SellerProduct, SellerProductId is now TEXT instead of INTEGER, SellerName with SellerProductId is unique, and ProductId has an index. Product is unchanged.</desc>
+<rect width="1000" height="360" rx="12" fill="#ffffff"/>
+<rect x="30" y="30" width="330" height="202" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="48" y="55" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">Product</text>
+<text x="48" y="75" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">One row per product in the store</text>
+<path d="M30 88H360" stroke="#cbd5e1"/>
+<text x="48" y="111" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Id</text>
+<text x="190" y="111" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">INTEGER</text>
+<text x="342" y="111" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">primary key</text>
+<path d="M30 124H360" stroke="#cbd5e1"/>
+<text x="48" y="147" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Name</text>
+<text x="190" y="147" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">TEXT</text>
+<text x="342" y="147" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">required</text>
+<path d="M30 160H360" stroke="#cbd5e1"/>
+<text x="48" y="183" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Brand</text>
+<text x="190" y="183" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">TEXT</text>
+<text x="342" y="183" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">optional</text>
+<path d="M30 196H360" stroke="#cbd5e1"/>
+<text x="48" y="219" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Category</text>
+<text x="190" y="219" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">TEXT</text>
+<text x="342" y="219" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">optional</text>
+<rect x="500" y="30" width="470" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="518" y="55" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">SellerProduct</text>
+<text x="518" y="75" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">One row per seller listing</text>
+<path d="M500 88H970" stroke="#cbd5e1"/>
+<text x="518" y="111" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Id</text>
+<text x="660" y="111" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">INTEGER</text>
+<text x="952" y="111" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">primary key</text>
+<path d="M500 124H970" stroke="#cbd5e1"/>
+<text x="518" y="147" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">SellerName</text>
+<text x="660" y="147" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">TEXT</text>
+<text x="952" y="147" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">required</text>
+<path d="M500 160H970" stroke="#cbd5e1"/>
+<text x="518" y="183" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">ProductId</text>
+<text x="660" y="183" font-size="13" fill="#374151" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">INTEGER</text>
+<text x="952" y="183" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">required, points to Product.Id</text>
+<rect x="501" y="197" width="468" height="35" fill="#dcfce7"/>
+<path d="M500 196H970" stroke="#cbd5e1"/>
+<text x="518" y="219" font-size="13" fill="#166534" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">SellerProductId</text>
+<text x="660" y="219" font-size="13" fill="#166534" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">TEXT</text>
+<text x="952" y="219" font-size="12.5" fill="#166534" text-anchor="end" font-weight="400">required, was INTEGER</text>
+<rect x="501" y="233" width="468" height="35" fill="#dcfce7"/>
+<path d="M500 232H970" stroke="#86c99b"/>
+<text x="518" y="255" font-size="12.5" fill="#166534" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">UNIQUE (SellerName, SellerProductId)</text>
+<text x="952" y="255" font-size="12.5" fill="#166534" text-anchor="end" font-weight="400">new</text>
+<path d="M500.5 268H969.5V295a8 8 0 0 1 -8 8H508.5a8 8 0 0 1 -8 -8z" fill="#dcfce7"/>
+<path d="M500 268H970" stroke="#86c99b"/>
+<text x="518" y="291" font-size="12.5" fill="#166534" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">INDEX (ProductId)</text>
+<text x="952" y="291" font-size="12.5" fill="#166534" text-anchor="end" font-weight="400">new</text>
+<rect x="500" y="30" width="470" height="274" rx="8" fill="none" stroke="#cbd5e1"/>
+<path d="M360 106H430V178H500" fill="none" stroke="#64748b" stroke-width="1.6"/>
+<path d="M370 99V113" fill="none" stroke="#64748b" stroke-width="1.6"/>
+<path d="M486 178L500 170M486 178L500 186" fill="none" stroke="#64748b" stroke-width="1.6"/>
+<text x="376" y="96" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600">1</text>
+<text x="480" y="164" font-size="13" fill="#1f2937" text-anchor="end" font-weight="600">many</text>
+<rect x="30" y="322" width="16" height="16" rx="3" fill="#dcfce7" stroke="#86c99b"/>
+<text x="54" y="335" font-size="13" fill="#526071" text-anchor="start" font-weight="400">Changed by the importer. Everything else is as supplied.</text>
+</svg>

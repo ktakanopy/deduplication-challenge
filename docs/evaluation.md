@@ -1,15 +1,15 @@
 # What the notebook does
 
 A guided tour of [`evaluation/consolidation.ipynb`](../evaluation/consolidation.ipynb): what each
-part does, what it concluded, and what changed because of it. Start here; the full method, with
-every weight and interval, is in [training.md](training.md).
+part does, what it concluded, and what changed because of it. The notebook itself has every
+interval. How Laya and Splink were trained, in short, is in [training.md](training.md).
 
 Two files have similar names:
 
 | File | Role |
 | --- | --- |
 | `evaluation/consolidation.ipynb` | Offline. Trains and measures the model, and writes `artifacts/matcher.json` |
-| `src/catalog/consolidate.py` | The importer. Reads `matcher.json` and writes to the catalog |
+| `src/catalog/consolidate.py` | The importer. Scores with `matcher.json` and writes to the catalog |
 
 ## In short
 
@@ -35,7 +35,10 @@ Two files have similar names:
 | 7. Test | Does it work on data it never used? | Yes on the real file; partly on Portuguese |
 | 8. Errors | Where does it fail? | Translations, and sibling products of one brand |
 | 9. Final run | Does the real importer agree? | Yes, and a second run changes nothing |
-| 10. Limitations | What is not proven? | See the end of this page |
+| 10. Portuguese | Can a local multilingual model help? (experiment) | Yes: adding LaBSE links 93 of 201 Portuguese names, against 53 with TF-IDF and Splink |
+| 11. Similar products | Is "iPhone 14 Pro" kept apart from "iPhone 15 Pro"? | No: 35 of 45 such products link wrongly |
+| 12. Harder data | Does balanced, harder data help? Splink or Laya? | Yes. LaBSE with Laya is right on 225 of 250 hard entries, against 128 with TF-IDF and Splink |
+| 13. Limitations | What is not proven? | See the end of this page |
 
 ## How the training data was made
 
@@ -136,6 +139,13 @@ is Claude Opus 5.5. No file has input from a person yet. The first two matter mo
 | [`judge_rewrites.jsonl`](../evaluation/data/judge_rewrites.jsonl) | 500 | Rewritten product names, all synthetic | Claude | Building the synthetic pairs |
 | [`judge/batch_*.tsv`](../evaluation/data/judge) | 2,113 | The pairs to judge | Code | What Claude read |
 | [`judge/labels_*.tsv`](../evaluation/data/judge) | 2,113 | A label and a reason for each pair | Claude | What Claude answered |
+| [`portuguese_cases.jsonl`](../evaluation/data/portuguese_cases.jsonl) | 320 | Portuguese names for catalog products, all synthetic | Claude | Section 10 only |
+| [`sibling_products.tsv`](../evaluation/data/judge/sibling_products.tsv) | 70 | 45 new products that look like a catalog product, and 25 that are the same one | Claude | Section 11 only |
+| [`portuguese_scores.csv`](../evaluation/data/portuguese_scores.csv) | 8,865 | The scores of every model on the two files above and on 162 English rewrites | Code | Sections 10 and 11 |
+| [`hard_pairs.txt`](../evaluation/data/judge/hard_pairs.txt) | 522 lines | Hard pairs: new products that look like an old one, and difficult ways to write the same one | Claude | Building the next file |
+| [`iphone_entries.json`](../evaluation/data/iphone_entries.json) | 5 | iPhone-like entries in the importer's input format | Claude | Trying the strategies by hand |
+| [`balanced_pairs.jsonl`](../evaluation/data/balanced_pairs.jsonl) | 1,727 | The same amount of pairs for each level of difficulty | Code | Section 12 only |
+| [`balanced_candidates.csv`](../evaluation/data/balanced_candidates.csv), [`balanced_laya.csv`](../evaluation/data/balanced_laya.csv) | 4,526 and 1,727 | The candidates found by each search, and Laya's scores | Code | Section 12 only |
 
 **Who created each pair in `pairs.jsonl`:**
 
@@ -206,6 +216,19 @@ Splink on 1,493 pairs.
 
 The last two lower the risk and the complexity; neither changes the result on the supplied file.
 
+## Experiments after the first version
+
+Sections 10 to 12 test Portuguese names and new products that look like an old one. The method and
+the numbers are in their own report: [training.md](training.md). In short:
+
+- With Splink, 35 of 45 new products like "iPhone 14 Pro" get a wrong link, because the training data has no
+  such pair.
+- With LaBSE to search and Laya to decide, right decisions on 250 hard entries go from 128 to 225, and
+  wrong links from 83 to 3.
+
+The importer now uses both by default
+([models page](models.md#how-to-run-them)).
+
 ## Results
 
 | Measurement | Result |
@@ -229,9 +252,11 @@ and Bucket Set" from the same brand. In the importer the exact name settles them
 - **The real test is easy.** All 60 entries already match by exact name, so it says little about
   the model.
 - **The rewrites are my guess** of how sellers write, not real seller behaviour.
-- **Sibling products can be linked wrongly.** A new "iPhone 14 Pro" would link to "iPhone 15 Pro"
-  (0.9996). The supplied file has no such case.
-- **Translations are mostly missed** when they share no word with the English name.
+- **With `tfidf` and `splink`, sibling products can be linked wrongly.** A new "iPhone 14 Pro" would link to "iPhone 15 Pro"
+  (0.9996). Of 45 new products I wrote to look like a catalog product, 35 link wrongly. The supplied
+  file has no such case. The [next steps](next-steps.md) say what I would try.
+- **With `tfidf` and `splink`, translations are mostly missed** when they share no word with the English
+  name. The default, `labse` with `laya`, finds more of them, at the cost of about 3 GB of models.
 
 ## Run it again
 

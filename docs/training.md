@@ -1,290 +1,169 @@
-# How the matcher was trained
+# Training and experiments
 
-For a shorter, plainer tour, read [evaluation.md](evaluation.md) first.
+How the models were trained, what I tested, and why the importer moved from TF-IDF and Splink to LaBSE and Laya.
 
-This page walks through the data science work behind `artifacts/matcher.json`: what the data
-looked like, how labels were made when there were none, how the Splink model was fitted, how it
-was chosen and thresholded, and what the results do and do not show.
+![The first version missed Portuguese names and linked similar new products wrongly. Harder data and new models fixed most of it](images/experiments-flow.svg)
 
-Every number here comes from the executed notebook
-[`evaluation/consolidation.ipynb`](../evaluation/consolidation.ipynb) (section numbers below
-refer to it), from `artifacts/matcher.json`, from `python -m evaluation.pairs validate`, or from
-a query on `data/`. **No label has been checked by a person.** Labels come from an LLM judge or
-from how a pair was built; read every metric with that in mind.
+**No label was checked by a person.** Labels come from an LLM or from how a pair was built, and Claude wrote the hard
+pairs of both the training and the test. Real sellers may write differently.
 
-## 1. Data analysis
+## The data
 
-Notebook section 1.
+The supplied files do not say which entry is which product, so I made labelled **pairs**: a seller entry, a catalog
+product, and "same" or "different".
 
-| | Rows | Missing brand | Missing category | Distinct names | Distinct categories |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Catalog products | 975 | 119 | 34 | 975 | 43 |
-| Seller entries | 269 | 3 | 0 | 265 | 28 |
-
-The entries come from 20 sellers. Names are short: entries have 3.5 words on average and 5 at
-most; no two catalog products share a normalized name.
-
-**How an entry differs from its catalog product.** Each entry against the product the gold file
-says it is (see section 2), classified by what makes the names equal:
-
-| Kind | Entries | Example entry | Catalog name |
+| Dataset | Pairs | What is in it | Used by |
 | --- | ---: | --- | --- |
-| Identical | 202 | Smartphone Galaxy S23 | Smartphone Galaxy S23 |
-| Extra or edge spaces | 60 | `Smartphone  Galaxy S23` | Smartphone Galaxy S23 |
-| Quote or inch-mark style | 3 | `Tablet iPad Pro 12.9''` | Tablet iPad Pro 12.9" |
-| Different words (translation or cognate) | 2 | Roteador WiFi 6 TP-Link | Router WiFi 6 TP-Link |
-| Accents | 1 | Câmera Canon EOS R6 | Camera Canon EOS R6 |
-| No catalog product | 1 | Security Test Product | — |
+| First (`pairs.jsonl`) | 7,996 | Real entries, similar catalog products and rewritten names. Mostly easy | Splink |
+| Balanced (`balanced_pairs.jsonl`) | 1,727 | Pairs of the first one, plus hard and Portuguese ones | Laya |
 
-So 266 of 269 entries are an exact match once names are normalized. The file is easy; the
-model matters for the 3 others and for entries a future file may bring.
+How the first one was made and labelled is in [evaluation.md](evaluation.md#how-the-training-data-was-made).
 
-**Planted traps.** One seller repeats an `Id` (GardenStore, "Câmera Canon EOS R6" and "Camera
-Canon EOS R6"); 3 `Id` values are malformed UUIDs; one brand is an SQL-injection probe; two
-exact names have a differently spelled brand ("Levi's" against "Levis") or category ("Photo"
-against "Photography"). How the importer handles each is in
-[ambiguities.md](ambiguities.md).
+**The balanced one is a stratified sample.** I split the pairs into 7 levels of difficulty, from equal names to
+"another number", and took the same number from each. Inside a level, the pairs written by hand come first and the
+rest are drawn at random. A simple random sample would be almost all easy pairs, which is what went wrong the first
+time.
 
-**Hard negatives inside the catalog.** The different-product pairs whose names are closest by
-trigram cosine are siblings: "Multivitamin Men" against "Multivitamin Women" (0.835), "iPhone 15
-Pro" against "Phone Case iPhone 15 Pro" (0.791), "White Noise Machine" against "Sound Machine
-White Noise" (0.789). These, not random pairs, are what a matcher has to separate.
+## How Laya was trained
 
-**What the analysis ruled out.** The repository started with entity extraction (brand, model
-number, capacity) trained on WDC-PAVE web product titles. These names have nothing to extract
-beyond the words themselves, and its capacity rule would have refused "iPhone 15 Pro", an exact
-catalog name, for lacking a storage size. That work is archived in
-[`research/wdc-laya/`](../research/wdc-laya/README.md).
+![Three sources of pairs go through a stratified sample into train, validation and test. Train teaches Laya, validation chooses the limit, test measures it](images/training-flow.svg)
 
-## 2. Data preparation
+- **Start:** the published multilingual Laya. Untrained, it was no better than guessing on Portuguese names.
+- **Training:** 3 passes over 1,050 pairs, 450 "same" and 600 "different". The settings are in `train_laya`, in
+  [`evaluation/portuguese.py`](../evaluation/portuguese.py).
+- **One setting mattered most:** the training loss. With the default one, nearly every answer was 0 or 1, so no limit
+  could separate sure links from doubtful ones.
+- **The limit:** the cheapest on the validation entries ([details](models.md#how-layas-limit-was-chosen)).
 
-Notebook section 2; method and files in [`evaluation/data/README.md`](../evaluation/data/README.md);
-code in `evaluation/pairs/`.
+The command is in the [setup](../README.md#setup), and how to train again is in [models.md](models.md#train-again).
 
-**Why labels had to be made.** `SellerProduct` is empty, so nothing says which entry is which
-product. Fitting `m` and `u`, choosing thresholds, and measuring errors all need labelled pairs.
+## Experiment 1: Portuguese names
 
-**Candidate generation.** `evaluation/pairs/candidates.py` ranks catalog products by
-character-trigram cosine on lowercased, accent-stripped names. It is written separately from
-the runtime code so the labels are not shaped by the importer's own retriever. The importer
-weights trigrams with TF-IDF; these pairs use plain counts, and were not rebuilt when the importer
-changed.
+**What I tested.** The catalog is in English, but sellers may write in Portuguese. Does LaBSE help? Claude wrote
+320 Portuguese names: 119 to choose limits and 201 to measure.
 
-**Three sources of pairs** (seed 20261219):
-
-| Source | How it was built | Label basis | Pairs |
-| --- | --- | --- | ---: |
-| `file` | Each of the 269 entries against its top 5 candidates | LLM judge, every pair | 1,345 |
-| `catalog_neighbor` | Each catalog product against its 3 nearest others | Judge for nearest-neighbour pairs (768), `different` by construction for the rest (1,383): the catalog has no duplicate names | 2,151 |
-| `synthetic` | 500 train/valid products, 3 rewrites each, each paired with its source (`match`) and 2 neighbours (`different`) | Construction | 4,500 |
-
-**The LLM judge.** Claude Opus 5.5 (`claude-opus-5-5`), acting directly as the labelling agent,
-read 11 batch files of 2,113 pairs and wrote `match`, `different` or `unsure` with a one-line
-rationale. It followed [`evaluation/pairs/judge_prompt.md`](../evaluation/pairs/judge_prompt.md)
-(a translation is a match; a different model, size, gender or variant is not). It saw both
-records only, never a score or rank. Each judged row stores the model id and the prompt's
-SHA-256. It answered `unsure` 0 times and called none of the 768 judged catalog-neighbour pairs
-a match.
-
-**Synthetic rewrites.** Two rule-based rewrites per product (extra or edge spaces, accents,
-quote style, brand case and punctuation, dropped brand, category synonym, name case) and one
-judge-written rewrite: 167 word order, 167 abbreviation, 166 Portuguese. Their weakness: they
-encode our guess at how sellers vary. The accent rule can produce unrealistic text ("Knífe").
-
-**Split by product, not by pair.** Every catalog product is assigned to train, valid or test
-(585 / 195 / 195). A pair takes the split of its candidate product. Synthetic pairs are never in
-test. 1,785 rows where the entry text also appears in another split (590 `file`, 1,195
-`catalog_neighbor`) are flagged `cross_split` and dropped from every fit and metric, leaving
-6,211 pairs.
-
-| Source | match | different | train | valid | test |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| file | 268 | 1,077 | 829 | 237 | 279 |
-| catalog_neighbor | 0 | 2,151 | 1,294 | 437 | 420 |
-| synthetic | 1,500 | 3,000 | 3,366 | 1,134 | 0 |
-| **all** (before dropping cross-split rows) | 1,768 | 6,228 | 5,489 | 1,808 | 699 |
-
-**Gold answer per entry.** `gold_file.jsonl` gives each of the 269 entries its expected product:
-266 by exact normalized name, 3 by the judge (the two Portuguese cognates, and the probe as a new
-product).
-
-**A second held-out set.** The real test split is easy: all 60 test positives are exact after
-normalization, and both real cognates fell in train and valid. So the valid products were split
-in two halves by product id. The **select** half (663 pairs, 216 matches) is used for model
-choice and every threshold. The **stress** half is never tuned on and gives a synthetic stress
-test.
-
-**Human audit.** `evaluation/data/audit.csv` holds 52 pairs for a person to label (50 random
-judged pairs and the 2 cognate matches). **None is filled in.** When it is,
-`python -m evaluation.pairs apply-audit` prints the judge-to-human agreement and the notebook
-picks the labels up. Until then the agreement rate is unknown.
-
-## 3. Splink training
-
-Notebook sections 4 and 5; code in `evaluation/fit.py`, levels in `src/catalog/matcher.py`.
-
-**Model.** Fellegi-Sunter: each field of a pair falls into one comparison level; each level has
-`m` (how often it occurs among matches) and `u` (how often among non-matches); the evidence is
-`log2(m/u)` per field, added to the prior log-odds. Splink 4.0.17 does the fitting.
-
-**Comparison levels.** The same function, `comparison_levels`, assigns levels at fit time and
-at runtime.
-
-| Field | Levels, first that applies | Why |
-| --- | --- | --- |
-| name | exact; Jaro-Winkler ≥ 0.95; ≥ 0.88; ≥ 0.75; else | Compared as sorted words without digits, so word order does not matter and numbers are not counted twice. 0.95 catches one-letter edits, 0.88 abbreviations and cognates, 0.75 loose overlap. |
-| numbers | none on either side; same set; else | A different number is a different model or size. |
-| brand | missing; equal after removing punctuation; else | A missing brand is common and says nothing. |
-| category | missing; equal; else | Free text, weak evidence. |
-
-**Fit set.** The train split without cross-split rows and without 80 Portuguese positives that
-share no word of three or more letters with their product: 4,638 pairs, 1,204 matches. Those 80
-cannot be recognised by any string comparison; kept, they teach the model that names may
-disagree completely when brand and category agree, which is how false merges happen.
-
-**How `m`, `u` and the prior were estimated.**
-
-- `m`: Splink's `estimate_m_from_pairwise_labels` on the 1,204 labelled matches.
-- `u`: the level frequencies among the 3,434 labelled non-matches, with levels assigned by
-  Splink. Those non-matches are retrieved neighbours, and the importer only ever scores
-  retrieved top-5 candidates, so they are the population `u` must describe. Splink's usual
-  estimate from random record pairs was also fitted for comparison (below).
-- Prior: the match rate among the labelled fit pairs, 0.2596.
-- Levels never observed get a floor of 1e-4 on `m` and `u`, so no weight is infinite.
-
-With all three taken from labelled pairs, the model is naive Bayes on candidate pairs.
-
-**Fitted weights** (`log2(m/u)`; a missing field weighs 0):
-
-| Field | Level | m | u | Weight | Weight with random-pair u |
-| --- | --- | ---: | ---: | ---: | ---: |
-| name | exact | 0.8347 | 0.00010 | 13.03 | 8.99 |
-| name | JW ≥ 0.95 | 0.0365 | 0.00010 | 8.51 | 8.51 |
-| name | JW ≥ 0.88 | 0.0731 | 0.02853 | 1.36 | 7.71 |
-| name | JW ≥ 0.75 | 0.0249 | 0.12578 | −2.34 | 3.35 |
-| name | else | 0.0307 | 0.84549 | −4.78 | −5.02 |
-| numbers | same | 0.9846 | 0.05355 | 4.20 | 7.18 |
-| numbers | else | 0.0154 | 0.94645 | −5.94 | −6.01 |
-| brand | equal | 0.9999 | 0.06440 | 3.96 | 8.03 |
-| brand | else | 0.0001 | 0.93560 | −13.19 | −13.28 |
-| category | equal | 0.8926 | 0.29662 | 1.59 | 4.06 |
-| category | else | 0.1074 | 0.70338 | −2.71 | −3.14 |
-
-Reading the largest weights: an exact name (+13.03) almost settles a pair on its own. A brand
-conflict (−13.19) almost rules a pair out: no labelled match had two different brands. A shared
-brand is worth only +3.96 here, against +8.03 with random-pair `u`, because neighbours often
-share a brand (u = 0.064) while random pairs almost never do. That difference is the reason for
-taking `u` from neighbours.
-
-**Refit.** Labels are read from `evaluation/data/pairs.jsonl`; no API key is needed.
-
-```bash
-uv sync --locked --extra evaluation
-uv run --extra evaluation jupyter nbconvert --to notebook --execute --inplace \
-  evaluation/consolidation.ipynb        # rewrites artifacts/matcher.json
-```
-
-To rebuild the pairs themselves: `uv run --extra evaluation python -m evaluation.pairs build`,
-then `finalize` (see `evaluation/data/README.md`). `build` regenerates
-`pairs_unlabelled.jsonl`, which is not committed, byte for byte; `finalize` and `apply-audit`
-need it, so run `build` first in a fresh clone.
-
-## 4. Model comparison and thresholds
-
-Notebook sections 5 and 6.
-
-**Three models on the select half**, each behind the same exact step and each with its own link
-threshold (the lowest score whose precision stays at least 0.99 over at least 20 links):
-
-| Model | Average precision | Link threshold | Precision | Recall |
-| --- | --- | ---: | --- | --- |
-| A, exact name only | 0.791 [0.748, 0.834] | 1.0 | 1.000 | 0.690 [0.628, 0.755] |
-| B, one Jaro-Winkler threshold | 0.926 [0.901, 0.949] | 0.8556 | 0.994 [0.981, 1.000] | 0.778 [0.723, 0.830] |
-| Splink | 0.997 [0.994, 0.999] | 0.3732 | 1.000 [1.000, 1.000] | 0.968 [0.943, 0.987] |
-
-Intervals: 95% grouped bootstrap over entries, 1,000 resamples.
-
-**Which model ships.** The rule: Splink ships only if it beats name similarity (model B) by
-more than the paired bootstrap interval. Average precision, Splink minus B: 0.0716 [0.0491,
-0.0958]. Splink ships.
-
-**Where `u` comes from matters.** Splink with `u` from neighbours beats
-Splink with random-pair `u` by 0.0028 [0.0011, 0.0047] average precision. On three probes, all
-different products, random-pair `u` scores two as near-certain matches:
-
-| Probe (all different products) | Splink (shipped) | Splink, random-pair u |
+| On 201 names | TF-IDF + Splink (before) | The same, with LaBSE added |
 | --- | ---: | ---: |
-| Vacuum Cleaner Upright (no brand) / Vacuum Cleaner Cordless, Dyson | 0.1729 | 0.9835 |
-| Aspirador de Pó Sem Fio, Shark / Vacuum Cleaner Upright, Shark | 0.3732 | 0.9793 |
-| Garden Tool Set, Samsung / Smartphone Galaxy S23, Samsung | 0.0096 | 0.4235 |
+| Right product among the candidates | 62% | 94% |
+| Correct links | 53 | 93 |
+| Duplicates created | 93 | 41 |
+| Sent to a person | 54 | 65 |
+| Wrong links | 1 | 2 |
 
-Refitting with the 80 untranslatable positives included moves the probes towards a link (the
-Shark probe from 0.3732 to 0.6407), so they stay excluded.
+Here LaBSE also searches, and gives a second opinion when Splink does not link. Laya comes in experiment 3.
 
-**Thresholds.** A false merge hides a product from its seller and is hard to find; a duplicate
-can be merged later. So the thresholds favour precision:
+**Conclusion.** Search with LaBSE. Two smaller models, e5-small and MiniLM, found fewer products (78% and 72%).
 
-- **Link threshold 0.5.** The empirical rule gave 0.3732 (209 links, precision 1.0 on the
-  select half). It is raised to a floor of 0.5: with a calibrated probability p, linking below
-  0.5 costs more in expectation whenever a false merge costs at least as much as a missed link.
-  The select half has few hard negatives, so its measured precision is optimistic. At 0.5 the
-  select half has 194 correct links, 0 false merges, 22 missed (recall 0.898).
-- **New-product threshold 0.1729.** The lowest score of any recoverable select match. Below it
-  the entry creates a product; between it and 0.5 the entry goes to review. Counting the
-  untranslatable rows would have pushed it to 0.0126.
+## Experiment 2: new products that look like an old one
 
-## 5. Results
+**What I tested.** Can the importer tell a new "iPhone 14 Pro" from the "iPhone 15 Pro" in the catalog? Claude
+wrote 70 cases: 45 new products that look like an existing one, and 25 existing products written another way.
 
-Notebook sections 7 to 9.
+| Right answers | TF-IDF + Splink (before) | LaBSE + Laya (now) | |
+| --- | ---: | ---: | --- |
+| New products kept apart | 8 of 45 | 44 of 45 | Much better |
+| Existing products recognized | 23 of 25 | 19 of 25 | A little worse |
+| **Total** | **31 of 70** | **63 of 70** | **Better** |
 
-**Real test split, pairs at the link threshold** (judge labels, never used before this point):
+- **What got better:** wrong links fell from 35 to 1. Splink gave "iPhone 14 Pro" a score of 0.9996 against
+  "iPhone 15 Pro", so it was sure of a wrong answer.
+- **What got worse:** Laya is more careful, so 6 existing products became duplicates instead of 2. One is
+  "PlayStation 5", which the catalog calls "PlayStation 5 Console".
 
-| Set | Pairs | Matches | TP | FP | FN | Precision | Recall |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| Real test | 202 | 60 | 60 | 4 | 0 | 0.938 [0.877, 0.986] | 1.000 (exact CI [0.940, 1.000]) |
-| Stress, synthetic rows | 531 | 177 | 165 | 0 | 12 | 1.000 (exact CI [0.978, 1.000]) | 0.932 [0.898, 0.966] |
-| Stress, real rows | 97 | 31 | 31 | 0 | 0 | 1.000 | 1.000 |
+**Conclusion.** The change is worth it, because a wrong link is worse than a duplicate. Splink failed because
+its training data was too easy: no pair differed just by the model number. That is why I made the harder data
+of experiment 3, which is also where Laya was trained. The products of these 70 cases were not used in that
+training.
 
-The 4 test false merges are one same-brand pair, "Broom and Dustpan Set" against "Mop and Bucket
-Set" (O-Cedar, 0.7645), in four rows. At entry level the exact step resolves it.
+## Experiment 3: harder, balanced data
 
-**Recall by kind of variation** (pairs, at the link threshold, select / stress halves): every
-rule rewrite 1.000; word order 0.952 / 1.000; abbreviation 0.875 / 0.955; Portuguese 0.182 /
-0.267. Among Portuguese positives, those sharing a word with the catalog name reach 0.357 (14
-pairs), those sharing none 0.130 (23 pairs). Retrieval already loses part of these: the true
-product is in the top 5 for 0.572 of Portuguese rewrites and for all of the others.
+**What I tested.** Do harder training data and other models fix the mistakes of experiments 1 and 2? I trained
+Splink and Laya on the data above, and tested them on 250 entries whose products were not in the training.
 
-**Entry level on the real file.** The importer replayed with the matcher against the gold
-answer: 268 correct links and 1 correct new product. Test entries: 60/60 correctly linked
-(exact 95% CI [0.940, 1.000]). Exact name only: 266 correct links, 2 duplicates (the two
-cognates), 1 correct new product. A second run with the matcher changes nothing.
+| Right answers | Example: seller name / catalog name | TF-IDF + Splink (before) | LaBSE + Laya (now) | |
+| --- | --- | ---: | ---: | --- |
+| Same name | Car  Bluetooth Adapter / Car Bluetooth Adapter | 50 of 50 | 50 of 50 | Equal |
+| Written another way | LG Front Load Washer / Washing Machine LG Front Load | 50 of 50 | 39 of 50 | Worse |
+| In Portuguese | Pastilhas de Cloro para Piscina / Pool Chlorine Tablets | 11 of 50 | 36 of 50 | Better |
+| New: another number | Olympic Barbell 6 Feet / Olympic Barbell 7 Feet | 0 of 50 | 50 of 50 | Much better |
+| New: another word | Flower Vase Ceramic Set / Flower Vase Glass Set | 17 of 50 | 50 of 50 | Much better |
+| **Total** | | **128 of 250** | **225 of 250** | **Better** |
 
-**Entry level on the synthetic stress set** (177 rewrites, full policy, no writes): 165 correct
-links, 8 to review, 4 duplicates, 0 false merges (exact 95% CI [0.000, 0.021]). The duplicates
-and 7 of the reviews are Portuguese.
+- **What got better:** wrong links fell from 83 to 3, and missed products from 39 to 22.
+- **What got worse:** Laya refuses some names written another way, which become duplicates.
+- **What is still hard:** Portuguese. The 3 wrong links left are all there, such as "Batedeira Planetária
+  KitchenAid" (a stand mixer) linked to "Meat Grinder KitchenAid".
 
-**Error analysis.** The 12 stress misses: 11 Portuguese (7 share no word with the catalog name)
-and 1 abbreviation ("Planisphere Star Fndr"). With the name in the lowest level, agreeing brand
-and category cannot lift a pair over 0.5, by design. The hardest negatives across all labelled
-pairs score high: "Compression Shirt" against "Compression Shorts" 0.9923 (brand missing on
-one side), "Hockey Stick Ice" against "Hockey Skates Ice" 0.9767, "Toaster Breville" against
-"Juicer Breville" 0.9767.
+**Was it the data or the model?** Both helped:
 
-## 6. Limitations
+| Search + who decides | Right | Wrong links | Missed |
+| --- | ---: | ---: | ---: |
+| TF-IDF + Splink, old data | 128 | 83 | 39 |
+| TF-IDF + Splink, new data | 187 | 11 | 52 |
+| TF-IDF + Laya | 208 | 1 | 41 |
+| **LaBSE + Laya** | **225** | **3** | **22** |
+| LaBSE + Splink, old data, and Laya must agree | 226 | 8 | 16 |
 
-- **Labels are judge-only.** One model and one prompt labelled every real pair; the 52-pair
-  audit is empty, so judge accuracy is unmeasured.
-- **The real test set is small and easy.** 60 positives, all exact after normalization: it
-  barely tests the model. The stress set is harder but synthetic.
-- **Synthetic noise is our guess** at how sellers vary, not observed behaviour.
-- **Non-cognate Portuguese is mostly missed** (pair recall 0.130). It becomes duplicates.
-- **Close siblings score high.** The examples above show the model alone would merge them. On
-  the supplied file the exact step protects against it. On a genuinely new
-  product that resembles a catalog sibling the model could link wrongly; hand-made probes in
-  [matching.md](matching.md#known-weaknesses-of-the-scorer) show "iPhone 14 Pro" linking to
-  "iPhone 15 Pro" at 0.9996. The training pairs contained no non-match at the exact name level.
-- **Independence assumption.** Fellegi-Sunter treats name, numbers, brand and category as
-  independent given the label; brand and category are not. Thresholds come from measured
-  precision, not from the probability scale alone.
-- **Thresholds rest on a small select half** (663 pairs), by design, to keep the stress half
-  untouched.
+With the new data Splink learns that a number matters, but it still cannot tell which word changed. Laya can.
+
+**Conclusion.** I chose LaBSE + Laya. The last row is right once more, but makes 8 wrong links instead of 3, and
+needs two models to decide. The gap between these two is small.
+
+## When the limit cannot help: numbers written as words
+
+"GoPro Hero Doze" ("twelve" in Portuguese) is the "GoPro Hero 12", but Laya gives it 0.058, so it becomes a
+duplicate. No limit fixes this: "GoPro Hero Onze" ("eleven"), another product, gets a higher score, 0.066. The
+likely cause is the training data, which has no number written as a Portuguese word. In English it works: "GoPro
+Hero Twelve" gets 0.933. These are a few names I tried by hand, not a measurement.
+
+## What did not work
+
+| Tried | What happened |
+| --- | --- |
+| Laya as published | Almost random on Portuguese pairs |
+| Laya with its default training loss | Nearly every answer was 0 or 1, so no threshold could separate good links from bad ones. I trained it again with another loss |
+| Only adding hard pairs, without balancing | They got lost among 2,775 easy ones: wrong links went from 35 to 32 |
+| Only balancing, without hard pairs | 35 to 32 as well |
+
+The last two were quick checks; their script is not in the repository.
+
+## How Splink was trained
+
+Splink is the light option. It learned from 4,638 pairs of the first dataset, in the
+[notebook](../evaluation/consolidation.ipynb). For each field it counts two things: how often a result happens when the
+products are the same (**m**), and when they are different (**u**). The points are `log2(m / u)`:
+
+| Field | Result | Points |
+| --- | --- | ---: |
+| Name, without numbers | equal | +13.03 |
+| | almost equal (Jaro-Winkler 0.95 or more) | +8.51 |
+| | similar (0.88 or more) | +1.36 |
+| | a little similar (0.75 or more) | −2.34 |
+| | different | −4.78 |
+| Numbers | same / different | +4.20 / −5.94 |
+| Brand | same / different | +3.96 / −13.19 |
+| Category | same / different | +1.59 / −2.71 |
+
+A missing field gives 0 points. The sum starts at −1.51, because only 26% of the training pairs are matches, and is
+turned into a probability.
+
+**Why Splink was chosen first.** On 663 validation pairs its average precision was 0.997, against 0.926 for name
+similarity and 0.791 for exact names.
+
+### Splink's limits
+
+- **Link from 0.5.** The data allowed 0.373, but it has few hard pairs, so I raised it to be careful.
+- **Create below 0.173.** This is the lowest score of a true match that Splink can recognize. In between, a person
+  decides.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `evaluation/consolidation.ipynb` | Trains Splink, and holds the full numbers and intervals. Sections 10 to 12 are the experiments |
+| `evaluation/balanced.py` | Builds the balanced dataset, trains Laya and scores experiment 3 |
+| `evaluation/portuguese.py` | Experiments 1 and 2 |
+| `evaluation/data/` | The pairs, the hard cases and the saved answers of the models ([list](../evaluation/data/README.md)) |
+| `artifacts/laya.json` | Laya's model folder and limit |
+| `artifacts/matcher.json` | Splink's numbers and limits |
+| `artifacts/matcher_balanced.json` | Splink trained on the balanced data, only for experiment 3 |
