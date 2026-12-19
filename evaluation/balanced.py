@@ -186,61 +186,103 @@ def finetune() -> None:
     portuguese.train_laya(list(zip(pair_texts(train), train["y"].astype(bool))), LAYA)
 
 
-def test_entries() -> pd.DataFrame:
-    """The entries to decide: those of valid and test, and the 70 iPhone-type cases.
+SEARCH_DEPTH = 10  # candidates kept per search, to measure recall at 1, 5 and 10
+LOOK_ALIKE_LEVEL = {"number": LEVELS[5], "word": LEVELS[6], "same": LEVELS[1]}
 
-    Only levels where the right answer for the entry is known: the same product, or a new one.
+
+def test_entries() -> pd.DataFrame:
+    """The entries to decide, each with its part (valid or test) and its group.
+
+    - balanced: the valid and test pairs whose right answer is known, the same product or a new
+      one. Levels "different 1" and "different 2" have no such answer, so they are left out.
+    - look-alike: the 70 hand-written cases, all in test. Each one counts in the level it belongs
+      to: another number, another word, or the same product written another way.
+    - portuguese: Portuguese names whose product is in test, and that the balanced sample left
+      out. Names of train or valid products are not used: Laya learned from those products, and
+      the limits were chosen on them.
     """
     pairs = load_pairs()
     known = pairs[
         (pairs["split"] != "train") & ((pairs["y"] == 1) | pairs["level"].isin(NEW_PRODUCT))
     ]
-    known = known.rename(columns={"split": "part"})
-    cases = portuguese.load_siblings().rename(
+    known = known.rename(columns={"split": "part"}).assign(group="balanced")
+
+    looks = portuguese.load_siblings().rename(
         columns={"name": "entry_name", "brand": "entry_brand", "category": "entry_category"}
     )
-    cases["level"] = "iPhone cases: " + cases["kind"]
-    cases["part"] = "iphone"
-    cases["y"] = (cases["kind"] == "same").astype(int)
-    cases["candidate_id"] = cases["product_id"]
-    columns = ["part", "level", "entry_name", "entry_brand", "entry_category", "candidate_id", "y"]
-    entries = pd.concat([known[columns], cases[columns]], ignore_index=True)
+    looks["level"] = looks["kind"].map(LOOK_ALIKE_LEVEL)
+    looks = looks.assign(part="test", group="look-alike", candidate_id=looks["product_id"])
+    looks["y"] = (looks["kind"] == "same").astype(int)
+
+    products = replay.catalog_products()
+    splits = assign_splits([PairProduct(p.id, p.name, p.brand, p.category) for p in products])
+    reserved = set(looks["product_id"])
+    used = set(zip(pairs["entry_name"], pairs["candidate_id"]))
+    names = portuguese.load_cases()
+    names = names[
+        (names["product_id"].map(splits) == "test")
+        & ~names["product_id"].isin(reserved)
+        & ~pd.Series(list(zip(names["name"], names["product_id"])), index=names.index).isin(used)
+    ]
+    names = names.rename(
+        columns={"name": "entry_name", "brand": "entry_brand", "category": "entry_category"}
+    ).assign(part="test", group="portuguese", level=LEVELS[2], y=1)
+    names["candidate_id"] = names["product_id"]
+
+    columns = [
+        "part",
+        "group",
+        "level",
+        "entry_name",
+        "entry_brand",
+        "entry_category",
+        "candidate_id",
+        "y",
+    ]
+    entries = pd.concat([known[columns], looks[columns], names[columns]], ignore_index=True)
     entries["expected_product_id"] = entries["candidate_id"].where(entries["y"] == 1)
     return entries.drop(columns=["candidate_id", "y"])
 
 
 def score() -> None:
-    """Find the candidates of every entry with both searches, and ask Laya about each one."""
+    """Find the candidates of every entry with both searches, and ask Laya about each one.
+
+    Each search keeps its 10 best candidates with their rank, so recall can be measured at 1, 5
+    and 10. The importer reads 5, so Laya scores only the candidates in either top 5.
+    """
     products = replay.catalog_products()
     entries = test_entries()
     names = entries["entry_name"].tolist()
     catalog = Catalog(products)
-    found = {"TF-IDF": [[p.id for p in catalog.nearest(n, portuguese.TOP_K)] for n in names]}
+    found = {"TF-IDF": [[p.id for p in catalog.nearest(n, SEARCH_DEPTH)] for n in names]}
     vectors = portuguese.embed("LaBSE", [*(p.name for p in products), *names])
     similarity = vectors[len(products) :] @ vectors[: len(products)].T
-    order = np.argsort(-similarity, axis=1, kind="stable")[:, : portuguese.TOP_K]
+    order = np.argsort(-similarity, axis=1, kind="stable")[:, :SEARCH_DEPTH]
     found["LaBSE"] = [[products[i].id for i in row] for row in order]
     by_id = {p.id: p for p in products}
     rows = []
     for i, entry in enumerate(entries.to_dict(orient="records")):
+        ranks = {s: {c: r + 1 for r, c in enumerate(found[s][i])} for s in found}
         for candidate in sorted({*found["TF-IDF"][i], *found["LaBSE"][i]}):
-            rows.append(
-                {
-                    "entry": i,
-                    **entry,
-                    "candidate_id": candidate,
-                    "candidate_name": by_id[candidate].name,
-                    "exact": same_name(
-                        entry["entry_name"],
-                        dataset.text_or_none(entry["entry_brand"]),
-                        by_id[candidate],
-                    ),
-                    "in TF-IDF": candidate in found["TF-IDF"][i],
-                    "in LaBSE": candidate in found["LaBSE"][i],
-                }
-            )
+            row = {
+                "entry": i,
+                **entry,
+                "candidate_id": candidate,
+                "candidate_name": by_id[candidate].name,
+                "exact": same_name(
+                    entry["entry_name"],
+                    dataset.text_or_none(entry["entry_brand"]),
+                    by_id[candidate],
+                ),
+            }
+            for search in found:
+                rank = ranks[search].get(candidate)
+                row[f"rank {search}"] = rank
+                row[f"in {search}"] = rank is not None and rank <= portuguese.TOP_K
+            rows.append(row)
     frame = pd.DataFrame(rows)
-    frame["Laya"] = portuguese.laya_scores(str(LAYA), pair_texts(frame))
+    read = frame["in TF-IDF"] | frame["in LaBSE"]
+    frame.loc[read, "Laya"] = portuguese.laya_scores(str(LAYA), pair_texts(frame[read]))
     frame.round(6).to_csv(CANDIDATES, index=False)
     pairs = load_pairs()
     laya = portuguese.laya_scores(str(LAYA), pair_texts(pairs))

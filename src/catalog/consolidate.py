@@ -174,7 +174,7 @@ def consolidate(connection, entry: SellerEntry, catalog: Catalog, matcher) -> Re
         return result
 
     # This seller already listed this Id. Same product: nothing to do. Anything else contradicts
-    # the stored link, so write nothing and let a person look.
+    # the stored link, so write nothing and let a person lOok.
     existing = db.linked_product(connection, entry.seller_name, entry.seller_product_id)
     if existing is not None:
         if result.status == "LINKED" and result.product_id == existing:
@@ -222,12 +222,13 @@ def consolidate_file(
     entries = read_entries(input_path)
     connection = db.connect(db_path)
     try:
-        db.migrate(connection)
         results = []
         with connection:  # one transaction: commit at the end, roll back on any error
-            # Take the write lock now, before reading the catalog. Another import on the same
-            # file waits here until this one is saved, so it never decides from an old catalog.
+            # Take the write lock now, before migrating and reading the catalog. Another import on
+            # the same file waits here until this one is saved, so it never decides from an old
+            # catalog, and never rebuilds a table this one has just written to.
             connection.execute("BEGIN IMMEDIATE")
+            db.migrate(connection)
             before = {table: db.count(connection, table) for table in ("Product", "SellerProduct")}
             catalog = Catalog(db.products(connection), retriever)
             for entry in entries:

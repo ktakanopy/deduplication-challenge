@@ -1,0 +1,705 @@
+---
+title: Training and test
+format:
+  gfm:
+    output-file: training_test.md
+    toc: true
+    toc-depth: 2
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+<!--
+This file is the source of docs/training_test.md. Do not edit that file by hand: change this one
+and render it again from the repository root:
+
+    uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"
+
+The code is hidden in the rendered page (echo: false), so the page reads as a report. Links are
+written as seen from docs/, where the page is rendered.
+-->
+
+This page trains the light model, Splink, chooses the limits of both models, and compares the two options of the
+importer on the same test:
+
+- **The default, LaBSE + Laya.** LaBSE finds the 5 nearest catalog products by meaning, and Laya, a small model
+  trained on our pairs, says how likely each one is the same product.
+- **The light option, TF-IDF + Splink.** TF-IDF finds the 5 nearest products by shared letters, and Splink adds up
+  points for the name, numbers, brand and category.
+
+Every number and chart below is computed when this page is rendered, from
+[`evaluation/training_test.qmd`](../evaluation/training_test.qmd). It also writes `artifacts/matcher.json`, the file
+the importer reads for Splink.
+
+> **Read the numbers with care.** No label was checked by a person: they come from an LLM or from how a pair was
+> built. Claude wrote the hard cases for both training and test. Real sellers may write differently.
+
+```{python}
+# --- Setup: make the project importable, load the libraries, and define two small helpers. ---
+import json
+import sys
+from pathlib import Path
+
+# Quarto runs this file from evaluation/; the repository root holds the packages.
+ROOT = Path.cwd().resolve()
+ROOT = ROOT.parent if ROOT.name == "evaluation" else ROOT
+sys.path.insert(0, str(ROOT))
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+from catalog.matcher import match_probability, parse_matcher
+from catalog.db import Product
+from evaluation import balanced, dataset, fit, metrics, plots, replay
+
+SEED = dataset.SEED  # every random step uses it, so every render gives the same numbers
+LEVELS = list(balanced.LEVELS)
+SHORT = {level: level.split(": ", 1)[1] for level in LEVELS}  # "match 3: in Portuguese" -> "in Portuguese"
+
+
+def table(frame: pd.DataFrame, index: bool = True) -> None:
+    """Print a pandas table as a Markdown table (the chunk must have `output: asis`)."""
+    frame = frame.reset_index() if index else frame
+    rows = ["| " + " | ".join(map(str, frame.columns)) + " |", "|" + "---|" * len(frame.columns)]
+    rows += ["| " + " | ".join(map(str, r)) + " |" for r in frame.itertuples(index=False)]
+    print("\n".join(rows) + "\n")
+
+
+def share(hits: pd.Series) -> str:
+    """'k of n = x% [low, high]' for a True/False series indexed by entry, with a bootstrap interval."""
+    frame = pd.DataFrame({"hit": hits.astype(float).to_numpy(), "entry_key": hits.index})
+    value, low, high = metrics.bootstrap(frame, lambda f: float(f["hit"].mean()), seed=SEED)
+    return f"{int(hits.sum())} of {len(hits)} = {value:.1%} [{low:.1%}, {high:.1%}]"
+```
+
+## How to read this page
+
+**The words.** An *entry* is one product sent by a seller. A *candidate* is a catalog product that may be the same.
+A *pair* is one entry next to one candidate, labelled `same` or `different`. A *wrong link* puts a seller under a
+product they do not sell: it is the worst mistake, because nobody notices it. A *duplicate* creates a product the
+catalog already had: it is cheaper, because it can be merged later.
+
+**The metrics.**
+
+| Metric | Question it answers |
+| --- | --- |
+| Recall@k | Is the right product among the first k candidates of the search? |
+| Average precision (AP) | Over all pairs together, how well does the score put right pairs above wrong ones? 1 is perfect |
+| AUC | The chance that a right pair scores above a wrong one. 0.5 is guessing |
+| Calibration | Does a score of 0.7 mean the pair is right 70% of the time? |
+| Right, wrong link, duplicate | What happens to each whole entry, as in the importer |
+
+**The brackets.** In `225 of 250 = 90.0% [86.4%, 93.6%]`, the brackets are a 95% interval: where the value would
+likely fall on another sample of the same kind. Every interval on this page comes from the same method, the
+**bootstrap over entries**: the entries are drawn again at random, with repeats, 1,000 times, the number is computed
+each time, and the interval holds the middle 95% of the results. Whole entries are drawn, because the pairs of one
+entry share its text and are not independent. One limit of the method: a result of 0% or 100% gives an interval of
+[0%, 0%] or [100%, 100%], because every draw gives the same result. That does not mean certainty, only that the
+sample is too small to show the doubt.
+
+The intervals cover only the doubt that comes from having few examples, not wrong labels or a different kind of
+seller.
+
+## 1. The data
+
+**Where the labels come from.** Nothing in the supplied files says which entry is which product, so labelled pairs
+were made. Real entries and catalog neighbours were labelled by an LLM (Claude Opus 5.5), which saw only names,
+brands and categories, never a score. Rewrites of catalog names (spaces, accents, word order, abbreviations,
+Portuguese) are labelled by how they were made. Claude also wrote, by hand, hard pairs: new products that differ
+from a catalog product by one number or one word, and difficult ways to write the same product.
+
+**A stratified sample.** A simple random sample of these pairs is almost all easy pairs, and a model trained on it
+never learns the hard cases. So the pairs are split into 7 levels of difficulty, and the same number is taken from
+each level: 150 to train, 50 to choose the limits (valid) and 50 to test. Inside a level, the hand-written pairs
+come first and the rest are drawn at random. The split is by product: no catalog product is in two parts, so the
+test never shows a product the models learned from.
+
+```{python}
+#| output: asis
+# The balanced pairs: one row per pair, with its level, its part (split) and its label y.
+pairs = balanced.load_pairs()
+pairs["Laya"] = pd.read_csv(balanced.LAYA_SCORES)["Laya"]  # saved by `python -m evaluation.balanced score`
+pairs["entry_key"] = pairs["entry_name"]  # the bootstrap draws whole entries
+
+sizes = pairs.pivot_table(index="level", columns="split", values="y", aggfunc="size")
+example = pairs[pairs["split"] == "train"].groupby("level").nth(40).set_index("level")
+sizes = sizes[["train", "valid", "test"]].join(
+    (example["entry_name"].str.split().str.join(" ") + " / " + example["candidate_name"]).rename("example")
+)
+sizes.index.name = "level"
+table(sizes)
+```
+
+Only one level is short: there were not enough products for 50 test pairs of "same brand or similar name".
+
+**From pairs to entries.** The importer does not see pairs. It sees an entry, searches 5 candidates, and decides.
+So the limits are chosen, and the options are compared, on whole **entries**. An entry has a known right answer in 5
+levels: the 3 "match" levels, where the right answer is a catalog product, and "another number" and "another word",
+where it is a new product. Levels "different 1" and "different 2" are pairs of two catalog products, not entries
+with an answer, so they are used only to train and to measure pairs.
+
+The test has two more groups of entries, which no model ever learned from:
+
+- **Look-alikes:** 70 cases written separately, in the importer's own format: 25 new products that differ by a
+  number ("iPhone 14 Pro" when the catalog has "iPhone 15 Pro"), 20 that differ by a word ("iPhone 15 Pro Max"),
+  and 25 catalog products written another way ("Celular iPhone 15 Pro"). Their products are in no part of the
+  balanced data. Each one also counts in the level it belongs to.
+- **More Portuguese names:** Portuguese names of test products that the balanced sample left out. Names of train
+  or valid products are not used, because Laya learned from those products and the limits were chosen on them.
+
+```{python}
+#| output: asis
+# The candidates of every entry: up to 10 per search, with their rank and Laya's score.
+found = pd.read_csv(balanced.CANDIDATES)
+entries = found.groupby("entry")[["part", "group", "level", "expected_product_id"]].first()
+counts = entries.groupby(["part", "group"]).size().rename("entries").to_frame()
+table(counts)
+```
+
+## 2. Training Splink
+
+**What Splink learns.** For each field, Splink puts a pair into one level (for the name: same words, very similar,
+similar, a little similar, different) and learns two numbers per level: how often it happens when the two products
+are the same (**m**), and when they are different (**u**). The level's weight is `log2(m / u)`: positive means
+"probably the same", negative "probably different", and a missing field weighs 0. To score a pair, the weights are
+added to a starting value and the sum is turned into a probability.
+
+**What it learns from.** The 1,050 training pairs, except the Portuguese names that share no word with the English
+one. Those teach Splink that two names can be completely different as long as brand and category agree, which causes
+wrong links. Laya learns from all 1,050.
+
+```{python}
+#| output: asis
+# Train Splink on the training pairs, without the Portuguese names that share no word.
+train = pairs[pairs["split"] == "train"]
+no_shared_word = (train["level"] == LEVELS[2]) & ~train["shares_word"]
+splink_train = train[~no_shared_word].reset_index(drop=True)
+settings = fit.fit_splink(splink_train, SEED)
+model = fit.fellegi_sunter_document(settings)
+print(
+    f"Splink learned from **{len(splink_train)} pairs** ({int(splink_train['y'].sum())} same), "
+    f"after leaving out {int(no_shared_word.sum())} Portuguese names that share no word. "
+    f"The starting probability is {model['prior']:.3f}, the share of same pairs.\n"
+)
+
+weights = fit.splink_weights(settings)
+shown = weights.assign(
+    m=weights["m"].map("{:.4f}".format),
+    u=weights["u"].map("{:.4f}".format),
+    weight=weights["match_weight"].map("{:+.2f}".format),
+)[["comparison", "level", "m", "u", "weight"]]
+table(shown, index=False)
+```
+
+```{python}
+#| fig-alt: Bar chart of Splink's weight per level. Positive bars push towards the same product, negative ones towards different products
+fig, ax = plt.subplots(figsize=(7, 4))
+plots.importance(ax, weights)
+plt.tight_layout()
+plt.show()
+```
+
+```{python}
+w = weights.set_index(["comparison", "level"])["match_weight"]
+w_brand = w["brand", "All other comparisons"]
+w_numbers = w["numbers", "All other comparisons"]
+w_name = w["name", "Exact match on name"]
+```
+
+**Reading it.** The longest bars decide the most. A different brand is close to a veto
+(`{python} f"{w_brand:+.2f}"`), and different numbers weigh a lot (`{python} f"{w_numbers:+.2f}"`), because the
+training data has pairs like "Thermos 20oz" and "Thermos 40oz". The same words in the name are only weak proof
+(`{python} f"{w_name:+.2f}"`): the training data also has many different products whose names share almost every
+word, such as "Phone Case Samsung Galaxy Fold" and "Phone Case Samsung Galaxy". Splink sees that two names are alike,
+but not which word changed, so it cannot tell those apart.
+
+## 3. How Laya was trained
+
+Laya is trained outside this page, because it needs a 680 MB model and about a minute of GPU time. The command is
+step 3 of the [setup](../README.md#setup), and the settings are in `train_laya`, in
+[`evaluation/portuguese.py`](../evaluation/portuguese.py). It starts from the published multilingual Laya, which
+was no better than guessing on Portuguese pairs, and goes 3 times over the same 1,050 training pairs. One setting
+mattered most: with Laya's default training loss, nearly every answer was 0 or 1, so no limit could separate sure
+links from doubtful ones.
+
+The output of a fresh training, on a MacBook with an M4 Pro chip:
+
+```text
+training Laya on 1050 pairs (450 matches)
+train items 945, calibration items 105, eval items 105 (calibration_slice), skipped {}, device mps
+epoch 1/3 mean loss 0.4050
+epoch 2/3 mean loss 0.2158
+epoch 3/3 mean loss 0.1995
+=== Calibration Evidence (in-sample calibration slice, 105 items; not held-out) ===
+Metric                 Before         After          Delta
+Accuracy               0.5333         0.9905         +0.4572
+ECE                    0.4279         0.0618         -0.3661
+```
+
+The calibration lines are measured on pairs the training saw, so they only show that training worked. This page
+reads Laya's scores from `evaluation/data/`, saved by `python -m evaluation.balanced score`, so it renders in seconds
+without the model.
+
+## 4. How good is each score?
+
+Before any limit, a first question: does the score put right pairs above wrong ones? This looks at **pairs**, all
+together, on the valid and test parts.
+
+```{python}
+# Splink's score for every pair and every candidate. A score of 1 for an equal name comes later.
+scorer = parse_matcher({"model": model, "policy": {"link_threshold": 1, "new_threshold": 0, "top_k": 5}})
+pairs["Splink"] = balanced.splink_scores(pairs, scorer)
+found["Splink"] = balanced.splink_scores(found, scorer)
+```
+
+```{python}
+#| output: asis
+# Average precision (bootstrap over entries) and AUC, for each part and each score.
+rows = {}
+for part in ["valid", "test"]:
+    frame = pairs[pairs["split"] == part]
+    for score in ["Splink", "Laya"]:
+        ap = metrics.interval(metrics.bootstrap(frame, metrics.average_precision(score), seed=SEED))
+        rows[part, score] = {
+            "pairs": len(frame),
+            "same": int(frame["y"].sum()),
+            "average precision [bootstrap]": ap,
+            "AUC": f"{roc_auc_score(frame['y'], frame[score]):.3f}",
+        }
+quality = pd.DataFrame(rows).T
+quality.index.names = ["part", "score"]
+table(quality)
+```
+
+```{python}
+#| fig-alt: Precision against recall on the test pairs, for Splink and Laya, and their calibration curves
+test_pairs = pairs[pairs["split"] == "test"]
+plots.COLORS.update({"Laya": "#0072b2"})
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+plots.precision_recall(axes[0], test_pairs, {"Splink": "Splink", "Laya": "Laya"}, "Test pairs: precision-recall")
+plots.reliability(axes[1], test_pairs, {"Splink": "Splink", "Laya": "Laya"}, "Test pairs: calibration")
+plt.tight_layout()
+plt.show()
+```
+
+**Reading it.** On the left, the closer a curve stays to the top right, the better: it links many right pairs
+before the first wrong ones. On the right, a curve on the diagonal means the score can be read as a probability;
+above it, the model is more careful than it says; below it, more confident.
+
+**Is Laya memorising?** If it were, it would make almost no mistakes on the training pairs and many on the test
+pairs. The share of wrong answers at 0.5, level by level:
+
+```{python}
+#| output: asis
+# The share of pairs on the wrong side of 0.5, by level and part.
+wrong = {
+    (score, part): ((rows_[score] >= 0.5) != (rows_["y"] == 1)).groupby(rows_["level"]).mean()
+    for score in ["Splink", "Laya"]
+    for part, rows_ in pairs.groupby("split")
+}
+memo = pd.DataFrame(wrong).reindex(columns=["train", "valid", "test"], level=1)
+memo.columns = [f"{score}: {part}" for score, part in memo.columns]
+table(memo.map("{:.0%}".format))
+```
+
+## 5. Choosing the limits
+
+A score becomes a decision through a limit: at or above it the entry is linked, below it a new product is created.
+An equal name always links, before any model. Both models get their limit from the same **cost rule**, on the
+**valid** entries:
+
+1. Give each mistake a price: a **wrong link costs 5**, a **duplicate costs 1**.
+2. Try every possible limit, and count the mistakes it would make.
+3. The cost of a limit is `5 × wrong links + 1 × duplicates`. The cheapest limit wins.
+
+The 5 is a choice, not a measurement: a wrong link is hard to notice, while a duplicate can be merged later. A higher
+price would raise the limit, giving fewer wrong links and more duplicates. Each model is chosen with its own search,
+as the importer runs them: Laya with LaBSE, Splink with TF-IDF.
+
+**Why a cost, and not precision and recall?** They measure the same two mistakes: a low precision means wrong links,
+and a low recall means products that existed but were created again, the duplicates. But they are two numbers, and
+a limit is one point, so any way to choose it hides a weight between them:
+
+| Way to choose | What it assumes |
+| --- | --- |
+| Precision of at least 99% | Only wrong links matter. The duplicates it creates are not counted at all |
+| The highest F1 | A wrong link and a duplicate are equally bad, which is not true here |
+| F-beta, with beta below 1 | Precision matters more, but "how much more" is hidden in a number that is hard to explain |
+| The cost rule | One wrong link is as bad as 5 duplicates, said openly |
+
+The cost rule is the same trade between precision and recall, with the weight said in plain words: to change the
+priority, change the 5. It also counts every entry the way the importer decides it, including new products, where
+creating a product is the right answer; precision and recall look only at links. The precision and recall at the
+chosen limits are shown below anyway, for readers used to them.
+
+```{python}
+#| output: asis
+# The best candidate of each entry, for a search and a score (balanced.best_candidates).
+def best(search: str, score: str) -> pd.DataFrame:
+    frame = balanced.best_candidates(found, [search], score)
+    return frame.join(entries[["group", "expected_product_id"]])
+
+
+def cost_table(frame: pd.DataFrame, chosen: float) -> pd.DataFrame:
+    """The chosen limit and its neighbours, with their errors on valid."""
+    options = sorted({s for s in frame["score"] if s > 0})
+    i = options.index(chosen)
+    rows = []
+    for limit in options[max(i - 1, 0) : i + 2]:
+        made = balanced.outcomes(frame, limit)
+        w, d = int((made == "wrong link").sum()), int((made == "missed").sum())
+        rows.append({"limit": f"{limit:.4f}", "wrong links": w, "duplicates": d,
+                     "cost": f"{balanced.WRONG_LINK_COST} × {w} + {d} = {balanced.WRONG_LINK_COST * w + d}"})
+    return pd.DataFrame(rows)
+
+
+valid_laya = best("LaBSE", "Laya").query("part == 'valid'")
+laya_link = balanced.choose_threshold(valid_laya)
+valid_splink = best("TF-IDF", "Splink").query("part == 'valid'")
+splink_link = balanced.choose_threshold(valid_splink)
+valid_pairs = pairs[pairs["split"] == "valid"]
+
+print(f"**Laya, with LaBSE:** links from **{laya_link:.4f}**. The chosen limit and its neighbours:\n")
+table(cost_table(valid_laya, laya_link), index=False)
+print(f"**Splink, with TF-IDF:** links from **{splink_link:.4f}**.\n")
+table(cost_table(valid_splink, splink_link), index=False)
+```
+
+```{python}
+#| fig-alt: Histograms of Laya and Splink scores on the valid pairs, same pairs and different pairs, with the limits marked
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+plots.score_histogram(axes[0], valid_pairs, "Laya", {"link": laya_link}, "Valid pairs: Laya")
+plots.score_histogram(axes[1], valid_pairs, "Splink", {"link": splink_link}, "Valid pairs: Splink")
+plt.tight_layout()
+plt.show()
+```
+
+**Reading it.** The fewer bars of one colour on the wrong side of a limit, the better the score. Laya's same pairs
+pile up near 1 and its different pairs near 0, with little in between. Splink's mix more in the middle, so any limit
+leaves more of them on the wrong side.
+
+**Precision and recall at the chosen limits,** on whole entries. Precision: of the entries linked, how many went to
+the right product. Recall: of the entries whose product is in the catalog, how many were linked to it.
+
+```{python}
+#| output: asis
+rows = {}
+for name, search, score, limit in [("Laya, with LaBSE", "LaBSE", "Laya", laya_link),
+                                   ("Splink, with TF-IDF", "TF-IDF", "Splink", splink_link)]:
+    frame = best(search, score)
+    for part in ["valid", "test"]:
+        f = frame[frame["part"] == part]
+        linked = f[f["score"] >= limit]
+        known = f[f["expected_product_id"].notna()]
+        rows[name, part] = {
+            "precision [bootstrap]": share(linked["right"]),
+            "recall [bootstrap]": share(known["right"] & (known["score"] >= limit)),
+        }
+pr = pd.DataFrame(rows).T
+pr.index.names = ["model", "part"]
+table(pr)
+```
+
+## 6. Finding the candidates: TF-IDF against LaBSE
+
+The search does not decide anything. It only has to put the right product among the candidates, because what it
+misses, no model can find later. Neither search is trained: TF-IDF weighs pieces of 3 letters by how rare they are in
+the catalog, and LaBSE is used as published.
+
+**Recall@k on the test entries whose right answer is a catalog product,** with a bootstrap interval at 5, the
+number the importer reads:
+
+```{python}
+#| output: asis
+# The rank of the right product in each search; empty when it is not in the first 10.
+known = entries[(entries["part"] == "test") & entries["expected_product_id"].notna()]
+right_rows = found[found["candidate_id"] == found["expected_product_id"]].set_index("entry")
+ranks = right_rows[["rank TF-IDF", "rank LaBSE"]].reindex(known.index)
+
+
+def recall_rows(index: pd.Index) -> dict:
+    row = {"entries": len(index)}
+    for search in ["TF-IDF", "LaBSE"]:
+        r = ranks.loc[index, f"rank {search}"]
+        row[f"{search} @1"] = f"{(r <= 1).mean():.0%}"
+        row[f"{search} @5 [bootstrap]"] = share(r <= 5)
+        row[f"{search} @10"] = f"{(r <= 10).mean():.0%}"
+    return row
+
+
+groups = {SHORT[l]: known.index[known["level"] == l] for l in LEVELS[:3]}
+groups["look-alikes, same product"] = known.index[known["group"] == "look-alike"]
+groups["more Portuguese names"] = known.index[known["group"] == "portuguese"]
+groups["all"] = known.index
+recall = pd.DataFrame({name: recall_rows(index) for name, index in groups.items()}).T
+recall.index.name = "test entries"
+table(recall)
+```
+
+**Reading it.** Both find almost every name written in English. The difference is Portuguese: LaBSE finds names
+by meaning, so "Pastilhas de Cloro para Piscina" finds "Pool Chlorine Tablets", while TF-IDF looks for shared
+letters. Reading 10 candidates instead of 5 would find a few more, at the cost of Laya reading twice as many.
+
+How long each search takes per entry, measured separately on the same computer (average of 20 Portuguese names; the
+larger catalog is the same one repeated 10 times):
+
+| Step | 975 products | 9,750 products |
+| --- | ---: | ---: |
+| Find, LaBSE | 22 ms | 178 ms |
+| Find, TF-IDF | 4 ms | 34 ms |
+| Decide, Laya | 34 ms | 43 ms |
+| Decide, Splink | 0.1 ms | 0.1 ms |
+
+## 7. The whole decision, on the test
+
+Now each search with each model, end to end, as the importer would decide. Each of the 4 options gets its own limit,
+chosen on valid with the cost rule of section 5.
+
+```{python}
+# Decide every entry with one search, one score and its limits.
+def decide(frame: pd.DataFrame, link: float) -> pd.Series:
+    """Link at or above the limit, create below it; then compare with the right answer."""
+    linked = frame["score"] >= link
+    return pd.Series(
+        np.select(
+            [linked & frame["right"], linked, frame["new"]],
+            ["right link", "wrong link", "right new"],
+            "duplicate",
+        ),
+        index=frame.index,
+    )
+
+
+options = {}
+for search in ["TF-IDF", "LaBSE"]:
+    for score in ["Splink", "Laya"]:
+        frame = best(search, score)
+        valid = frame[frame["part"] == "valid"]
+        link = balanced.choose_threshold(valid)
+        frame["outcome"] = decide(frame, link)
+        frame["right answer"] = frame["outcome"].isin(["right link", "right new"])
+        options[f"{search} + {score}"] = (frame[frame["part"] == "test"], link)
+LIGHT, DEFAULT = "TF-IDF + Splink", "LaBSE + Laya"
+```
+
+```{python}
+#| output: asis
+# One row per option: its limit and what happens to the 378 test entries.
+rows = {}
+for name, (frame, link) in options.items():
+    made = frame["outcome"].value_counts()
+    rows[name] = {
+        "link from": f"{link:.4f}",
+        "right [bootstrap]": share(frame["right answer"]),
+        "wrong links": int(made.get("wrong link", 0)),
+        "duplicates": int(made.get("duplicate", 0)),
+    }
+summary = pd.DataFrame(rows).T
+summary.index.name = "option"
+table(summary)
+```
+
+**By group.** The 250 balanced entries have the same number of each level; the look-alikes and the extra Portuguese
+names were written separately. Right answers, and in brackets the wrong links:
+
+```{python}
+#| output: asis
+rows = {}
+for name, (frame, _) in options.items():
+    row = {}
+    for group, part in frame.groupby("group"):
+        row[group] = f"{int(part['right answer'].sum())} of {len(part)} ({int((part['outcome'] == 'wrong link').sum())})"
+    rows[name] = row
+by_group = pd.DataFrame(rows).T[["balanced", "look-alike", "portuguese"]]
+by_group.index.name = "option"
+table(by_group)
+```
+
+**Is the difference real?** The difference in right answers between the default and the light option, on the same
+test entries, with a bootstrap interval:
+
+```{python}
+#| output: asis
+paired = pd.DataFrame({
+    "light": options[LIGHT][0]["right answer"].astype(int),
+    "default": options[DEFAULT][0]["right answer"].astype(int),
+})
+paired["entry_key"] = paired.index
+gap = metrics.bootstrap(paired, lambda f: float((f["default"] - f["light"]).mean()), seed=SEED)
+print(
+    f"LaBSE + Laya minus TF-IDF + Splink: **{gap[0]:+.1%}** of the test entries "
+    f"[bootstrap {gap[1]:+.1%}, {gap[2]:+.1%}]. "
+    + ("The whole interval is above zero, so the default is better on this test.\n"
+       if gap[1] > 0 else "The interval includes zero, so this test cannot tell the two apart.\n")
+)
+```
+
+**By level,** the share of right answers on all test entries:
+
+```{python}
+#| fig-alt: Share of right answers by level for the four options
+by_level = pd.DataFrame({
+    name: frame.groupby("level")["right answer"].mean().rename(index=SHORT)
+    for name, (frame, _) in options.items()
+})
+fig, ax = plt.subplots(figsize=(9, 3.5))
+plots.share_grid(ax, by_level.rename(columns=lambda c: c.replace(" + ", " / ")), "Share of right answers, test")
+plt.show()
+```
+
+**Who made each mistake?** A mistake on an entry whose product is in the catalog comes either from the search,
+which did not bring the right product among its 5 candidates, or from the model, which refused it or chose another.
+A wrong link on a new product always comes from the model.
+
+```{python}
+#| output: asis
+rows = {}
+for name, (frame, _) in options.items():
+    search = name.split(" + ")[0]
+    rank = right_rows[f"rank {search}"].reindex(frame.index)
+    mistake = ~frame["right answer"]
+    not_found = mistake & frame["expected_product_id"].notna() & ~(rank <= 5)
+    rows[name] = {
+        "mistakes": int(mistake.sum()),
+        "the search missed the product": int(not_found.sum()),
+        "the model decided wrongly": int((mistake & ~not_found).sum()),
+    }
+blame = pd.DataFrame(rows).T
+blame.index.name = "option"
+table(blame)
+```
+
+## 8. Where the default still fails
+
+The wrong links and duplicates of LaBSE + Laya on the test, entry by entry:
+
+```{python}
+#| output: asis
+frame = options[DEFAULT][0]
+names = dict(zip(found["candidate_id"], found["candidate_name"]))
+mistakes = frame[frame["outcome"].isin(["wrong link", "duplicate"])].assign(
+    level=lambda f: f["level"].map(SHORT),
+    right_product=lambda f: f["expected_product_id"].map(names).fillna("(a new product)"),
+    best_candidate=lambda f: f["linked_to"],
+    score=lambda f: f["score"].map("{:.3f}".format),
+)
+mistakes = mistakes.sort_values(["outcome", "level"])[
+    ["outcome", "group", "level", "entry_name", "right_product", "best_candidate", "score"]
+]
+table(mistakes, index=False)
+```
+
+**Reading it.** The wrong links are new products that differ from a catalog product by one word, and Portuguese
+names linked to another product of the same brand or room. Most duplicates are names written very differently from
+the catalog, which Laya refuses: the cheaper mistake, by design.
+
+## 9. The supplied file
+
+The real importer, with the Splink trained here and its limits, on a copy of the catalog and the supplied file. It
+runs twice: the second run must write nothing.
+
+```{python}
+#| output: asis
+policy = {"link_threshold": splink_link, "new_threshold": splink_link, "top_k": 5}
+final = parse_matcher({"model": model, "policy": policy})
+gold = dataset.load_gold()
+runs, sizes_ = replay.run_importer(final, gold)
+status = pd.DataFrame({f"run {i + 1}": r["status"].value_counts() for i, r in enumerate(runs)}).fillna(0).astype(int)
+table(status)
+outcome = runs[0]["outcome"].value_counts()
+print(
+    f"Against the expected answers: {outcome.get('correct link', 0)} right links and "
+    f"{outcome.get('correct new', 0)} right new product. After each run the catalog has "
+    f"{sizes_[1]['Product']} products and {sizes_[1]['SellerProduct']} seller links.\n"
+)
+```
+
+Both options give the same result on this file, because 266 of its 269 entries match by name before any model. Only
+the harder test above can tell them apart.
+
+## 10. What these numbers do not prove
+
+- **The labels may be wrong.** One LLM gave them, and no person has checked them. A 52-pair sheet for a person is
+  ready in `evaluation/data/audit.csv`, still empty.
+- **Claude wrote the hard cases for both training and test.** Real sellers may write differently, and a model can
+  learn the style of whoever wrote its data.
+- **The balanced test has the same number of each level.** Real files are mostly easy, so these shares are not what
+  a real file would give. They show where each option fails.
+- **The limits come from 250 valid entries,** and the cost of 5 per wrong link is a choice.
+- **Splink treats the fields as independent,** but brand and category are related, so its probabilities are rough.
+- **Numbers written as words** ("GoPro Hero Doze", twelve) are missed by both options: the training data has none.
+
+What I would do about them is in [Next steps](next-steps.md).
+
+## 11. What this page writes
+
+`artifacts/matcher.json` holds Splink's weights and limits, and a few reference pairs with their scores, which a test
+uses to check that the importer computes the same probabilities. Laya's limit is written to `artifacts/laya.json`.
+
+```{python}
+#| output: asis
+non_exact = valid_pairs[~valid_pairs["exact"]].sort_values("Splink")
+reference = non_exact.iloc[np.linspace(0, len(non_exact) - 1, 8).astype(int)]
+text = dataset.text_or_none
+reference_pairs = [
+    {
+        "pair_id": f"balanced-valid-{i}",
+        "entry": {"name": r.entry_name, "brand": text(r.entry_brand), "category": text(r.entry_category)},
+        "candidate": {"name": r.candidate_name, "brand": text(r.candidate_brand), "category": text(r.candidate_category)},
+        "probability": float(r.Splink),
+    }
+    for i, r in zip(reference.index, reference.itertuples())
+]
+document = {
+    "model": model,
+    "policy": policy,
+    "fitted_on": {
+        "pairs_sha256": dataset.sha256(balanced.PAIRS),
+        "seed": SEED,
+        "fit_set": "balanced train pairs, without Portuguese names that share no word",
+        "fit_pairs": len(splink_train),
+        "fit_matches": int(splink_train["y"].sum()),
+        "command": 'uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"',
+    },
+    "validation": {
+        "set": "balanced valid entries, searched with TF-IDF",
+        "entries": int(len(valid_splink)),
+        "rule": f"cheapest limit, cost = {balanced.WRONG_LINK_COST} x wrong links + duplicates; "
+        "one limit: link at or above it, create below it",
+    },
+    "reference_pairs": reference_pairs,
+}
+check = parse_matcher(json.loads(json.dumps(document)))  # exactly what the importer will read
+for ref in reference_pairs:
+    e, c = ref["entry"], ref["candidate"]
+    p = match_probability(Product(0, e["name"], e["brand"], e["category"]),
+                          Product(0, c["name"], c["brand"], c["category"]), check)
+    assert abs(p - ref["probability"]) < 1e-9, (ref, p)
+(ROOT / "artifacts" / "matcher.json").write_text(
+    json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+)
+
+laya_path = ROOT / "artifacts" / "laya.json"
+laya_doc = json.loads(laya_path.read_text(encoding="utf-8"))
+laya_doc["policy"].update(link_threshold=round(laya_link, 4), new_threshold=round(laya_link, 4))
+laya_path.write_text(json.dumps(laya_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"Wrote `artifacts/matcher.json` (Splink links from {splink_link:.4f}) and `artifacts/laya.json` "
+      f"(Laya links from {laya_link:.4f}).\n")
+```
+
+To render this page again, from the repository root:
+
+```bash
+uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"
+```
+
+To compute the saved candidates and Laya's scores again (this needs both models, see the
+[setup](../README.md#setup)):
+
+```bash
+uv run --extra evaluation --extra language python -m evaluation.balanced score
+```

@@ -46,16 +46,25 @@ def connect(path: Path) -> sqlite3.Connection:
 
 def migrate(connection: sqlite3.Connection) -> None:
     """Idempotent. The seller's Id is an opaque string (some are UUIDs), so the column becomes
-    TEXT; the table is rebuilt because SQLite cannot change a column type. Then the indexes."""
+    TEXT; the table is rebuilt because SQLite cannot change a column type. Then the indexes.
+
+    It runs inside the caller's transaction, after the write lock is taken, so the check and the
+    change see the same table: another import cannot write between them.
+    """
+    if not connection.in_transaction:
+        raise sqlite3.ProgrammingError("migrate must run inside the import's transaction")
     column_types = {
         row[1]: row[2] for row in connection.execute("PRAGMA table_info(SellerProduct)")
     }
-    script = INDEXES
+    statements = []
     if column_types["SellerProductId"].upper() != "TEXT":
         if count(connection, "SellerProduct"):
             raise sqlite3.DatabaseError("SellerProduct has rows: refusing to rebuild it")
-        script = "DROP TABLE SellerProduct;" + SELLER_PRODUCT + INDEXES
-    connection.executescript(f"BEGIN; {script} COMMIT;")
+        statements = ["DROP TABLE SellerProduct", SELLER_PRODUCT]
+    # executescript would commit on its own and end the transaction, so one statement at a time.
+    for statement in statements + INDEXES.split(";"):
+        if statement.strip():
+            connection.execute(statement)
 
 
 def count(connection: sqlite3.Connection, table: str) -> int:

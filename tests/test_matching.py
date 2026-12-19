@@ -213,9 +213,12 @@ def test_the_same_iphone_written_another_way_links(matcher, name):
     assert match(entry(name, "Apple", "Electronics"), Catalog([IPHONE]), matcher).status == "LINKED"
 
 
-@pytest.mark.xfail(strict=True, reason="known defect: a sibling product links to the wrong one")
-@pytest.mark.parametrize(
-    "name", ["iPhone 14 Pro", "iPhone 16 Pro", "iPhone 15", "iPhone 15 Pro Max"]
-)
-def test_another_iphone_does_not_link(matcher, name):
+@pytest.mark.parametrize("name", ["iPhone 14 Pro", "iPhone 16 Pro"])
+def test_an_iphone_with_another_number_does_not_link(matcher, name):
+    assert match(entry(name, "Apple", "Electronics"), Catalog([IPHONE]), matcher).status != "LINKED"
+
+
+@pytest.mark.xfail(strict=True, reason="known defect: Splink cannot tell which word changed")
+@pytest.mark.parametrize("name", ["iPhone 15", "iPhone 15 Pro Max"])
+def test_an_iphone_with_another_word_does_not_link(matcher, name):
     assert match(entry(name, "Apple", "Electronics"), Catalog([IPHONE]), matcher).status != "LINKED"

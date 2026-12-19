@@ -1,0 +1,7 @@
+# Pairs each .qmd with a <name>.cells.py in Jupytext's percent format (`# %%` cells), so the
+# code can be run cell by cell in an editor REPL. The .qmd is the source; the .cells.py files
+# are local and git-ignored. Sync with:
+#   QUARTO_PYTHON=.venv/bin/python uv run --extra evaluation --with jupytext jupytext --sync <file>
+formats = "qmd,.cells.py:percent"
+# Write no Jupytext/kernel metadata into the files (the .qmd header stays as written).
+notebook_metadata_filter = "-all"

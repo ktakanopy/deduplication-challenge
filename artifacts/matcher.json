@@ -2,59 +2,59 @@
   "model": {
     "type": "fellegi_sunter",
     "feature_version": 1,
-    "prior": 0.25959465286761535,
+    "prior": 0.3775933609958506,
     "comparisons": {
       "name": {
         "exact": {
           "splink_label": "Exact match on name",
           "sql_condition": "\"name_l\" = \"name_r\"",
-          "m": 0.834717607973422,
-          "u": 9.998000399920017e-05,
-          "match_weight": 13.027360999014162
+          "m": 0.5192307692307693,
+          "u": 0.25,
+          "match_weight": 1.0544477840223765
         },
         "jw>=0.95": {
           "splink_label": "Jaro-Winkler distance of name >= 0.95",
           "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.95",
-          "m": 0.036544850498338874,
-          "u": 9.998000399920017e-05,
-          "match_weight": 8.513812831585168
+          "m": 0.08516483516483517,
+          "u": 0.011666666666666667,
+          "match_weight": 2.8678654386264557
         },
         "jw>=0.88": {
           "splink_label": "Jaro-Winkler distance of name >= 0.88",
           "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.88",
-          "m": 0.07308970099667775,
-          "u": 0.02853244144415147,
-          "match_weight": 1.3570649319226449
+          "m": 0.17857142857142858,
+          "u": 0.12833333333333333,
+          "match_weight": 0.4766053226307378
         },
         "jw>=0.75": {
           "splink_label": "Jaro-Winkler distance of name >= 0.75",
           "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.75",
-          "m": 0.024916943521594685,
-          "u": 0.12577566024360648,
-          "match_weight": -2.3356537491543943
+          "m": 0.06868131868131869,
+          "u": 0.22833333333333333,
+          "match_weight": -1.7331518428886172
         },
         "else": {
           "splink_label": "All other comparisons",
           "sql_condition": "ELSE",
-          "m": 0.030730897009966777,
-          "u": 0.8454919383042436,
-          "match_weight": -4.782029214966245
+          "m": 0.14835164835164835,
+          "u": 0.38166666666666665,
+          "match_weight": -1.3632922356362907
         }
       },
       "numbers": {
         "exact": {
           "splink_label": "Exact match on numbers",
           "sql_condition": "\"numbers_l\" = \"numbers_r\"",
-          "m": 0.9845559845559846,
-          "u": 0.053554040895813046,
-          "match_weight": 4.20040590196584
+          "m": 0.9652173913043478,
+          "u": 0.1067193675889328,
+          "match_weight": 3.177031887936572
         },
         "else": {
           "splink_label": "All other comparisons",
           "sql_condition": "ELSE",
-          "m": 0.015444015444015444,
-          "u": 0.9464459591041869,
-          "match_weight": -5.937400324974139
+          "m": 0.034782608695652174,
+          "u": 0.8932806324110671,
+          "match_weight": -4.682675438665253
         }
       },
       "brand": {
@@ -62,66 +62,66 @@
           "splink_label": "Exact match on brand",
           "sql_condition": "\"brand_l\" = \"brand_r\"",
           "m": 0.9999000099990001,
-          "u": 0.0644,
-          "match_weight": 3.9566512391437376
+          "u": 0.5973154362416108,
+          "match_weight": 0.7432908272046691
         },
         "else": {
           "splink_label": "All other comparisons",
           "sql_condition": "ELSE",
           "m": 9.999000099990002e-05,
-          "u": 0.9356,
-          "match_weight": -13.191820408643522
+          "u": 0.40268456375838924,
+          "match_weight": -11.9755787169869
         }
       },
       "category": {
         "exact": {
           "splink_label": "Exact match on category",
           "sql_condition": "\"category_l\" = \"category_r\"",
-          "m": 0.8926458157227388,
-          "u": 0.2966180577102079,
-          "match_weight": 1.5894814260974617
+          "m": 0.9519774011299436,
+          "u": 0.7040280210157618,
+          "match_weight": 0.43529447528277543
         },
         "else": {
           "splink_label": "All other comparisons",
           "sql_condition": "ELSE",
-          "m": 0.1073541842772612,
-          "u": 0.7033819422897921,
-          "match_weight": -2.7119298742488636
+          "m": 0.0480225988700565,
+          "u": 0.29597197898423816,
+          "match_weight": -2.6236752097519993
         }
       }
     },
     "training": {
-      "entry_records": 4638,
-      "candidate_records": 4638,
+      "entry_records": 964,
+      "candidate_records": 964,
       "m_method": "estimate_m_from_pairwise_labels on the labelled fit matches",
-      "m_labelled_matches": 1204,
+      "m_labelled_matches": 364,
       "u_source": "candidates",
       "u_method": "level frequencies among the labelled fit non-matches (retrieved neighbours), levels assigned by Splink",
-      "u_labelled_non_matches": 3434,
+      "u_labelled_non_matches": 600,
       "u_random_max_pairs": 5000000,
-      "possible_entry_candidate_pairs": 21511044,
+      "possible_entry_candidate_pairs": 929296,
       "random_sampling_u": {
         "name": [
-          0.001643632564145206,
-          5.405871601883554e-05,
-          0.0003478740275105218,
-          0.002438625819185562,
-          0.9955158088731398
+          0.0017066682736178785,
+          0.00013235825829445086,
+          0.0006790086258845405,
+          0.0031895111998760353,
+          0.9942924536423271
         ],
         "numbers": [
-          0.006788225128848749,
-          0.9932117748711512
+          0.009649872063966149,
+          0.9903501279360338
         ],
         "brand": [
-          0.0038132673115699738,
-          0.99618673268843
+          0.005392634330382462,
+          0.9946073656696175
         ],
         "category": [
-          0.05362407857044947,
-          0.9463759214295505
+          0.05931548519281585,
+          0.9406845148071842
         ]
       },
-      "prior": 0.25959465286761535,
+      "prior": 0.3775933609958506,
       "prior_basis": "match rate among the labelled fit pairs",
       "seed": 20261219,
       "smoothing_floor": 0.0001,
@@ -129,12 +129,12 @@
     },
     "splink_settings": {
       "link_type": "link_only",
-      "probability_two_random_records_match": 0.25959465286761535,
+      "probability_two_random_records_match": 0.3775933609958506,
       "retain_matching_columns": true,
       "retain_intermediate_calculation_columns": true,
       "additional_columns_to_retain": [],
       "sql_dialect": "duckdb",
-      "linker_uid": "nnw7iu4s",
+      "linker_uid": "urk8x8z0",
       "em_convergence": 0.0001,
       "max_iterations": 25,
       "bayes_factor_column_prefix": "bf_",
@@ -157,40 +157,40 @@
             {
               "sql_condition": "\"name_l\" = \"name_r\"",
               "label_for_charts": "Exact match on name",
-              "m_probability": 0.834717607973422,
-              "u_probability": 9.998000399920017e-05,
+              "m_probability": 0.5192307692307693,
+              "u_probability": 0.25,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.95",
               "label_for_charts": "Jaro-Winkler distance of name >= 0.95",
-              "m_probability": 0.036544850498338874,
-              "u_probability": 9.998000399920017e-05,
+              "m_probability": 0.08516483516483517,
+              "u_probability": 0.011666666666666667,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.88",
               "label_for_charts": "Jaro-Winkler distance of name >= 0.88",
-              "m_probability": 0.07308970099667775,
-              "u_probability": 0.02853244144415147,
+              "m_probability": 0.17857142857142858,
+              "u_probability": 0.12833333333333333,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "jaro_winkler_similarity(\"name_l\", \"name_r\") >= 0.75",
               "label_for_charts": "Jaro-Winkler distance of name >= 0.75",
-              "m_probability": 0.024916943521594685,
-              "u_probability": 0.12577566024360648,
+              "m_probability": 0.06868131868131869,
+              "u_probability": 0.22833333333333333,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "ELSE",
               "label_for_charts": "All other comparisons",
-              "m_probability": 0.030730897009966777,
-              "u_probability": 0.8454919383042436,
+              "m_probability": 0.14835164835164835,
+              "u_probability": 0.38166666666666665,
               "fix_m_probability": false,
               "fix_u_probability": false
             }
@@ -210,16 +210,16 @@
             {
               "sql_condition": "\"numbers_l\" = \"numbers_r\"",
               "label_for_charts": "Exact match on numbers",
-              "m_probability": 0.9845559845559846,
-              "u_probability": 0.053554040895813046,
+              "m_probability": 0.9652173913043478,
+              "u_probability": 0.1067193675889328,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "ELSE",
               "label_for_charts": "All other comparisons",
-              "m_probability": 0.015444015444015444,
-              "u_probability": 0.9464459591041869,
+              "m_probability": 0.034782608695652174,
+              "u_probability": 0.8932806324110671,
               "fix_m_probability": false,
               "fix_u_probability": false
             }
@@ -240,14 +240,14 @@
               "sql_condition": "\"brand_l\" = \"brand_r\"",
               "label_for_charts": "Exact match on brand",
               "m_probability": 0.9999000099990001,
-              "u_probability": 0.0644,
+              "u_probability": 0.5973154362416108,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "ELSE",
               "label_for_charts": "All other comparisons",
-              "u_probability": 0.9356,
+              "u_probability": 0.40268456375838924,
               "fix_m_probability": false,
               "fix_u_probability": false,
               "m_probability": 9.999000099990002e-05
@@ -268,16 +268,16 @@
             {
               "sql_condition": "\"category_l\" = \"category_r\"",
               "label_for_charts": "Exact match on category",
-              "m_probability": 0.8926458157227388,
-              "u_probability": 0.2966180577102079,
+              "m_probability": 0.9519774011299436,
+              "u_probability": 0.7040280210157618,
               "fix_m_probability": false,
               "fix_u_probability": false
             },
             {
               "sql_condition": "ELSE",
               "label_for_charts": "All other comparisons",
-              "m_probability": 0.1073541842772612,
-              "u_probability": 0.7033819422897921,
+              "m_probability": 0.0480225988700565,
+              "u_probability": 0.29597197898423816,
               "fix_m_probability": false,
               "fix_u_probability": false
             }
@@ -288,116 +288,40 @@
     }
   },
   "policy": {
-    "link_threshold": 0.5,
-    "new_threshold": 0.1728897834161975,
+    "link_threshold": 0.7403992704864986,
+    "new_threshold": 0.7403992704864986,
     "top_k": 5
   },
   "fitted_on": {
-    "pairs_sha256": "a060816c116bc5a3fe377afd4e79eda1aa3c00379e0d6b1f037e78e2984cd523",
+    "pairs_sha256": "37018966a5b2d8cdb99537a3c79a7ffd70f5d123809113c9e4749e662f9e0fa2",
     "seed": 20261219,
-    "fit_set": "train split, cross_split rows dropped, unrecoverable Portuguese positives excluded",
-    "fit_pairs": 4638,
-    "fit_matches": 1204,
-    "excluded_unrecoverable_portuguese": 80,
-    "dropped_cross_split": 1785,
-    "command": "uv run --extra evaluation jupyter nbconvert --to notebook --execute --inplace evaluation/consolidation.ipynb"
+    "fit_set": "balanced train pairs, without Portuguese names that share no word",
+    "fit_pairs": 964,
+    "fit_matches": 364,
+    "command": "uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir \"$PWD/docs\""
   },
   "validation": {
-    "set": "valid, select half (by product id, seeded)",
-    "pairs": 663,
-    "matches": 216,
-    "comparison": [
-      {
-        "model": "A",
-        "average_precision": "0.791 [0.748, 0.834]",
-        "recall@P>=0.99": 0.69,
-        "link_threshold": 1.0,
-        "precision": "1.000 [1.000, 1.000]",
-        "recall": "0.690 [0.628, 0.755]",
-        "f1": "0.816 [0.771, 0.860]"
-      },
-      {
-        "model": "B",
-        "average_precision": "0.926 [0.901, 0.949]",
-        "recall@P>=0.99": 0.778,
-        "link_threshold": 0.8556,
-        "precision": "0.994 [0.981, 1.000]",
-        "recall": "0.778 [0.723, 0.830]",
-        "f1": "0.873 [0.836, 0.906]"
-      },
-      {
-        "model": "Splink",
-        "average_precision": "0.997 [0.994, 0.999]",
-        "recall@P>=0.99": 0.968,
-        "link_threshold": 0.3732,
-        "precision": "1.000 [1.000, 1.000]",
-        "recall": "0.968 [0.943, 0.987]",
-        "f1": "0.984 [0.971, 0.993]"
-      }
-    ],
-    "splink_minus_b_average_precision": [
-      0.0715804618489353,
-      0.04907360841975074,
-      0.09577511593978538
-    ],
-    "shipping_rule": "Splink if better than B by more than the paired bootstrap interval",
-    "verdict": "Splink is better than name similarity and the interval excludes zero: Splink ships.",
-    "rule_threshold": 0.373217024546349,
-    "cost_floor": 0.5,
-    "at_link_threshold": {
-      "tp": 194,
-      "fp": 0,
-      "fn": 22,
-      "precision": 1.0,
-      "recall": 0.8981481481481481,
-      "f1": 0.9463414634146341
-    }
+    "set": "balanced valid entries, searched with TF-IDF",
+    "entries": 250,
+    "rule": "cheapest limit, cost = 5 x wrong links + duplicates; one limit: link at or above it, create below it"
   },
   "reference_pairs": [
     {
-      "pair_id": "file-0050-0069",
+      "pair_id": "balanced-valid-1433",
       "entry": {
-        "name": "Soundbar Sony HT-S350",
-        "brand": "Sony",
-        "category": "Audio"
-      },
-      "candidate": {
-        "name": "Sous Vide Anova",
-        "brand": "Anova",
-        "category": "Kitchen"
-      },
-      "probability": 3.3919581711287395e-09
-    },
-    {
-      "pair_id": "syn-0493-r1-0669",
-      "entry": {
-        "name": "Door  Mat Outdoor",
-        "brand": "Gorilla Grip",
-        "category": "Home Decor"
-      },
-      "candidate": {
-        "name": "Outdoor Sectional Sofa",
-        "brand": "Devoko",
+        "name": "Pátio Umbrella 9 Feet",
+        "brand": "ABBA PATIO",
         "category": "Outdoor"
       },
-      "probability": 2.0786721301365054e-07
-    },
-    {
-      "pair_id": "syn-0558-r2-0894",
-      "entry": {
-        "name": " Oil and Vinegar Dispenser  ",
-        "brand": "Tablecraft",
-        "category": "Kitchen"
-      },
       "candidate": {
-        "name": "Apple Cider Vinegar Gummies",
-        "brand": "Goli",
-        "category": "Supplements"
+        "name": "Umbrella Golf Size",
+        "brand": "GustBuster",
+        "category": "Accessories"
       },
-      "probability": 2.0786721301365054e-07
+      "probability": 2.8627287785938104e-07
     },
     {
-      "pair_id": "syn-0173-r2-0835",
+      "pair_id": "balanced-valid-1458",
       "entry": {
         "name": "Bike Mountain  Trek",
         "brand": "Trek",
@@ -408,63 +332,91 @@
         "brand": "Alpcour",
         "category": "Fitness"
       },
-      "probability": 1.13296889669151e-06
+      "probability": 7.351956052596381e-06
     },
     {
-      "pair_id": "syn-0242-r1-0679",
+      "pair_id": "balanced-valid-1470",
       "entry": {
-        "name": "night light projector",
-        "brand": null,
-        "category": null
+        "name": "Zinc 50mg  ",
+        "brand": "Nature Made",
+        "category": "Supplements"
+      },
+      "candidate": {
+        "name": "Vitamin C 1000mg",
+        "brand": "Nature Made",
+        "category": "Supplements"
+      },
+      "probability": 0.020360494857907557
+    },
+    {
+      "pair_id": "balanced-valid-1507",
+      "entry": {
+        "name": "Lights Pathway 8-Pack Solar",
+        "brand": "BAXIA",
+        "category": "Outdoor"
       },
       "candidate": {
         "name": "Solar Lights Pathway 12-Pack",
         "brand": "BAXIA",
         "category": "Outdoor"
       },
-      "probability": 0.00020790554217507524
+      "probability": 0.09995375850462372
     },
     {
-      "pair_id": "syn-0268-r2-0324",
+      "pair_id": "balanced-valid-1544",
       "entry": {
-        "name": "Stylus Samsung S Pen",
+        "name": "Pajamas Set Flannel",
         "brand": null,
-        "category": "Acessórios"
+        "category": "Apparel"
       },
       "candidate": {
-        "name": "Sports Sunglasses Oakley",
-        "brand": "Oakley",
-        "category": "Accessories"
+        "name": "Pajamas Set Cotton",
+        "brand": "Hanes",
+        "category": "Apparel"
       },
-      "probability": 0.001941224846467167
+      "probability": 0.24176726674219096
     },
     {
-      "pair_id": "syn-0760-r1-0797",
+      "pair_id": "balanced-valid-1560",
       "entry": {
-        "name": "Putting Mat Practice Green",
-        "brand": null,
-        "category": "Sports"
+        "name": "Brush Boar Bristle Pastry",
+        "brand": "OXO",
+        "category": "Kitchen"
       },
       "candidate": {
-        "name": "Pitching Machine Automatic",
-        "brand": "Louisville Slugger",
-        "category": "Sports"
+        "name": "Pastry Brush Silicone",
+        "brand": "OXO",
+        "category": "Kitchen"
       },
-      "probability": 0.03693426659737162
+      "probability": 0.3480084416296419
     },
     {
-      "pair_id": "syn-0672-j1-0672",
+      "pair_id": "balanced-valid-1651",
       "entry": {
-        "name": "9 Feet Patio Umbrella",
-        "brand": "Abba Patio",
-        "category": "Outdoor"
+        "name": "Slate Charcuterie Board",
+        "brand": "VonShef",
+        "category": "Kitchen"
       },
       "candidate": {
-        "name": "Patio Umbrella 9 Feet",
-        "brand": "Abba Patio",
-        "category": "Outdoor"
+        "name": "Charcuterie Board Slate",
+        "brand": "VonShef",
+        "category": "Kitchen"
       },
-      "probability": 0.9999996023081019
+      "probability": 0.7403992704864986
+    },
+    {
+      "pair_id": "balanced-valid-1674",
+      "entry": {
+        "name": "5 ft Standard Barbell",
+        "brand": "CAP Barbell",
+        "category": "Fitness"
+      },
+      "candidate": {
+        "name": "Barbell Standard 5 Feet",
+        "brand": "CAP Barbell",
+        "category": "Fitness"
+      },
+      "probability": 0.9890905967453474
     }
   ]
 }

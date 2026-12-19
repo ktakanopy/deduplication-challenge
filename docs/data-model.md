@@ -16,6 +16,11 @@ For example, three sellers offer the same iPad. After the import it is one row i
 
 `SellerProductId` is the `Id` the seller sent: the seller's own code for the listing.
 
+- **The Id must be text in the JSON.** A number, such as `123`, makes the entry `INVALID`: the supplied file has
+  only text Ids, and guessing how to write a number (`123`, `00123`, `1.0`) could join two different Ids.
+- **Seller names and Ids are kept as sent, spaces included.** `"MegaStore "` and `"MegaStore"` are two sellers.
+  The supplied file has no such case; trimming them is a [next step](next-steps.md).
+
 ## What changed, and why
 
 | Change | Problem it solves |
@@ -35,7 +40,10 @@ makes the changes that are missing. This is the function `migrate`, in
    the import stops with an error instead.
 2. **Unique rule and index.** Each is created if it does not exist.
 
-Both steps are saved together or not at all. On a catalog that is already up to date, nothing changes.
+Both steps run inside the import's own transaction, after the write lock is taken. So they are saved
+together with the import, or not at all, and a second import running at the same time can never rebuild the
+table after the first one has written to it ([why](architecture.md#two-imports-at-the-same-time)). On a catalog
+that is already up to date, nothing changes.
 
 ## What an import writes
 

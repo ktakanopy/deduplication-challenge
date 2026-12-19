@@ -219,6 +219,8 @@ def test_cli_retriever_without_matcher_is_an_error(make_catalog, write_entries):
 
 def test_cli_uses_labse_and_laya_by_default(make_catalog, write_entries, monkeypatch):
     chosen = []
+    monkeypatch.setattr(cli, "retriever_setup_problem", lambda name: None)
+    monkeypatch.setattr(cli, "matcher_setup_problem", lambda name, path: None)
     monkeypatch.setattr(cli, "make_matcher", lambda name, path: chosen.append(name))
     monkeypatch.setattr(cli, "make_retriever", lambda name: chosen.append(name))
     assert run(make_catalog, write_entries).exit_code == 0
@@ -258,3 +260,35 @@ def test_setup_problem_names_what_labse_is_missing(monkeypatch):
     monkeypatch.setattr(retrieval, "find_spec", lambda name: object())
     monkeypatch.setattr(retrieval, "LABSE", ("nobody/no-such-model", "0" * 40))
     assert "not downloaded" in retrieval.setup_problem("labse")
+
+
+def test_cli_stops_before_loading_labse_when_it_is_not_downloaded(
+    make_catalog, write_entries, monkeypatch
+):
+    loaded = []
+    monkeypatch.setattr(cli, "retriever_setup_problem", lambda name: "LaBSE is not downloaded yet")
+    monkeypatch.setattr(cli, "matcher_setup_problem", lambda name, path: None)
+    monkeypatch.setattr(cli, "make_matcher", lambda name, path: loaded.append(name))
+    monkeypatch.setattr(cli, "make_retriever", lambda name: loaded.append(name))
+    result = run(make_catalog, write_entries, "--retriever", "labse", "--matcher", "splink")
+    assert result.exit_code == 1
+    assert "LaBSE is not downloaded yet" in result.stderr
+    assert "--retriever tfidf --matcher splink" in result.stderr
+    assert loaded == []  # nothing loaded, so nothing downloaded
+
+
+def test_cli_gives_the_setup_hint_only_for_labse_and_laya(make_catalog, write_entries, tmp_path):
+    missing = str(tmp_path / "x.json")
+    result = run(
+        make_catalog,
+        write_entries,
+        "--retriever",
+        "tfidf",
+        "--matcher",
+        "splink",
+        "--matcher-file",
+        missing,
+    )
+    assert result.exit_code == 1
+    assert "cannot read" in result.stderr
+    assert cli.SETUP_HINT not in result.stderr

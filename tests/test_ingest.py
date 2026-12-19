@@ -238,3 +238,36 @@ def test_two_imports_at_once_do_not_create_the_same_product_twice(make_catalog, 
 
     assert statuses == {"StoreA": "CREATED", "StoreB": "LINKED"}
     assert rows(catalog, "SELECT COUNT(*) FROM Product WHERE Name LIKE 'Harmonica%'") == [(1,)]
+
+
+def test_two_first_imports_keep_both_sellers_links(make_catalog, write_entries, monkeypatch):
+    """On a catalog never migrated, the second import must not rebuild the table after the first
+    one has written to it. Import A starts while import B is checking whether to migrate."""
+    import threading
+    import time
+
+    catalog = make_catalog([("Mouse Logitech MX Master", "Logitech")])  # not migrated
+    files = {
+        seller: write_entries(
+            [entry("Mouse Logitech MX Master", seller=seller, id=f"{seller}-1")], f"{seller}.json"
+        )
+        for seller in ("StoreA", "StoreB")
+    }
+    first = threading.Thread(target=consolidate.consolidate_file, args=(catalog, files["StoreA"]))
+    real_count = db.count
+
+    def count_and_let_a_run(connection, table):
+        result = real_count(connection, table)
+        if table == "SellerProduct" and first.ident is None:
+            first.start()  # A runs now, after B has counted and before B changes the table
+            time.sleep(0.3)
+        return result
+
+    monkeypatch.setattr(db, "count", count_and_let_a_run)
+    consolidate.consolidate_file(catalog, files["StoreB"])
+    first.join()
+
+    assert sorted(rows(catalog, "SELECT SellerName FROM SellerProduct")) == [
+        ("StoreA",),
+        ("StoreB",),
+    ]

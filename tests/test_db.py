@@ -15,7 +15,9 @@ def schema(path):
 
 def migrated(path):
     connection = db.connect(path)
-    db.migrate(connection)
+    with connection:
+        connection.execute("BEGIN IMMEDIATE")
+        db.migrate(connection)
     return connection
 
 
@@ -64,3 +66,9 @@ def test_missing_tables_are_a_clear_error(tmp_path):
     sqlite3.connect(path).close()
     with pytest.raises(sqlite3.DatabaseError, match="Product and SellerProduct"):
         db.connect(path)
+
+
+def test_migrate_refuses_to_run_outside_a_transaction(make_catalog):
+    with closing(db.connect(make_catalog([("Garden Hose", None)]))) as connection:
+        with pytest.raises(sqlite3.ProgrammingError):
+            db.migrate(connection)

@@ -33,3 +33,6 @@ research/wdc-laya/training/laya_files/
 
 # Fine-tuned models (hundreds of MB): rebuilt by evaluation/portuguese.py and balanced.py.
 /models/
+
+# Jupytext copies of the .qmd files, for running cells in an editor REPL (see jupytext.toml).
+*.cells.py

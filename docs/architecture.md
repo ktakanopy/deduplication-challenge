@@ -43,9 +43,11 @@ What each import reads:
 | LaBSE in the Hugging Face cache | `retrieval.py` | `--retriever labse`, the default |
 | Nothing | `retrieval.py` | `--retriever tfidf`: it is built from the catalog names at each import |
 
-**A missing model is a clear error, not a silent download.** The command line stops with what is missing and
-how to import without it (`--retriever tfidf --matcher splink`). The app checks the files before loading anything,
-with `setup_problem` in `retrieval.py` and `matcher.py`; see [below](#the-browser-app).
+**A missing model is a clear error, not a silent download.** Before loading anything, the command line and the
+app ask `setup_problem`, in `retrieval.py` and `matcher.py`, whether the chosen models are there. The command line
+then stops with what is missing and how to import without it (`--retriever tfidf --matcher splink`), and the app
+starts with the light option ([below](#the-browser-app)). Without this check, loading LaBSE would quietly download
+1.9 GB.
 
 ## Data flow
 
@@ -166,16 +168,24 @@ Both sellers' "Harmonica Hohner Special 20" would then be created, and the catal
 4. If the wait passes 60 seconds, the second import stops with `error: database is locked`. It has written
    nothing, so it can simply be run again.
 
-The first version took the lock only at its first write, after reading the catalog. A test with the two sellers
-created the harmonica twice. Taking the lock first fixed it, and that test now runs with the others.
+**The migration is inside the lock too.** On a catalog that was never migrated, the first import rebuilds the
+`SellerProduct` table. If the check ("is the table still empty?") and the rebuild were not under the same lock, a
+second import could check, wait while the first one wrote its links, and then rebuild the table, deleting those
+links. Because the migration runs after the lock is taken, the second import checks only when the first one has
+finished, sees the table already migrated, and changes nothing.
+
+Both problems were found and fixed after the first version. A test with the two sellers created the harmonica
+twice, and a review forced the second case and lost 268 links. Taking the lock before anything else fixed both,
+and the two tests now run with the others.
 
 | Where | What happens there |
 | --- | --- |
 | [`db.py`, lines 31 to 38](../src/catalog/db.py#L31-L38) | The catalog is opened with a 60-second wait for the lock. Python's default, 5 seconds, is shorter than one import with LaBSE and Laya |
-| [`consolidate.py`, line 230](../src/catalog/consolidate.py#L230) | `BEGIN IMMEDIATE` takes the lock at once, before the catalog is read on the next lines |
-| [`consolidate.py`, line 227](../src/catalog/consolidate.py#L227) | `with connection:` keeps every write of the file in one transaction: saved at the end, undone on any error |
+| [`consolidate.py`, lines 230 and 231](../src/catalog/consolidate.py#L230-L231) | `BEGIN IMMEDIATE` takes the lock at once. Only then does the migration run and the catalog get read |
+| [`consolidate.py`, line 226](../src/catalog/consolidate.py#L226) | `with connection:` keeps every write of the file in one transaction: saved at the end, undone on any error |
 | [`cli.py`, line 52](../src/catalog/cli.py#L52) | A lock still busy after 60 seconds is printed as `error: database is locked`, with exit code 1 |
 | [`test_ingest.py`, line 206](../tests/test_ingest.py#L206) | Two imports with the same new product, started 0.1 seconds apart: one product created, the second seller linked to it |
+| [`test_ingest.py`, line 243](../tests/test_ingest.py#L243) | Two first imports on a catalog never migrated: both sellers' links survive |
 
 **The cost:** imports on the same file run one after the other, never in parallel. The browser app is not
 affected: it writes to its own temporary copy of the catalog.

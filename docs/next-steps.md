@@ -24,6 +24,9 @@ What I would do after this version. The problems behind these items are in the
   Alembic, run once per database and recorded with a version number. The import would then only check that the
   schema is current. The importer would no longer need the right to change tables, and an import would never
   rebuild a table by surprise.
+- **Clean the seller's fields:** trim spaces around the seller name and the Id, so `"MegaStore "` and
+  `"MegaStore"` are one seller; accept numeric Ids as text; and make a name with no letter or digit, such as
+  `'''`, `INVALID`. The supplied file has none of these cases.
 - **Number words:** turn "doze" and "twelve" into "12" before comparing.
 - **Doubtful cases only:** an LLM judge or a translation step for the review band.
 - **Richer products:** complete catalog products with seller data, after a review.

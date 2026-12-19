@@ -328,7 +328,7 @@ def load_laya(path: Path) -> LayaMatcher:
     if not model.is_dir():
         raise MatcherError(
             f"the Laya model {model} does not exist; "
-            "train it with: python -m evaluation.balanced finetune"
+            "train it with: uv run python scripts/train_laya.py"
         )
     try:
         agent = laya_agent(str(model))

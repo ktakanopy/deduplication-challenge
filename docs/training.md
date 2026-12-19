@@ -49,8 +49,19 @@ that led to LaBSE and Laya. It reads the large models' scores from files saved b
 | AUC | The chance that a right pair scores above a wrong one. 0.5 is guessing |
 | Calibration | Does a score of 0.7 mean the pair is right 70% of the time? |
 
-Brackets are 95% intervals: bootstrap over entries, or exact (Clopper-Pearson) where marked. The random seed is
-fixed (20261219), so every run gives the same numbers.
+**How to read the brackets.** In `0.997 [0.994, 0.999]`, 0.997 is the measured value, and the brackets are a 95%
+interval: where the value would likely fall on another sample of the same kind. The groups are small, so the
+intervals show how far to trust each number. They come from one of two methods, and each table or line with
+intervals says which:
+
+| Method | How it works | Used for |
+| --- | --- | --- |
+| Bootstrap | Draw the entries again at random, with repeats, 1,000 times, and compute the metric each time. The interval holds the middle 95% of those values. Whole entries are drawn, not single pairs, because the 5 pairs of one entry share its text and are not independent | Average precision, F1, the difference between two models, and precision and recall on pairs |
+| Clopper-Pearson | Computed from the binomial distribution, for counts like "60 right out of 60". The bootstrap cannot show doubt when a result is 0% or 100%: it gives [1, 1]. This method can: 60 of 60 gives [0.940, 1.000], so the true rate may be as low as 94% | Counts of whole entries, such as 60 of 60 right or 0 wrong links in 177, and the share of products found by the search |
+
+The intervals only cover the doubt that comes from having few examples. They do not cover wrong labels, or real
+sellers writing differently from the test cases. The random seed is fixed (20261219), so every run of the notebook
+gives the same numbers.
 
 ## 1. The data
 
@@ -113,11 +124,14 @@ entry text appeared in two parts, which would leak answers.
 | --- | ---: | ---: | --- |
 | Train | 4,718 | 1,284 | Learning the weights |
 | Select | 663 | 216 | Choosing the model and the limits |
-| Stress | 628 | 208 | A harder check, mostly rewrites. Never used to choose anything |
+| Stress | 628 | 208 | Measuring the choices on pairs that did not help make them |
 | Test | 202 | 60 | The final check on real data |
 
-The valid part was cut into select and stress because the real test is too easy: all 60 of its matches are equal
-after cleaning. A 52-pair sheet for a person to check is ready in `evaluation/data/audit.csv`, but still empty.
+Select and stress are the two halves of the valid part, split at random by product, so they hold the same kind of
+pairs. They are kept apart on purpose: a model and a limit chosen on some pairs always look good on those same pairs.
+Stress measures the choices on pairs that did not help make them. The real test cannot do this job, because it is too
+easy: all 60 of its matches are equal after cleaning. A 52-pair sheet for a person to check is ready in
+`evaluation/data/audit.csv`, but still empty.
 
 ## 3. Finding the candidates
 
@@ -190,7 +204,22 @@ A missing field weighs 0.
 
 ![Bar chart of Splink's weight per level: same name +13, different brand −13, the others between −6 and +8.5](images/notebook/splink-weights.png)
 
-**The comparison.** Each model gets its own threshold: the lowest score where at least 99% of the links are right.
+**The comparison.** The scores are on different scales: A gives only 0 or 1, B is a name similarity, and Splink is a
+probability. So each model gets its own threshold, found the same way: sort the pairs from the highest score down,
+link everything above each point, and stop where fewer than 99% of the links would be right. A threshold must make
+at least 20 links, and every stricter threshold must also keep 99%, so a lucky streak cannot set it.
+
+Two columns answer two different questions:
+
+- **Average precision: how good is the score overall?** It looks at every possible threshold, including ones the
+  importer would never use, such as one that links half the pairs wrongly.
+- **Recall at 99% precision: how useful is the model in practice?** A wrong link is the worst mistake, so the
+  importer can only work where links are almost always right. This column fixes that rule, at most 1 wrong link
+  in 100, and measures how many of the right links each model still makes. Splink makes 97% of them; A makes 69%,
+  and the other 31% become duplicates.
+
+A model can have a good average precision and still be weak at 99% precision, if its best scores mix right and
+wrong pairs. That is why both are shown.
 
 | Model | Average precision | Recall at 99% precision | Threshold | Precision | Recall | F1 |
 | --- | --- | ---: | ---: | --- | --- | --- |
@@ -198,10 +227,13 @@ A missing field weighs 0.
 | B | 0.926 [0.901, 0.949] | 0.778 | 0.8556 | 0.994 [0.981, 1.000] | 0.778 [0.723, 0.830] | 0.873 [0.836, 0.906] |
 | **Splink** | **0.997 [0.994, 0.999]** | **0.968** | 0.3732 | 1.000 | 0.968 [0.943, 0.987] | 0.984 [0.971, 0.993] |
 
+Intervals: bootstrap over entries. A precision of 1.000 has no interval, because every bootstrap sample also
+gives 1.000.
+
 ![Precision against recall on the select pairs: A stops at recall 0.69, B drops below 0.92 precision after recall 0.78, Splink keeps precision 1 up to recall 0.97](images/notebook/model-choice-pr.png)
 
 **Is Splink worth its complexity?** Only if the whole interval of the difference is above zero. Average precision,
-Splink minus B: **0.0716 [0.0491, 0.0958]**. It is, so Splink ships.
+Splink minus B: **0.0716 [0.0491, 0.0958]** (bootstrap). It is, so Splink ships.
 
 **Two training choices, tested.** The last three rows are pairs of *different* products, so lower is better.
 
@@ -247,7 +279,8 @@ wrong link, `fn` a missed one.
 | Stress, rewrites | 531 | 177 | 165 | 0 | 12 | 1.000 | 0.932 [0.898, 0.966] | 0.965 [0.946, 0.983] |
 | Stress, real | 97 | 31 | 31 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 
-Exact intervals: real test precision [0.848, 0.983], recall [0.940, 1.000].
+Intervals in the table: bootstrap over entries. The same real test counts with Clopper-Pearson: precision 60 of
+64 [0.848, 0.983], recall 60 of 60 [0.940, 1.000].
 
 ![Precision-recall on the real test and on the synthetic stress pairs, both near the top right corner, and the calibration on the stress pairs, above the diagonal](images/notebook/held-out-pr-calibration.png)
 
@@ -265,8 +298,8 @@ pairs).
 
 **Whole entries, through the importer:**
 
-- Real test: **60 of 60** correct (exact interval [0.940, 1.000]).
-- Stress rewrites: 165 linked, 8 to a person, 4 duplicates, **0 wrong links in 177** (exact interval [0.000,
+- Real test: **60 of 60** correct (Clopper-Pearson [0.940, 1.000]).
+- Stress rewrites: 165 linked, 8 to a person, 4 duplicates, **0 wrong links in 177** (Clopper-Pearson [0.000,
   0.021]). The duplicates and 7 of the 8 reviews are Portuguese.
 
 ## 8. Where it fails
@@ -308,6 +341,8 @@ machine match the two? Claude wrote 320 Portuguese names: 119 to choose limits (
 | e5-small | 76.5% | 78.1% [71.7, 83.6] | 100% |
 | **LaBSE** | **95.0%** | **93.5% [89.2, 96.5]** | 100% |
 | TF-IDF + LaBSE | 95.8% | 93.5% | 100% |
+
+Intervals: Clopper-Pearson, in percent, because each cell is a count of names found, such as 125 of 201.
 
 **Score: does it tell right from wrong?** Average precision on the report pairs. Guessing gives 0.055.
 

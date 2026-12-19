@@ -45,7 +45,8 @@ class Workspace:
 
     def reset(self) -> None:
         shutil.copyfile(self.source, self.path)
-        with closing(db.connect(self.path)) as connection:
+        with closing(db.connect(self.path)) as connection, connection:
+            connection.execute("BEGIN IMMEDIATE")
             db.migrate(connection)
         self.catalogs: dict[str, Catalog] = {}  # retriever name -> the catalog it indexes
         self.changed: dict[int, str] = {}  # product id -> "created" or "linked", this session

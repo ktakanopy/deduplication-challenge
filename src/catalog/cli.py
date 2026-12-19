@@ -7,10 +7,12 @@ import typer
 
 from catalog.consolidate import Report, consolidate_file
 from catalog.matcher import DEFAULT_MATCHER, MatcherError, make_matcher
+from catalog.matcher import setup_problem as matcher_setup_problem
 from catalog.retrieval import DEFAULT_RETRIEVER, RetrieverError, make_retriever
+from catalog.retrieval import setup_problem as retriever_setup_problem
 
 SETUP_HINT = (
-    "labse and laya need a setup step, described in docs/models.md. "
+    "labse and laya need the setup steps in the README. "
     "To import without them: --retriever tfidf --matcher splink"
 )
 
@@ -45,14 +47,28 @@ def ingest(
     if exact_only and (matcher_file or retriever):
         raise typer.BadParameter("--matcher-file and --retriever need a matcher, not none")
     retriever = retriever or DEFAULT_RETRIEVER
+    if not exact_only:
+        # Checked before loading anything: loading LaBSE when it is not downloaded would quietly
+        # start a 1.9 GB download, and a missing Laya would fail only after the catalog is read.
+        problems = [
+            problem
+            for problem in (
+                retriever_setup_problem(retriever),
+                matcher_setup_problem(matcher, matcher_file),
+            )
+            if problem
+        ]
+        if problems:
+            for problem in problems:
+                typer.echo(f"error: {problem}", err=True)
+            typer.echo(SETUP_HINT, err=True)
+            raise typer.Exit(1)
     try:
         scorer = None if exact_only else make_matcher(matcher, matcher_file)
         finder = None if exact_only else make_retriever(retriever)
         report = consolidate_file(db, input, scorer, finder)
     except (OSError, ValueError, sqlite3.Error, MatcherError, RetrieverError) as error:
         typer.echo(f"error: {error}", err=True)
-        if isinstance(error, (MatcherError, RetrieverError)):
-            typer.echo(SETUP_HINT, err=True)
         raise typer.Exit(1) from error
     if as_json:
         typer.echo(json.dumps(to_json(report), ensure_ascii=False))
