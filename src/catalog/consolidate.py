@@ -2,10 +2,10 @@
 
 For each entry:
 1. Exact step: look the normalized name up in the catalog. One product with a compatible brand
-   links; two go to review. When an exact match exists the model is not consulted.
+   links, and the model is not consulted.
 2. Otherwise the retriever finds the nearest catalog products and the matcher scores them (when
    there is a matcher). Both are strategies you can swap: see retrieval.py and matcher.py.
-3. Decide: link, create a new product, or send the entry to review.
+3. Decide: link to the best candidate, or create a new product.
 4. Write the link (and the new product), unless this seller Id is already linked.
 
 The whole file is one transaction: either every entry is written or nothing changes.
@@ -23,7 +23,7 @@ from catalog.db import Product
 from catalog.matcher import Matcher, brands_conflict, decide, normalize_name
 from catalog.retrieval import Hit, Retriever, TfidfRetriever
 
-STATUSES = ("LINKED", "ALREADY_LINKED", "CREATED", "NEEDS_REVIEW", "INVALID")
+STATUSES = ("LINKED", "ALREADY_LINKED", "CREATED", "INVALID")
 
 
 class SellerEntry(BaseModel):
@@ -58,7 +58,7 @@ class Candidate:
 class Result:
     status: str
     reason: str
-    product_id: int | None = None  # linked or created product; the best candidate for review
+    product_id: int | None = None  # the linked or created product
     score: float | None = None
     name: str | None = None
     seller_name: str | None = None
@@ -118,20 +118,10 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
         "seller_product_id": entry.seller_product_id,
     }
     # 1. Exact step.
+    # Several products with this name (the entry has no brand, and the catalog has the name under
+    # two brands) do not pick one: the matcher chooses among the candidates, as for any entry.
     exact = catalog.exact_matches(entry)
-    if len(exact) > 1:
-        # The name alone does not pick one product. Example: the entry has no brand, and the
-        # catalog has this name under two brands. A person has to choose.
-        ids = [product.id for product in exact]
-        reason = f"several products have this exact name: {ids}"
-        return Result(
-            status="NEEDS_REVIEW",
-            reason=reason,
-            product_id=ids[0],
-            score=1.0,
-            **seller,
-        )
-    if exact:
+    if len(exact) == 1:
         return Result(
             status="LINKED",
             reason="exact name match",
@@ -140,7 +130,8 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
             **seller,
         )
     if matcher is None:
-        return Result(status="CREATED", reason="no exact name match", **seller)
+        reason = "several products have this exact name" if exact else "no exact name match"
+        return Result(status="CREATED", reason=reason, **seller)
 
     # 2. The retriever finds the nearest products, the matcher scores them, best first (ties:
     # lower id).
@@ -152,7 +143,7 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
     ranked = sorted(
         ((c.score, c.product.id) for c in candidates), key=lambda pair: (-pair[0], pair[1])
     )
-    # 3. Link, create or review.
+    # 3. Link or create.
     status, reason = decide(ranked, matcher)
     best_score, best_id = ranked[0] if ranked else (None, None)
     product_id = best_id if status != "CREATED" else None
@@ -170,19 +161,18 @@ def consolidate(connection, entry: SellerEntry, catalog: Catalog, matcher) -> Re
     """Steps 1 to 4 for one entry."""
     result = match(entry, catalog, matcher)
     # 4. Write.
-    if result.status == "NEEDS_REVIEW":
-        return result
-
     # This seller already listed this Id. Same product: nothing to do. Anything else contradicts
-    # the stored link, so write nothing and let a person lOok.
+    # the stored link, so the entry is not imported: the stored link is never overwritten.
     existing = db.linked_product(connection, entry.seller_name, entry.seller_product_id)
     if existing is not None:
         if result.status == "LINKED" and result.product_id == existing:
             result.status, result.reason = "ALREADY_LINKED", "seller id already linked"
         else:
             proposed = result.product_id if result.status == "LINKED" else "a new product"
-            result.status = "NEEDS_REVIEW"
-            result.reason = f"seller id is linked to {existing}, entry resolves to {proposed}"
+            result.status = "INVALID"
+            result.reason = (
+                f"seller id is already linked to {existing}, entry resolves to {proposed}"
+            )
             result.product_id = existing
         return result
 

@@ -86,10 +86,8 @@ def random_case(cases: Sequence[Case], group: str | None = None) -> Case:
 
 
 def verdict(case: Case, result: Result) -> tuple[str, str]:
-    """How the importer did on a case: ("right" | "wrong" | "missed" | "review", a sentence)."""
+    """How the importer did on a case: ("right" | "wrong" | "missed", a sentence)."""
     linked = result.status in ("LINKED", "ALREADY_LINKED")
-    if result.status == "NEEDS_REVIEW":
-        return "review", "Sent to a person. Not wrong, but not automatic."
     if case.is_new:
         if result.status == "CREATED":
             return "right", "Right: it was created as a new product."

@@ -51,11 +51,12 @@ def test_brand_punctuation_links_but_a_different_brand_creates(make_catalog, wri
     assert statuses(ingest(catalog, write_entries(entries))) == [("LINKED", 1), ("CREATED", 2)]
 
 
-def test_missing_brand_matching_two_products_goes_to_review(make_catalog, write_entries):
+def test_a_name_shared_by_two_products_does_not_pick_one(make_catalog, write_entries):
+    # Without a brand, the name matches both. With exact names only, no product is chosen.
     catalog = make_catalog([("Jeans 501 Original", "Levi's"), ("Jeans 501 Original", "Wrangler")])
     report = ingest(catalog, write_entries([entry("Jeans 501 Original", brand=None)]))
-    assert [e["status"] for e in report["entries"]] == ["NEEDS_REVIEW"]
-    assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(0,)]
+    assert statuses(report) == [("CREATED", 3)]
+    assert "several products" in report["entries"][0]["reason"]
 
 
 def test_sql_in_brand_is_stored_verbatim(make_catalog, write_entries):
@@ -73,9 +74,9 @@ def test_repeated_entries(make_catalog, write_entries):
         entry("Garden Hose", seller="A", id="x"),
         # Same seller, same Id, same product: nothing new.
         entry("Garden  hose", seller="A", id="x"),
-        # Same seller, same Id, another product: review, no write.
+        # Same seller, same Id, another product: not imported, the stored link stays.
         entry("Soccer Ball", seller="A", id="x"),
-        # Same seller, same Id, would create a product: review, no write.
+        # Same seller, same Id, would create a product: not imported either.
         entry("Brand New Thing", seller="A", id="x"),
         # Same Id from another seller: unrelated.
         entry("Soccer Ball", seller="B", id="x"),
@@ -86,8 +87,8 @@ def test_repeated_entries(make_catalog, write_entries):
     assert [e["status"] for e in report["entries"]] == [
         "LINKED",
         "ALREADY_LINKED",
-        "NEEDS_REVIEW",
-        "NEEDS_REVIEW",
+        "INVALID",
+        "INVALID",
         "LINKED",
         "LINKED",
     ]
@@ -159,7 +160,7 @@ def test_supplied_files_end_to_end(tmp_path):
         "Security Test Product",
     ]
     assert first["counts"] == {
-        "LINKED": 265, "ALREADY_LINKED": 1, "CREATED": 3, "NEEDS_REVIEW": 0, "INVALID": 0,
+        "LINKED": 265, "ALREADY_LINKED": 1, "CREATED": 3, "INVALID": 0,
     }  # fmt: skip
     assert first["after"] == {"Product": 978, "SellerProduct": 268}
 

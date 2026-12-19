@@ -51,11 +51,11 @@ starts with the light option ([below](#the-browser-app)). Without this check, lo
 
 ## Data flow
 
-![Flow from the JSON file through the six steps to the five statuses and the tables each one writes](images/flow.svg)
+![Flow from the JSON file through the six steps to the four statuses and the tables each one writes](images/flow.svg)
 
 - Before the first entry, `db.py` makes `SellerProductId` a text column and adds two indexes. Existing
   `Product` rows are never modified.
-- `NEEDS_REVIEW` and `INVALID` exist only in the report. There is no review table yet
+- `INVALID` exists only in the report. Doubtful scores are not sent to a person: each model links or creates
   ([next steps](next-steps.md)).
 - A created product joins the catalog in memory at once, so a later entry of the same file can link to it.
 - With `--json`, the report also has the reason, the score and the candidates of each entry.

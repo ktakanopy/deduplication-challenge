@@ -43,7 +43,7 @@ learn from either: the table of seller links starts empty.
 A command-line importer, `catalog ingest`, reads the seller file and writes it to the SQLite catalog in one
 transaction. A browser app shows each decision step by step.
 
-![A seller file goes through six steps: validate, exact name, retriever, matcher, decide and write. A table gives the limits of each matcher and the rows each of the five statuses writes](docs/images/flow.svg)
+![A seller file goes through six steps: validate, exact name, retriever, matcher, decide and write. A table gives the limits of each matcher and the rows each of the four statuses writes](docs/images/flow.svg)
 
 - **Exact name first.** Most entries match a catalog name once accents, letter case and quote marks are
   ignored: 266 of the 269.
@@ -178,7 +178,6 @@ Both print:
   LINKED         267
   ALREADY_LINKED 1
   CREATED        1
-  NEEDS_REVIEW   0
   INVALID        0
 Product: 975 -> 976
 SellerProduct: 0 -> 268
@@ -222,7 +221,6 @@ uv run catalog ingest --db /tmp/example.db --input examples/two_products.json
   LINKED         1
   ALREADY_LINKED 0
   CREATED        1
-  NEEDS_REVIEW   0
   INVALID        0
 Product: 975 -> 976
 SellerProduct: 0 -> 2

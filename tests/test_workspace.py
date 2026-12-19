@@ -41,7 +41,7 @@ def test_analysis_shows_the_candidates_and_writes_nothing(workspace, splink):
     assert run.before == run.after == workspace.original
     similarities = [c.similarity for c in run.result.candidates]
     assert len(similarities) == 5 and similarities == sorted(similarities, reverse=True)
-    assert run.thresholds == (splink.link_threshold, splink.new_threshold)
+    assert run.threshold == splink.link_threshold
 
 
 def test_exact_name_is_decided_without_candidates(workspace, splink):
@@ -118,7 +118,6 @@ def test_hard_cases_cover_the_four_kinds_and_the_catalog_products_exist(workspac
         (False, "LINKED", 3, "right"),
         (False, "LINKED", 4, "wrong"),
         (False, "CREATED", 7, "missed"),
-        (True, "NEEDS_REVIEW", 3, "review"),
     ],
 )
 def test_verdict(is_new, status, product_id, expected):

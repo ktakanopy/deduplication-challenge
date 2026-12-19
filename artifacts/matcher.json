@@ -134,7 +134,7 @@
       "retain_intermediate_calculation_columns": true,
       "additional_columns_to_retain": [],
       "sql_dialect": "duckdb",
-      "linker_uid": "402m6o5u",
+      "linker_uid": "0nb8ckuy",
       "em_convergence": 0.0001,
       "max_iterations": 25,
       "bayes_factor_column_prefix": "bf_",
@@ -289,7 +289,6 @@
   },
   "policy": {
     "link_threshold": 0.9155918994226425,
-    "new_threshold": 0.9155918994226425,
     "top_k": 5
   },
   "fitted_on": {

@@ -52,12 +52,12 @@ that is already up to date, nothing changes.
 | `LINKED` | No change | New row |
 | `CREATED` | New row | New row |
 | `ALREADY_LINKED` | No change | No change |
-| `NEEDS_REVIEW`, `INVALID` | No change | No change |
+| `INVALID` | No change | No change |
 
 - **Existing products are never edited.** A seller's spelling does not replace the catalog's.
 - **A new product** takes the seller's name, without extra spaces, and the brand and category as sent.
 - **A link must point to a real product.** The importer turns on SQLite's foreign key check.
-- **Reviews, scores and reasons are not saved.** They appear only in the report
+- **Scores and reasons are not saved.** They appear only in the report
   ([next steps](next-steps.md)).
 
 ## When an Id or a product repeats
@@ -65,7 +65,7 @@ that is already up to date, nothing changes.
 | The entry has | Result | In the supplied file |
 | --- | --- | --- |
 | Same seller, same Id, same product | `ALREADY_LINKED`: still one row | Once, GardenStore's Canon camera |
-| Same seller, same Id, but another product or a new one | `NEEDS_REVIEW`: nothing is written, because the entries contradict each other | Never |
+| Same seller, same Id, but another product or a new one | `INVALID`: nothing is written, because the entries contradict each other, and the stored link stays | Never |
 | Another seller, same Id | Unrelated: one row for each seller | 13 Ids |
 | Same seller, same product, another Id | Two listings: two rows | 11 cases |
 

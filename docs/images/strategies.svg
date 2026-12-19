@@ -28,7 +28,7 @@
 <text x="556" y="184" font-size="15" fill="#1d4ed8" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">Matcher</text>
 <text x="924" y="184" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">contract</text>
 <text x="556" y="208" font-size="13" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">score(entry, products)</text>
-<text x="556" y="228" font-size="13" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">link_threshold, new_threshold, top_k</text>
+<text x="556" y="228" font-size="13" fill="#1f2937" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace">link_threshold, top_k</text>
 <rect x="540" y="304" width="194" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="637" y="334" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">SplinkMatcher</text>
 <text x="637" y="356" font-size="12.5" fill="#526071" text-anchor="middle" font-weight="400">reads matcher.json</text>

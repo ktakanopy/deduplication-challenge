@@ -173,8 +173,7 @@ class MatcherError(ValueError):
 class Matcher(Protocol):
     """What the importer needs from a matcher. Anything with these four members will do."""
 
-    link_threshold: float  # a best score at or above this links
-    new_threshold: float  # a best score below this creates a product; in between: review
+    link_threshold: float  # a best score at or above this links; below it, a product is created
     top_k: int  # how many of the nearest products to score
 
     def score(self, entry, products: Sequence[Product]) -> list[float]:
@@ -184,16 +183,12 @@ class Matcher(Protocol):
         """
 
 
-def read_policy(policy: dict) -> tuple[float, float, int]:
-    """The link threshold, the new-product threshold and top_k of an artifact's policy."""
-    link, new, top_k = (
-        float(policy["link_threshold"]),
-        float(policy["new_threshold"]),
-        int(policy["top_k"]),
-    )
-    if not 0 <= new <= link <= 1 or top_k < 1:
-        raise MatcherError("matcher policy needs 0 <= new_threshold <= link_threshold <= 1")
-    return link, new, top_k
+def read_policy(policy: dict) -> tuple[float, int]:
+    """The link threshold and top_k of an artifact's policy."""
+    link, top_k = float(policy["link_threshold"]), int(policy["top_k"])
+    if not 0 <= link <= 1 or top_k < 1:
+        raise MatcherError("matcher policy needs 0 <= link_threshold <= 1 and top_k >= 1")
+    return link, top_k
 
 
 @dataclass(frozen=True)
@@ -201,7 +196,6 @@ class SplinkMatcher:
     prior_weight: float  # log2 of the prior odds that a retrieved pair is a match
     weights: dict[str, dict[str, float]]  # field -> level -> log2(m / u)
     link_threshold: float
-    new_threshold: float
     top_k: int
 
     def score(self, entry, products: Sequence[Product]) -> list[float]:
@@ -223,12 +217,11 @@ def parse_matcher(document: dict) -> SplinkMatcher:
             for level, parameters in fitted.items():
                 weights[field][level] = math.log2(parameters["m"] / parameters["u"])
         prior = model["prior"]
-        link, new, top_k = read_policy(policy)
+        link, top_k = read_policy(policy)
         return SplinkMatcher(
             prior_weight=math.log2(prior / (1 - prior)),
             weights=weights,
             link_threshold=link,
-            new_threshold=new,
             top_k=top_k,
         )
     except MatcherError:
@@ -262,17 +255,14 @@ def match_probability(entry, product, matcher: SplinkMatcher) -> float:
 
 
 def decide(ranked: list[tuple[float, int]], matcher: Matcher) -> tuple[str, str]:
-    """LINKED, CREATED or NEEDS_REVIEW from the (score, product id) pairs, best first.
+    """LINKED or CREATED from the (score, product id) pairs, best first.
 
     A false merge costs more than a duplicate (a duplicate can be merged later, a wrong link
-    hides the seller's product), so a score between the two thresholds goes to a person.
+    hides the seller's product), so the limit is set high: below it, a product is created.
     """
-    if not ranked or ranked[0][0] < matcher.new_threshold:
-        return "CREATED", "no candidate reaches the new-product threshold"
-    best = ranked[0][0]
-    if best >= matcher.link_threshold:
+    if ranked and ranked[0][0] >= matcher.link_threshold:
         return "LINKED", "best candidate reaches the link threshold"
-    return "NEEDS_REVIEW", "best score is between the new-product and link thresholds"
+    return "CREATED", "no candidate reaches the link threshold"
 
 
 # --- The Laya matcher -------------------------------------------------------------------------
@@ -306,7 +296,6 @@ class LayaMatcher:
 
     agent: object
     link_threshold: float
-    new_threshold: float
     top_k: int
 
     def score(self, entry, products: Sequence[Product]) -> list[float]:
@@ -322,7 +311,7 @@ def load_laya(path: Path) -> LayaMatcher:
     document = read_json(path)
     try:
         model = Path(document["model"])
-        link, new, top_k = read_policy(document["policy"])
+        link, top_k = read_policy(document["policy"])
     except (KeyError, TypeError, ValueError) as error:
         raise MatcherError(f"invalid matcher artifact: {error!r}") from error
     if not model.is_dir():
@@ -336,7 +325,7 @@ def load_laya(path: Path) -> LayaMatcher:
         raise MatcherError(
             "matcher 'laya' needs the language extra: uv sync --extra language"
         ) from error
-    return LayaMatcher(agent, link, new, top_k)
+    return LayaMatcher(agent, link, top_k)
 
 
 @cache

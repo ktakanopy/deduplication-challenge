@@ -28,8 +28,6 @@ def outcome(
     `created` holds products an earlier run inserted: linking a new product's entry to one of
     them again is correct, linking an entry with a known product to one is a duplicate.
     """
-    if status == "NEEDS_REVIEW":
-        return "review"
     if status in ("LINKED", "ALREADY_LINKED"):
         if product_id in created:
             return "correct new" if expected is None else "duplicate created"

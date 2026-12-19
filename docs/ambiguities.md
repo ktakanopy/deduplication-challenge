@@ -18,7 +18,7 @@ Two assumptions guide every decision (the full list is in [assumptions.md](assum
 | What about names in Portuguese? | "Roteador WiFi 6 TP-Link" and "Router WiFi 6 TP-Link" | A trained model scores the nearest products. It links both cases in the file. The default models, `labse` and `laya`, also find many translations that look nothing like the English name, but not all ([experiments](training.md)) | A translation service or an LLM during the import: a network dependency for 2 entries |
 | Does a different brand mean a different product? | "Levi's" and "Levis"; 119 catalog products have no brand | Compare brands without punctuation. A missing brand is unknown, not different. Two different brands are not an exact match | Requiring equal brands: "Levi's" would be duplicated |
 | Does a different category? | "Photo" and "Photography" | Not by itself. The exact step ignores it; the model uses it as one signal | Requiring equal categories: this entry would be duplicated |
-| What if the importer is not sure? | With `splink`, "Celular iPhone 15 Pro" scores 0.357 (my example; the file has none) | With `splink`, `NEEDS_REVIEW`: reported with its best candidate, nothing is written. `laya` has no middle range: below its limit, it creates a product | Always linking to the best candidate: it risks a wrong link |
+| What if the importer is not sure? | With `splink`, "Apple iPhone 15 Pro" scores 0.84 (my example; the file has none) | Each model has one limit, set high: below it, a product is created. A duplicate can be merged later; a wrong link is hard to notice. Sending doubtful scores to a person is a [next step](next-steps.md) | Always linking to the best candidate: it risks a wrong link |
 
 ## What identifies a seller's entry?
 
@@ -27,7 +27,7 @@ Two assumptions guide every decision (the full list is in [assumptions.md](assum
 | The `Id` is text, but the column is `INTEGER` | `uddd0000-eeee-4111-ffff-aaaa22223333`, not even a valid UUID | Change the column to `TEXT` and store the Id as received. It is the seller's own key | Generating integers loses that key; refusing the 3 malformed Ids drops valid products |
 | Two sellers use the same Id (13 Ids) | GardenStore's "Curtain Rod Adjustable" and SportsHub's "Bookshelf 5-Shelf" | Unrelated. Both are linked, because an Id only has meaning inside one seller | An Id unique across all sellers: it would refuse 13 valid entries |
 | One seller repeats an Id, same product (1 Id) | GardenStore sends "Câmera Canon EOS R6", then "Camera Canon EOS R6" | `ALREADY_LINKED`, no second row | Adding a second row for the same listing |
-| One seller repeats an Id, different product | Not in the file | `NEEDS_REVIEW`, nothing is written: the entries contradict each other | Letting the last one win: it would silently move a link |
+| One seller repeats an Id, different product | Not in the file | `INVALID`, nothing is written: the entries contradict each other, and the stored link stays | Letting the last one win: it would silently move a link |
 | One seller lists a product under two Ids (11 cases) | OfficeSupply sends "Basketball Spalding Official" twice | One product, two link rows: the seller has two listings | One row per seller and product: one Id would be lost |
 
 ## What may be written?

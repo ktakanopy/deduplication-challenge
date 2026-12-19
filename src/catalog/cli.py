@@ -98,13 +98,8 @@ def print_report(report: Report) -> None:
         for r in created:
             typer.echo(f"  {r.product_id}  {r.name!r} ({r.seller_name} {r.seller_product_id})")
 
-    flagged = [
-        (i, r) for i, r in enumerate(report.results) if r.status in ("NEEDS_REVIEW", "INVALID")
-    ]
-    if flagged:
-        typer.echo("\nNeeds attention:")
-        for i, r in flagged:
-            typer.echo(f"  #{i} {r.status} {r.name!r}: {r.reason}")
-            if r.product_id is not None:
-                score = "" if r.score is None else f", score {r.score:.3f}"
-                typer.echo(f"      candidate: product {r.product_id}{score}")
+    skipped = [(i, r) for i, r in enumerate(report.results) if r.status == "INVALID"]
+    if skipped:
+        typer.echo("\nNot imported:")
+        for i, r in skipped:
+            typer.echo(f"  #{i} {r.name!r}: {r.reason}")

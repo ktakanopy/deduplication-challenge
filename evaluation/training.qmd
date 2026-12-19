@@ -288,7 +288,7 @@ separates them, and they would hide the differences between the models.
 
 ```{python}
 # Splink's score for every pair and every candidate. A score of 1 for an equal name comes later.
-scorer = parse_matcher({"model": model, "policy": {"link_threshold": 1, "new_threshold": 0, "top_k": 5}})
+scorer = parse_matcher({"model": model, "policy": {"link_threshold": 1, "top_k": 5}})
 pairs["Splink"] = balanced.splink_scores(pairs, scorer)
 found["Splink"] = balanced.splink_scores(found, scorer)
 ```
@@ -651,7 +651,7 @@ runs twice: the second run must write nothing.
 
 ```{python}
 #| output: asis
-policy = {"link_threshold": splink_link, "new_threshold": splink_link, "top_k": 5}
+policy = {"link_threshold": splink_link, "top_k": 5}
 final = parse_matcher({"model": model, "policy": policy})
 gold = dataset.load_gold()
 runs, sizes_ = replay.run_importer(final, gold)
@@ -739,7 +739,7 @@ for ref in reference_pairs:
 
 laya_path = ROOT / "artifacts" / "laya.json"
 laya_doc = json.loads(laya_path.read_text(encoding="utf-8"))
-laya_doc["policy"].update(link_threshold=round(laya_link, 4), new_threshold=round(laya_link, 4))
+laya_doc["policy"] = {"link_threshold": round(laya_link, 4), "top_k": 5}
 laya_path.write_text(json.dumps(laya_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"Wrote `artifacts/matcher.json` (Splink links from {splink_link:.4f}) and `artifacts/laya.json` "
       f"(Laya links from {laya_link:.4f}).\n")

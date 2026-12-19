@@ -109,11 +109,11 @@ def test_exact_step_without_a_matcher():
         ([0.95, 0.2], "LINKED"),
         ([0.95, 0.9], "LINKED"),
         ([0.9], "LINKED"),
-        ([0.5, 0.1], "NEEDS_REVIEW"),
+        ([0.5, 0.1], "CREATED"),
     ],
 )
 def test_decide(document, scores, status):
-    policy = {"link_threshold": 0.9, "new_threshold": 0.3, "top_k": 5}
+    policy = {"link_threshold": 0.9, "top_k": 5}
     matcher = parse_matcher({"model": document["model"], "policy": policy})
     assert decide([(s, i) for i, s in enumerate(scores)], matcher)[0] == status
 
@@ -157,7 +157,7 @@ def test_close_siblings_score_below_the_link_threshold(matcher, left, right):
     assert match_probability(entry(*left), product(*right), matcher) < matcher.link_threshold
 
 
-def test_exact_match_decides_alone_and_two_exact_matches_go_to_review(matcher):
+def test_exact_match_decides_alone_and_two_exact_matches_go_to_the_matcher(matcher):
     catalog = Catalog(
         [
             product("Hockey Skates Ice", "Bauer", "Sports", id=1),
@@ -168,7 +168,9 @@ def test_exact_match_decides_alone_and_two_exact_matches_go_to_review(matcher):
     assert (result.status, result.product_id, result.score) == ("LINKED", 1, 1.0)
 
     twins = Catalog([product("Jeans 501", "Levi's", id=1), product("Jeans 501", "Wrangler", id=2)])
-    assert match(entry("Jeans 501"), twins, matcher).status == "NEEDS_REVIEW"
+    result = match(entry("Jeans 501"), twins, matcher)
+    assert result.candidates  # the name does not pick one, so the matcher scores both
+    assert {c.product.id for c in result.candidates} == {1, 2}
 
 
 @pytest.mark.parametrize(
@@ -179,7 +181,7 @@ def test_exact_match_decides_alone_and_two_exact_matches_go_to_review(matcher):
         (("model", "comparisons", "name"), None),
         (("model", "comparisons", "brand", "exact", "u"), 0),
         (("model", "comparisons", "brand", "exact", "m"), "high"),
-        (("policy", "link_threshold"), 0.01),
+        (("policy", "link_threshold"), 1.5),
         (("policy",), None),
     ],
 )

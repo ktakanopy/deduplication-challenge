@@ -51,8 +51,8 @@ class LastProduct:
 class FixedMatcher:
     """A matcher that gives each candidate the next score of its list, and records what it saw."""
 
-    def __init__(self, scores, link=0.9, new=0.3, top_k=5):
-        self.scores, self.link_threshold, self.new_threshold, self.top_k = scores, link, new, top_k
+    def __init__(self, scores, link=0.9, top_k=5):
+        self.scores, self.link_threshold, self.top_k = scores, link, top_k
         self.seen = []
 
     def score(self, entry, products):
@@ -90,7 +90,7 @@ def test_make_retriever_knows_its_names():
     ("scores", "status", "product_id"),
     [
         ([0.95, 0.1], "LINKED", 2),  # the retriever put product 2 first; the matcher liked it
-        ([0.5, 0.1], "NEEDS_REVIEW", 2),
+        ([0.5, 0.1], "CREATED", None),  # below the limit: a new product
         ([0.1, 0.05], "CREATED", None),
     ],
 )
@@ -148,7 +148,7 @@ class FakeLaya:
 
 def test_laya_matcher_asks_about_each_pair_and_keeps_the_order():
     agent = FakeLaya()
-    matcher = LayaMatcher(agent, link_threshold=0.9, new_threshold=0.9, top_k=5)
+    matcher = LayaMatcher(agent, link_threshold=0.9, top_k=5)
     products = [
         Product(1, "Router WiFi 6", "TP-Link", "Networking"),
         Product(2, "Ball", None, None),
@@ -162,9 +162,9 @@ def test_laya_matcher_asks_about_each_pair_and_keeps_the_order():
 
 def test_laya_artifact_has_a_valid_policy():
     document = json.loads((ROOT / "artifacts" / "laya.json").read_text(encoding="utf-8"))
-    link, new, top_k = read_policy(document["policy"])
+    link, top_k = read_policy(document["policy"])
     # One limit, chosen by evaluation/training.qmd: link at or above it, create below it.
-    assert 0 < link == new < 1 and top_k == 5
+    assert 0 < link < 1 and top_k == 5
 
 
 def test_laya_without_its_model_is_a_clear_error(tmp_path):
@@ -173,7 +173,7 @@ def test_laya_without_its_model_is_a_clear_error(tmp_path):
         json.dumps(
             {
                 "model": str(tmp_path / "missing"),
-                "policy": {"link_threshold": 0.9, "new_threshold": 0.9, "top_k": 5},
+                "policy": {"link_threshold": 0.9, "top_k": 5},
             }
         ),
         encoding="utf-8",

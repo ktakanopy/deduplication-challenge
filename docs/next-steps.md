@@ -4,11 +4,12 @@ What I would do after this version. The problems behind these items are in the
 [limitations](models.md#limitations).
 
 - **Check the labels:** fill the 52-pair audit.
-- **Send doubtful scores to a person:** today each model has one limit, so a doubtful score becomes a duplicate.
-  A second, lower limit would send the scores in between to `NEEDS_REVIEW`, with a review screen whose answers
-  come back as labels. The importer already supports two limits (`new_threshold` in `artifacts/`); what is
-  missing is the price of a review, so the cost rule can choose them. On the current data, with a review priced
-  at a half or a whole duplicate, the cheapest choice was no review band at all.
+- **Send doubtful cases to a person:** today the importer always decides. Each model has one limit, so a doubtful
+  score becomes a duplicate; two products with the same name go to the model; and a seller Id already linked to
+  another product is reported as `INVALID`. A `NEEDS_REVIEW` status would hold these cases: a second, lower limit
+  for the scores in between, a review screen, and the person's answers coming back as labels. What is missing
+  first is the price of a review, so the cost rule can choose the second limit. On the current data, with a
+  review priced at a half or a whole duplicate, the cheapest choice was no review band at all.
 - **Two rules for the model's links:** numbers must agree, and a brand conflict blocks the link.
 - **Keep SQL injection out as the code grows:** move the SQL to an ORM, such as SQLAlchemy. The
   supplied file has an entry that looks like an injection test:
@@ -32,7 +33,7 @@ What I would do after this version. The problems behind these items are in the
   `"MegaStore"` are one seller; accept numeric Ids as text; and make a name with no letter or digit, such as
   `'''`, `INVALID`. The supplied file has none of these cases.
 - **Number words:** turn "doze" and "twelve" into "12" before comparing.
-- **Doubtful cases only:** an LLM judge or a translation step for the review band.
+- **Doubtful cases only:** an LLM judge or a translation step for the scores near the limit.
 - **Richer products:** complete catalog products with seller data, after a review.
 
 ## Scaling
@@ -50,8 +51,8 @@ In the order I would do it:
 4. **Send many entries to Laya at once, on a GPU.** Now each entry goes alone.
 5. **Move from SQLite to PostgreSQL** when several imports must run at the same time. Now one file is one
    transaction.
-6. **Add a review range to Laya.** With millions of entries, even few errors are many, so doubtful ones should go to
-   a person.
+6. **Add a review range.** With millions of entries, even few errors are many, so doubtful ones should go to a
+   person (see the first item).
 
 For the light option, SQLite's own text index, FTS5, can replace the TF-IDF scan. In a quick test it was more than 10
 times faster, with the same links. It still misses translations, and Splink still links similar products wrongly, so

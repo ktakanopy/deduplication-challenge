@@ -28,7 +28,7 @@ class Run:
     result: Result
     retriever: str
     matcher: str
-    thresholds: tuple[float, float]  # link, new
+    threshold: float  # the matcher's link threshold
     exact: list[Product]  # the products with this exact name, before anything was written
     seconds: float
     written: bool  # True for an insertion, False for an analysis, which writes nothing
@@ -116,7 +116,7 @@ class Workspace:
             result = match(entry, catalog, scorer)
         seconds = time.perf_counter() - started
         run = Run(
-            entry, result, retriever, matcher, (scorer.link_threshold, scorer.new_threshold),
+            entry, result, retriever, matcher, scorer.link_threshold,
             exact, seconds, write, before, self.counts(),
         )  # fmt: skip
         if write:

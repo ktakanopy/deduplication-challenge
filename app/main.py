@@ -36,9 +36,8 @@ STATUS_TEXT = {
     "LINKED": ("success", "🔗 LINKED to an existing product"),
     "ALREADY_LINKED": ("info", "↩️ ALREADY LINKED: this seller id was already imported"),
     "CREATED": ("info", "🆕 CREATED as a new product"),
-    "NEEDS_REVIEW": ("warning", "❓ NEEDS REVIEW: a person has to decide. Nothing is written"),
 }
-VERDICT_STYLE = {"right": "success", "wrong": "error", "missed": "warning", "review": "warning"}
+VERDICT_STYLE = {"right": "success", "wrong": "error", "missed": "warning"}
 PROGRESS = {"min_value": 0.0, "max_value": 1.0, "format": "%.3f"}
 
 st.set_page_config(page_title="Catalog consolidation", page_icon="🗂️", layout="wide")
@@ -170,15 +169,12 @@ try_tab, catalog_tab = st.tabs(["Try a product", "Browse the catalog"])
 
 
 def explain_decision(run: Run) -> str:
-    link, new = run.thresholds
+    link = run.threshold
     result = run.result
     if not result.candidates:
         return ""
     best = min(result.candidates, key=lambda c: (-c.score, c.product.id))
-    if link == new:
-        policy = f"link at {link:.4g} or more, otherwise create (this matcher has no review band)"
-    else:
-        policy = f"link at {link:.4g} or more, create below {new:.4g}, review in between"
+    policy = f"link at {link:.4g} or more, otherwise create"
     return (
         f"Best score: **{best.score:.4f}** for #{best.product.id} *{best.product.name}*. "
         f"Policy: {policy}."
@@ -191,7 +187,6 @@ def candidates_table(run: Run) -> pd.DataFrame:
     marks = {
         "LINKED": "🏆 ",
         "ALREADY_LINKED": "🏆 ",
-        "NEEDS_REVIEW": "❓ ",
         "CREATED": "",  # the best one is still too far: none is chosen
     }
     rows = []

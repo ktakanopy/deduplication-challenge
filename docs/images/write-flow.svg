@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">What is written after the decision</title>
-<desc id="d">If the seller never sent this Id, the link is saved, and a new product first when the decision was create. If the Id was already sent for the same product, the result is ALREADY_LINKED. Otherwise it is NEEDS_REVIEW and nothing is written.</desc>
+<desc id="d">If the seller never sent this Id, the link is saved, and a new product first when the decision was create. If the Id was already sent for the same product, the result is ALREADY_LINKED. Otherwise it is INVALID and nothing is written: the stored link stays.</desc>
 <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
 <rect width="1000" height="330" rx="12" fill="#ffffff"/>
 <rect x="30" y="100" width="200" height="88" rx="8" fill="#eff6ff" stroke="#93b4f5"/>
@@ -25,7 +25,7 @@
 <text x="810" y="266" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">no</text>
 <rect x="500" y="276" width="220" height="40" rx="8" fill="#dbeafe" stroke="#93b4f5"/>
 <text x="610" y="301" font-size="13.5" fill="#1d4ed8" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">ALREADY_LINKED</text>
-<rect x="750" y="276" width="220" height="40" rx="8" fill="#fef3c7" stroke="#e5c05b"/>
-<text x="860" y="301" font-size="13.5" fill="#854d0e" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">NEEDS_REVIEW</text>
+<rect x="750" y="276" width="220" height="40" rx="8" fill="#fee2e2" stroke="#eba3a3"/>
+<text x="860" y="301" font-size="13.5" fill="#991b1b" text-anchor="middle" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">INVALID</text>
 <text x="30" y="301" font-size="13" fill="#526071" text-anchor="start" font-weight="400">In the last two, nothing is written.</text>
 </svg>

@@ -48,16 +48,14 @@ or `tfidf`.
 link. Each reads its
 fitted numbers and policy from a file in `artifacts/` (`matcher.json`, `laya.json`).
 
-**Link threshold, new-product threshold.** The policy: link when the best score is at least the link
-threshold, create when it is below the new-product threshold, review in between. Today both are equal, so
-nothing goes to review: Splink uses 0.9156 and Laya 0.9423.
+**Link threshold.** The policy: link when the best score is at least the threshold, create a product
+below it. Splink uses 0.9156 and Laya 0.9423.
 
 **False merge.** Linking an entry to a different product. Treated as worse than a duplicate.
 
 **Duplicate.** A new product created for an entry that already had one in the catalog.
 
-**Status.** The outcome of one entry: `LINKED`, `ALREADY_LINKED`, `CREATED`, `NEEDS_REVIEW` or
-`INVALID`.
+**Status.** The outcome of one entry: `LINKED`, `ALREADY_LINKED`, `CREATED` or `INVALID`.
 
 **Judge.** The LLM (Claude Opus 5.5) that labelled pairs offline. Never called by the importer.
 

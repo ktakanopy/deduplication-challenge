@@ -10,7 +10,7 @@ This entry is in the supplied file. Its name is in Portuguese, and the catalog h
 
 1. **Clean the name.** Accents, capitals, quote marks and extra spaces are ignored.
 2. **Exact name.** One product with the same cleaned name, and no conflicting brand: link it and stop. Several:
-   a person decides. This settles 266 of the 269 supplied entries, so most never reach the models.
+   the model chooses among the candidates, as for any other entry. This settles 266 of the 269 supplied entries, so most never reach the models.
 3. **Find.** The retriever picks the 5 nearest products. What it misses, the next step never sees.
 4. **Score.** The matcher says how likely each one is the same product, from 0 to 1.
 5. **Decide.** The best score is compared with a limit: at or above it, link; below it, create.
@@ -58,7 +58,7 @@ Why a cost rule and not precision or recall is explained in [training.md](traini
 
 ## What is written
 
-![If the seller never sent this Id, the link is saved. If they did, the result is ALREADY_LINKED for the same product and NEEDS_REVIEW for another one](images/write-flow.svg)
+![If the seller never sent this Id, the link is saved. If they did, the result is ALREADY_LINKED for the same product, and INVALID, nothing written, for another one](images/write-flow.svg)
 
 A new product gets the seller's name, brand and category. Existing products are never changed.
 
