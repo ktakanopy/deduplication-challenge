@@ -1,7 +1,7 @@
 # Next steps
 
 What I would do after this version. The problems behind these items are in the
-[limitations](../README.md#limitations).
+[limitations](models.md#limitations).
 
 - **Check the labels:** fill the 52-pair audit.
 - **Review queue:** a screen for `NEEDS_REVIEW`, whose decisions come back as labels.
@@ -25,7 +25,7 @@ What I would do after this version. The problems behind these items are in the
 ## Scaling
 
 Finding candidates is the first thing that breaks: its time grows with the catalog, while deciding always reads 5
-products ([measurements](../README.md#which-models-to-use)). At the same rate, one million products would take about
+products ([measurements](models.md#which-one-to-use)). At the same rate, one million products would take about
 18 seconds per entry with LaBSE. That is an estimate, not a measurement.
 
 In the order I would do it:

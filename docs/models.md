@@ -75,6 +75,78 @@ For a computer that cannot run large models, or when every score must be explain
 
 On the supplied file both give the same counts.
 
+## Which one to use
+
+> **Rule of thumb:** use LaBSE + Laya when names vary a lot or new versions of products keep arriving. Use
+> TF-IDF + Splink when the names are clean, the computer is small, or a person must review the doubtful cases.
+
+| Your situation | LaBSE + Laya (default) | TF-IDF + Splink |
+| --- | :---: | :---: |
+| Sellers write in another language | ✅ | |
+| New versions arrive often, such as iPhone 14, 15 and 16 | ✅ | |
+| A wrong link is expensive | ✅ | |
+| Names are clean and close to the catalog | | ✅ |
+| No room for about 3 GB of models | | ✅ |
+| Every decision must be explained | | ✅ |
+| A person can review the doubtful cases | | ✅ |
+
+**Be careful:**
+
+- **TF-IDF + Splink can be wrong and sure of it.** It linked 35 of 45 similar new products to the wrong one, most
+  with high scores, so they never reached a person.
+- **LaBSE + Laya never asks for help.** What it does not recognize becomes a new product, so look for duplicates
+  from time to time.
+- **The supplied file does not settle the choice.** Both give the same result on it, because 266 of its 269
+  entries match by exact name. The differences come from [hard cases written to test them](training.md).
+
+**If the catalog grows,** the choice stays the same, but the search must change. Time per entry that has no exact
+match, on my computer (average of 20 Portuguese names; the larger catalog is the same one repeated 10 times):
+
+| Step | 975 products | 9,750 products |
+| --- | ---: | ---: |
+| Find, LaBSE | 22 ms | 178 ms |
+| Find, TF-IDF | 4 ms | 34 ms |
+| Decide, Laya | 34 ms | 43 ms |
+| Decide, Splink | 0.1 ms | 0.1 ms |
+
+Finding grows with the catalog, because both searches compare the entry with every product. Deciding hardly
+changes, because it always reads 5. For a large catalog I would keep LaBSE + Laya and add a vector index
+([the plan](next-steps.md#scaling)).
+
+## Limitations
+
+What the importer gets wrong, and what the numbers do not prove. What I would do about each point is in
+[Next steps](next-steps.md).
+
+### The default: LaBSE and Laya
+
+- **It is measured on hard entries, not on real sellers.** An LLM wrote many of those entries.
+- **It never asks a person about a doubtful score.** Laya has one limit, so a doubtful entry becomes a new
+  product: 22 of the 250 hard entries became duplicates.
+- **It is heavy:** about 3 GB of models, and Laya must be trained before the first import.
+- **Numbers written as Portuguese words are missed, by both options.** "GoPro Hero Doze" (twelve)
+  becomes a duplicate of "GoPro Hero 12"
+  ([why](training.md#when-the-limit-cannot-help-numbers-written-as-words)).
+
+### The light option: TF-IDF and Splink
+
+- **The model alone over-trusts close siblings.** It scores "Compression Shirt" against
+  "Compression Shorts" at 0.99 and "Hockey Stick Ice" against "Hockey Skates Ice" at 0.98. A new
+  "iPhone 14 Pro" would link to "iPhone 15 Pro" (0.9996): words that hold digits are compared
+  only through a numbers level, which the name level outweighs. On the supplied file the exact
+  step prevents such errors; on genuinely new products it would not.
+- **The model can undo the brand check.** The exact step refuses "Jeans 501 Original" by
+  Wrangler against the same name by Levi's, but the model then links it (0.9454).
+- **Portuguese translations that are not cognates are mostly missed**: pair recall 0.130 on
+  the 23 such pairs in validation. They become duplicates, which is the cheaper error.
+
+### The evaluation
+
+- **No label was checked by a person.** An LLM or the way a pair was built gave every label, and the 52-pair
+  audit sheet is still empty ([how the labels were made](evaluation.md#how-the-training-data-was-made)).
+- **The real test split is small and easy**: its 60 positives are all exact after
+  normalization. The synthetic rewrites encode my guess at how sellers vary.
+
 ## How to run them
 
 **Default.** Do the [setup](../README.md#setup), which downloads both models and trains Laya, then:

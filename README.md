@@ -1,7 +1,27 @@
 # Product Catalog Deduplication
 
-An online store is becoming a marketplace: other stores (sellers) will offer their products next to
-its own. Several sellers can offer the same product, and each one writes it in its own way:
+- [The problem](#the-problem)
+- [Solution](#solution)
+  - [The models, and why Laya](#the-models-and-why-laya)
+  - [Browser app](#browser-app)
+- [Setup](#setup)
+- [How to run](#how-to-run)
+- [Check the result](#check-the-result)
+- [Project files](#project-files)
+- [Docs](#docs)
+- [How AI was used](#how-ai-was-used)
+
+## The problem
+
+This project answers a take-home challenge, summarized in [CHALLENGE.md](CHALLENGE.md).
+
+An online store is becoming a marketplace: other stores, called sellers, will sell their products on it
+next to the store's own. The store has a catalog of 975 products (`data/catalog.db`) and a first file from
+its sellers with 269 entries (`data/ProductEntry.json`). Each entry has the seller's own Id, the seller's
+name, and the product's name, brand and category.
+
+The task is to import that file without duplicating products. Several sellers can sell the same product,
+and each one writes it in their own way:
 
 | A seller sends | The catalog has | Same product? |
 | --- | --- | --- |
@@ -9,139 +29,71 @@ its own. Several sellers can offer the same product, and each one writes it in i
 | Roteador WiFi 6 TP-Link | Router WiFi 6 TP-Link | Yes, in Portuguese |
 | iPhone 14 Pro | iPhone 15 Pro | No, another model |
 
-Saving every entry as a new product would fill the catalog with duplicates. Linking too easily is
-worse: it shows a seller under a product they do not sell. This project decides, for each entry,
-whether the product already exists. The task is summarized in [CHALLENGE.md](CHALLENGE.md).
+So, for each entry, the importer must decide:
 
-## Project files
+- **The product is already in the catalog:** link the seller to it.
+- **The product is new:** add it to the catalog, then link the seller to it.
 
-| Path | What it holds |
-| --- | --- |
-| [`data/`](data/) | The supplied files: the catalog (`catalog.db`) and the sellers' entries (`ProductEntry.json`) |
-| [`src/catalog/`](src/catalog/) | The importer: command line, decision steps, retrievers, matchers and SQL |
-| [`app/`](app/) | The browser app, which calls the importer |
-| [`artifacts/`](artifacts/) | What the matchers read: weights, limits and the path of the Laya model |
-| [`evaluation/`](evaluation/) | The labelled data, the training notebook and the experiments. The importer does not use it |
-| [`docs/`](docs/) | The explanations and the decisions ([guide](#docs)) |
-| [`tests/`](tests/) | The automated tests |
-| [`research/wdc-laya/`](research/wdc-laya/README.md) | An earlier approach, archived |
+Both mistakes have a cost. Saving every entry as new fills the catalog with duplicates. Linking too easily
+is worse: it shows a seller under a product they do not sell, and nobody notices. There are no answers to
+learn from either: the table of seller links starts empty.
 
-The browser app shows each step of a decision. Here a new "iPhone 14 Pro" is compared with the
-catalog, and is correctly kept apart from "iPhone 15 Pro":
+## Solution
+
+A command-line importer, `catalog ingest`, reads the seller file and writes it to the SQLite catalog in one
+transaction. A browser app shows each decision step by step.
+
+![A seller file goes through six steps: validate, exact name, retriever, matcher, decide and write. A table gives the limits of each matcher and the rows each of the five statuses writes](docs/images/flow.svg)
+
+- **Exact name first.** Most entries match a catalog name once accents, letter case and quote marks are
+  ignored: 266 of the 269.
+- **LaBSE finds candidates.** For the rest, it finds the 5 nearest products by meaning, so "Roteador" finds
+  "Router".
+- **Laya scores them.** It is a small language model I fine-tuned to tell if two products are the same.
+- **Link or create.** The entry is linked when the best score reaches Laya's limit, and created as a new
+  product otherwise. The limit counts a wrong link as five times worse than a duplicate.
+
+The steps, the models and the limits are explained in [Models and matching](docs/models.md).
+
+### The models, and why Laya
+
+| Model | Step | What it does |
+| --- | --- | --- |
+| **LaBSE** (default) | Find | A multilingual model, used as published. It compares meaning, so it finds translations |
+| **Laya** (default) | Decide | A small model that answers closed questions. I fine-tuned it to answer "same product?" |
+| TF-IDF | Find | Compares pieces of 3 letters. Fast and plain Python, but it misses translations |
+| Splink | Decide | Adds points for the name, numbers, brand and category. Every score can be explained |
+
+**Why Laya.** The first version used TF-IDF and Splink. Splink trusts names that look alike, so it linked 35 of
+45 new products, such as "iPhone 14 Pro", to an older sibling. Laya reads both products as text, so it notices
+that one number or one word changes the product. Trained on harder, balanced pairs, it made 225 right decisions
+out of 250 hard entries, against 128. How each model works: [Models and matching](docs/models.md). What I
+tested and how Laya was trained: [Training and experiments](docs/training.md).
+
+**Which to use:**
+
+- **LaBSE + Laya (default):** for names that vary a lot, other languages, or new versions such as iPhone 14
+  and 15. It never asks a person: a doubtful entry becomes a new product.
+- **TF-IDF + Splink:** for clean names, a small computer (no 3 GB of models), or when a person reviews the
+  doubtful cases. It can link a new version to the old one with a high score.
+
+On the supplied file both give the same result: 268 links and 1 new product. On 250 hard entries written to
+test them, LaBSE + Laya made 225 right decisions and 3 wrong links; TF-IDF + Splink made 128 and 83
+([details](docs/models.md#which-one-to-use)).
+
+**Both have limits.** LaBSE + Laya never asks a person, so a doubtful entry becomes a duplicate, and both miss
+numbers written as words, such as "GoPro Hero Doze". The hard entries were written by an LLM, and no label was
+checked by a person. The full list: [Limitations](docs/models.md#limitations).
+
+### Browser app
+
+To make the decisions easy to follow, I built a simple browser app. It shows each step of a decision. Here a
+new "iPhone 14 Pro" is compared with the catalog, and is correctly kept apart from "iPhone 15 Pro":
 
 ![The browser app: the strategies on the left, the product form in the middle, and on the right the candidates with their similarity and score, and the decision to create a new product](docs/images/app.png)
 
-To open it, do the [setup](#setup), then [step 2 of How to run](#how-to-run).
+To open it, do the [setup](#setup), then [step 1 of How to run](#how-to-run).
 
-## How it works
-
-A marketplace receives product lists from many sellers. This importer reads such a list and
-saves it to the SQLite catalog without duplicating products:
-
-- If the product is already in the catalog, the seller is **linked** to it.
-- If it is new, the product is **created** and the seller is linked to it.
-
-On the supplied files (975 products, 269 seller entries), it finds the existing product for 268
-entries and creates 1.
-
-![Flow from the JSON file through the code modules to the five statuses and the tables each one writes](docs/images/flow.svg)
-
-## Model flow and decision
-
-![An entry goes through the exact name step, the retriever, the matcher and the decision, and ends as linked, needs review or created](docs/images/model-flow.svg)
-
-1. **Exact name.** Names are compared without accents, letter case, quote marks or extra spaces.
-   One catalog product with that name and no conflicting brand: `LINKED`. Several: `NEEDS_REVIEW`.
-   This settles 266 of the 269 supplied entries.
-2. **Retriever.** With no exact match, it finds the 5 nearest products: `tfidf` compares letters,
-   `labse` compares meaning.
-3. **Matcher.** It scores each of the 5, how likely is it the same product: `splink` adds up clues,
-   `laya` reads both products.
-4. **Decide.** The best score is compared with the limits of that matcher. In `NEEDS_REVIEW`
-   nothing is written. The limits were chosen on validation data, counting a wrong link as worse
-   than a duplicate: [Splink's](docs/training.md#splinks-limits),
-   [Laya's](docs/models.md#how-layas-limit-was-chosen).
-
-If this seller already sent this Id for the same product, the result is `ALREADY_LINKED` and
-nothing is written.
-
-What each model is, when to use it and how to run it: [Models and matching](docs/models.md).
-
-### Which models to use
-
-> **Rule of thumb:** use LaBSE + Laya when names vary a lot or new versions of products keep arriving. Use
-> TF-IDF + Splink when the names are clean, the computer is small, or a person must review the doubtful cases.
-
-| Your situation | LaBSE + Laya (default) | TF-IDF + Splink |
-| --- | :---: | :---: |
-| Sellers write in another language | ✅ | |
-| New versions arrive often, such as iPhone 14, 15 and 16 | ✅ | |
-| A wrong link is expensive | ✅ | |
-| Names are clean and close to the catalog | | ✅ |
-| No room for about 3 GB of models | | ✅ |
-| Every decision must be explained | | ✅ |
-| A person can review the doubtful cases | | ✅ |
-
-**Be careful:**
-
-- **TF-IDF + Splink can be wrong and sure of it.** It linked 35 of 45 similar new products to the wrong one, most
-  with high scores, so they never reached a person.
-- **LaBSE + Laya never asks for help.** What it does not recognize becomes a new product, so look for duplicates
-  from time to time.
-- **The supplied file does not settle the choice.** Both give the same result on it, because 266 of its 269
-  entries match by exact name. The differences come from [hard cases written to test them](docs/training.md).
-
-**If the catalog grows,** the choice stays the same, but the search must change. Time per entry that has no exact
-match, on my computer (average of 20 Portuguese names; the larger catalog is the same one repeated 10 times):
-
-| Step | 975 products | 9,750 products |
-| --- | ---: | ---: |
-| Find, LaBSE | 22 ms | 178 ms |
-| Find, TF-IDF | 4 ms | 34 ms |
-| Decide, Laya | 34 ms | 43 ms |
-| Decide, Splink | 0.1 ms | 0.1 ms |
-
-Finding grows with the catalog, because both searches compare the entry with every product. Deciding hardly
-changes, because it always reads 5. For a large catalog I would keep LaBSE + Laya and add a vector index
-([the plan](docs/next-steps.md#scaling)).
-
-## Docs
-
-Start with the first three.
-
-| Page | What it answers |
-| --- | --- |
-| [Models and matching](docs/models.md) | How an entry is compared and decided, step by step, and what LaBSE and Laya do |
-| [Ambiguities and decisions](docs/ambiguities.md) | What the challenge left open, what I chose, and why |
-| [What the notebook does](docs/evaluation.md) | A plain tour of the evaluation: data, training, conclusions, what changed |
-| [Training and experiments](docs/training.md) | How Laya and Splink were trained, what I tested, and why LaBSE and Laya won |
-| [Assumptions](docs/assumptions.md) | What I took as true, such as when a product counts as new |
-| [Data model](docs/data-model.md) | The two tables and what changed in them |
-| [Architecture](docs/architecture.md) | What each code module does |
-| [Next steps](docs/next-steps.md) | What I would improve, including protection against SQL injection |
-| [Glossary](GLOSSARY.md) | The terms used in these pages |
-
-### Results in short
-
-| Test | `tfidf` + `splink` | `labse` + `laya` |
-| --- | --- | --- |
-| Supplied file, 269 entries | 268 links, 1 new product | 268 links, 1 new product |
-| 250 hard entries: right decisions | 128 | 225 |
-| 250 hard entries: wrong links | 83 | 3 |
-
-An LLM wrote many of the hard entries, and they are hard on purpose, so a real file would not give
-these percentages. The full numbers are in [Evaluation](#evaluation) and
-[training.md](docs/training.md).
-
-### Why these decisions
-
-| Decision | Why |
-| --- | --- |
-| In doubt, do not link | A duplicate can be merged later. A wrong link is hard to notice |
-| Try the exact name first | It settles 266 of 269 entries without a model |
-| LaBSE and Laya by default | Far better on hard cases: 225 of 250 right, against 128. The cost is about 3 GB of models and a training step |
-| TF-IDF and Splink as the light option | Same result on the supplied file, with no large model, and every score can be explained |
-| Keep the seller's Id as text | It is the seller's own key, and some Ids are not valid numbers or UUIDs |
 
 ## Setup
 
@@ -156,7 +108,7 @@ models. Do these four steps once, in order.
 > **Want to skip the download and the training?** Use TF-IDF + Splink, which is ready to run. Install with
 > `uv sync --locked --extra app`, go to step 4, and add `--retriever tfidf --matcher splink` to the import command. In
 > the app, choose both in the sidebar. The result on the supplied file is the same, but it makes more mistakes on
-> harder names ([which models to use](#which-models-to-use)).
+> harder names ([which models to use](#the-models-and-why-laya)).
 
 **1. Install.**
 
@@ -164,21 +116,22 @@ models. Do these four steps once, in order.
 uv sync --locked --extra evaluation --extra language --extra app
 ```
 
-**2. Download the models.** They come from Hugging Face, need no account, and are pinned to one version.
+**2. Download the models.** LaBSE (1.9 GB) and the Laya base model (680 MB) come from Hugging Face, need no
+account, and are pinned to one version. A model already downloaded is skipped.
 
 ```bash
-uv run python -c "from catalog.retrieval import labse_encoder; labse_encoder()"      # LaBSE, 1.9 GB
-uv run python -c "from evaluation.portuguese import laya_base; print(laya_base())"   # Laya, 680 MB
+uv run python scripts/download_models.py
 ```
 
 **3. Train Laya.** LaBSE is used as published, but Laya must learn to compare products. The trained model is too
 large for the repository, so you create it here.
 
 ```bash
-uv run python -m evaluation.balanced finetune
+uv run python scripts/train_laya.py
 ```
 
-The script is [`evaluation/balanced.py`](evaluation/balanced.py), and the training settings are in `train_laya`, in
+The script is [`scripts/train_laya.py`](scripts/train_laya.py). It calls `finetune` in
+[`evaluation/balanced.py`](evaluation/balanced.py), and the training settings are in `train_laya`, in
 [`evaluation/portuguese.py`](evaluation/portuguese.py). It goes 3 times over the 1,050 training pairs of
 `evaluation/data/balanced_pairs.jsonl` and saves the result in `models/laya-balanced`, replacing any model
 already there.
@@ -194,7 +147,16 @@ To measure Laya's limit again after training, or to train Splink again, see
 
 ## How to run
 
-**1. Import the sellers' file.**
+**1. Open the browser app (recommended).** It is the easiest way to see what the importer does: type a
+product, or pick one of the hard cases, and see the candidates, their scores and the decision. It works on its
+own temporary copy of the catalog, so `data/` is never changed. If the models are not set up yet, it starts with
+TF-IDF + Splink and says what is missing.
+
+```bash
+uv run streamlit run app/main.py
+```
+
+**2. Or import the sellers' file from the command line.**
 
 ```bash
 uv run catalog ingest --db /tmp/catalog.db --input data/ProductEntry.json
@@ -231,12 +193,6 @@ The last lines show how many rows each table had before and after. Run the comma
 | `--retriever`, `--matcher` | Choose the models: `labse` (default) or `tfidf`, and `laya` (default) or `splink` ([how to run them](docs/models.md#how-to-run-them)) |
 | `--matcher none` | Uses exact names only. The two names in Portuguese are then created as duplicates (3 created instead of 1) |
 
-**2. Open the browser app.** It works on its own temporary copy of the catalog.
-
-```bash
-uv run streamlit run app/main.py
-```
-
 **3. Run the tests.**
 
 ```bash
@@ -244,6 +200,8 @@ uv run pytest -q
 ```
 
 ## Check the result
+
+<!-- To discuss: these queries do not show well which entries were imported and what was decided. A before-and-after view would be better. -->
 
 **Which products have the most sellers?** This is what consolidation is for: one product, several
 sellers.
@@ -277,59 +235,34 @@ sqlite3 -header -column /tmp/catalog.db "
 | --- | --- |
 | Router WiFi 6 TP-Link | FootwearHub |
 
-## Evaluation
+## Project files
 
-There were no labels: `SellerProduct` is empty. I built 7,996 labelled pairs from three sources:
-each seller entry against its 5 nearest catalog products, each catalog product against its
-nearest neighbours, and synthetic rewrites of catalog products. An LLM (Claude Opus 5.5) judged
-2,113 pairs without seeing any score; the other 5,883 are labelled by construction. **No label
-has been checked by a person yet**: the 52-pair audit sheet in `evaluation/data/audit.csv` is
-empty. Every number below rests on judge or construction labels.
-
-This table is about the light option, `tfidf` with `splink`. LaBSE and Laya are measured in
-[training.md](docs/training.md).
-
-| Measurement | Result |
+| Path | What it holds |
 | --- | --- |
-| Model choice, validation (select half, 663 pairs) | Splink average precision 0.997 [0.994, 0.999]; name similarity alone 0.926 [0.901, 0.949] |
-| Real test split, pairs at the link threshold | precision 0.938 [0.877, 0.986], recall 1.000; the 4 false merges are all "Broom and Dustpan Set" against "Mop and Bucket Set" (O-Cedar) |
-| Real file, entries replayed against the gold answer | 268 correct links, 1 correct new product; 60/60 test entries (exact 95% CI [0.940, 1.000]) |
-| Synthetic stress set, entries | 0 false merges in 177 (exact 95% CI [0.000, 0.021]); 165 linked, 8 to review, 4 duplicates |
+| [`data/`](data/) | The supplied files: the catalog (`catalog.db`) and the sellers' entries (`ProductEntry.json`) |
+| [`src/catalog/`](src/catalog/) | The importer: command line, decision steps, retrievers, matchers and SQL |
+| [`app/`](app/) | The browser app, which calls the importer |
+| [`artifacts/`](artifacts/) | What the matchers read: weights, limits and the path of the Laya model |
+| [`evaluation/`](evaluation/) | The labelled data, the training notebook and the experiments. The importer does not use it |
+| [`docs/`](docs/) | The explanations and the decisions ([guide](#docs)) |
+| [`tests/`](tests/) | The automated tests |
+| [`research/wdc-laya/`](research/wdc-laya/README.md) | An earlier approach, archived |
 
-Intervals are 95% bootstrap intervals over entries unless marked exact. The weights are in
-[docs/training.md](docs/training.md#how-splink-was-trained). The full method and the error analysis are in the
-executed notebook, [evaluation/consolidation.ipynb](evaluation/consolidation.ipynb).
+## Docs
 
-## Limitations
+Start with the first three.
 
-**The default, `labse` with `laya`:**
-
-- **It is measured on hard entries, not on real sellers.** An LLM wrote many of those entries.
-- **It never asks a person about a doubtful score.** Laya has one limit, so a doubtful entry becomes a new
-  product: 22 of the 250 hard entries became duplicates.
-- **It is heavy:** about 3 GB of models, and Laya must be trained before the first import.
-- **Numbers written as Portuguese words are missed, by both options.** "GoPro Hero Doze" (twelve)
-  becomes a duplicate of "GoPro Hero 12"
-  ([why](docs/training.md#when-the-limit-cannot-help-numbers-written-as-words)).
-
-**The light option, `tfidf` with `splink`:**
-
-- **The model alone over-trusts close siblings.** It scores "Compression Shirt" against
-  "Compression Shorts" at 0.99 and "Hockey Stick Ice" against "Hockey Skates Ice" at 0.98. A new
-  "iPhone 14 Pro" would link to "iPhone 15 Pro" (0.9996): words that hold digits are compared
-  only through a numbers level, which the name level outweighs. On the supplied file the exact
-  step prevents such errors; on genuinely new products it would not.
-- **The model can undo the brand check.** The exact step refuses "Jeans 501 Original" by
-  Wrangler against the same name by Levi's, but the model then links it (0.9454).
-- **Portuguese translations that are not cognates are mostly missed**: pair recall 0.130 on
-  the 23 such pairs in validation. They become duplicates, which is the cheaper error.
-
-**The evaluation:**
-
-- **The real test split is small and easy**: its 60 positives are all exact after
-  normalization. The synthetic rewrites encode my guess at how sellers vary.
-
-What I would do about them, and what else comes next: [Next steps](docs/next-steps.md).
+| Page | What it answers |
+| --- | --- |
+| [Models and matching](docs/models.md) | How an entry is compared and decided, step by step, and what LaBSE and Laya do |
+| [Ambiguities and decisions](docs/ambiguities.md) | What the challenge left open, what I chose, and why |
+| [What the notebook does](docs/evaluation.md) | A plain tour of the evaluation: data, training, conclusions, what changed |
+| [Training and experiments](docs/training.md) | How Laya and Splink were trained, what I tested, and why LaBSE and Laya won |
+| [Assumptions](docs/assumptions.md) | What I took as true, such as when a product counts as new |
+| [Data model](docs/data-model.md) | The two tables and what changed in them |
+| [Architecture](docs/architecture.md) | What each code module does |
+| [Next steps](docs/next-steps.md) | What I would improve, including protection against SQL injection |
+| [Glossary](GLOSSARY.md) | The terms used in these pages |
 
 ## How AI was used
 

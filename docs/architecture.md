@@ -12,7 +12,7 @@ importer only reads what it produces.
 | Part | What it does |
 | --- | --- |
 | [`cli.py`](../src/catalog/cli.py) | Reads the command's options, starts the import and prints the report |
-| [`consolidate.py`](../src/catalog/consolidate.py) | Runs the steps: validate, exact name, find and score, decide, write |
+| [`consolidate.py`](../src/catalog/consolidate.py) | Runs the steps: validate, exact name, retriever, matcher, decide, write |
 | [`retrieval.py`](../src/catalog/retrieval.py) | Finds the 5 nearest products. The `labse` model is downloaded; the `tfidf` one is built from the catalog names at each import |
 | [`matcher.py`](../src/catalog/matcher.py) | Cleans names, scores each candidate with `splink` or `laya`, and applies the limits |
 | [`db.py`](../src/catalog/db.py) | Holds the importer's SQL. Every value from a seller is sent as a parameter |
@@ -20,8 +20,10 @@ importer only reads what it produces.
 
 ## Data flow
 
-![Flow from the JSON file through the five steps to the five statuses and the tables each one writes](images/flow.svg)
+![Flow from the JSON file through the six steps to the five statuses and the tables each one writes](images/flow.svg)
 
+- Before the first entry, `db.py` makes `SellerProductId` a text column and adds two indexes. Existing
+  `Product` rows are never modified.
 - `NEEDS_REVIEW` and `INVALID` exist only in the report. There is no review table yet
   ([next steps](next-steps.md)).
 - A created product joins the catalog in memory at once, so a later entry of the same file can link to it.

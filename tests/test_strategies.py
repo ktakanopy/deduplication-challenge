@@ -232,3 +232,29 @@ def test_cli_laya_without_a_file_is_an_error(make_catalog, write_entries, tmp_pa
     assert result.exit_code == 1
     assert "cannot read" in result.stderr
     assert "--retriever tfidf --matcher splink" in result.stderr  # the way out
+
+
+def test_setup_problem_names_what_laya_is_missing(tmp_path):
+    from catalog.matcher import setup_problem
+
+    assert setup_problem("splink") is None
+    artifact = tmp_path / "laya.json"
+    artifact.write_text(json.dumps({"model": str(tmp_path / "absent")}))
+    problem = setup_problem("laya", artifact)
+    if problem and "language extra" in problem:
+        pytest.skip("the language extra is not installed")
+    assert "not trained yet" in problem
+    (tmp_path / "absent").mkdir()
+    assert setup_problem("laya", artifact) is None
+
+
+def test_setup_problem_names_what_labse_is_missing(monkeypatch):
+    from catalog import retrieval
+
+    assert retrieval.setup_problem("tfidf") is None
+    monkeypatch.setattr(retrieval, "find_spec", lambda name: None)
+    assert "language extra" in retrieval.setup_problem("labse")
+    pytest.importorskip("huggingface_hub")
+    monkeypatch.setattr(retrieval, "find_spec", lambda name: object())
+    monkeypatch.setattr(retrieval, "LABSE", ("nobody/no-such-model", "0" * 40))
+    assert "not downloaded" in retrieval.setup_problem("labse")

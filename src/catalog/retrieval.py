@@ -14,12 +14,15 @@ import math
 from collections import Counter
 from collections.abc import Sequence
 from functools import cache
+from importlib.util import find_spec
 from typing import Protocol
 
 from catalog.db import Product
 from catalog.matcher import cosine, trigrams
 
 LABSE = ("sentence-transformers/LaBSE", "836121a0533e5664b21c7aacc5d22951f2b8b25b")
+# The files LaBSE cannot load without; the large ones are the weights.
+LABSE_FILES = ("modules.json", "model.safetensors", "2_Dense/model.safetensors")
 
 Hit = tuple[Product, float]  # a product and how similar it is to the name searched
 
@@ -114,6 +117,23 @@ class LabseRetriever:
 
 RETRIEVERS = {"tfidf": TfidfRetriever, "labse": LabseRetriever}
 DEFAULT_RETRIEVER = "labse"  # of the command line and the app
+
+
+def setup_problem(name: str) -> str | None:
+    """Why the retriever `name` cannot run yet, checked without loading it. None when it can.
+
+    Without this, loading LaBSE would quietly start a 1.9 GB download.
+    """
+    if name != "labse":
+        return None
+    if find_spec("sentence_transformers") is None:
+        return "LaBSE needs the language extra: uv sync --extra language"
+    from huggingface_hub import try_to_load_from_cache
+
+    for file in LABSE_FILES:
+        if not isinstance(try_to_load_from_cache(LABSE[0], file, revision=LABSE[1]), str):
+            return "LaBSE is not downloaded yet: run step 2 of the README's setup"
+    return None
 
 
 def make_retriever(name: str) -> Retriever:

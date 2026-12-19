@@ -70,3 +70,20 @@ def test_reset_gives_back_the_original_catalog(app):
     button(app, "Reset").click().run()
     assert app.session_state.workspace.counts() == {"Product": 975, "SellerProduct": 0}
     assert not app.exception
+
+
+def test_without_the_models_the_app_starts_with_the_light_option(monkeypatch):
+    from catalog import matcher, retrieval
+
+    missing = {"labse": "LaBSE missing", "laya": "Laya missing"}
+    monkeypatch.setattr(retrieval, "setup_problem", missing.get)
+    monkeypatch.setattr(matcher, "setup_problem", missing.get)
+    app = AppTest.from_file(str(APP), default_timeout=60).run()
+    assert not app.exception
+    assert (app.session_state.retriever, app.session_state.matcher) == ("tfidf", "splink")
+    assert any("not set up yet" in w.value and "Laya missing" in w.value for w in app.warning)
+    assert not button(app, "Analyse").disabled
+
+    app.selectbox(key="retriever").set_value("labse").run()
+    assert any("LaBSE missing" in e.value for e in app.error)
+    assert button(app, "Analyse").disabled

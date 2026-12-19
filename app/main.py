@@ -13,6 +13,8 @@ from hard_cases import GROUPS, Case, load_cases, random_case, verdict
 from pydantic import ValidationError
 from workspace import Run, Workspace
 
+from catalog import matcher as matchers
+from catalog import retrieval
 from catalog.consolidate import SellerEntry
 from catalog.matcher import DEFAULT_MATCHER, MATCHERS, MatcherError, make_matcher
 from catalog.retrieval import DEFAULT_RETRIEVER, RETRIEVERS, RetrieverError
@@ -106,22 +108,35 @@ def load_matcher(name: str):
 
 # --- Sidebar: strategies and the working catalog ----------------------------------------------
 
-st.session_state.setdefault("retriever", DEFAULT_RETRIEVER)
-st.session_state.setdefault("matcher", DEFAULT_MATCHER)
+# What is not set up yet, checked on every run without loading a model, so finishing the setup
+# while the app is open is noticed on the next click.
+setup = {name: retrieval.setup_problem(name) for name in RETRIEVERS} | {
+    name: matchers.setup_problem(name) for name in MATCHERS
+}
+defaults_missing = [setup[n] for n in (DEFAULT_RETRIEVER, DEFAULT_MATCHER) if setup[n]]
+if "retriever" not in st.session_state:  # first run: start with what can run
+    light = bool(defaults_missing)
+    st.session_state.retriever = "tfidf" if light else DEFAULT_RETRIEVER
+    st.session_state.matcher = "splink" if light else DEFAULT_MATCHER
 with st.sidebar:
     st.header("Strategies")
     retriever = st.selectbox(
         "Retriever: finds the 5 nearest products", list(RETRIEVERS), key="retriever"
     )
     st.caption(STRATEGY_HELP[retriever])
+    if setup[retriever]:
+        st.error(setup[retriever])
     matcher_name = st.selectbox("Matcher: scores each candidate", list(MATCHERS), key="matcher")
     st.caption(STRATEGY_HELP[matcher_name])
-    scorer, problem = None, None
-    try:
-        scorer = load_matcher(matcher_name)
-    except MatcherError as error:
-        problem = str(error)
-        st.error(problem)
+    scorer = None
+    if setup[matcher_name]:
+        st.error(setup[matcher_name])
+    else:
+        try:
+            scorer = load_matcher(matcher_name)
+        except MatcherError as error:
+            st.error(str(error))
+    ready = scorer is not None and not setup[retriever]
 
     st.header("Working catalog")
     counts = workspace.counts()
@@ -142,6 +157,12 @@ st.caption(
     "Type a product the way a seller would send it, choose the strategies, and see what the "
     "importer finds, scores and decides."
 )
+if defaults_missing:
+    st.warning(
+        "**LaBSE and Laya are not set up yet**, so the app starts with TF-IDF and Splink, which "
+        "need no model. " + " ".join(f"{p}." for p in defaults_missing) + " After the setup, "
+        "choose them in the sidebar."
+    )
 try_tab, catalog_tab = st.tabs(["Try a product", "Browse the catalog"])
 
 
@@ -335,9 +356,9 @@ with try_tab:
         if case and case.name == st.session_state.name:
             st.caption(f"🎯 Right answer: {case.expected(products)}.")
         analyse_col, insert_col = st.columns(2)
-        analyse = analyse_col.button("🔍 Analyse only", width="stretch", disabled=scorer is None)
+        analyse = analyse_col.button("🔍 Analyse only", width="stretch", disabled=not ready)
         insert = insert_col.button(
-            "➕ Insert into catalog", type="primary", width="stretch", disabled=scorer is None
+            "➕ Insert into catalog", type="primary", width="stretch", disabled=not ready
         )
         if analyse or insert:
             execute(write=insert)

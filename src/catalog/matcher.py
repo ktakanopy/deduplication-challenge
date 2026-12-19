@@ -19,6 +19,7 @@ from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Protocol
 
@@ -354,6 +355,21 @@ MATCHERS: dict[str, tuple[Path, Callable[[Path], Matcher]]] = {
     "laya": (Path("artifacts/laya.json"), load_laya),
 }
 DEFAULT_MATCHER = "laya"  # of the command line and the app
+
+
+def setup_problem(name: str, path: Path | None = None) -> str | None:
+    """Why the matcher `name` cannot run yet, checked without loading it. None when it can."""
+    if name != "laya":
+        return None
+    if find_spec("laya") is None:
+        return "Laya needs the language extra: uv sync --extra language"
+    try:
+        model = Path(read_json(path or MATCHERS[name][0])["model"])
+    except (MatcherError, KeyError, TypeError) as error:
+        return f"Laya's settings cannot be read: {error}"
+    if not model.is_dir():
+        return f"Laya is not trained yet ({model} is missing): run step 3 of the README's setup"
+    return None
 
 
 def make_matcher(name: str, path: Path | None = None) -> Matcher:
