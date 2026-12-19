@@ -57,6 +57,8 @@ The steps, the models and the limits are explained in [Models and matching](docs
 
 ### The models, and why Laya
 
+<Add pros and cons columns on this table. Add here: check the table below. >
+
 | Model | Step | What it does |
 | --- | --- | --- |
 | **LaBSE** (default) | Find | A multilingual model, used as published. It compares meaning, so it finds translations |
@@ -201,39 +203,49 @@ uv run pytest -q
 
 ## Check the result
 
-<!-- To discuss: these queries do not show well which entries were imported and what was decided. A before-and-after view would be better. -->
+To see both decisions clearly, import [`examples/two_products.json`](examples/two_products.json). It has two
+easy entries:
 
-**Which products have the most sellers?** This is what consolidation is for: one product, several
-sellers.
-
-```bash
-sqlite3 -header -column /tmp/catalog.db "
-  SELECT p.Name AS Product, GROUP_CONCAT(DISTINCT s.SellerName) AS Sellers
-  FROM Product p JOIN SellerProduct s ON s.ProductId = p.Id
-  GROUP BY p.Id
-  ORDER BY COUNT(DISTINCT s.SellerName) DESC, p.Id
-  LIMIT 3;"
-```
-
-| Product | Sellers |
-| --- | --- |
-| Smart TV Samsung 55" | AudioPro, OutdoorGear, SmartHomeStore |
-| Tablet iPad Pro 12.9" | OutdoorGear, KitchenPlus, GadgetZone |
-| Smartphone Galaxy S23 | MegaStore, FitnessCenter |
-
-**Were different spellings recognized?** FootwearHub sent "Roteador WiFi 6 TP-Link", in
-Portuguese. It should be linked to the existing router, not added as a new product.
+| The seller sends | In the catalog | Expected |
+| --- | --- | --- |
+| Mouse Logitech MX-Master | Mouse Logitech MX Master (product 6), without the hyphen | Linked to product 6 |
+| Harmonica Hohner Special 20 | Nothing like it | Created as a new product |
 
 ```bash
-sqlite3 -header -column /tmp/catalog.db "
-  SELECT p.Name AS Product, s.SellerName AS Seller
-  FROM SellerProduct s JOIN Product p ON p.Id = s.ProductId
-  WHERE s.SellerName = 'FootwearHub' AND p.Name LIKE '%TP-Link%';"
+cp data/catalog.db /tmp/example.db
+uv run catalog ingest --db /tmp/example.db --input examples/two_products.json
 ```
 
-| Product | Seller |
-| --- | --- |
-| Router WiFi 6 TP-Link | FootwearHub |
+```text
+2 entries
+  LINKED         1
+  ALREADY_LINKED 0
+  CREATED        1
+  NEEDS_REVIEW   0
+  INVALID        0
+Product: 975 -> 976
+SellerProduct: 0 -> 2
+
+Created products:
+  976  'Harmonica Hohner Special 20' (DemoStore example-2)
+```
+
+Then see which product each entry points to:
+
+```bash
+sqlite3 -header -column /tmp/example.db "
+  SELECT s.SellerProductId, p.Id AS ProductId, p.Name AS Product
+  FROM SellerProduct s JOIN Product p ON p.Id = s.ProductId;"
+```
+
+| SellerProductId | ProductId | Product |
+| --- | --- | --- |
+| example-1 | 6 | Mouse Logitech MX Master |
+| example-2 | 976 | Harmonica Hohner Special 20 |
+
+The mouse was linked to the product already in the catalog, and the harmonica became product 976. Run the
+import again and both entries are `ALREADY_LINKED`: nothing is written twice. TF-IDF + Splink gives the same
+result. To see the score and the candidates of each entry, add `--json`.
 
 ## Project files
 

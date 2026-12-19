@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "example-1",
+    "SellerName": "DemoStore",
+    "Name": "Mouse Logitech MX-Master",
+    "Brand": "Logitech",
+    "Category": "Accessories"
+  },
+  {
+    "Id": "example-2",
+    "SellerName": "DemoStore",
+    "Name": "Harmonica Hohner Special 20",
+    "Brand": "Hohner",
+    "Category": "Music"
+  }
+]
