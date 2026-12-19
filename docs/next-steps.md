@@ -17,6 +17,15 @@ What I would do after this version. The problems behind these items are in the
   for the scores in between, a review screen, and the person's answers coming back as labels. What is missing
   first is the price of a review, so the cost rule can choose the second limit. On the current data, with a
   review priced at a half or a whole duplicate, the cheapest choice was no review band at all.
+- **Choose Laya's limit in a steadier way:** today the limit is the cheapest score on the 500 valid entries.
+  Laya's scores are squeezed between 0.94 and 0.96 (its training targets are 0.95 and 0.05), so the cheapest point
+  moves with chance: 0.9421 gives 10 wrong links and 0.9423 gives 8, and many right products score just below it.
+  Instead: calibrate the scores on valid (an isotonic regression turns a score into the real chance that the best
+  candidate is right), then link when that chance is above 5/6, which is where a wrong link (cost 5) and a
+  duplicate (cost 1) cost the same. Map that point back to a raw score, so the importer does not change, and show
+  its interval by bootstrap. Later: require a gap between the best and the second candidate, which targets
+  sibling products, and try a smaller label smoothing to widen the scores
+  ([the limit today](training.md#5-choosing-the-limits)).
 - **Two rules for the model's links:** numbers must agree, and a brand conflict blocks the link.
 - **Keep SQL injection out as the code grows:** move the SQL to an ORM, such as SQLAlchemy. The
   supplied file has an entry that looks like an injection test:
