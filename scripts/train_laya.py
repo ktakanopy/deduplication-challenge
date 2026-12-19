@@ -2,13 +2,13 @@
 
     uv run python scripts/train_laya.py
 
-It goes 3 times over the 1,050 training pairs of evaluation/data/balanced_pairs.jsonl. That takes
-about 1 minute on a MacBook with an M4 Pro chip, longer without a GPU. A model already in
+It goes 3 times over the 2,099 training pairs of evaluation/data/balanced_pairs.jsonl. That takes
+about 3 minutes on a MacBook with an M4 Pro chip, longer without a GPU. A model already in
 models/laya-balanced is replaced. Run scripts/download_models.py first; without it, the Laya base
 model is downloaded here.
 
-The importer reads the result through artifacts/laya.json. Its limit, 0.9043, was measured on this
-training: to measure it again, see docs/models.md#train-again.
+The importer reads the result through artifacts/laya.json. Its limit is chosen by
+evaluation/training.qmd: to choose it again, see docs/models.md#train-again.
 """
 
 import sys

@@ -2,9 +2,9 @@
   {
     "Id": "example-1",
     "SellerName": "DemoStore",
-    "Name": "Mouse Logitech MX-Master",
-    "Brand": "Logitech",
-    "Category": "Accessories"
+    "Name": "Headphones Sony WH1000XM5",
+    "Brand": "Sony",
+    "Category": "Audio"
   },
   {
     "Id": "example-2",

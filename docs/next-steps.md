@@ -4,7 +4,11 @@ What I would do after this version. The problems behind these items are in the
 [limitations](models.md#limitations).
 
 - **Check the labels:** fill the 52-pair audit.
-- **Review queue:** a screen for `NEEDS_REVIEW`, whose decisions come back as labels.
+- **Send doubtful scores to a person:** today each model has one limit, so a doubtful score becomes a duplicate.
+  A second, lower limit would send the scores in between to `NEEDS_REVIEW`, with a review screen whose answers
+  come back as labels. The importer already supports two limits (`new_threshold` in `artifacts/`); what is
+  missing is the price of a review, so the cost rule can choose them. On the current data, with a review priced
+  at a half or a whole duplicate, the cheapest choice was no review band at all.
 - **Two rules for the model's links:** numbers must agree, and a brand conflict blocks the link.
 - **Keep SQL injection out as the code grows:** move the SQL to an ORM, such as SQLAlchemy. The
   supplied file has an entry that looks like an injection test:

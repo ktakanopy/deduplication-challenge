@@ -101,7 +101,9 @@ def test_hard_cases_cover_the_four_kinds_and_the_catalog_products_exist(workspac
     products = workspace.products()
     cases = load_cases(products)
     assert {c.group for c in cases} == set(GROUPS)
-    assert len(cases) == 70 + 320
+    looks = (ROOT / "evaluation/data/judge/sibling_products.tsv").read_text().count("\n") - 1
+    names = (ROOT / "evaluation/data/portuguese_cases.jsonl").read_text().count("\n")
+    assert len(cases) == looks + names  # the 70 look-alikes and every Portuguese name
     assert all(c.product_id in products for c in cases)
     assert all(c.is_new for c in cases if c.group in ("number", "word"))
     assert not any(c.is_new for c in cases if c.group in ("same", "portuguese"))

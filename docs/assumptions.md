@@ -8,13 +8,12 @@ from the data, are in [ambiguities.md](ambiguities.md).
 | Assumption | Why | Risk |
 | --- | --- | --- |
 | The importer creates new products | The file must be saved to the catalog, and only duplicates are not inserted | A real marketplace may want to approve them first |
-| If nothing similar is found (best score below the limit), the product is new | A low score is not proof, but a duplicate can be merged later | Translated names become duplicates: with `laya`, 22 of 250 hard entries were missed |
-| With `splink`, in doubt (0.173 to 0.5), nothing is created | Both a link and a new product could be wrong | The entry appears only in the report, so someone must read it |
+| If nothing similar is found (best score below the limit), the product is new | A low score is not proof, but a duplicate can be merged later | Translated names become duplicates: with `laya`, 101 of 578 test entries became duplicates |
 | The seller's name, brand and category are good enough for a new product | They are the only source for it | Bad data gets in, such as "Security Test Product" |
 | A product created now can match later entries in the file | Otherwise the file would add its own duplicates | The first seller's spelling becomes the catalog name |
 
-The default matcher, `laya`, has one limit, 0.9043, and nothing goes to review for a doubtful score. `splink`
-has two: it creates below 0.173 and links from 0.5.
+Each matcher has one limit: `laya` links from 0.9423 and `splink` from 0.9156, and below it a product is created.
+No score sends an entry to review; sending doubtful scores to a person is a [next step](next-steps.md).
 
 ## General
 

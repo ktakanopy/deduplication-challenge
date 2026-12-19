@@ -318,3 +318,109 @@
 {"product_id": 972, "name": "Suporte Articulado para 2 Monitores", "brand": "VIVO", "category": "Accessories", "catalog_name": "Monitor Arm Dual Mount", "part": "report", "written_by": "claude-opus-5-5"}
 {"product_id": 974, "name": "Almofada de Apoio Lombar", "brand": "Everlasting Comfort", "category": "Furniture", "catalog_name": "Lumbar Support Cushion", "part": "report", "written_by": "claude-opus-5-5"}
 {"product_id": 975, "name": "Almofada de Assento em Espuma Viscoelástica", "brand": "ComfiLife", "category": "Furniture", "catalog_name": "Seat Cushion Memory Foam", "part": "report", "written_by": "claude-opus-5-5"}
+{"product_id": 6, "name": "Mouse Sem Fio Logitech MX Master", "brand": "Logitech", "category": "Accessories", "catalog_name": "Mouse Logitech MX Master", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 10, "name": "Smart TV Samsung 55 Polegadas", "brand": "Samsung", "category": "Electronics", "catalog_name": "Smart TV Samsung 55\"", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 17, "name": "Pulseira Inteligente Fitbit Charge 6", "brand": "Fitbit", "category": "Wearables", "catalog_name": "Fitbit Charge 6", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 21, "name": "Roteador Wi-Fi 6 TP-Link", "brand": "TP-Link", "category": "Networking", "catalog_name": "Router WiFi 6 TP-Link", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 24, "name": "Carregador Portátil Anker 20000mAh", "brand": "Anker", "category": "Accessories", "catalog_name": "Portable Charger Anker 20000mAh", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 37, "name": "Notebook Lenovo ThinkPad X1", "brand": "Lenovo", "category": "Computers", "catalog_name": "Laptop Lenovo ThinkPad X1", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 39, "name": "Cadeira Gamer Secretlab", "brand": "Secretlab", "category": "Furniture", "catalog_name": "Gaming Chair Secretlab", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 42, "name": "Campainha Inteligente Ring", "brand": null, "category": "Smart Home", "catalog_name": "Smart Doorbell Ring", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 43, "name": "Câmera de Segurança Nest Google", "brand": "Google", "category": "Smart Home", "catalog_name": "Security Camera Nest", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 45, "name": "Assistente de Voz Echo Dot Amazon", "brand": "Amazon", "category": "Smart Home", "catalog_name": "Voice Assistant Echo Dot", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 46, "name": "Kit de Lâmpadas Inteligentes Philips", "brand": "Philips", "category": "Smart Home", "catalog_name": "Smart Bulb Pack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 47, "name": "Escova de Dentes Elétrica Oral-B", "brand": "Oral-B", "category": "Personal Care", "catalog_name": "Electric Toothbrush Oral-B", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 50, "name": "Cafeteira Nespresso", "brand": "Nespresso", "category": "Kitchen", "catalog_name": "Coffee Maker Nespresso", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 52, "name": "Fritadeira Elétrica Air Fryer Philips XXL", "brand": null, "category": "Kitchen", "catalog_name": "Air Fryer Philips XXL", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 54, "name": "Purificador de Ar Dyson", "brand": "Dyson", "category": "Home Appliances", "catalog_name": "Air Purifier Dyson", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 56, "name": "Chaleira Elétrica Bosch", "brand": "Bosch", "category": "Kitchen", "catalog_name": "Electric Kettle Bosch", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 58, "name": "Panela de Pressão Elétrica Instant Pot Duo 8Qt", "brand": "Instant Pot", "category": "Kitchen", "catalog_name": "Instant Pot Duo 8Qt", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 59, "name": "Processador de Alimentos Cuisinart", "brand": "Cuisinart", "category": "Kitchen", "catalog_name": "Food Processor Cuisinart", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 61, "name": "Máquina de Café Espresso Breville", "brand": null, "category": "Kitchen", "catalog_name": "Espresso Machine Breville", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 62, "name": "Adega Climatizada Frigidaire", "brand": null, "category": "Kitchen", "catalog_name": "Wine Cooler Frigidaire", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 63, "name": "Geladeira Samsung French Door", "brand": "Samsung", "category": "Home Appliances", "catalog_name": "Refrigerator Samsung French Door", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 65, "name": "Secadora de Roupas Whirlpool", "brand": null, "category": "Home Appliances", "catalog_name": "Dryer Whirlpool", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 74, "name": "Máquina de Waffle Belga Cuisinart", "brand": "Cuisinart", "category": "Kitchen", "catalog_name": "Waffle Maker Belgian", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 75, "name": "Sanduicheira Prensa Breville", "brand": "Breville", "category": "Kitchen", "catalog_name": "Sandwich Press Breville", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 77, "name": "Panela de Pressão Presto", "brand": null, "category": "Kitchen", "catalog_name": "Pressure Cooker Presto", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 78, "name": "Panela Elétrica de Cozimento Lento Crock-Pot", "brand": "Crock-Pot", "category": "Kitchen", "catalog_name": "Slow Cooker Crock-Pot", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 79, "name": "Panela de Arroz Elétrica Zojirushi", "brand": "Zojirushi", "category": "Kitchen", "catalog_name": "Rice Cooker Zojirushi", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 82, "name": "Máquina de Macarrão Philips", "brand": "Philips", "category": "Kitchen", "catalog_name": "Pasta Maker Philips", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 84, "name": "Iogurteira Elétrica", "brand": null, "category": "Kitchen", "catalog_name": "Yogurt Maker", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 87, "name": "Faca Elétrica", "brand": null, "category": null, "catalog_name": "Electric Knife", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 89, "name": "Embutideira de Linguiça", "brand": null, "category": "Kitchen", "catalog_name": "Sausage Stuffer", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 90, "name": "Seladora a Vácuo FoodSaver", "brand": "FoodSaver", "category": "Kitchen", "catalog_name": "Vacuum Sealer FoodSaver", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 97, "name": "Máquina de Água com Gás SodaStream", "brand": "SodaStream", "category": "Kitchen", "catalog_name": "Soda Maker SodaStream", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 98, "name": "Abridor de Vinho Elétrico", "brand": null, "category": null, "catalog_name": "Wine Opener Electric", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 103, "name": "Leitor de Livros Digitais Kindle Paperwhite Amazon", "brand": "Amazon", "category": "Electronics", "catalog_name": "E-Reader Kindle Paperwhite", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 104, "name": "Monitor Portátil ASUS 15,6 Polegadas", "brand": "ASUS", "category": "Monitors", "catalog_name": "Portable Monitor ASUS 15.6\"", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 105, "name": "Monitor Curvo Samsung 27 Polegadas", "brand": "Samsung", "category": "Monitors", "catalog_name": "Curved Monitor Samsung 27\"", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 108, "name": "Teclado Gamer Razer BlackWidow", "brand": "Razer", "category": "Accessories", "catalog_name": "Gaming Keyboard Razer BlackWidow", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 112, "name": "Dock Station Dell", "brand": null, "category": "Accessories", "catalog_name": "Docking Station Dell", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 113, "name": "Kit Organizador de Cabos", "brand": null, "category": "Accessories", "catalog_name": "Cable Organizer Kit", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 114, "name": "Luminária de Mesa LED BenQ", "brand": "BenQ", "category": "Lighting", "catalog_name": "Desk Lamp LED", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 115, "name": "Headphone com Cancelamento de Ruído Bose", "brand": "Bose", "category": "Audio", "catalog_name": "Noise Cancelling Headphones Bose", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 116, "name": "Headset Gamer HyperX Cloud", "brand": "HyperX", "category": "Audio", "catalog_name": "Gaming Headset HyperX Cloud", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 120, "name": "Monitores de Referência para Estúdio KRK Rokit", "brand": "KRK", "category": "Audio", "catalog_name": "Studio Monitors KRK Rokit", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 121, "name": "Interface de Áudio Focusrite", "brand": "Focusrite", "category": "Audio", "catalog_name": "Audio Interface Focusrite", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 122, "name": "Teclado Controlador MIDI Akai", "brand": null, "category": "Audio", "catalog_name": "MIDI Keyboard Akai", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 123, "name": "Guitarra Elétrica Fender Stratocaster", "brand": null, "category": "Musical Instruments", "catalog_name": "Electric Guitar Fender Stratocaster", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 124, "name": "Violão Yamaha", "brand": null, "category": "Musical Instruments", "catalog_name": "Acoustic Guitar Yamaha", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 125, "name": "Piano Digital Casio", "brand": "Casio", "category": "Musical Instruments", "catalog_name": "Digital Piano Casio", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 127, "name": "Ukulele Concert Kala", "brand": "Kala", "category": "Musical Instruments", "catalog_name": "Ukulele Concert", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 129, "name": "Saxofone Alto Yamaha", "brand": "Yamaha", "category": "Musical Instruments", "catalog_name": "Saxophone Alto Yamaha", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 133, "name": "Antena de TV Interna Mohu", "brand": "Mohu", "category": "Electronics", "catalog_name": "TV Antenna Indoor", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 138, "name": "Cabo de Rede Ethernet Cat8", "brand": null, "category": "Cables", "catalog_name": "Ethernet Cable Cat8", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 139, "name": "Cabo DisplayPort Cable Matters", "brand": "Cable Matters", "category": "Cables", "catalog_name": "DisplayPort Cable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 140, "name": "Impressora 3D Creality Ender", "brand": null, "category": "Electronics", "catalog_name": "3D Printer Creality Ender", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 142, "name": "Estação de Solda Hakko", "brand": "Hakko", "category": "Tools", "catalog_name": "Soldering Station", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 148, "name": "Esmerilhadeira Angular Bosch", "brand": "Bosch", "category": "Tools", "catalog_name": "Angle Grinder Bosch", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 150, "name": "Bancada de Trabalho Portátil", "brand": null, "category": "Tools", "catalog_name": "Workbench Portable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 151, "name": "Escada Dobrável 5 Degraus Little Giant", "brand": "Little Giant", "category": "Tools", "catalog_name": "Ladder Folding 5-Step", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 152, "name": "Lanterna Tática LED Streamlight", "brand": "Streamlight", "category": "Tools", "catalog_name": "Flashlight Tactical LED", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 154, "name": "Detector de Vigas Eletrônico Zircon", "brand": "Zircon", "category": "Tools", "catalog_name": "Stud Finder Electronic", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 155, "name": "Binóculo Bushnell 10x42", "brand": "Bushnell", "category": "Outdoor", "catalog_name": "Binoculars 10x42", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 157, "name": "Barraca de Camping para 4 Pessoas Coleman", "brand": "Coleman", "category": "Outdoor", "catalog_name": "Camping Tent 4-Person", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 158, "name": "Saco de Dormir 20F The North Face", "brand": "The North Face", "category": "Outdoor", "catalog_name": "Sleeping Bag 20F", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 159, "name": "Mochila de Trilha 50L Osprey", "brand": "Osprey", "category": "Outdoor", "catalog_name": "Backpack Hiking 50L", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 162, "name": "Lanterna de Cabeça LED Recarregável Petzl", "brand": "Petzl", "category": "Outdoor", "catalog_name": "Headlamp LED Rechargeable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 165, "name": "Caixa Térmica YETI 50 Quarts", "brand": null, "category": "Outdoor", "catalog_name": "Cooler 50-Quart", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 166, "name": "Churrasqueira Portátil Weber", "brand": "Weber", "category": "Outdoor", "catalog_name": "Portable Grill", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 172, "name": "Caixa de Pesca Organizadora Plano", "brand": null, "category": "Outdoor", "catalog_name": "Tackle Box Organized", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 174, "name": "Bicicleta Speed Specialized", "brand": "Specialized", "category": "Sports", "catalog_name": "Road Bike Specialized", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 176, "name": "Capacete de Ciclismo Adulto Giro", "brand": "Giro", "category": "Sports", "catalog_name": "Bike Helmet Adult", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 177, "name": "Cadeado para Bicicleta U-Lock Kryptonite", "brand": "Kryptonite", "category": "Sports", "catalog_name": "Bike Lock U-Lock", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 178, "name": "Bomba de Ar de Chão para Bicicleta Topeak", "brand": "Topeak", "category": "Sports", "catalog_name": "Bike Pump Floor", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 179, "name": "Kit Lanterna Dianteira e Traseira para Bicicleta", "brand": null, "category": "Sports", "catalog_name": "Bike Lights Front and Rear", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 180, "name": "Skate Completo Element", "brand": null, "category": "Sports", "catalog_name": "Skateboard Complete", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 183, "name": "Tapete de Yoga Extra Grosso Manduka", "brand": null, "category": "Fitness", "catalog_name": "Yoga Mat Extra Thick", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 184, "name": "Kit de Blocos de Yoga Gaiam", "brand": null, "category": "Fitness", "catalog_name": "Yoga Blocks Set", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 186, "name": "Par de Halteres Ajustáveis Bowflex", "brand": null, "category": "Fitness", "catalog_name": "Dumbbells Adjustable Pair", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 188, "name": "Barra Fixa para Porta Iron Gym", "brand": "Iron Gym", "category": "Fitness", "catalog_name": "Pull-Up Bar Doorway", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 190, "name": "Rolo de Liberação Miofascial Alta Densidade TriggerPoint", "brand": "TriggerPoint", "category": "Fitness", "catalog_name": "Foam Roller High Density", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 194, "name": "Bicicleta Ergométrica Schwinn", "brand": null, "category": "Fitness", "catalog_name": "Exercise Bike Stationary", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 195, "name": "Remo Ergômetro Concept2", "brand": null, "category": "Fitness", "catalog_name": "Rowing Machine Concept2", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 196, "name": "Elíptico ProForm", "brand": "ProForm", "category": "Fitness", "catalog_name": "Elliptical Machine", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 198, "name": "Caixa de Som Inteligente Google Nest Audio", "brand": "Google", "category": "Smart Home", "catalog_name": "Smart Speaker Google Nest Audio", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 199, "name": "Tela Inteligente Amazon Echo Show", "brand": null, "category": "Smart Home", "catalog_name": "Smart Display Amazon Echo Show", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 200, "name": "Fechadura Inteligente August Wi-Fi", "brand": "August", "category": "Smart Home", "catalog_name": "Smart Lock August Wi-Fi", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 201, "name": "Campainha com Vídeo Arlo", "brand": "Arlo", "category": "Smart Home", "catalog_name": "Video Doorbell Arlo", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 203, "name": "Interruptor Inteligente Lutron", "brand": "Lutron", "category": "Smart Home", "catalog_name": "Smart Switch Lutron", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 205, "name": "Abridor de Portão de Garagem Inteligente Chamberlain", "brand": "Chamberlain", "category": "Smart Home", "catalog_name": "Smart Garage Door Opener Chamberlain", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 207, "name": "Controlador de Irrigação Inteligente Rachio", "brand": "Rachio", "category": "Smart Home", "catalog_name": "Smart Sprinkler Controller Rachio", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 209, "name": "Monitor de Qualidade do Ar Awair", "brand": "Awair", "category": "Smart Home", "catalog_name": "Air Quality Monitor Awair", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 210, "name": "Alimentador Automático Inteligente para Pets Petnet", "brand": "Petnet", "category": "Pet Care", "catalog_name": "Smart Pet Feeder", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 213, "name": "Fonte de Água para Pets Catit", "brand": "Catit", "category": "Pet Care", "catalog_name": "Pet Water Fountain", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 219, "name": "Filtro Canister para Aquário Fluval", "brand": null, "category": "Pet Care", "catalog_name": "Fish Tank Filter Canister", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 220, "name": "Luminária LED para Aquário Finnex", "brand": null, "category": "Pet Care", "catalog_name": "LED Aquarium Light", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 225, "name": "Babá Eletrônica com Vídeo Motorola", "brand": null, "category": "Baby Products", "catalog_name": "Baby Monitor Video Motorola", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 228, "name": "Cadeira de Alimentação Ajustável Graco", "brand": "Graco", "category": "Baby Products", "catalog_name": "High Chair Adjustable", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 229, "name": "Canguru Ergonômico para Bebê Ergobaby", "brand": "Ergobaby", "category": "Baby Products", "catalog_name": "Baby Carrier Ergonomic", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 230, "name": "Mochila Maternidade Skip Hop", "brand": null, "category": "Baby Products", "catalog_name": "Diaper Bag Backpack", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 231, "name": "Cadeira de Balanço Elétrica para Bebê Fisher-Price", "brand": "Fisher-Price", "category": "Baby Products", "catalog_name": "Baby Swing Electric", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 233, "name": "Cadeirinha Bouncer para Bebê", "brand": null, "category": "Baby Products", "catalog_name": "Baby Bouncer", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 235, "name": "Trocador com Gavetas Badger Basket", "brand": "Badger Basket", "category": "Baby Products", "catalog_name": "Changing Table with Storage", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 237, "name": "Aquecedor de Mamadeira Rápido Philips Avent", "brand": "Philips Avent", "category": "Baby Products", "catalog_name": "Bottle Warmer Fast", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 239, "name": "Processador de Papinha para Bebê Beaba", "brand": "Beaba", "category": "Baby Products", "catalog_name": "Baby Food Maker", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 241, "name": "Umidificador Névoa Fria para Quarto de Bebê Crane", "brand": "Crane", "category": "Baby Products", "catalog_name": "Humidifier Nursery Cool Mist", "part": "tune", "written_by": "claude-opus-5-5"}
+{"product_id": 244, "name": "Portão de Segurança para Bebê Extra Largo Regalo", "brand": "Regalo", "category": "Baby Products", "catalog_name": "Baby Gate Extra Wide", "part": "tune", "written_by": "claude-opus-5-5"}

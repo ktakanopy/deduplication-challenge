@@ -1,16 +1,17 @@
 """The balanced dataset: the same number of pairs for every level of difficulty.
 
 The first dataset (pairs.jsonl) is mostly easy, and has no pair like "iPhone 14 Pro" against
-"iPhone 15 Pro". This one adds hard pairs, then takes the same amount of each level, in train, valid
-and test. Products are split as before, so no product is in two parts.
+"iPhone 15 Pro". This one adds hard pairs written by hand (HARD_FILES, portuguese_cases.jsonl) and
+pairs made by code (generated_pairs), then takes the same amount of each level, in train, valid and
+test. Products are split as before, so no product is in two parts.
 
     uv sync --extra evaluation --extra language
     uv run python -m evaluation.balanced build      # balanced_pairs.jsonl
     uv run python -m evaluation.balanced finetune   # trains Laya on it, writes models/laya-balanced
     uv run python -m evaluation.balanced score      # balanced_candidates.csv, balanced_laya.csv
 
-Splink is trained in the notebook. The importer's Laya matcher reads models/laya-balanced
-(artifacts/laya.json).
+Splink is trained, and both limits are chosen, in evaluation/training.qmd. The importer's Laya
+matcher reads models/laya-balanced (artifacts/laya.json).
 """
 
 import json
@@ -22,12 +23,24 @@ import pandas as pd
 
 from catalog.consolidate import Catalog
 from catalog.db import Product
-from catalog.matcher import SplinkMatcher, brands_conflict, match_probability, normalize_name
+from catalog.matcher import (
+    SplinkMatcher,
+    brands_conflict,
+    comparison_levels,
+    match_probability,
+    normalize_name,
+    pair_text,
+)
 from evaluation import dataset, portuguese, replay
 from evaluation.pairs.build import assign_splits
 from evaluation.pairs.candidates import Product as PairProduct
 
-HARD = dataset.LABELS / "judge" / "hard_pairs.txt"
+# Hand-written hard pairs, oldest first. Lines are read in this order, so adding a file does not
+# change how the earlier ones are drawn.
+HARD_FILES = [
+    dataset.LABELS / "judge" / "hard_pairs.txt",  # the first set
+    dataset.LABELS / "judge" / "hard_pairs_more.txt",  # more, written to double the balanced data
+]
 PAIRS = dataset.LABELS / "balanced_pairs.jsonl"
 CANDIDATES = dataset.LABELS / "balanced_candidates.csv"
 LAYA_SCORES = dataset.LABELS / "balanced_laya.csv"
@@ -43,15 +56,22 @@ LEVELS = (
     "different 4: another word",
 )
 NEW_PRODUCT = LEVELS[5:]  # the entry is a product the catalog does not have
-PER_LEVEL = {"train": 150, "valid": 50, "test": 50}  # at most; some levels have a few less
+PER_LEVEL = {"train": 300, "valid": 100, "test": 100}  # at most; some levels have a few less
 MISSING_BRAND = 0.15
 WRONG_LINK_COST = 5  # one wrong link is as bad as five missed links: a choice, not a measurement
 
 
-def read_hard_pairs(products: dict) -> list[tuple[str, int, str]]:
-    """(section, product id, entry name) for every line of hard_pairs.txt."""
+def read_hard_pairs(products: dict) -> list[tuple[str, int, str, str]]:
+    """(section, product id, entry name, file name) for every line of the hard-pair files."""
+    rows = []
+    for path in HARD_FILES:
+        rows += [(*row, path.name) for row in _read_hard_file(path, products)]
+    return rows
+
+
+def _read_hard_file(path, products: dict) -> list[tuple[str, int, str]]:
     rows, section = [], ""
-    for line in HARD.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -117,14 +137,17 @@ def all_pairs() -> pd.DataFrame:
         add(LEVELS[2], r.name, brand, category, r.product_id, "portuguese_cases.jsonl")
 
     catalog_names = {normalize_name(p.name) for p in products.values()}
-    for section, product_id, name in read_hard_pairs(products):
+    for section, product_id, name, source in read_hard_pairs(products):
         product = products[product_id]
         if section != "same" and normalize_name(name) in catalog_names:
             raise ValueError(f"{name!r} is in the catalog, so it is not a new product")
         level = {"same": LEVELS[1], "number": LEVELS[5], "word": LEVELS[6]}[section]
         brand = None if rng.random() < MISSING_BRAND else product.brand
         name = name if section == "same" else vary(name, rng)
-        add(level, name, brand, product.category, product_id, "hard_pairs.txt")
+        add(level, name, brand, product.category, product_id, source)
+
+    for level, name, brand, category, product_id, source in generated_pairs(products, splits):
+        add(level, name, brand, category, product_id, source)
 
     columns = ["split", "level", "name", "brand", "category", "candidate_id", "source"]
     frame = pd.DataFrame(rows, columns=columns)
@@ -132,10 +155,72 @@ def all_pairs() -> pd.DataFrame:
     return frame.drop_duplicates(["name", "brand", "candidate_id"])
 
 
+GENERATED = {"pairs.jsonl", "catalog_pairs", "same_name_rewrites"}  # made by code, not by hand
+
+
+def generated_pairs(products: dict, splits: dict) -> list[tuple]:
+    """Pairs whose label is known from how they are made, for the levels that need no writing.
+
+    - catalog_pairs: a catalog product against another catalog product of the same part. The
+      catalog has no duplicates, so they are always different. "Same brand or similar name" when
+      the brand agrees or the names are alike (as the matcher compares them), else "nothing
+      similar". Each product is paired with its 4 nearest names and 1 random product.
+    - same_name_rewrites: a catalog name written with extra spaces or another letter case. After
+      cleaning it is the same name, so it is the same product.
+    """
+    rng = random.Random(f"{dataset.SEED}-generated")
+    rows = []
+    by_split: dict[str, list] = {}
+    for product in products.values():
+        by_split.setdefault(splits[product.id], []).append(product)
+    for members in by_split.values():
+        catalog = Catalog(members)
+        for product in members:
+            others = [p for p in catalog.nearest(product.name, 5) if p.id != product.id][:4]
+            others.append(rng.choice([p for p in members if p.id != product.id]))
+            for other in others:
+                levels = comparison_levels(
+                    product.name,
+                    product.brand,
+                    product.category,
+                    other.name,
+                    other.brand,
+                    other.category,
+                )
+                alike = levels["brand"] == "exact" or levels["name"] != "else"
+                level = LEVELS[4] if alike else LEVELS[3]
+                rows.append(
+                    (
+                        level,
+                        product.name,
+                        product.brand,
+                        product.category,
+                        other.id,
+                        "catalog_pairs",
+                    )
+                )
+            words = product.name.split()
+            rewrite = rng.choice(
+                [product.name.lower(), "  ".join(words), f" {product.name} ", product.name.upper()]
+            )
+            if normalize_name(rewrite) == normalize_name(product.name):
+                rows.append(
+                    (
+                        LEVELS[0],
+                        rewrite,
+                        product.brand,
+                        product.category,
+                        product.id,
+                        "same_name_rewrites",
+                    )
+                )
+    return rows
+
+
 def build() -> None:
     """Take the same amount of each level. Hand-written pairs come first, then a random sample."""
     frame = all_pairs().sample(frac=1, random_state=dataset.SEED)
-    frame = frame.sort_values("source", key=lambda s: s == "pairs.jsonl", kind="stable")
+    frame = frame.sort_values("source", key=lambda s: s.isin(GENERATED), kind="stable")
     parts = [rows.head(PER_LEVEL[split]) for (split, _), rows in frame.groupby(["split", "level"])]
     chosen = pd.concat(parts).sort_values(["split", "level", "candidate_id", "name"])
     chosen = chosen.astype(object).where(chosen.notna(), None)
@@ -173,7 +258,7 @@ def pair_texts(frame: pd.DataFrame) -> list[str]:
     products = {p.id: p for p in replay.catalog_products()}
     text = dataset.text_or_none
     return [
-        portuguese.pair_text(
+        pair_text(
             r.entry_name, text(r.entry_brand), text(r.entry_category), products[r.candidate_id]
         )
         for r in frame.itertuples()

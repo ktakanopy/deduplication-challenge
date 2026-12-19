@@ -1,8 +1,8 @@
 ---
-title: Training and test
+title: Training and evaluation
 format:
   gfm:
-    output-file: training_test.md
+    output-file: training.md
     toc: true
     toc-depth: 2
 execute:
@@ -12,10 +12,10 @@ jupyter: python3
 ---
 
 <!--
-This file is the source of docs/training_test.md. Do not edit that file by hand: change this one
+This file is the source of docs/training.md. Do not edit that file by hand: change this one
 and render it again from the repository root:
 
-    uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"
+    uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
 
 The code is hidden in the rendered page (echo: false), so the page reads as a report. Links are
 written as seen from docs/, where the page is rendered.
@@ -30,7 +30,7 @@ importer on the same test:
   points for the name, numbers, brand and category.
 
 Every number and chart below is computed when this page is rendered, from
-[`evaluation/training_test.qmd`](../evaluation/training_test.qmd). It also writes `artifacts/matcher.json`, the file
+[`evaluation/training.qmd`](../evaluation/training.qmd). It also writes `artifacts/matcher.json`, the file
 the importer reads for Splink.
 
 > **Read the numbers with care.** No label was checked by a person: they come from an LLM or from how a pair was
@@ -50,7 +50,6 @@ sys.path.insert(0, str(ROOT))
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, roc_auc_score
 
 from catalog.matcher import match_probability, parse_matcher
 from catalog.db import Product
@@ -58,7 +57,8 @@ from evaluation import balanced, dataset, fit, metrics, plots, replay
 
 SEED = dataset.SEED  # every random step uses it, so every render gives the same numbers
 LEVELS = list(balanced.LEVELS)
-SHORT = {level: level.split(": ", 1)[1] for level in LEVELS}  # "match 3: in Portuguese" -> "in Portuguese"
+SHORT = {level: level.split(": ", 1)[1] for level in LEVELS}
+PER = balanced.PER_LEVEL  # how many pairs each level takes in each part, at most  # "match 3: in Portuguese" -> "in Portuguese"
 
 
 def table(frame: pd.DataFrame, index: bool = True) -> None:
@@ -89,11 +89,10 @@ catalog already had: it is cheaper, because it can be merged later.
 | --- | --- |
 | Recall@k | Is the right product among the first k candidates of the search? |
 | Average precision (AP) | Over all pairs together, how well does the score put right pairs above wrong ones? 1 is perfect |
-| AUC | The chance that a right pair scores above a wrong one. 0.5 is guessing |
 | Calibration | Does a score of 0.7 mean the pair is right 70% of the time? |
 | Right, wrong link, duplicate | What happens to each whole entry, as in the importer |
 
-**The brackets.** In `225 of 250 = 90.0% [86.4%, 93.6%]`, the brackets are a 95% interval: where the value would
+**The brackets.** In `471 of 578 = 81.5% [78.4%, 84.8%]`, the brackets are a 95% interval: where the value would
 likely fall on another sample of the same kind. Every interval on this page comes from the same method, the
 **bootstrap over entries**: the entries are drawn again at random, with repeats, 1,000 times, the number is computed
 each time, and the interval holds the middle 95% of the results. Whole entries are drawn, because the pairs of one
@@ -110,11 +109,39 @@ seller.
 were made. Real entries and catalog neighbours were labelled by an LLM (Claude Opus 5.5), which saw only names,
 brands and categories, never a score. Rewrites of catalog names (spaces, accents, word order, abbreviations,
 Portuguese) are labelled by how they were made. Claude also wrote, by hand, hard pairs: new products that differ
-from a catalog product by one number or one word, and difficult ways to write the same product.
+from a catalog product by one number or one word, difficult ways to write the same product, and Portuguese names.
+
+| Source | How the label is known | File |
+| --- | --- | --- |
+| Real entries and catalog neighbours | An LLM judged each pair | `pairs.jsonl` |
+| Rewrites of catalog names | How they were made | `pairs.jsonl` |
+| Hard pairs and Portuguese names, first set | Written by hand | `judge/hard_pairs.txt`, `judge/portuguese_extra.tsv` |
+| Hard pairs and Portuguese names, second set | Written by hand | `judge/hard_pairs_more.txt`, `judge/portuguese_more.tsv` |
+| Two catalog products of the same part | The catalog has no duplicates: always different | made by code (`catalog_pairs`) |
+| A catalog name with extra spaces or another case | Equal after cleaning: the same product | made by code (`same_name_rewrites`) |
+
+**The second set was written after the first results were known,** to double the data. It was written from the
+catalog names only, without looking at any model score, but its author knew which kinds of cases the models found
+hard. It feeds train, valid and test alike, so it can make the test look more like the training data than real
+sellers would.
+
+The LLM was asked one question: *would a shopper who orders one accept the other as exactly what they ordered?* The
+full prompt is [`judge_prompt.md`](../evaluation/pairs/judge_prompt.md), and every judged pair records the model and
+a reason. In short:
+
+| Still the same product | A different product |
+| --- | --- |
+| Another language | Another model, version or number |
+| Spaces, case, accents, quote marks | Another size, capacity or count |
+| Another word order | Men and women, adult and youth |
+| Another category label | Another brand, or another type of product |
+
+The files are listed in [`evaluation/data/`](../evaluation/data/README.md).
 
 **A stratified sample.** A simple random sample of these pairs is almost all easy pairs, and a model trained on it
 never learns the hard cases. So the pairs are split into 7 levels of difficulty, and the same number is taken from
-each level: 150 to train, 50 to choose the limits (valid) and 50 to test. Inside a level, the hand-written pairs
+each level: `{python} PER["train"]` to train, `{python} PER["valid"]` to choose the limits (valid) and
+`{python} PER["test"]` to test. Inside a level, the hand-written pairs
 come first and the rest are drawn at random. The split is by product: no catalog product is in two parts, so the
 test never shows a product the models learned from.
 
@@ -124,6 +151,8 @@ test never shows a product the models learned from.
 pairs = balanced.load_pairs()
 pairs["Laya"] = pd.read_csv(balanced.LAYA_SCORES)["Laya"]  # saved by `python -m evaluation.balanced score`
 pairs["entry_key"] = pairs["entry_name"]  # the bootstrap draws whole entries
+N_TRAIN = int((pairs["split"] == "train").sum())
+N_TRAIN_SAME = int(pairs.loc[pairs["split"] == "train", "y"].sum())
 
 sizes = pairs.pivot_table(index="level", columns="split", values="y", aggfunc="size")
 example = pairs[pairs["split"] == "train"].groupby("level").nth(40).set_index("level")
@@ -134,7 +163,8 @@ sizes.index.name = "level"
 table(sizes)
 ```
 
-Only one level is short: there were not enough products for 50 test pairs of "same brand or similar name".
+A level that is a little short had not enough products for its full share, such as "same brand or similar name"
+in test.
 
 **From pairs to entries.** The importer does not see pairs. It sees an entry, searches 5 candidates, and decides.
 So the limits are chosen, and the options are compared, on whole **entries**. An entry has a known right answer in 5
@@ -168,9 +198,9 @@ are the same (**m**), and when they are different (**u**). The level's weight is
 "probably the same", negative "probably different", and a missing field weighs 0. To score a pair, the weights are
 added to a starting value and the sum is turned into a probability.
 
-**What it learns from.** The 1,050 training pairs, except the Portuguese names that share no word with the English
+**What it learns from.** The `{python} f"{N_TRAIN:,}"` training pairs, except the Portuguese names that share no word with the English
 one. Those teach Splink that two names can be completely different as long as brand and category agree, which causes
-wrong links. Laya learns from all 1,050.
+wrong links. Laya learns from all `{python} f"{N_TRAIN:,}"`.
 
 ```{python}
 #| output: asis
@@ -222,22 +252,24 @@ but not which word changed, so it cannot tell those apart.
 Laya is trained outside this page, because it needs a 680 MB model and about a minute of GPU time. The command is
 step 3 of the [setup](../README.md#setup), and the settings are in `train_laya`, in
 [`evaluation/portuguese.py`](../evaluation/portuguese.py). It starts from the published multilingual Laya, which
-was no better than guessing on Portuguese pairs, and goes 3 times over the same 1,050 training pairs. One setting
+was no better than guessing on Portuguese pairs, and goes 3 times over the same `{python} f"{N_TRAIN:,}"` training pairs (`{python} f"{N_TRAIN_SAME:,}"`
+same). One setting
 mattered most: with Laya's default training loss, nearly every answer was 0 or 1, so no limit could separate sure
 links from doubtful ones.
 
-The output of a fresh training, on a MacBook with an M4 Pro chip:
+The output of the training, about 3 minutes on a MacBook with an M4 Pro chip:
 
 ```text
-training Laya on 1050 pairs (450 matches)
-train items 945, calibration items 105, eval items 105 (calibration_slice), skipped {}, device mps
-epoch 1/3 mean loss 0.4050
-epoch 2/3 mean loss 0.2158
-epoch 3/3 mean loss 0.1995
-=== Calibration Evidence (in-sample calibration slice, 105 items; not held-out) ===
+training Laya on 2099 pairs (899 matches)
+train items 1890, calibration items 209, eval items 209 (calibration_slice), skipped {}, device mps
+optimizer budget: 1890 train item(s), effective batch up to 32 (micro_batch 16 x grad_accum 2), 180 optimizer updates over 3 epoch(s)
+epoch 1/3 mean loss 0.3330
+epoch 2/3 mean loss 0.2075
+epoch 3/3 mean loss 0.2001
+=== Calibration Evidence (in-sample calibration slice, 209 items; not held-out) ===
 Metric                 Before         After          Delta
-Accuracy               0.5333         0.9905         +0.4572
-ECE                    0.4279         0.0618         -0.3661
+Accuracy               0.5359         0.9856         +0.4497
+ECE                    0.4006         0.0640         -0.3366
 ```
 
 The calibration lines are measured on pairs the training saw, so they only show that training worked. This page
@@ -247,7 +279,12 @@ without the model.
 ## 4. How good is each score?
 
 Before any limit, a first question: does the score put right pairs above wrong ones? This looks at **pairs**, all
-together, on the valid and test parts.
+together, on the valid and test parts, with the **average precision**: it follows the list of pairs from the
+highest score down and measures how often the pairs at the top are right. 1 is perfect.
+
+It is shown twice. Over all pairs, and over the **hard levels** only: another number, another word, written another
+way, and in Portuguese. Three levels are easy (same name, nothing similar, same brand or similar name): any score
+separates them, and they would hide the differences between the models.
 
 ```{python}
 # Splink's score for every pair and every candidate. A score of 1 for an equal name comes later.
@@ -258,17 +295,22 @@ found["Splink"] = balanced.splink_scores(found, scorer)
 
 ```{python}
 #| output: asis
-# Average precision (bootstrap over entries) and AUC, for each part and each score.
+# Average precision with a bootstrap interval, over all pairs and over the hard levels only.
+HARD_LEVELS = [LEVELS[1], LEVELS[2], LEVELS[5], LEVELS[6]]
 rows = {}
 for part in ["valid", "test"]:
     frame = pairs[pairs["split"] == part]
+    hard = frame[frame["level"].isin(HARD_LEVELS)]
     for score in ["Splink", "Laya"]:
-        ap = metrics.interval(metrics.bootstrap(frame, metrics.average_precision(score), seed=SEED))
         rows[part, score] = {
-            "pairs": len(frame),
-            "same": int(frame["y"].sum()),
-            "average precision [bootstrap]": ap,
-            "AUC": f"{roc_auc_score(frame['y'], frame[score]):.3f}",
+            "all pairs": len(frame),
+            "average precision, all [bootstrap]": metrics.interval(
+                metrics.bootstrap(frame, metrics.average_precision(score), seed=SEED)
+            ),
+            "hard pairs": len(hard),
+            "average precision, hard levels [bootstrap]": metrics.interval(
+                metrics.bootstrap(hard, metrics.average_precision(score), seed=SEED)
+            ),
         }
 quality = pd.DataFrame(rows).T
 quality.index.names = ["part", "score"]
@@ -289,6 +331,11 @@ plt.show()
 **Reading it.** On the left, the closer a curve stays to the top right, the better: it links many right pairs
 before the first wrong ones. On the right, a curve on the diagonal means the score can be read as a probability;
 above it, the model is more careful than it says; below it, more confident.
+
+**A high average precision does not mean few mistakes.** It measures the order of the scores, over every possible
+limit. The importer uses one limit, and a right pair that scores 0.8 is well ordered, above almost every wrong pair,
+but still below Laya's limit of about 0.9: it becomes a duplicate. The mistakes at the chosen limit are measured in
+section 5, with precision and recall, and in section 7, entry by entry.
 
 **Is Laya memorising?** If it were, it would make almost no mistakes on the training pairs and many on the test
 pairs. The share of wrong answers at 0.5, level by level:
@@ -488,7 +535,7 @@ LIGHT, DEFAULT = "TF-IDF + Splink", "LaBSE + Laya"
 
 ```{python}
 #| output: asis
-# One row per option: its limit and what happens to the 378 test entries.
+# One row per option: its limit and what happens to the test entries.
 rows = {}
 for name, (frame, link) in options.items():
     made = frame["outcome"].value_counts()
@@ -503,7 +550,7 @@ summary.index.name = "option"
 table(summary)
 ```
 
-**By group.** The 250 balanced entries have the same number of each level; the look-alikes and the extra Portuguese
+**By group.** The balanced entries have the same number of each level; the look-alikes and the extra Portuguese
 names were written separately. Right answers, and in brackets the wrong links:
 
 ```{python}
@@ -629,11 +676,18 @@ the harder test above can tell them apart.
   learn the style of whoever wrote its data.
 - **The balanced test has the same number of each level.** Real files are mostly easy, so these shares are not what
   a real file would give. They show where each option fails.
-- **The limits come from 250 valid entries,** and the cost of 5 per wrong link is a choice.
+- **The limits come from `{python} int((entries["part"] == "valid").sum())` valid entries,** and the cost of 5 per wrong link is a choice.
 - **Splink treats the fields as independent,** but brand and category are related, so its probabilities are rough.
-- **Numbers written as words** ("GoPro Hero Doze", twelve) are missed by both options: the training data has none.
+- **Numbers written as words are missed** by both options (next section).
 
 What I would do about them is in [Next steps](next-steps.md).
+
+### When the limit cannot help: numbers written as words
+
+"GoPro Hero Doze" ("twelve" in Portuguese) is the "GoPro Hero 12", but Laya gives it 0.055, so it becomes a
+duplicate. No limit fixes this: "GoPro Hero Onze" ("eleven"), another product, gets a higher score, 0.056. The
+likely cause is the training data, which has no number written as a Portuguese word. In English it works: "GoPro
+Hero Twelve" gets 0.958. These are a few names tried by hand, not a measurement.
 
 ## 11. What this page writes
 
@@ -663,7 +717,7 @@ document = {
         "fit_set": "balanced train pairs, without Portuguese names that share no word",
         "fit_pairs": len(splink_train),
         "fit_matches": int(splink_train["y"].sum()),
-        "command": 'uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"',
+        "command": 'uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"',
     },
     "validation": {
         "set": "balanced valid entries, searched with TF-IDF",
@@ -694,7 +748,7 @@ print(f"Wrote `artifacts/matcher.json` (Splink links from {splink_link:.4f}) and
 To render this page again, from the repository root:
 
 ```bash
-uv run --extra evaluation quarto render evaluation/training_test.qmd --output-dir "$PWD/docs"
+uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
 ```
 
 To compute the saved candidates and Laya's scores again (this needs both models, see the

@@ -1,541 +1,655 @@
 # Training and evaluation
 
-How the models were trained and measured, following the notebook
-[`evaluation/consolidation.ipynb`](../evaluation/consolidation.ipynb) section by section: what each part does, the
-exact numbers it printed, its charts, and what changed because of it.
 
-![The first version missed Portuguese names and linked similar new products wrongly. Harder data and new models fixed most of it](images/experiments-flow.svg)
-
-> **Read the numbers with care.** No label was checked by a person: they come from an LLM or from how a pair was
-> built. The real test data is easy, and Claude wrote the hard cases for both training and testing.
-
-- [How the notebook works](#how-the-notebook-works)
+- [How to read this page](#how-to-read-this-page)
 - [1. The data](#1-the-data)
-- [2. Labelled pairs](#2-labelled-pairs)
-- [3. Finding the candidates](#3-finding-the-candidates)
-- [4. What is compared](#4-what-is-compared)
-- [5. Choosing the model: Splink](#5-choosing-the-model-splink)
-- [6. Splink's limits](#6-splinks-limits)
-- [7. Data the model never saw](#7-data-the-model-never-saw)
-- [8. Where it fails](#8-where-it-fails)
-- [9. The real importer](#9-the-real-importer)
-- [10. Experiment 1: Portuguese names](#10-experiment-1-portuguese-names)
-- [11. Experiment 2: new products that look like an old one](#11-experiment-2-new-products-that-look-like-an-old-one)
-- [12. Experiment 3: harder, balanced data, and Laya](#12-experiment-3-harder-balanced-data-and-laya)
-- [When the limit cannot help: numbers written as words](#when-the-limit-cannot-help-numbers-written-as-words)
-- [What did not work](#what-did-not-work)
-- [What this does not prove](#what-this-does-not-prove)
-- [Files and how to run again](#files-and-how-to-run-again)
+- [2. Training Splink](#2-training-splink)
+- [3. How Laya was trained](#3-how-laya-was-trained)
+- [4. How good is each score?](#4-how-good-is-each-score)
+- [5. Choosing the limits](#5-choosing-the-limits)
+- [6. Finding the candidates: TF-IDF against
+  LaBSE](#6-finding-the-candidates-tf-idf-against-labse)
+- [7. The whole decision, on the
+  test](#7-the-whole-decision-on-the-test)
+- [8. Where the default still fails](#8-where-the-default-still-fails)
+- [9. The supplied file](#9-the-supplied-file)
+- [10. What these numbers do not
+  prove](#10-what-these-numbers-do-not-prove)
+- [11. What this page writes](#11-what-this-page-writes)
 
-## How the notebook works
+<!--
+This file is the source of docs/training.md. Do not edit that file by hand: change this one
+and render it again from the repository root:
+&#10;    uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
+&#10;The code is hidden in the rendered page (echo: false), so the page reads as a report. Links are
+written as seen from docs/, where the page is rendered.
+-->
 
-The notebook trains Splink, measures it, and writes `artifacts/matcher.json`. Sections 10 to 12 are the experiments
-that led to LaBSE and Laya. It reads the large models' scores from files saved by `evaluation/portuguese.py` and
-`evaluation/balanced.py`, so it runs in about a minute without downloading anything.
+This page trains the light model, Splink, chooses the limits of both
+models, and compares the two options of the importer on the same test:
 
-| File | Role |
-| --- | --- |
-| `evaluation/consolidation.ipynb` | Offline. Trains and measures, and writes `artifacts/matcher.json` |
-| `src/catalog/consolidate.py` | The importer. Reads the artifacts and writes to the catalog |
+- **The default, LaBSE + Laya.** LaBSE finds the 5 nearest catalog
+  products by meaning, and Laya, a small model trained on our pairs,
+  says how likely each one is the same product.
+- **The light option, TF-IDF + Splink.** TF-IDF finds the 5 nearest
+  products by shared letters, and Splink adds up points for the name,
+  numbers, brand and category.
 
-**The metrics used:**
+Every number and chart below is computed when this page is rendered,
+from [`evaluation/training.qmd`](../evaluation/training.qmd). It also
+writes `artifacts/matcher.json`, the file the importer reads for Splink.
+
+> **Read the numbers with care.** No label was checked by a person: they
+> come from an LLM or from how a pair was built. Claude wrote the hard
+> cases for both training and test. Real sellers may write differently.
+
+## How to read this page
+
+**The words.** An *entry* is one product sent by a seller. A *candidate*
+is a catalog product that may be the same. A *pair* is one entry next to
+one candidate, labelled `same` or `different`. A *wrong link* puts a
+seller under a product they do not sell: it is the worst mistake,
+because nobody notices it. A *duplicate* creates a product the catalog
+already had: it is cheaper, because it can be merged later.
+
+**The metrics.**
 
 | Metric | Question it answers |
-| --- | --- |
-| Precision | Of the links made, how many are right? |
-| Recall | Of the links that should exist, how many were made? |
-| F1 | One number for both: their harmonic mean |
-| Average precision (AP) | How well the score ranks right pairs above wrong ones, over every threshold. 1 is perfect |
-| AUC | The chance that a right pair scores above a wrong one. 0.5 is guessing |
+|----|----|
+| Recall@k | Is the right product among the first k candidates of the search? |
+| Average precision (AP) | Over all pairs together, how well does the score put right pairs above wrong ones? 1 is perfect |
 | Calibration | Does a score of 0.7 mean the pair is right 70% of the time? |
+| Right, wrong link, duplicate | What happens to each whole entry, as in the importer |
 
-**How to read the brackets.** In `0.997 [0.994, 0.999]`, 0.997 is the measured value, and the brackets are a 95%
-interval: where the value would likely fall on another sample of the same kind. The groups are small, so the
-intervals show how far to trust each number. They come from one of two methods, and each table or line with
-intervals says which:
+**The brackets.** In `471 of 578 = 81.5% [78.4%, 84.8%]`, the brackets
+are a 95% interval: where the value would likely fall on another sample
+of the same kind. Every interval on this page comes from the same
+method, the **bootstrap over entries**: the entries are drawn again at
+random, with repeats, 1,000 times, the number is computed each time, and
+the interval holds the middle 95% of the results. Whole entries are
+drawn, because the pairs of one entry share its text and are not
+independent. One limit of the method: a result of 0% or 100% gives an
+interval of \[0%, 0%\] or \[100%, 100%\], because every draw gives the
+same result. That does not mean certainty, only that the sample is too
+small to show the doubt.
 
-| Method | How it works | Used for |
-| --- | --- | --- |
-| Bootstrap | Draw the entries again at random, with repeats, 1,000 times, and compute the metric each time. The interval holds the middle 95% of those values. Whole entries are drawn, not single pairs, because the 5 pairs of one entry share its text and are not independent | Average precision, F1, the difference between two models, and precision and recall on pairs |
-| Clopper-Pearson | Computed from the binomial distribution, for counts like "60 right out of 60". The bootstrap cannot show doubt when a result is 0% or 100%: it gives [1, 1]. This method can: 60 of 60 gives [0.940, 1.000], so the true rate may be as low as 94% | Counts of whole entries, such as 60 of 60 right or 0 wrong links in 177, and the share of products found by the search |
-
-The intervals only cover the doubt that comes from having few examples. They do not cover wrong labels, or real
-sellers writing differently from the test cases. The random seed is fixed (20261219), so every run of the notebook
-gives the same numbers.
+The intervals cover only the doubt that comes from having few examples,
+not wrong labels or a different kind of seller.
 
 ## 1. The data
 
-|  | Rows | Missing brand | Missing category | Distinct names | Distinct categories |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Catalog products | 975 | 119 | 34 | 975 | 43 |
-| Seller entries | 269 | 3 | 0 | 265 | 28 |
+**Where the labels come from.** Nothing in the supplied files says which
+entry is which product, so labelled pairs were made. Real entries and
+catalog neighbours were labelled by an LLM (Claude Opus 5.5), which saw
+only names, brands and categories, never a score. Rewrites of catalog
+names (spaces, accents, word order, abbreviations, Portuguese) are
+labelled by how they were made. Claude also wrote, by hand, hard pairs:
+new products that differ from a catalog product by one number or one
+word, difficult ways to write the same product, and Portuguese names.
 
-How each entry differs from its catalog product:
+| Source | How the label is known | File |
+|----|----|----|
+| Real entries and catalog neighbours | An LLM judged each pair | `pairs.jsonl` |
+| Rewrites of catalog names | How they were made | `pairs.jsonl` |
+| Hard pairs and Portuguese names, first set | Written by hand | `judge/hard_pairs.txt`, `judge/portuguese_extra.tsv` |
+| Hard pairs and Portuguese names, second set | Written by hand | `judge/hard_pairs_more.txt`, `judge/portuguese_more.tsv` |
+| Two catalog products of the same part | The catalog has no duplicates: always different | made by code (`catalog_pairs`) |
+| A catalog name with extra spaces or another case | Equal after cleaning: the same product | made by code (`same_name_rewrites`) |
 
-| Difference | Entries | Example |
-| --- | ---: | --- |
-| Identical | 202 | Smartphone Galaxy S23 |
-| Extra spaces | 60 | `Smartphone  Galaxy S23` |
-| Quote mark | 3 | `Tablet iPad Pro 12.9''` |
-| Different words (Portuguese) | 2 | Roteador WiFi 6 TP-Link / Router WiFi 6 TP-Link |
-| Accents | 1 | Câmera Canon EOS R6 |
-| No catalog product | 1 | Security Test Product |
+**The second set was written after the first results were known,** to
+double the data. It was written from the catalog names only, without
+looking at any model score, but its author knew which kinds of cases the
+models found hard. It feeds train, valid and test alike, so it can make
+the test look more like the training data than real sellers would.
 
-The file also has a repeated seller Id (GardenStore sends the Canon camera twice), 3 Ids that are not valid UUIDs, a
-brand that holds SQL (`TestBrand'; SELECT 1; --`), and brands or categories spelled differently (`Levi's` / `Levis`,
-`Photo` / `Photography`).
-
-**Conclusion.** Cleaning the text settles 266 of the 269 entries. A model is needed for the 2 Portuguese names, and
-for future files.
-
-## 2. Labelled pairs
-
-Nothing says which entry is which product: the link table is empty. So I made **pairs**, a seller entry and a
-catalog product, labelled `match` or `different`.
-
-| Source | Pairs | Who gave the label |
-| --- | ---: | --- |
-| Each real entry with its 5 nearest products | 1,345 | An LLM, every pair |
-| Each catalog product with its 3 nearest others | 2,151 | An LLM for 768. The rest are `different`, because they are separate catalog products |
-| Rewrites of catalog products | 4,500 | Known from how they were made |
-
-That makes 7,996 pairs: 1,768 `match` and 6,228 `different`.
-
-**How the LLM labelled.** Claude Opus 5.5 read 2,113 pairs and wrote a label and a reason for each. It saw only the
-name, brand and category of both products, never a score. The question was: *would a shopper who orders one accept
-the other as exactly what they ordered?* The prompt is [`judge_prompt.md`](../evaluation/pairs/judge_prompt.md).
+The LLM was asked one question: *would a shopper who orders one accept
+the other as exactly what they ordered?* The full prompt is
+[`judge_prompt.md`](../evaluation/pairs/judge_prompt.md), and every
+judged pair records the model and a reason. In short:
 
 | Still the same product | A different product |
-| --- | --- |
+|----|----|
 | Another language | Another model, version or number |
 | Spaces, case, accents, quote marks | Another size, capacity or count |
 | Another word order | Men and women, adult and youth |
 | Another category label | Another brand, or another type of product |
 
-**How the rewrites were made.** 500 catalog products from train and valid, each rewritten 3 times: twice by code
-(extra spaces, accents, case, quote marks, brand punctuation, missing brand, category synonym) and once by the LLM
-(word order, abbreviation or Portuguese). Each rewrite became 3 pairs: its own product (`match`) and the 2 most
-similar others (`different`).
-
-**How the pairs were divided.** By product, so no product is in two parts. 1,785 pairs were dropped because the same
-entry text appeared in two parts, which would leak answers.
-
-| Part | Pairs | Matches | Used for |
-| --- | ---: | ---: | --- |
-| Train | 4,718 | 1,284 | Learning the weights |
-| Select | 663 | 216 | Choosing the model and the limits |
-| Stress | 628 | 208 | Measuring the choices on pairs that did not help make them |
-| Test | 202 | 60 | The final check on real data |
-
-Select and stress are the two halves of the valid part, split at random by product, so they hold the same kind of
-pairs. They are kept apart on purpose: a model and a limit chosen on some pairs always look good on those same pairs.
-Stress measures the choices on pairs that did not help make them. The real test cannot do this job, because it is too
-easy: all 60 of its matches are equal after cleaning. A 52-pair sheet for a person to check is ready in
-`evaluation/data/audit.csv`, but still empty.
-
-## 3. Finding the candidates
-
-The importer scores only the 5 nearest products, so if the right one is not among them, no model can find it. With
-TF-IDF, how often is it there?
-
-| Entries | Right product in the top 5 |
-| --- | ---: |
-| Real file (268 entries with a product) | 100% |
-| Rewrites: rules (1,000) | 100% |
-| Rewrites: abbreviation (167) | 100% |
-| Rewrites: word order (167) | 100% |
-| Rewrites: Portuguese (166) | **57.2%** |
-
-**Conclusion.** TF-IDF is enough, except for Portuguese: "Escova de Limpeza com Cabo" and "Scrub Brush with Handle"
-share almost no letters. Section 10 tests LaBSE for this.
-
-## 4. What is compared
-
-Four fields, after cleaning the text. For Splink, each field falls into one level:
-
-| Field | Levels | Why |
-| --- | --- | --- |
-| Name | same words; Jaro-Winkler 0.95 or more; 0.88 or more; 0.75 or more; else | Words are sorted first, so word order does not matter. Words with digits are left out, so numbers do not count twice |
-| Numbers | missing; same; else | "Ryzen 7" and "Ryzen 9" are different products |
-| Brand | missing; same; else | Two brands almost always mean two products |
-| Category | missing; same; else | Weak: people write categories freely |
-
-On the training pairs, matches are much more alike:
-
-| | Different | Match |
-| --- | ---: | ---: |
-| Name, Jaro-Winkler (average) | 0.642 | 0.923 |
-| Name, shared words (Jaccard) | 0.152 | 0.865 |
-| Same brand | 4.7% | 81.0% |
-| Two different brands | 68.1% | **0%** |
-| Same numbers | 1.6% | 21.3% |
-| Same category | 27.8% | 88.2% |
-
-The name similarity is written in plain Python. It gives the same value as DuckDB's, which Splink uses: the largest
-difference over 7,996 pairs is 1.1e-16.
-
-## 5. Choosing the model: Splink
-
-Three models were compared on the 663 select pairs. In all of them an equal name is a sure match.
-
-| Model | Idea |
-| --- | --- |
-| A | Link only equal names |
-| B | Link names that are similar enough (Jaro-Winkler) |
-| Splink | Give each field level a weight, add them up, turn the sum into a probability |
-
-**How Splink learns.** For each level it counts how often it happens among matches (**m**) and among different
-products (**u**). The weight is `log2(m / u)`. It learned from 4,638 pairs, 1,204 of them matches. 80 Portuguese
-matches that share no word were left out, because they teach that names can be completely different, which causes
-wrong links. The starting probability is 0.26, the share of matches.
-
-| Field | Level | m | u | Weight |
-| --- | --- | ---: | ---: | ---: |
-| Name | same words | 0.8347 | 0.0001 | +13.03 |
-| | Jaro-Winkler ≥ 0.95 | 0.0365 | 0.0001 | +8.51 |
-| | ≥ 0.88 | 0.0731 | 0.0285 | +1.36 |
-| | ≥ 0.75 | 0.0249 | 0.1258 | −2.34 |
-| | else | 0.0307 | 0.8455 | −4.78 |
-| Numbers | same / else | 0.9846 / 0.0154 | 0.0536 / 0.9465 | +4.20 / −5.94 |
-| Brand | same / else | 0.9999 / 0.0001 | 0.0644 / 0.9356 | +3.96 / −13.19 |
-| Category | same / else | 0.8926 / 0.1074 | 0.2966 / 0.7034 | +1.59 / −2.71 |
-
-A missing field weighs 0.
-
-![Bar chart of Splink's weight per level: same name +13, different brand −13, the others between −6 and +8.5](images/notebook/splink-weights.png)
-
-**The comparison.** The scores are on different scales: A gives only 0 or 1, B is a name similarity, and Splink is a
-probability. So each model gets its own threshold, found the same way: sort the pairs from the highest score down,
-link everything above each point, and stop where fewer than 99% of the links would be right. A threshold must make
-at least 20 links, and every stricter threshold must also keep 99%, so a lucky streak cannot set it.
-
-Two columns answer two different questions:
-
-- **Average precision: how good is the score overall?** It looks at every possible threshold, including ones the
-  importer would never use, such as one that links half the pairs wrongly.
-- **Recall at 99% precision: how useful is the model in practice?** A wrong link is the worst mistake, so the
-  importer can only work where links are almost always right. This column fixes that rule, at most 1 wrong link
-  in 100, and measures how many of the right links each model still makes. Splink makes 97% of them; A makes 69%,
-  and the other 31% become duplicates.
-
-A model can have a good average precision and still be weak at 99% precision, if its best scores mix right and
-wrong pairs. That is why both are shown.
-
-| Model | Average precision | Recall at 99% precision | Threshold | Precision | Recall | F1 |
-| --- | --- | ---: | ---: | --- | --- | --- |
-| A | 0.791 [0.748, 0.834] | 0.690 | 1.0000 | 1.000 | 0.690 [0.628, 0.755] | 0.816 [0.771, 0.860] |
-| B | 0.926 [0.901, 0.949] | 0.778 | 0.8556 | 0.994 [0.981, 1.000] | 0.778 [0.723, 0.830] | 0.873 [0.836, 0.906] |
-| **Splink** | **0.997 [0.994, 0.999]** | **0.968** | 0.3732 | 1.000 | 0.968 [0.943, 0.987] | 0.984 [0.971, 0.993] |
-
-Intervals: bootstrap over entries. A precision of 1.000 has no interval, because every bootstrap sample also
-gives 1.000.
-
-![Precision against recall on the select pairs: A stops at recall 0.69, B drops below 0.92 precision after recall 0.78, Splink keeps precision 1 up to recall 0.97](images/notebook/model-choice-pr.png)
-
-**Is Splink worth its complexity?** Only if the whole interval of the difference is above zero. Average precision,
-Splink minus B: **0.0716 [0.0491, 0.0958]** (bootstrap). It is, so Splink ships.
-
-**Two training choices, tested.** The last three rows are pairs of *different* products, so lower is better.
-
-| | Splink as shipped | With the Portuguese names put back | With `u` from random pairs |
-| --- | ---: | ---: | ---: |
-| Average precision, select | 0.9973 | 0.9969 | 0.9945 |
-| Vacuum Cleaner Upright (no brand) / Vacuum Cleaner Cordless, Dyson | 0.17 | 0.21 | **0.98** |
-| Aspirador de Pó Sem Fio, Shark / Vacuum Cleaner Cordless, Dyson | 0.37 | 0.64 | **0.98** |
-| Garden Tool Set, Samsung / Smartphone Galaxy S23 | 0.01 | 0.03 | 0.42 |
-
-**Conclusion.** `u` comes from similar products, not random ones: two random products rarely share a brand, so
-sharing one looked like strong proof. The Portuguese names stay out of training.
-
-## 6. Splink's limits
-
-The model gives a probability. Two limits turn it into a decision: link at or above the first, create below the
-second, and send the cases in between to a person.
-
-- **Link from 0.5.** The data allowed 0.373 (209 links, all right), but it has few hard pairs, so I raised it. Below
-  0.5 a pair is more likely different than the same. At 0.5 on the select pairs: 194 right links, 0 wrong, 22
-  missed (precision 1.000, recall 0.898, F1 0.946).
-- **Create below 0.173.** The lowest score of a true match, not counting the Portuguese names left out of training.
-
-Replayed as the importer would decide, the 216 select entries give 194 links and 0 wrong links.
-
-![Left: histogram of Splink scores, different products near 0, matches near 1, with the limits 0.173 and 0.5. Right: calibration curve above the diagonal](images/notebook/thresholds-scores-calibration.png)
-
-**Reading the charts.** Left: the two labels are well apart, with a few matches between the limits. Right: the curve
-is above the diagonal, so pairs match more often than the score says. Splink is cautious, but with few pairs, so I
-trust the measured results more than the exact probability.
-
-The importer adds the saved weights in plain Python, without Splink. Over 1,493 pairs it gives the same probability:
-largest difference 1.1e-16. A test in `tests/test_matching.py` keeps it that way.
-
-## 7. Data the model never saw
-
-Pairs scored one by one at the 0.5 limit, without the importer's exact-name step. `tp` is a right link, `fp` a
-wrong link, `fn` a missed one.
-
-| Pairs | Pairs | Matches | tp | fp | fn | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
-| Real test | 202 | 60 | 60 | 4 | 0 | 0.938 [0.877, 0.986] | 1.000 | 0.968 [0.934, 0.993] |
-| Stress, rewrites | 531 | 177 | 165 | 0 | 12 | 1.000 | 0.932 [0.898, 0.966] | 0.965 [0.946, 0.983] |
-| Stress, real | 97 | 31 | 31 | 0 | 0 | 1.000 | 1.000 | 1.000 |
-
-Intervals in the table: bootstrap over entries. The same real test counts with Clopper-Pearson: precision 60 of
-64 [0.848, 0.983], recall 60 of 60 [0.940, 1.000].
-
-![Precision-recall on the real test and on the synthetic stress pairs, both near the top right corner, and the calibration on the stress pairs, above the diagonal](images/notebook/held-out-pr-calibration.png)
-
-**Recall by kind of rewrite**, at the 0.5 limit:
-
-| Kind | Select | Stress |
-| --- | ---: | ---: |
-| Portuguese | 4 of 22 (0.18) | 4 of 15 (0.27) |
-| Abbreviation | 21 of 24 (0.88) | 21 of 22 (0.95) |
-| Word order | 20 of 21 (0.95) | 22 of 22 (1.00) |
-| Real file, spaces, accents, case, brand changes, category synonyms | 1.00 | 1.00 |
-
-Portuguese matches that share a word with the English name: recall 0.357 (14 pairs). That share none: 0.130 (23
-pairs).
-
-**Whole entries, through the importer:**
-
-- Real test: **60 of 60** correct (Clopper-Pearson [0.940, 1.000]).
-- Stress rewrites: 165 linked, 8 to a person, 4 duplicates, **0 wrong links in 177** (Clopper-Pearson [0.000,
-  0.021]). The duplicates and 7 of the 8 reviews are Portuguese.
-
-## 8. Where it fails
-
-- **The 4 wrong links on the real test** are all "Broom and Dustpan Set" against "Mop and Bucket Set" (O-Cedar, score
-  0.76): same brand, same category, fairly similar names. In the importer the exact name settles them first.
-- **11 of the 12 missed links on stress** are Portuguese names that look nothing like the English one. Sharing brand
-  and category is not enough to link, on purpose: many different products share both.
-- **The most dangerous pairs** are different products with high scores: "Compression Shirt" / "Compression Shorts"
-  (0.99), "Hockey Stick Ice" / "Hockey Skates Ice" (0.98), "Toaster Breville" / "Juicer Breville" (0.98). A truly new
-  product that looks like a catalog one may be linked wrongly. Sections 11 and 12 measure this.
-
-## 9. The real importer
-
-The supplied file, through the real importer, with names only and with Splink:
-
-| Status | Names only | Splink, run 1 | Splink, run 2 |
-| --- | ---: | ---: | ---: |
-| LINKED | 265 | 267 | 0 |
-| ALREADY_LINKED | 1 | 1 | 269 |
-| CREATED | 3 | 1 | 0 |
-| Product rows after | 978 | 976 | 976 |
-
-Against the expected answers, Splink gives 268 right links and 1 right new product. Names only would duplicate the
-2 Portuguese entries. The second run writes nothing.
-
-## 10. Experiment 1: Portuguese names
-
-**What I tested.** The catalog is in English, but sellers may write in Portuguese. Can a model that runs on our own
-machine match the two? Claude wrote 320 Portuguese names: 119 to choose limits (`tune`) and 201 to measure
-(`report`). A third have no brand, against 1% in the real file.
-
-**Search: is the right product among the candidates?**
-
-| Search | Tune (119) | Report (201) | English rewrites (162) |
-| --- | --- | --- | --- |
-| TF-IDF | 58.8% [49.4, 67.8] | 62.2% [55.1, 68.9] | 100% |
-| MiniLM | 69.7% | 71.6% [64.9, 77.8] | 100% |
-| e5-small | 76.5% | 78.1% [71.7, 83.6] | 100% |
-| **LaBSE** | **95.0%** | **93.5% [89.2, 96.5]** | 100% |
-| TF-IDF + LaBSE | 95.8% | 93.5% | 100% |
-
-Intervals: Clopper-Pearson, in percent, because each cell is a count of names found, such as 125 of 201.
-
-**Score: does it tell right from wrong?** Average precision on the report pairs. Guessing gives 0.055.
-
-| Splink | MiniLM | e5-small | LaBSE | Laya, as published | Laya, trained |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.809 | 0.507 | 0.688 | **0.864** | 0.047 | 0.801 |
-
-**Decisions on the 201 report names**, with a second model that may link when Splink does not:
-
-| Option | Right links | To a person | Duplicates | Wrong links |
-| --- | ---: | ---: | ---: | ---: |
-| TF-IDF + Splink (before) | 53 | 54 | 93 | 1 |
-| LaBSE search, Splink decides | 56 | 94 | 50 | 1 |
-| LaBSE search, LaBSE second opinion | **93** | 65 | **41** | 2 |
-| LaBSE search, trained Laya second opinion | 70 | 80 | 50 | 1 |
-
-**Conclusion.** Search with LaBSE. Laya as published is no better than guessing, so it must be trained. A warning
-came out of this: with the right product hidden, 8 of 162 English rewrites linked to a similar product, such as
-"Toaster Breville" to "Juicer Breville".
-
-## 11. Experiment 2: new products that look like an old one
-
-**What I tested.** The catalog has "iPhone 15 Pro". A seller sends "iPhone 14 Pro", a new product. Claude wrote 70
-cases: 25 new products that differ by a number, 20 that differ by a word ("iPhone 15 Pro Max"), and 25 catalog
-products written another way, which must link.
-
-**TF-IDF + Splink:**
-
-| Cases | Right link | Right new | Duplicate | To a person | Wrong link |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Differ by a number (25) | 0 | 6 | 0 | 0 | **19** |
-| Differ by a word (20) | 0 | 2 | 0 | 2 | **16** |
-| Same product (25) | 23 | 0 | 2 | 0 | 0 |
-
-35 of the 45 new products get a wrong link. "iPhone 14 Pro" scores 1.000 against "iPhone 15 Pro".
-
-**Is Splink overfitting?** No: its share of mistakes is the same on pairs it trained on (2.50%) and pairs it never saw
-(2.55%). The data is too easy: very few training pairs are different products with the same brand and a similar
-name, and none differs only by a model number.
-
-**Can another score see the difference?** AUC between the same product written another way and the new look-alike:
-
-| | Splink | MiniLM | e5-small | LaBSE | Laya, as published | Laya, trained |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Differ by a number | 0.57 | 0.51 | 0.78 | 0.79 | 0.95 | **0.99** |
-| Differ by a word | 0.71 | 0.74 | 0.72 | 0.82 | 0.86 | **0.92** |
-
-The trained Laya gives 0.05 to "iPhone 14 Pro" and 0.95 to "Celular iPhone 15 Pro", but 0.94 to "iPhone 15 Pro Max".
-
-**Conclusion.** Laya reads which number or word changed; Splink only sees how alike two names are. Used as a check
-on Splink, Laya cut these wrong links from 35 to 8. But about half of these cases come from products used to train
-Laya, so experiment 3 tests it again on products it never saw.
-
-## 12. Experiment 3: harder, balanced data, and Laya
-
-**What I tested.** Do harder training data and Laya fix the mistakes of experiments 1 and 2?
-
-**The balanced data is a stratified sample.** I split the pairs into 7 levels of difficulty and took the same number
-from each: 150 for training, 50 to choose limits, 50 to test (27 in one level). Inside a level, the hand-written hard
-pairs come first, the rest are drawn at random. A simple random sample would be almost all easy pairs, which is what
-went wrong before. No product is in two parts, and none of the products behind the 70 cases of experiment 2.
-
-| Level | Train | Valid | Test | Example |
-| --- | ---: | ---: | ---: | --- |
-| Different 1: nothing similar | 150 | 50 | 50 | Wrls Earbuds AirPods Pro / Wireless Charger Pad |
-| Different 2: same brand or similar name | 150 | 50 | 27 | Tie Silk Striped / Selfie Stick Tripod |
-| Different 3: another number | 150 | 50 | 50 | Stainless Steel 20oz Thermos / Thermos Stainless Steel 40oz |
-| Different 4: another word | 150 | 50 | 50 | Phone Case Samsung Galaxy Fold / Phone Case Samsung Galaxy |
-| Match 1: same name | 150 | 50 | 50 | Car  Bluetooth Adapter / Car Bluetooth Adapter |
-| Match 2: written another way | 150 | 50 | 50 | All-Weather Floor Mats WeatherTech / Floor Mats All-Weather |
-| Match 3: in Portuguese | 150 | 50 | 50 | Tênis de Corrida em Trilha Salomon / Trail Running Shoes Salomon |
-
-![Three sources of pairs go through a stratified sample into train, validation and test. Train teaches Laya, validation chooses the limit, test measures it](images/training-flow.svg)
-
-**How Laya was trained.** The published multilingual Laya, taught with 3 passes over the 1,050 training pairs (450
-same, 600 different). The settings are in `train_laya`, in [`evaluation/portuguese.py`](../evaluation/portuguese.py),
-and the command is step 3 of the [setup](../README.md#setup). One setting mattered most: with the default training
-loss, nearly every answer was 0 or 1, so no limit could separate sure links from doubtful ones. The output of a
-fresh training, about 1 minute on a MacBook with an M4 Pro chip:
+The files are listed in
+[`evaluation/data/`](../evaluation/data/README.md).
+
+**A stratified sample.** A simple random sample of these pairs is almost
+all easy pairs, and a model trained on it never learns the hard cases.
+So the pairs are split into 7 levels of difficulty, and the same number
+is taken from each level: 300 to train, 100 to choose the limits (valid)
+and 100 to test. Inside a level, the hand-written pairs come first and
+the rest are drawn at random. The split is by product: no catalog
+product is in two parts, so the test never shows a product the models
+learned from.
+
+| level | train | valid | test | example |
+|----|----|----|----|----|
+| different 1: nothing similar | 300 | 100 | 100 | Xbox Series X / Tackle Box Organized |
+| different 2: same brand or similar name | 300 | 100 | 71 | Samsung External SSD 2TB / Curved Monitor Samsung 27” |
+| different 3: another number | 300 | 100 | 100 | portable monitor asus 13.3” / Portable Monitor ASUS 15.6” |
+| different 4: another word | 300 | 100 | 100 | Soup Maker Philips / Pasta Maker Philips |
+| match 1: same name | 300 | 100 | 100 | USB-C Cable Braided / USB-C Cable Braided |
+| match 2: written another way | 299 | 100 | 100 | Dig. Piano Casio / Digital Piano Casio |
+| match 3: in Portuguese | 300 | 100 | 100 | Embutideira de Linguiça / Sausage Stuffer |
+
+A level that is a little short had not enough products for its full
+share, such as “same brand or similar name” in test.
+
+**From pairs to entries.** The importer does not see pairs. It sees an
+entry, searches 5 candidates, and decides. So the limits are chosen, and
+the options are compared, on whole **entries**. An entry has a known
+right answer in 5 levels: the 3 “match” levels, where the right answer
+is a catalog product, and “another number” and “another word”, where it
+is a new product. Levels “different 1” and “different 2” are pairs of
+two catalog products, not entries with an answer, so they are used only
+to train and to measure pairs.
+
+The test has two more groups of entries, which no model ever learned
+from:
+
+- **Look-alikes:** 70 cases written separately, in the importer’s own
+  format: 25 new products that differ by a number (“iPhone 14 Pro” when
+  the catalog has “iPhone 15 Pro”), 20 that differ by a word (“iPhone 15
+  Pro Max”), and 25 catalog products written another way (“Celular
+  iPhone 15 Pro”). Their products are in no part of the balanced data.
+  Each one also counts in the level it belongs to.
+- **More Portuguese names:** Portuguese names of test products that the
+  balanced sample left out. Names of train or valid products are not
+  used, because Laya learned from those products and the limits were
+  chosen on them.
+
+| part  | group      | entries |
+|-------|------------|---------|
+| test  | balanced   | 500     |
+| test  | look-alike | 70      |
+| test  | portuguese | 8       |
+| valid | balanced   | 500     |
+
+## 2. Training Splink
+
+**What Splink learns.** For each field, Splink puts a pair into one
+level (for the name: same words, very similar, similar, a little
+similar, different) and learns two numbers per level: how often it
+happens when the two products are the same (**m**), and when they are
+different (**u**). The level’s weight is `log2(m / u)`: positive means
+“probably the same”, negative “probably different”, and a missing field
+weighs 0. To score a pair, the weights are added to a starting value and
+the sum is turned into a probability.
+
+**What it learns from.** The 2,099 training pairs, except the Portuguese
+names that share no word with the English one. Those teach Splink that
+two names can be completely different as long as brand and category
+agree, which causes wrong links. Laya learns from all 2,099.
+
+Splink learned from **1943 pairs** (743 same), after leaving out 156
+Portuguese names that share no word. The starting probability is 0.382,
+the share of same pairs.
+
+| comparison | level                                  | m      | u      | weight |
+|------------|----------------------------------------|--------|--------|--------|
+| name       | Exact match on name                    | 0.5397 | 0.2508 | +1.11  |
+| name       | Jaro-Winkler distance of name \>= 0.95 | 0.0794 | 0.0117 | +2.77  |
+| name       | Jaro-Winkler distance of name \>= 0.88 | 0.1629 | 0.1117 | +0.54  |
+| name       | Jaro-Winkler distance of name \>= 0.75 | 0.0794 | 0.2325 | -1.55  |
+| name       | All other comparisons                  | 0.1386 | 0.3933 | -1.50  |
+| numbers    | Exact match on numbers                 | 0.9545 | 0.0985 | +3.28  |
+| numbers    | All other comparisons                  | 0.0455 | 0.9015 | -4.31  |
+| brand      | Exact match on brand                   | 0.9999 | 0.5708 | +0.81  |
+| brand      | All other comparisons                  | 0.0001 | 0.4292 | -12.07 |
+| category   | Exact match on category                | 0.9710 | 0.6609 | +0.56  |
+| category   | All other comparisons                  | 0.0290 | 0.3391 | -3.55  |
+
+<img src="training_files/figure-commonmark/cell-6-output-1.png"
+data-fig-alt="Bar chart of Splink&#39;s weight per level. Positive bars push towards the same product, negative ones towards different products" />
+
+**Reading it.** The longest bars decide the most. A different brand is
+close to a veto (-12.07), and different numbers weigh a lot (-4.31),
+because the training data has pairs like “Thermos 20oz” and “Thermos
+40oz”. The same words in the name are only weak proof (+1.11): the
+training data also has many different products whose names share almost
+every word, such as “Phone Case Samsung Galaxy Fold” and “Phone Case
+Samsung Galaxy”. Splink sees that two names are alike, but not which
+word changed, so it cannot tell those apart.
+
+## 3. How Laya was trained
+
+Laya is trained outside this page, because it needs a 680 MB model and
+about a minute of GPU time. The command is step 3 of the
+[setup](../README.md#setup), and the settings are in `train_laya`, in
+[`evaluation/portuguese.py`](../evaluation/portuguese.py). It starts
+from the published multilingual Laya, which was no better than guessing
+on Portuguese pairs, and goes 3 times over the same 2,099 training pairs
+(899 same). One setting mattered most: with Laya’s default training
+loss, nearly every answer was 0 or 1, so no limit could separate sure
+links from doubtful ones.
+
+The output of the training, about 3 minutes on a MacBook with an M4 Pro
+chip:
 
 ```text
-training Laya on 1050 pairs (450 matches)
-train items 945, calibration items 105, eval items 105 (calibration_slice), skipped {}, device mps
-optimizer budget: 945 train item(s), effective batch up to 32 (micro_batch 16 x grad_accum 2), 90 optimizer updates over 3 epoch(s)
-epoch 1/3 mean loss 0.4050
-epoch 2/3 mean loss 0.2158
-epoch 3/3 mean loss 0.1995
-=== Calibration Evidence (in-sample calibration slice, 105 items; not held-out) ===
+training Laya on 2099 pairs (899 matches)
+train items 1890, calibration items 209, eval items 209 (calibration_slice), skipped {}, device mps
+optimizer budget: 1890 train item(s), effective batch up to 32 (micro_batch 16 x grad_accum 2), 180 optimizer updates over 3 epoch(s)
+epoch 1/3 mean loss 0.3330
+epoch 2/3 mean loss 0.2075
+epoch 3/3 mean loss 0.2001
+=== Calibration Evidence (in-sample calibration slice, 209 items; not held-out) ===
 Metric                 Before         After          Delta
-Accuracy               0.5333         0.9905         +0.4572
-Loss                   1.9663         0.2122         -1.7541
-ECE                    0.4279         0.0618         -0.3661
-Brier (multi-class)    0.7486         0.0093         -0.7393
+Accuracy               0.5359         0.9856         +0.4497
+ECE                    0.4006         0.0640         -0.3366
 ```
 
-These calibration numbers are on pairs the training saw, so they only show that training worked. The held-out
-results are below. A model trained again gives the same decisions on the supplied file, with scores within
-0.0001. Laya's limit, 0.9043, was the cheapest on the validation entries, counting a wrong link as 5 duplicates
-([how](models.md#how-layas-limit-was-chosen)).
+The calibration lines are measured on pairs the training saw, so they
+only show that training worked. This page reads Laya’s scores from
+`evaluation/data/`, saved by `python -m evaluation.balanced score`, so
+it renders in seconds without the model.
 
-**Every way to search, with every way to decide.** Limits chosen on valid. 250 test entries, and the 70 cases of
-experiment 2:
+## 4. How good is each score?
 
-| Search | Decides | Limit | Test: right | Test: wrong link | Test: missed | 70 cases: right | 70 cases: wrong link |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| TF-IDF | Splink, first data (before) | 0.5 | 128 | 83 | 39 | 33 | 35 |
-| TF-IDF | Splink, balanced data | 0.74 | 187 | 11 | 52 | 57 | 10 |
-| TF-IDF | Laya | 0.934 | 208 | 1 | 41 | 60 | 1 |
-| TF-IDF | Splink, and Laya must agree | 0.173 | 216 | 5 | 29 | 67 | 0 |
-| **LaBSE** | **Laya** | **0.904** | **225** | **3** | **22** | **63** | **1** |
-| LaBSE | Splink, and Laya must agree | 0.173 | 226 | 8 | 16 | 68 | 0 |
-| LaBSE | Splink, balanced data | 0.789 | 177 | 10 | 63 | 55 | 10 |
+Before any limit, a first question: does the score put right pairs above
+wrong ones? This looks at **pairs**, all together, on the valid and test
+parts, with the **average precision**: it follows the list of pairs from
+the highest score down and measures how often the pairs at the top are
+right. 1 is perfect.
 
-![Share of right decisions by level for four options. TF-IDF and Splink get 0% on another number and 22% on Portuguese; LaBSE and Laya get 100% and 72%](images/notebook/balanced-by-level.png)
+It is shown twice. Over all pairs, and over the **hard levels** only:
+another number, another word, written another way, and in Portuguese.
+Three levels are easy (same name, nothing similar, same brand or similar
+name): any score separates them, and they would hide the differences
+between the models.
 
-**Is Laya memorising?** Share of wrong answers on the pairs at 0.5, by part. Memorising would show as few mistakes
-in train and many in test.
+| part | score | all pairs | average precision, all \[bootstrap\] | hard pairs | average precision, hard levels \[bootstrap\] |
+|----|----|----|----|----|----|
+| valid | Splink | 700 | 0.854 \[0.811, 0.896\] | 400 | 0.776 \[0.716, 0.837\] |
+| valid | Laya | 700 | 0.993 \[0.984, 0.998\] | 400 | 0.989 \[0.975, 0.997\] |
+| test | Splink | 671 | 0.787 \[0.733, 0.840\] | 400 | 0.659 \[0.591, 0.726\] |
+| test | Laya | 671 | 0.983 \[0.975, 0.990\] | 400 | 0.967 \[0.951, 0.980\] |
 
-| Level | Splink balanced: train / valid / test | Laya: train / valid / test |
-| --- | --- | --- |
-| Different 4: another word | 0.49 / 0.34 / 0.54 | 0.01 / 0.04 / 0.10 |
-| Match 2: written another way | 0.09 / 0.06 / 0.04 | 0.00 / 0.02 / 0.08 |
-| Match 3: in Portuguese | 0.71 / 0.78 / 0.78 | 0.00 / 0.04 / 0.04 |
-| Other levels | 0.00 to 0.12 | 0.00 to 0.02 |
+<img src="training_files/figure-commonmark/cell-10-output-1.png"
+data-fig-alt="Precision against recall on the test pairs, for Splink and Laya, and their calibration curves" />
 
-A little: Laya makes up to 10% mistakes in the test on "another word", against 1% in train. Splink makes the same
-mistakes everywhere: it cannot tell which word changed, so more data does not fix it.
+**Reading it.** On the left, the closer a curve stays to the top right,
+the better: it links many right pairs before the first wrong ones. On
+the right, a curve on the diagonal means the score can be read as a
+probability; above it, the model is more careful than it says; below it,
+more confident.
 
-**Conclusion.** I chose LaBSE + Laya:
+**A high average precision does not mean few mistakes.** It measures the
+order of the scores, over every possible limit. The importer uses one
+limit, and a right pair that scores 0.8 is well ordered, above almost
+every wrong pair, but still below Laya’s limit of about 0.9: it becomes
+a duplicate. The mistakes at the chosen limit are measured in section 5,
+with precision and recall, and in section 7, entry by entry.
 
-- **Better:** wrong links fell from 83 to 3, and missed products from 39 to 22. "Another number" went from 0% to 100%.
-- **Worse:** Laya refuses some names written another way (39 of 50, against 50), which become duplicates. On the
-  70 cases, 6 existing products became duplicates instead of 2, such as "PlayStation 5" against "PlayStation 5
-  Console".
-- **Still hard:** Portuguese, 36 of 50. The 3 wrong links left are all there, such as "Batedeira Planetária
-  KitchenAid" (a stand mixer) linked to "Meat Grinder KitchenAid".
-- **The close second,** LaBSE with Splink and a Laya check, is right once more but makes 8 wrong links instead of 3,
-  and needs two models to decide.
+**Is Laya memorising?** If it were, it would make almost no mistakes on
+the training pairs and many on the test pairs. The share of wrong
+answers at 0.5, level by level:
 
-Splink trained on the balanced data is saved in `artifacts/matcher_balanced.json`, only for this experiment. On the
-supplied file it gives the same 268 links and 1 new product, so only the harder test can tell the options apart.
+| level | Splink: train | Splink: valid | Splink: test | Laya: train | Laya: valid | Laya: test |
+|----|----|----|----|----|----|----|
+| different 1: nothing similar | 1% | 0% | 0% | 0% | 1% | 0% |
+| different 2: same brand or similar name | 4% | 0% | 0% | 0% | 0% | 0% |
+| different 3: another number | 0% | 0% | 0% | 0% | 0% | 0% |
+| different 4: another word | 41% | 41% | 53% | 0% | 9% | 15% |
+| match 1: same name | 5% | 6% | 0% | 0% | 0% | 0% |
+| match 2: written another way | 10% | 14% | 47% | 0% | 6% | 25% |
+| match 3: in Portuguese | 74% | 78% | 76% | 1% | 4% | 7% |
 
-## When the limit cannot help: numbers written as words
+## 5. Choosing the limits
 
-"GoPro Hero Doze" ("twelve" in Portuguese) is the "GoPro Hero 12", but Laya gives it 0.058, so it becomes a
-duplicate. No limit fixes this: "GoPro Hero Onze" ("eleven"), another product, gets a higher score, 0.066. The likely
-cause is the training data, which has no number written as a Portuguese word. In English it works: "GoPro Hero
-Twelve" gets 0.933. These are a few names I tried by hand, not a measurement.
+A score becomes a decision through a limit: at or above it the entry is
+linked, below it a new product is created. An equal name always links,
+before any model. Both models get their limit from the same **cost
+rule**, on the **valid** entries:
 
-## What did not work
+1.  Give each mistake a price: a **wrong link costs 5**, a **duplicate
+    costs 1**.
+2.  Try every possible limit, and count the mistakes it would make.
+3.  The cost of a limit is `5 × wrong links + 1 × duplicates`. The
+    cheapest limit wins.
 
-| Tried | What happened |
-| --- | --- |
-| Laya as published | No better than guessing on Portuguese pairs (average precision 0.047) |
-| Laya with its default training loss | Nearly every answer was 0 or 1, so no limit could separate good links from bad ones |
-| Only adding hard pairs, without balancing | They got lost among 2,775 easy ones: wrong links went from 35 to 32 |
-| Only balancing, without hard pairs | 35 to 32 as well |
-| A minimum gap between the best two candidates | Prevented no error, so it was removed |
-| e5-small or MiniLM instead of LaBSE | Found fewer products: 78% and 72%, against 94% |
+The 5 is a choice, not a measurement: a wrong link is hard to notice,
+while a duplicate can be merged later. A higher price would raise the
+limit, giving fewer wrong links and more duplicates. Each model is
+chosen with its own search, as the importer runs them: Laya with LaBSE,
+Splink with TF-IDF.
 
-The two quick checks on balancing are not in the repository.
+**Why a cost, and not precision and recall?** They measure the same two
+mistakes: a low precision means wrong links, and a low recall means
+products that existed but were created again, the duplicates. But they
+are two numbers, and a limit is one point, so any way to choose it hides
+a weight between them:
 
-## What this does not prove
+| Way to choose | What it assumes |
+|----|----|
+| Precision of at least 99% | Only wrong links matter. The duplicates it creates are not counted at all |
+| The highest F1 | A wrong link and a duplicate are equally bad, which is not true here |
+| F-beta, with beta below 1 | Precision matters more, but “how much more” is hidden in a number that is hard to explain |
+| The cost rule | One wrong link is as bad as 5 duplicates, said openly |
 
-- **The labels may be wrong.** One LLM gave them, and the 52-pair sheet for a person is empty.
-- **One LLM did two jobs.** It judged the real pairs and wrote 500 of the rewrites, so the two are not independent.
-- **The LLM had a hint.** Its prompt uses "Roteador" and "Router" as an example, one of the 2 hard real cases.
-- **The real test is easy.** All 60 entries match by exact name.
-- **The hard cases are my guess** of how sellers write. Claude wrote them for both training and testing.
-- **The balanced test has the same amount of each level.** Real files are mostly easy, so 225 of 250 is not what a
-  real file would give. It shows where each model fails.
-- **Splink treats the fields as independent,** but brand and category are related, so its probabilities are rough.
-- **The limits come from small groups:** 663 pairs for Splink, 250 entries for Laya.
+The cost rule is the same trade between precision and recall, with the
+weight said in plain words: to change the priority, change the 5. It
+also counts every entry the way the importer decides it, including new
+products, where creating a product is the right answer; precision and
+recall look only at links. The precision and recall at the chosen limits
+are shown below anyway, for readers used to them.
+
+**Laya, with LaBSE:** links from **0.9423**. The chosen limit and its
+neighbours:
+
+| limit  | wrong links | duplicates | cost             |
+|--------|-------------|------------|------------------|
+| 0.9421 | 10          | 44         | 5 × 10 + 44 = 94 |
+| 0.9423 | 8           | 45         | 5 × 8 + 45 = 85  |
+| 0.9424 | 8           | 46         | 5 × 8 + 46 = 86  |
+
+**Splink, with TF-IDF:** links from **0.9156**.
+
+| limit  | wrong links | duplicates | cost              |
+|--------|-------------|------------|-------------------|
+| 0.8975 | 3           | 162        | 5 × 3 + 162 = 177 |
+| 0.9156 | 2           | 163        | 5 × 2 + 163 = 173 |
+| 0.9499 | 2           | 173        | 5 × 2 + 173 = 183 |
+
+<img src="training_files/figure-commonmark/cell-13-output-1.png"
+data-fig-alt="Histograms of Laya and Splink scores on the valid pairs, same pairs and different pairs, with the limits marked" />
+
+**Reading it.** The fewer bars of one colour on the wrong side of a
+limit, the better the score. Laya’s same pairs pile up near 1 and its
+different pairs near 0, with little in between. Splink’s mix more in the
+middle, so any limit leaves more of them on the wrong side.
+
+**Precision and recall at the chosen limits,** on whole entries.
+Precision: of the entries linked, how many went to the right product.
+Recall: of the entries whose product is in the catalog, how many were
+linked to it.
+
+| model | part | precision \[bootstrap\] | recall \[bootstrap\] |
+|----|----|----|----|
+| Laya, with LaBSE | valid | 248 of 256 = 96.9% \[94.5%, 98.8%\] | 248 of 300 = 82.7% \[78.0%, 86.7%\] |
+| Laya, with LaBSE | test | 227 of 233 = 97.4% \[95.3%, 99.1%\] | 227 of 333 = 68.2% \[63.1%, 73.6%\] |
+| Splink, with TF-IDF | valid | 137 of 139 = 98.6% \[96.4%, 100.0%\] | 137 of 300 = 45.7% \[40.3%, 51.7%\] |
+| Splink, with TF-IDF | test | 139 of 161 = 86.3% \[80.7%, 91.3%\] | 139 of 333 = 41.7% \[36.6%, 46.5%\] |
+
+## 6. Finding the candidates: TF-IDF against LaBSE
+
+The search does not decide anything. It only has to put the right
+product among the candidates, because what it misses, no model can find
+later. Neither search is trained: TF-IDF weighs pieces of 3 letters by
+how rare they are in the catalog, and LaBSE is used as published.
+
+**Recall@k on the test entries whose right answer is a catalog
+product,** with a bootstrap interval at 5, the number the importer
+reads:
+
+| test entries | entries | TF-IDF @1 | TF-IDF @5 \[bootstrap\] | TF-IDF @10 | LaBSE @1 | LaBSE @5 \[bootstrap\] | LaBSE @10 |
+|----|----|----|----|----|----|----|----|
+| same name | 100 | 100% | 100 of 100 = 100.0% \[100.0%, 100.0%\] | 100% | 100% | 100 of 100 = 100.0% \[100.0%, 100.0%\] | 100% |
+| written another way | 125 | 96% | 124 of 125 = 99.2% \[97.6%, 100.0%\] | 100% | 98% | 124 of 125 = 99.2% \[97.6%, 100.0%\] | 99% |
+| in Portuguese | 108 | 45% | 60 of 108 = 55.6% \[47.2%, 64.8%\] | 60% | 79% | 100 of 108 = 92.6% \[87.0%, 97.2%\] | 94% |
+| look-alikes, same product | 25 | 92% | 24 of 25 = 96.0% \[88.0%, 100.0%\] | 100% | 100% | 25 of 25 = 100.0% \[100.0%, 100.0%\] | 100% |
+| more Portuguese names | 8 | 62% | 6 of 8 = 75.0% \[37.5%, 100.0%\] | 75% | 88% | 7 of 8 = 87.5% \[62.5%, 100.0%\] | 88% |
+| all | 333 | 81% | 284 of 333 = 85.3% \[81.4%, 89.2%\] | 87% | 92% | 324 of 333 = 97.3% \[95.5%, 98.8%\] | 98% |
+
+**Reading it.** Both find almost every name written in English. The
+difference is Portuguese: LaBSE finds names by meaning, so “Pastilhas de
+Cloro para Piscina” finds “Pool Chlorine Tablets”, while TF-IDF looks
+for shared letters. Reading 10 candidates instead of 5 would find a few
+more, at the cost of Laya reading twice as many.
+
+How long each search takes per entry, measured separately on the same
+computer (average of 20 Portuguese names; the larger catalog is the same
+one repeated 10 times):
+
+| Step           | 975 products | 9,750 products |
+|----------------|-------------:|---------------:|
+| Find, LaBSE    |        22 ms |         178 ms |
+| Find, TF-IDF   |         4 ms |          34 ms |
+| Decide, Laya   |        34 ms |          43 ms |
+| Decide, Splink |       0.1 ms |         0.1 ms |
+
+## 7. The whole decision, on the test
+
+Now each search with each model, end to end, as the importer would
+decide. Each of the 4 options gets its own limit, chosen on valid with
+the cost rule of section 5.
+
+| option | link from | right \[bootstrap\] | wrong links | duplicates |
+|----|----|----|----|----|
+| TF-IDF + Splink | 0.9156 | 362 of 578 = 62.6% \[58.7%, 66.3%\] | 22 | 194 |
+| TF-IDF + Laya | 0.9427 | 442 of 578 = 76.5% \[72.8%, 79.8%\] | 2 | 134 |
+| LaBSE + Splink | 0.9156 | 362 of 578 = 62.6% \[58.7%, 66.3%\] | 22 | 194 |
+| LaBSE + Laya | 0.9423 | 471 of 578 = 81.5% \[78.4%, 84.8%\] | 6 | 101 |
+
+**By group.** The balanced entries have the same number of each level;
+the look-alikes and the extra Portuguese names were written separately.
+Right answers, and in brackets the wrong links:
+
+| option          | balanced        | look-alike   | portuguese |
+|-----------------|-----------------|--------------|------------|
+| TF-IDF + Splink | 313 of 500 (14) | 49 of 70 (8) | 0 of 8 (0) |
+| TF-IDF + Laya   | 375 of 500 (1)  | 62 of 70 (1) | 5 of 8 (0) |
+| LaBSE + Splink  | 313 of 500 (14) | 49 of 70 (8) | 0 of 8 (0) |
+| LaBSE + Laya    | 402 of 500 (5)  | 63 of 70 (1) | 6 of 8 (0) |
+
+**Is the difference real?** The difference in right answers between the
+default and the light option, on the same test entries, with a bootstrap
+interval:
+
+LaBSE + Laya minus TF-IDF + Splink: **+18.9%** of the test entries
+\[bootstrap +15.6%, +22.5%\]. The whole interval is above zero, so the
+default is better on this test.
+
+**By level,** the share of right answers on all test entries:
+
+<img src="training_files/figure-commonmark/cell-20-output-1.png"
+data-fig-alt="Share of right answers by level for the four options" />
+
+**Who made each mistake?** A mistake on an entry whose product is in the
+catalog comes either from the search, which did not bring the right
+product among its 5 candidates, or from the model, which refused it or
+chose another. A wrong link on a new product always comes from the
+model.
+
+| option | mistakes | the search missed the product | the model decided wrongly |
+|----|----|----|----|
+| TF-IDF + Splink | 216 | 49 | 167 |
+| TF-IDF + Laya | 136 | 49 | 87 |
+| LaBSE + Splink | 216 | 9 | 207 |
+| LaBSE + Laya | 107 | 9 | 98 |
+
+## 8. Where the default still fails
+
+The wrong links and duplicates of LaBSE + Laya on the test, entry by
+entry:
+
+| outcome | group | level | entry_name | right_product | best_candidate | score |
+|----|----|----|----|----|----|----|
+| duplicate | balanced | in Portuguese | Pen Drive USB 128GB | USB Flash Drive 128GB | USB Flash Drive 128GB | 0.065 |
+| duplicate | balanced | in Portuguese | Iluminador Circular Ring Light 18 Polegadas | Ring Light 18 inch | Ring Light 18 inch | 0.912 |
+| duplicate | balanced | in Portuguese | Batedeira Planetária KitchenAid | Stand Mixer KitchenAid | Stand Mixer KitchenAid | 0.941 |
+| duplicate | balanced | in Portuguese | Micro-ondas Panasonic Inverter | Microwave Panasonic Inverter | Microwave Panasonic Inverter | 0.840 |
+| duplicate | balanced | in Portuguese | Panela Wok Elétrica | Electric Wok | Electric Wok | 0.941 |
+| duplicate | balanced | in Portuguese | Jarra com Filtro de Água Brita | Water Filter Pitcher Brita | Water Filter Pitcher Brita | 0.932 |
+| duplicate | balanced | in Portuguese | Notebook ASUS ZenBook 14 | Laptop ASUS ZenBook 14 | Notebook Dell Inspiron | 0.068 |
+| duplicate | balanced | in Portuguese | Notebook Gamer MSI Raider | Gaming Laptop MSI Raider | Gaming Laptop MSI Raider | 0.070 |
+| duplicate | balanced | in Portuguese | Esteira Ergométrica Dobrável | Treadmill Folding | Baby Carrier Ergonomic | 0.067 |
+| duplicate | balanced | in Portuguese | Detector de Fumaça Inteligente Nest | Smart Smoke Detector Nest | Smart Smoke Detector Nest | 0.942 |
+| duplicate | balanced | in Portuguese | Arranhador para Gatos com Vários Andares | Cat Tree Multi-Level | Cat Tree Multi-Level | 0.940 |
+| duplicate | balanced | in Portuguese | Máquina de Ruído Branco | White Noise Machine | White Noise Machine | 0.940 |
+| duplicate | balanced | in Portuguese | Aspirador de Pó Automotivo | Car Vacuum Cleaner | Car Vacuum Cleaner | 0.941 |
+| duplicate | balanced | in Portuguese | Tênis de Basquete Jordan Retro | Basketball Shoes Jordan Retro | Basketball Shoes Jordan Retro | 0.942 |
+| duplicate | balanced | in Portuguese | Tênis Casual Vans | Casual Sneakers Vans | Casual Sneakers Vans | 0.938 |
+| duplicate | balanced | in Portuguese | Regata Esportiva | Tank Top Athletic | Mouth Guard Sports | 0.091 |
+| duplicate | balanced | in Portuguese | Camiseta de Compressão | Compression Shirt | Sweatshirt Crewneck | 0.942 |
+| duplicate | balanced | in Portuguese | Travesseiro Triangular Antirrefluxo | Bed Wedge Pillow | Mattress Protector Waterproof | 0.931 |
+| duplicate | balanced | in Portuguese | Ferro a Vapor Rowenta | Steam Iron Rowenta | Steam Iron Rowenta | 0.915 |
+| duplicate | balanced | in Portuguese | Espelho de Chão Corpo Inteiro | Mirror Full Length Floor | Body Pillow Full Length | 0.094 |
+| duplicate | balanced | in Portuguese | Lixeira com Pedal | Trash Can Step Pedal | Trash Can Step Pedal | 0.146 |
+| duplicate | balanced | in Portuguese | Lixeira de Compostagem para Bancada de Cozinha | Compost Bin Kitchen Counter | Bakeware Organizer Rack | 0.941 |
+| duplicate | balanced | in Portuguese | Kit de Quadros com Moldura | Framed Prints Set | Framed Prints Set | 0.930 |
+| duplicate | balanced | in Portuguese | Puff Gigante Adulto | Bean Bag Chair Adult | Bean Bag Chair Adult | 0.265 |
+| duplicate | balanced | in Portuguese | Estante de Cozinha 4 Prateleiras | Bakers Rack 4-Tier | Dining Chairs Set of 4 | 0.936 |
+| duplicate | balanced | in Portuguese | Açucareiro com Bico Dosador | Sugar Dispenser Pour Spout | Sugar Dispenser Pour Spout | 0.941 |
+| duplicate | balanced | in Portuguese | Panos de Prato Kit com 8 | Kitchen Towels Set of 8 | Kitchen Towels Set of 8 | 0.801 |
+| duplicate | balanced | in Portuguese | Kit Vassoura e Pá de Lixo | Broom and Dustpan Set | Mop and Bucket Set | 0.936 |
+| duplicate | balanced | in Portuguese | Aparador de Grama com Fio de Nylon | Grass Trimmer String | Leaf Blower Cordless | 0.091 |
+| duplicate | balanced | in Portuguese | Lavadora de Alta Pressão Elétrica | Pressure Washer Electric | Pressure Washer Electric | 0.928 |
+| duplicate | balanced | in Portuguese | Tabela de Basquete Portátil | Basketball Hoop Portable | Table Tennis Net Portable | 0.875 |
+| duplicate | balanced | in Portuguese | Rolamentos para Skate ABEC 9 | Skateboard Bearings ABEC 9 | Skateboard Bearings ABEC 9 | 0.919 |
+| duplicate | balanced | in Portuguese | Kit Apoios para Flexão | Push-Up Bars Set | Resistance Bands Set | 0.855 |
+| duplicate | balanced | in Portuguese | Anilhas de Ferro Fundido | Weight Plates Cast Iron | Weight Plates Cast Iron | 0.924 |
+| duplicate | balanced | in Portuguese | Colar Cervical | Neck Brace Cervical Collar | Neck Brace Cervical Collar | 0.926 |
+| duplicate | portuguese | in Portuguese | Fita de LED Philips Hue | LED Strip Lights Philips Hue | LED Strip Lights Philips Hue | 0.934 |
+| duplicate | portuguese | in Portuguese | Gaiola de Agachamento | Squat Rack Power Cage | Punching Bag Stand | 0.549 |
+| duplicate | balanced | written another way | ASUS ROG Mainboard for PC Gaming | Motherboard ASUS ROG | Motherboard ASUS ROG | 0.928 |
+| duplicate | balanced | written another way | Blue Yeti USB Mic for Podcast & Streaming | Microphone Blue Yeti | Microphone Blue Yeti | 0.769 |
+| duplicate | balanced | written another way | Manfrotto Pro Camera Tripod | Tripod Manfrotto Professional | Tripod Manfrotto Professional | 0.629 |
+| duplicate | balanced | written another way | Philips Hue Smart LED Lightstrip | LED Strip Lights Philips Hue | LED Strip Lights Philips Hue | 0.940 |
+| duplicate | balanced | written another way | Levoit Air Humidifier for Bedroom & Home | Humidifier Levoit | Humidifier Levoit | 0.910 |
+| duplicate | balanced | written another way | LG Front Load Washer | Washing Machine LG Front Load | Washing Machine LG Front Load | 0.932 |
+| duplicate | balanced | written another way | Panasonic Inverter Microwave Oven | Microwave Panasonic Inverter | Microwave Panasonic Inverter | 0.065 |
+| duplicate | balanced | written another way | Igloo Portable Countertop Ice Machine | Ice Maker Countertop | Microwave Cart Stand | 0.084 |
+| duplicate | balanced | written another way | Wok Pan Electric for Home Kitchen | Electric Wok | Electric Wok | 0.368 |
+| duplicate | balanced | written another way | Crepe Maker Machine for Home | Crepe Maker | Crepe Maker | 0.932 |
+| duplicate | balanced | written another way | Cuisinart Ice Cream Machine for Home | Ice Cream Maker Cuisinart | Ice Cream Maker Cuisinart | 0.878 |
+| duplicate | balanced | written another way | Kitchen Cooking Timer, Digital | Timer Digital Kitchen | Timer Digital Kitchen | 0.757 |
+| duplicate | balanced | written another way | Brita Water Pitcher with Filter | Water Filter Pitcher Brita | Water Filter Pitcher Brita | 0.926 |
+| duplicate | balanced | written another way | MSI Raider Gaming Notebook | Gaming Laptop MSI Raider | Gaming Laptop MSI Raider | 0.064 |
+| duplicate | balanced | written another way | SteelSeries Extended Gaming Mouse Mat RGB | Mousepad Extended RGB | Mousepad Extended RGB | 0.495 |
+| duplicate | balanced | written another way | Roland Electronic Drum Kit | Drum Set Electronic Roland | Drum Set Electronic Roland | 0.071 |
+| duplicate | balanced | written another way | Roku Ultra Streaming Player | Streaming Device Roku Ultra | Streaming Device Roku Ultra | 0.121 |
+| duplicate | balanced | written another way | Logitech Harmony Remote Control Universal | Universal Remote Logitech Harmony | Universal Remote Logitech Harmony | 0.346 |
+| duplicate | balanced | written another way | 200 Piece Tool Kit Set | Tool Set 200-Piece | Tool Set 200-Piece | 0.922 |
+| duplicate | balanced | written another way | Coleman Camp Stove, Portable Outdoor Cooking | Camping Stove Portable | Camping Stove Portable | 0.755 |
+| duplicate | balanced | written another way | Google Nest Smart Smoke Alarm | Smart Smoke Detector Nest | Smart Smoke Detector Nest | 0.060 |
+| duplicate | balanced | written another way | Motorized Smart Blinds for Windows | Window Blinds Smart | Window Blinds Smart | 0.894 |
+| duplicate | balanced | written another way | Furbo Treat Tossing Pet Camera | Pet Camera with Treat Dispenser | Pet Camera with Treat Dispenser | 0.907 |
+| duplicate | balanced | written another way | Go Pet Club Cat Tower Multi Level | Cat Tree Multi-Level | Cat Tree Multi-Level | 0.060 |
+| duplicate | balanced | written another way | 40 Gal Reptile Terrarium Tank | Reptile Terrarium 40 Gallon | Reptile Terrarium 40 Gallon | 0.923 |
+| duplicate | balanced | written another way | Zoo Med Reptile Heat Lamp for Terrarium | Heat Lamp Reptile | Heat Lamp Reptile | 0.941 |
+| duplicate | balanced | written another way | Graco Baby Pushchair Convertible | Baby Stroller Convertible | Baby Stroller Convertible | 0.059 |
+| duplicate | balanced | written another way | Bololo UV Light Sanitizer for Baby | Sterilizer UV Light | Sterilizer UV Light | 0.667 |
+| duplicate | balanced | written another way | Hatch Sound Machine White Noise for Sleep | White Noise Machine | White Noise Machine | 0.104 |
+| duplicate | balanced | written another way | PowerPress T-Shirt Heat Press | Heat Press Machine | Heat Press Machine | 0.089 |
+| duplicate | balanced | written another way | Fujitsu Document Scanner for Office | Scanner Document Fujitsu | Scanner Document Fujitsu | 0.942 |
+| duplicate | balanced | written another way | Huion Drawing Tablet with Screen | Pen Display Huion | Pen Display Huion | 0.088 |
+| duplicate | balanced | written another way | Belkin Wireless Charging Stand for Phone | Wireless Charger Stand | Wireless Charger Stand | 0.937 |
+| duplicate | balanced | written another way | DJI Gimbal Stabilizer for Smartphone | Phone Gimbal Stabilizer | Phone Gimbal Stabilizer | 0.690 |
+| duplicate | balanced | written another way | Insta360 Sports Action Cam | Action Camera Insta360 | Action Camera Insta360 | 0.116 |
+| duplicate | balanced | written another way | ThisWorx Portable Car Vacuum | Car Vacuum Cleaner | Car Vacuum Cleaner | 0.224 |
+| duplicate | balanced | written another way | EcoNour Car Windshield Sunshade | Sun Shade Windshield | Sun Shade Windshield | 0.739 |
+| duplicate | balanced | written another way | Auto-Vox Wireless Rear View Camera | Backup Camera Wireless | Backup Camera Wireless | 0.064 |
+| duplicate | balanced | written another way | Jordan Retro Basketball Sneakers | Basketball Shoes Jordan Retro | Tennis Shoes Wilson | 0.069 |
+| duplicate | balanced | written another way | Teva Hurricane Sport Sandal | Sandals Teva Hurricane | Sandals Teva Hurricane | 0.305 |
+| duplicate | balanced | written another way | Clarks Oxford Formal Shoes | Dress Shoes Oxford | Tennis Shoes Wilson | 0.065 |
+| duplicate | balanced | written another way | Travelpro Spinner Carry On Suitcase | Carry-On Luggage Spinner | Tripod Travel Lightweight | 0.057 |
+| duplicate | balanced | written another way | Slim Money Clip for Cash | Money Clip Slim | Money Clip Slim | 0.913 |
+| duplicate | balanced | written another way | Brooks Brothers Oxford Cloth Button Down Dress Shirt | Button-Down Shirt Oxford | Button-Down Shirt Oxford | 0.085 |
+| duplicate | balanced | written another way | Under Armour Sleeveless Athletic Tank Top | Tank Top Athletic | Tank Top Athletic | 0.831 |
+| duplicate | balanced | written another way | Nike Compression Base Layer Top | Compression Shirt | Fleece Jacket North Face | 0.068 |
+| duplicate | balanced | written another way | Lounge Pajama Shorts for Sleeping | Sleep Shorts Lounge | Sleep Shorts Lounge | 0.901 |
+| duplicate | balanced | written another way | Rowenta Clothes Iron with Steam | Steam Iron Rowenta | Steam Iron Rowenta | 0.075 |
+| duplicate | balanced | written another way | Neutype Full Body Floor Standing Mirror | Mirror Full Length Floor | Mirror Full Length Floor | 0.293 |
+| duplicate | balanced | written another way | 13 Gal Touchless Trash Can | Trash Can Touchless 13 Gallon | Trash Can Touchless 13 Gallon | 0.936 |
+| duplicate | balanced | written another way | simplehuman Pedal Step Garbage Can | Trash Can Step Pedal | Trash Can Step Pedal | 0.921 |
+| duplicate | balanced | written another way | Home Hero Silicone Cooking Utensil Set | Kitchen Utensil Set Silicone | Kitchen Utensil Set Silicone | 0.753 |
+| duplicate | balanced | written another way | Wilton Round Baking Pan Set for Cakes | Cake Pan Set Round | Cake Pan Set Round | 0.908 |
+| duplicate | balanced | written another way | Marble Rolling Pin for Baking | Rolling Pin Marble | Rolling Pin Marble | 0.775 |
+| duplicate | balanced | written another way | Americanflat Set of Framed Wall Art Prints | Framed Prints Set | Framed Prints Set | 0.932 |
+| duplicate | balanced | written another way | Indoor Chaise Lounge Chair for Living Room | Chaise Lounge Indoor | Chaise Lounge Indoor | 0.527 |
+| duplicate | balanced | written another way | mDesign Pantry Storage Organizer Bins | Pantry Organizer Bins | Pantry Organizer Bins | 0.681 |
+| duplicate | balanced | written another way | 8 Kitchen Towels Set | Kitchen Towels Set of 8 | Kitchen Towels Set of 8 | 0.875 |
+| duplicate | look-alike | written another way | iPhone 15 Pro Smartphone | iPhone 15 Pro | iPhone 15 Pro | 0.903 |
+| duplicate | look-alike | written another way | Celular iPhone 15 Pro | iPhone 15 Pro | iPhone 15 Pro | 0.912 |
+| duplicate | look-alike | written another way | Fone de Ouvido Sony WH-1000XM5 | Headphones Sony WH-1000XM5 | Headphones Sony WH-1000XM5 | 0.940 |
+| duplicate | look-alike | written another way | PlayStation 5 | PlayStation 5 Console | PlayStation 5 Console | 0.858 |
+| duplicate | look-alike | written another way | Apple Watch Series 9 | Smartwatch Apple Watch Series 9 | Smartwatch Apple Watch Series 9 | 0.477 |
+| duplicate | look-alike | written another way | Caixa de Som Bluetooth JBL Flip 6 | Bluetooth Speaker JBL Flip 6 | Bluetooth Speaker JBL Flip 6 | 0.933 |
+| wrong link | look-alike | another word | Cama Ortopédica para Cachorro Pequena | (a new product) | Orthopedic Dog Bed Large | 0.949 |
+| wrong link | balanced | in Portuguese | Banco de Musculação Ajustável | Weight Bench Adjustable | Dumbbells Adjustable Pair | 0.950 |
+| wrong link | balanced | in Portuguese | Prateleira de Canto 5 Níveis | Corner Shelf 5-Tier | Bookshelf 5-Shelf | 0.951 |
+| wrong link | balanced | in Portuguese | Caixa Estanque para Câmera | Underwater Camera Housing | Camera Bag Shoulder | 0.945 |
+| wrong link | balanced | in Portuguese | Caneleira de Futebol | Soccer Shin Guards | Shoulder Pads Football | 0.948 |
+| wrong link | balanced | in Portuguese | Escada de Agilidade para Treino de Velocidade | Agility Ladder Speed Training | Hurdles Training Set | 0.954 |
+
+**Reading it.** The wrong links are new products that differ from a
+catalog product by one word, and Portuguese names linked to another
+product of the same brand or room. Most duplicates are names written
+very differently from the catalog, which Laya refuses: the cheaper
+mistake, by design.
+
+## 9. The supplied file
+
+The real importer, with the Splink trained here and its limits, on a
+copy of the catalog and the supplied file. It runs twice: the second run
+must write nothing.
+
+| status         | run 1 | run 2 |
+|----------------|-------|-------|
+| ALREADY_LINKED | 1     | 269   |
+| CREATED        | 1     | 0     |
+| LINKED         | 267   | 0     |
+
+Against the expected answers: 268 right links and 1 right new product.
+After each run the catalog has 976 products and 268 seller links.
+
+Both options give the same result on this file, because 266 of its 269
+entries match by name before any model. Only the harder test above can
+tell them apart.
+
+## 10. What these numbers do not prove
+
+- **The labels may be wrong.** One LLM gave them, and no person has
+  checked them. A 52-pair sheet for a person is ready in
+  `evaluation/data/audit.csv`, still empty.
+- **Claude wrote the hard cases for both training and test.** Real
+  sellers may write differently, and a model can learn the style of
+  whoever wrote its data.
+- **The balanced test has the same number of each level.** Real files
+  are mostly easy, so these shares are not what a real file would give.
+  They show where each option fails.
+- **The limits come from 500 valid entries,** and the cost of 5 per
+  wrong link is a choice.
+- **Splink treats the fields as independent,** but brand and category
+  are related, so its probabilities are rough.
+- **Numbers written as words are missed** by both options (next
+  section).
 
 What I would do about them is in [Next steps](next-steps.md).
 
-## Files and how to run again
+### When the limit cannot help: numbers written as words
 
-| File | What it is |
-| --- | --- |
-| `evaluation/consolidation.ipynb` | This notebook. Trains Splink, writes `artifacts/matcher.json` |
-| `evaluation/balanced.py` | Builds the balanced data, trains Laya and scores experiment 3 |
-| `evaluation/portuguese.py` | Experiments 1 and 2 |
-| `evaluation/data/` | The pairs, the hard cases and the saved scores ([list](../evaluation/data/README.md)) |
-| `artifacts/matcher.json` | Splink's weights and limits |
-| `artifacts/laya.json` | Laya's model folder and limit |
-| `artifacts/matcher_balanced.json` | Splink trained on the balanced data, only for experiment 3 |
+“GoPro Hero Doze” (“twelve” in Portuguese) is the “GoPro Hero 12”, but
+Laya gives it 0.055, so it becomes a duplicate. No limit fixes this:
+“GoPro Hero Onze” (“eleven”), another product, gets a higher score,
+0.056. The likely cause is the training data, which has no number
+written as a Portuguese word. In English it works: “GoPro Hero Twelve”
+gets 0.958. These are a few names tried by hand, not a measurement.
 
-Run the notebook again (about a minute, no API key; it rewrites `artifacts/matcher.json`):
+## 11. What this page writes
 
-```bash
-uv sync --locked --extra evaluation
-uv run --extra evaluation jupyter nbconvert --to notebook --execute --inplace evaluation/consolidation.ipynb
+`artifacts/matcher.json` holds Splink’s weights and limits, and a few
+reference pairs with their scores, which a test uses to check that the
+importer computes the same probabilities. Laya’s limit is written to
+`artifacts/laya.json`.
+
+Wrote `artifacts/matcher.json` (Splink links from 0.9156) and
+`artifacts/laya.json` (Laya links from 0.9423).
+
+To render this page again, from the repository root:
+
+``` bash
+uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
 ```
 
-To train Laya again, see step 3 of the [setup](../README.md#setup) and [Train again](models.md#train-again).
+To compute the saved candidates and Laya’s scores again (this needs both
+models, see the [setup](../README.md#setup)):
+
+``` bash
+uv run --extra evaluation --extra language python -m evaluation.balanced score
+```

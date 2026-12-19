@@ -48,8 +48,9 @@ or `tfidf`.
 link. Each reads its
 fitted numbers and policy from a file in `artifacts/` (`matcher.json`, `laya.json`).
 
-**Link threshold, new-product threshold.** The policy: link when the best score is at least 0.5;
-create when it is below 0.1729; otherwise review. These are Splink's. Laya uses 0.9043 for both.
+**Link threshold, new-product threshold.** The policy: link when the best score is at least the link
+threshold, create when it is below the new-product threshold, review in between. Today both are equal, so
+nothing goes to review: Splink uses 0.9156 and Laya 0.9423.
 
 **False merge.** Linking an entry to a different product. Treated as worse than a duplicate.
 

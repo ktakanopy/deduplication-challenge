@@ -1,0 +1,594 @@
+# More hard pairs, written by Claude Opus 5.5 on 2026-12-19 to double the balanced data
+# (evaluation/balanced.py, PER_LEVEL). Same format as hard_pairs.txt.
+#
+# Unlike hard_pairs.txt, these were written AFTER the first results were known. They were written
+# without looking at any model score, from the catalog names only, but the author knew which kinds
+# of cases the models found hard. Products behind the 70 cases of sibling_products.tsv are not used.
+#
+# [number] and [word]: NEW products that look like a catalog product. Any link is wrong.
+#     product id : text in the catalog name > replacement | another replacement
+#     "+" adds the text at the end of the name.
+# [same]: the SAME catalog product, written in a difficult way.
+#     product id = name
+
+[number]
+8: 34 > 32 | 27 | 49
+10: 55 > 50 | 75 | 85
+17: 6 > 3 | 2
+18: R6 > R7 | R3 | R10
+21: 6 > 6E | 4
+24: 20000 > 26800 | 30000
+32: H510 > H500 | H700 | H400
+33: C920 > C922 | C925 | C615
+37: X1 > X12 | X280 | X390
+53: i7 > i3 | i8
+58: 8Qt > 10Qt | 5Qt
+104: 15.6 > 16 | 13.3 | 18.5
+105: 27 > 34 | 49 | 22
+110: 7 > 3 | 16
+138: Cat8 > Cat5e | Cat6a
+151: 5-Step > 6-Step | 2-Step
+155: x42 > x50 | x25
+157: 4-Person > 3-Person | 8-Person
+158: 20F > 15F | 30F
+159: 50L > 40L | 55L
+165: 50-Quart > 45-Quart | 70-Quart
+187: 35lb > 30lb | 40lb
+197: 16oz > 10oz | 18oz
+246: 50-Pack > 36-Pack | 60-Pack
+254: A4 > A5 | A2
+295: 4-Channel > 1-Channel | 6-Channel
+346: 5-Pack > 6-Pack | 8-Pack
+388: 40oz > 32oz | 64oz
+411: 15 > 12 | 14
+412: 2-Pack > 6-Pack | 8-Pack
+416: 2 > 4 | 6
+417: 6-Drawer > 7-Drawer | 9-Drawer
+418: 5-Drawer > 6-Drawer | 7-Drawer
+422: 10-Tier > 8-Tier | 6-Tier
+425: 20-Pack > 12-Pack | 8-Pack
+442: 8-Piece > 4-Piece | 3-Piece
+444: 6-Pack > 8-Pack | 2-Pack
+445: 24-Pack > 18-Pack | 48-Pack
+455: 3-Compartment > 4-Compartment | 5-Compartment
+464: 12-Piece > 15-Piece | 14-Piece
+466: 12 > 13.25 | 15
+469: 3-Piece > 4-Piece | 6-Piece
+471: 12-Cup > 36-Cup | 48-Cup
+478: 4-Sided > 3-Sided | 5-Sided
+484: 3 > 5 | 6
+490: 8x10 > 6x9 | 10x14
+491: 2x7 > 2x8 | 2x12
+492: 6 > 5 | 10
+496: 2 > 3 | 6
+502: 4 > 3 | 8
+507: 8x10 > 4x6 | 16x20
+513: 5-Shelf > 6-Shelf | 2-Shelf
+516: 55 > 50 | 75
+520: 2 > 4 | 6
+523: 3 > 4 | 5
+526: 3-Seater > 5-Seater | 6-Seater
+527: 2-Seater > 4-Seater | 1-Seater
+536: 5-Piece > 6-Piece | 9-Piece
+539: 4 > 8 | 3
+557: 3-Piece > 6-Piece | 2-Piece
+563: 25lb > 20lb | 15lb
+567: 12-Pack > 4-Pack | 30-Pack
+568: 16oz > 12oz | 4oz
+574: 6 > 8 | 10
+575: 6 > 2 | 12
+578: 16-Piece > 18-Piece | 32-Piece
+579: 6 > 8 | 10
+586: 3-Tier > 4-Tier | 5-Tier
+591: 6 > 10 | 12
+593: 72 > 60 | 120
+616: 5 > 10 | 7
+633: 3-Pack > 2-Pack | 4-Pack
+653: 10-Piece > 3-Piece | 12-Piece
+657: 4 > 3 | 5
+668: 4-Piece > 5-Piece | 9-Piece
+691: 2 > 4 | 1
+693: 10x10 > 10x20 | 8x8
+696: 6 > 5 | 3
+698: 2 > 3 | 6
+702: 6-Pack > 4-Pack | 10-Pack
+732: 4K > 8K | 2.7K
+738: 50mm > 24mm | 135mm
+739: 24-70 > 24-105 | 24-120
+742: 128GB > 32GB | 512GB
+755: 12 > 15 | 48
+758: 100 > 75 | 500
+767: 6-Pack > 4-Pack | 24-Pack
+772: 48 > 56 | 40
+774: 7 > 6 | 12
+783: 5 > 1 | 2
+795: 12 > 12.5 | 14
+811: 8 > 8.25 | 7.5
+836: 100lb > 80lb | 120lb
+848: 3 > 4 | 2
+851: 50-Pack > 10-Pack | 100-Pack
+854: 2lb > 1.5lb | 5lb
+864: 7 > 4 | 8
+866: 45lb > 10lb | 55lb
+878: 5lb > 1lb | 4lb
+887: 5000 > 1000 | 50000
+888: 3 > 7 | 3-6-9
+892: 50 > 25 | 60
+896: 10mg > 1mg | 20mg
+898: 10000mcg > 2500mcg | 20000mcg
+49: 9 > 3 | 8 | 6
+118: S350 > S2000 | S40R | S200F
+128: 4/4 > 1/4 | 7/8
+131: 120 > 92 | 135
+135: 10ft > 3ft | 15ft
+189: 65cm > 45cm | 85cm
+366: 6-Pack > 10-Pack | 8-Pack
+389: 32oz > 64oz | 18oz
+409: 15lb > 25lb | 10lb
+540: 2 > 6 | 8
+584: 3 > 2 | 6
+617: 16oz > 32oz | 12oz
+636: 6 > 10 | 20
+667: 120 > 100 | 165
+672: 9 > 10 | 13
+679: 12-Pack > 10-Pack | 16-Pack
+749: x60 > x65 | x50
+770: 50-Pack > 12-Pack | 144-Pack
+773: 7 > 6 | 4
+819: 20 > 16 | 26
+823: 26 > 27.5 | 20
+847: 40 > 20 | 60
+853: 5lb > 2lb | 7.5lb
+863: 5 > 4 | 8
+890: 1000mg > 2000mg | 1500mg
+902: 200mg > 300mg | 50mg
+14: 12.9 > 13 | 10.5
+23: 128GB > 32GB | 512GB
+31: 850W > 1000W | 550W | 1200W
+35: 18 > 12 | 21
+100: 14 > 16 | 17
+149: 200-Piece > 250-Piece | 300-Piece
+202: 4-Pack > 1-Pack | 6-Pack
+218: 55 > 40 | 20
+223: 40 > 30 | 50
+234: 4 > 6 | 2
+315: 40L > 45L | 35L
+316: 28 > 30 | 26
+369: 5-Pack > 4-Pack | 6-Pack
+407: 3-Piece > 4-Piece | 7-Piece
+421: 50-Pack > 20-Pack | 60-Pack
+427: 3-Section > 5-Section | 6-Section
+441: 3-Piece > 5-Piece | 6-Piece
+453: 13 > 10 | 21
+505: 3-Piece > 6-Piece | 2-Piece
+512: 5-Tier > 6-Tier | 2-Tier
+543: 4-Tier > 6-Tier | 2-Tier
+569: 6 > 2 | 12
+592: 6 > 2 | 12
+594: 102 > 108 | 144
+595: 8 > 12 | 10
+614: 50-Pack > 36-Pack | 12-Pack
+670: 2 > 3 | 6
+678: 48 > 96 | 50
+763: 3 > 2 | 12
+814: 9 > 11 | 3
+845: 20lb > 12lb | 25lb
+846: 30lb > 25lb | 50lb
+855: 40lb > 30lb | 80lb
+883: 12 > 8 | 15
+
+[word]
+4: Inspiron > XPS | Latitude
+10: Smart TV > Smart Monitor | Outdoor TV
+18: EOS R6 > EOS R6 Mark II
+21: Router > Mesh System | Range Extender
+24: Portable Charger > Magnetic Charger | Power Station
+32: H510 > H510 Flow | H510 Elite
+33: Webcam > Webcam Stand | Webcam Case
+38: Chromebook > Chromebox | Chromebase
+39: Chair > Desk | Footrest
+42: Doorbell > Floodlight | Chime
+43: Camera > Floodlight | Thermostat
+46: Bulb > Plug | Light Strip
+47: Toothbrush > Toothbrush Heads | Flosser
+48: Supersonic > Airwrap | Corrale
+50: Coffee Maker > Milk Frother | Coffee Capsules
+53: i7 > i7+ | j7
+54: Purifier > Humidifier | Purifier Filter
+56: Kettle > Toaster | Mixer
+58: Duo > Duo Crisp | Pro
+59: Processor > Chopper | Dehydrator
+61: Espresso Machine > Coffee Grinder | Milk Frother
+62: Wine Cooler > Beverage Cooler | Ice Maker
+65: Dryer > Washer | Dishwasher
+68: Electric Grill > Outdoor Grill | Electric Griddle
+74: Belgian > Mini | Stuffed
+75: Sandwich Press > Toaster Oven | Citrus Press
+77: Pressure Cooker > Pressure Canner | Deep Fryer
+78: Slow Cooker > Rice Cooker | Food Warmer
+79: Rice Cooker > Water Boiler
+80: Electric > Cast Iron | Ceramic
+82: Pasta Maker > Soup Maker | Air Fryer
+84: Yogurt > Ice Cream | Popcorn
+86: Can Opener > Jar Opener | Knife Sharpener
+87: Knife > Knife Sharpener | Can Opener
+89: Sausage Stuffer > Meat Grinder | Burger Press
+90: Vacuum Sealer > Vacuum Sealer Bags | Quick Marinator
+91: Kitchen > Bathroom | Luggage
+97: Soda Maker > Carbonating Bottle | Flavor Syrup
+98: Opener > Aerator | Chiller
+99: Shaker > Smoker | Glass
+104: Portable Monitor > Laptop | Tablet
+105: Curved > Flat | Smart
+108: BlackWidow > Huntsman | Ornata
+112: Docking Station > Power Adapter | Monitor Stand
+113: Cable Organizer > Cable Tester | Drawer Organizer
+114: Desk > Floor | Ring
+117: Buds > Buds Pro | Buds Live
+121: Audio Interface > Microphone Preamp | Studio Headphones
+122: Keyboard > Pad Controller | Mixer
+124: Acoustic > Electric | Classical
+125: Digital Piano > Piano Bench | Synthesizer
+130: Home Cinema > Pro Cinema | PowerLite
+133: Indoor > Outdoor | Amplifier
+136: USB-C > Lightning | Micro-USB
+138: Cable > Coupler | Keystone Jack
+139: DisplayPort > HDMI | Thunderbolt
+141: Laser Engraver > Laser Level | Rotary Engraver
+142: Soldering > Rework | Desoldering
+144: Oscilloscope > Multimeter | Signal Generator
+145: Drill > Impact Driver | Hammer Drill
+148: Angle > Die | Bench
+150: Workbench > Sawhorse | Tool Box
+151: Folding > Telescoping | Attic
+152: Flashlight > Headlamp | Lantern
+154: Stud Finder > Moisture Meter | Laser Measure
+155: Binoculars > Monocular | Binocular Harness
+158: Sleeping Bag > Sleeping Bag Liner | Quilt
+159: Hiking > Travel | Rain Cover
+162: Headlamp > Lantern | Bike Light
+164: Double > Single | Kids
+165: Cooler > Soft Cooler | Electric Cooler
+166: Grill > Griddle | Smoker
+171: Fishing > Fly Fishing | Ice Fishing
+172: Box > Bag | Backpack
+174: Road > Mountain | Gravel
+177: U-Lock > Cable Lock | Chain Lock
+178: Floor > Mini | Shock
+179: Lights Front and Rear > Light Front | Light Rear
+180: Skateboard Complete > Longboard Complete | Skateboard Deck
+184: Blocks > Straps | Wheels
+187: Kettlebell > Dumbbell | Medicine Ball
+188: Doorway > Wall-Mounted | Ceiling
+190: High Density > Soft | Vibrating
+191: Speed > Weighted | Beaded
+194: Exercise Bike > Treadmill | Mini Stepper
+195: Rowing Machine > SkiErg | BikeErg
+196: Elliptical > Rowing | Smith
+197: Boxing Gloves > MMA Gloves | Focus Mitts
+198: Nest Audio > Nest Mini | Nest Hub
+200: Wi-Fi > Pro | Keypad
+201: Video Doorbell > Floodlight Camera | Chime
+203: Smart Switch > Smart Dimmer | Smart Bridge
+204: Motion Sensor > Outdoor Motion Sensor | Dimmer Switch
+205: Opener > Keypad | Remote
+207: Sprinkler Controller > Hose Timer | Flow Meter
+209: Air Quality Monitor > Radon Detector | Air Purifier
+210: Pet Feeder > Pet Camera | Pet Door
+213: Water Fountain > Water Fountain Filters | Feeder
+215: Grooming > Dental | First Aid
+219: Canister > Hang-On-Back | Sponge
+225: Video > Audio
+228: High Chair > Booster Seat | Baby Walker
+229: Baby Carrier > Baby Wrap | Hip Seat
+230: Backpack > Tote | Messenger
+231: Swing > Rocker | Bouncer
+232: Playpen > Bassinet | High Chair
+233: Bouncer > Swing | Walker
+235: Changing Table > Changing Pad | Bookshelf
+237: Bottle Warmer > Bottle Sterilizer | Bottle Dryer
+238: Electric > Manual | Wearable
+239: Food Maker > Formula Maker | Food Storage Set
+244: Extra Wide > Extra Tall | Retractable
+246: Outlet Covers > Switch Plate Covers | Corner Guards
+247: Cabinet > Toilet | Window
+248: Computerized > Mechanical | Industrial
+249: Serger > Coverstitch | Quilting
+250: Embroidery Machine > Embroidery Hoop | Sewing Machine
+251: Maker > Joy | Explore
+253: Label Maker > Label Tape | Receipt Printer
+254: Laminator Thermal > Laminator Cold | Laminating Pouches Thermal
+256: Comb > Wire | Thermal
+257: Paper Cutter Guillotine > Paper Cutter Rotary | Paper Shredder
+258: Laser > Inkjet | Label
+260: All-in-One Printer > Receipt Printer | Ink Cartridges
+262: Portable Scanner > Portable Printer | Barcode Scanner
+263: Scanner > Printer | Pen
+264: Drawing Tablet > Replacement Pen Nibs | Drawing Glove
+265: Graphics Tablet > Replacement Stylus | Shortcut Remote
+267: Apple Pencil > Apple Pencil Tips | Apple Pencil Grip
+269: Tempered Glass > Matte Film | Privacy
+272: Pad > Car Mount
+274: Car Mount > Bike Mount | Desk
+275: Selfie Stick > Ring Light | Gimbal
+278: Front and Rear > Front Only | Front and Interior
+279: Navigator > Watch | Bike Computer
+280: Car > Headphone | TV
+286: Dash Cover Dashboard Mat > Steering Wheel Cover | Windshield Sunshade
+287: Seat Covers > Steering Wheel Covers | Seat Cushions
+288: Floor Mats > Cargo Liner | Mud Flaps
+289: Trunk > Backseat | Visor
+291: Blind Spot > Rearview | Baby
+295: Car > Marine | Home
+296: Bento Box > Lunch Bag | Food Jar
+299: Trail Running > Road Running | Hiking
+300: Predator > Copa | X
+301: Shoes > Racket | Balls
+303: Winter > Work | Hiking
+305: Flip Flops > Slides | Kids Flip Flops
+311: Rain Boots > Snow Boots | Boot Socks
+314: Duffle > Drawstring | Shoe
+319: Toiletry > Shoe | Laundry
+320: Wallet > Passport Holder | Money Belt
+322: Leather > Canvas | Nylon
+328: G-Shock > Pro Trek | Edifice
+329: Dive > Pilot | Dress
+330: Pocket Watch > Pocket Watch Stand | Wall Clock
+331: Watch Winder > Watch Box | Watch Stand
+332: Baseball Cap > Beanie | Bucket Hat
+336: Gloves > Mittens | Glove Liners
+339: Parka > Bomber | Vest
+340: Jacket > Pants | Poncho
+341: Windbreaker > Fleece Jacket | Down Vest
+345: Crewneck > Hoodie | Quarter-Zip
+349: Dress Shirt > Dress Pants | Polo Shirt
+350: Shirt > Jacket | Pajamas
+357: Pants > Shorts | Jacket
+360: Shorts > Pants | Socks
+361: Board Shorts > Rash Guard | Wetsuit
+362: Shorts > Socks | Leggings
+365: High Impact > Low Impact | Nursing
+44: Thermostat > Doorbell | Camera
+49: Electric Shaver > Epilator | Beard Trimmer
+51: Professional > Explorian | Ascent
+57: Toaster > Toaster Oven | Kettle
+66: Dishwasher > Washing Machine | Refrigerator
+69: Sous Vide > Precision Oven | Vacuum Sealer
+72: Bread Maker > Water Boiler
+73: Popcorn Maker > Popcorn Kernels | Popcorn Seasoning
+85: Dehydrator > Dehydrator Trays | Vacuum Sealer
+88: Meat Grinder > Pasta Roller | Food Processor
+92: Meat > Oven | Infrared
+95: Pepper Mill > Coffee Grinder | Milk Frother
+102: Pro > Go | Laptop
+111: Laptop > Monitor | Tablet
+118: Soundbar > Remote Control | Wall Mount
+128: Violin > Viola | Violin Case
+131: Projector Screen > Projector Screen Stand
+135: HDMI > DisplayPort | USB-C
+137: Cable > Adapter | Charger
+153: Laser Level > Laser Measure | Stud Finder
+156: Telescope > Binoculars | Microscope
+161: Portable > Countertop | Under Sink
+169: Paddleboard > Kayak | Paddleboard Pump
+173: Mountain > Road | Gravel
+181: Cruiser > Downhill | Dancer
+182: Scooter > Bike | Skateboard
+185: Resistance Bands > Dumbbells | Kettlebells
+189: Exercise Ball > Medicine Ball | Peanut Ball
+212: Litter Box > Feeder | Water Fountain
+221: Fish > Cat | Dog
+236: Bathtub > Bath Seat | High Chair
+242: Night Light > Movie | Overhead
+245: Corner Guards > Cabinet Locks | Outlet Covers
+268: S Pen > S Pen Pro | S Pen Fold Edition
+281: FM Transmitter > Speaker | Receiver
+283: Tire Inflator > Tire Pressure Gauge | Tire Repair Kit
+284: Jump Starter > Battery Charger | Power Bank
+294: Subwoofer > Amplifier | Speakers
+310: Steel Toe > Composite Toe | Soft Toe
+312: Laptop > Hiking | Kids
+313: Messenger Bag > Tote Bag | Backpack
+318: Garment Bag > Shoe Bag | Toiletry Bag
+324: Sunglasses > Ski Goggles | Cap
+333: Beanie > Gloves | Scarf
+338: Neck Gaiter > Headband | Balaclava
+343: Vest > Jacket | Parka
+354: Set > Top | Bottom
+359: Sweatpants > Shorts | Kids
+366: Athletic > Dress | Compression
+371: Bow Tie > Necktie | Suspenders
+376: Tuxedo > Business Suit | Tailcoat
+385: Golf > Compact | Kids
+389: Water Bottle > Tumbler | Coffee Mug
+409: Blanket > Vest | Lap Pad
+423: Fabric > Plastic | Wicker
+431: Clothes > Dish | Shoe
+436: Makeup > Jewelry | Shoe
+448: Toilet Paper > Paper Towel | Toothbrush
+449: Over Toilet > Corner | Floating
+479: Y-Peeler > Swivel Peeler | Julienne Peeler
+493: Door Mat > Boot Tray | Patio Rug
+508: Collage > Digital | Floating
+540: Bar Stools > Counter Stools | Dining Chairs
+558: Oil and Vinegar > Soap | Salt and Pepper
+572: Champagne Flutes > Wine Glasses | Martini Glasses
+577: Cups > Saucers | Spoons
+584: Bowls > Platters | Spoons
+596: Oven Mitts > Aprons | Kitchen Towels
+604: Steam Mop > Carpet Cleaner | Steam Mop Pads
+613: Duster > Mop | Window Squeegee
+617: Spray > Squeeze | Pump
+619: Glass > Multi-Surface | Outdoor
+629: Oven Cleaner > Grill Cleaner | Kitchen Degreaser
+632: Spray > Plug-In | Car Vent Clip
+636: Essential Oils > Fragrance Oils | Massage Oils
+644: Indoor > Outdoor | Hanging
+667: Deck Box > Bench | Trash Can
+669: Sectional Sofa > Loveseat | Dining Set
+671: Rocking Chair > Adirondack Chair | Glider
+672: Patio > Beach | Market
+679: Pathway > String | Spotlight
+685: Large > Small | Mini
+686: Garden Flag > Plant | Hose
+687: Post Mount > Wall Mount | Parcel Box
+688: Address Plaque > Stickers | Stencil Kit
+689: All Season > Christmas | Halloween
+697: Picnic Table > Picnic Blanket
+700: Zero Gravity > Massage | Lift
+705: Pool > Pond | Hot Tub
+708: Pool > Aquarium | Hot Tub
+712: Kickboard > Pull Buoy | Fins
+718: Bodyboard > Leash | Fins
+719: Soft Top > Epoxy | Fiberglass
+721: Shirt > Shorts | Leggings
+725: Dress > Pants | Kimono
+744: Charger > Grip | Case
+748: Binocular > Camera | Rifle Scope
+749: Spotting Scope > Rifle Scope | Binoculars
+751: Planisphere > Telescope | Laser Pointer
+760: Putting Mat > Chipping Net | Hitting Mat
+770: Ping Pong > Golf | Tennis
+773: Air Hockey > Foosball | Pool
+776: Pool > Snooker | Carom
+778: Electronic > Bristle | Magnetic
+779: Steel Tip > Soft Tip
+797: Pitching Machine > Tennis Ball Machine
+802: Knee Pads > Elbow Pads | Ankle Braces
+803: Ice > Field | Street
+819: BMX > Kids | Folding
+821: Bike > Kids Bike | Exercise Bike
+
+[same]
+29 = ASUS ROG Mainboard for PC Gaming
+34 = Blue Yeti USB Mic for Podcast & Streaming
+36 = Manfrotto Pro Camera Tripod
+40 = FlexiSpot Height Adjustable Sit-Stand Desk
+41 = Philips Hue Smart LED Lightstrip
+55 = Levoit Air Humidifier for Bedroom & Home
+70 = Breville Juice Extractor
+71 = Igloo Portable Countertop Ice Machine
+76 = Wok Pan Electric for Home Kitchen
+81 = Crepe Maker Machine for Home
+83 = Cuisinart Ice Cream Machine for Home
+93 = Kitchen Cooking Timer, Digital
+106 = Acer Predator Display for Gaming
+109 = SteelSeries Extended Gaming Mouse Mat RGB
+134 = Logitech Harmony Remote Control Universal
+143 = Fluke Digital Multi-Meter Tester
+160 = Coleman Camp Stove, Portable Outdoor Cooking
+168 = Intex Inflatable Kayak Boat
+175 = Rad Power E-Bike
+206 = Google Nest Smart Smoke Alarm
+208 = Motorized Smart Blinds for Windows
+211 = Furbo Treat Tossing Pet Camera
+214 = Whistle GPS Tracker for Dogs
+217 = Go Pet Club Cat Tower Multi Level
+224 = Zoo Med Reptile Heat Lamp for Terrarium
+226 = Graco Baby Pushchair Convertible
+240 = Bololo UV Light Sanitizer for Baby
+243 = Hatch Sound Machine White Noise for Sleep
+252 = PowerPress T-Shirt Heat Press
+261 = Fujitsu Document Scanner for Office
+266 = Huion Drawing Tablet with Screen
+273 = Belkin Wireless Charging Stand for Phone
+276 = DJI Gimbal Stabilizer for Smartphone
+277 = Insta360 Sports Action Cam
+282 = ThisWorx Portable Car Vacuum
+290 = EcoNour Car Windshield Sunshade
+292 = Auto-Vox Wireless Rear View Camera
+298 = Jordan Retro Basketball Sneakers
+304 = Teva Hurricane Sport Sandal
+307 = Clarks Oxford Formal Shoes
+308 = Leather Loafer Slip-On Shoes
+317 = Travelpro Spinner Carry On Suitcase
+321 = Slim Money Clip for Cash
+344 = Champion Pullover Hooded Sweatshirt
+348 = Brooks Brothers Oxford Cloth Button Down Dress Shirt
+352 = Under Armour Sleeveless Athletic Tank Top
+353 = Nike Compression Base Layer Top
+364 = Athleta Boot Cut Pants for Yoga
+382 = Lounge Pajama Shorts for Sleeping
+387 = HotHands Hand Warmer, Reusable Pocket Warmers
+396 = Coop Home Goods Contoured Memory Foam Pillow for Neck
+403 = Mellanni Egyptian Cotton Bed Sheets Set
+415 = Brentwood Home Wedge Pillow for Bed
+426 = Simple Trending Clothes Rack on Wheels
+429 = Rowenta Clothes Iron with Steam
+432 = Neutype Full Body Floor Standing Mirror
+452 = Wall-Mounted Tooth Brush Holder for Bathroom
+454 = simplehuman Pedal Step Garbage Can
+456 = Utopia Kitchen Compost Bin for Kitchen Countertop
+461 = Home Hero Silicone Cooking Utensil Set
+470 = Wilton Round Baking Pan Set for Cakes
+482 = Rabbit Corkscrew Wine Bottle Opener
+486 = Di Oro Heat Resistant Spatulas Set for Cooking
+488 = Marble Rolling Pin for Baking
+503 = MIULEE Velvet Throw Pillows for Couch
+506 = Americanflat Set of Framed Wall Art Prints
+514 = Nathan James Leaning Ladder Bookcase Shelf
+533 = Indoor Chaise Lounge Chair for Living Room
+544 = Kitchen Microwave Stand Cart
+546 = mDesign Pantry Storage Organizer Bins
+
+[word]
+23: USB > USB-C | Lightning
+31: Power Supply > SFX Power Supply | Server Power Supply
+35: Ring Light > Ring Flash | Panel Light
+36: Tripod > Monopod | Tripod Head
+40: Standing Desk > Standing Desk Converter | Standing Desk Frame
+41: LED Strip Lights > Outdoor LED Strip Lights | LED Strip Lights Extension
+60: Stand Mixer > Hand Mixer | Stand Mixer Bowl
+67: Microwave > Built-In Microwave | Convection Microwave
+70: Juicer > Citrus Juicer | Cold Press Juicer
+71: Ice Maker Countertop > Ice Maker Undercounter | Ice Shaver Countertop
+76: Electric Wok > Carbon Steel Wok | Electric Skillet
+81: Crepe > Waffle | Pizzelle
+93: Timer Digital Kitchen > Timer Mechanical Kitchen | Timer Digital Outlet
+94: Aeroccino > Barista | Aeroccino Whisk
+96: Pitcher > Dispenser | Bottle
+109: Extended > Medium | Large
+126: Drum Set > Drum Pad | Drum Module
+134: Universal Remote Logitech Harmony > Universal Remote Logitech Harmony Hub | Universal Keyboard Logitech Harmony
+149: Tool Set > Socket Set | Drill Bit Set
+160: Stove > Grill | Oven
+163: Trekking > Ski | Tent
+168: Kayak > Canoe | Paddle Board
+175: Bike > Trike | Bike Battery
+193: Treadmill > Elliptical | Rower
+202: Smart Plug > Smart Bulb | Smart Switch
+206: Smoke Detector > Thermostat | Doorbell
+208: Window Blinds > Window Curtains | Skylight Blinds
+211: Treat Dispenser > Laser Toy
+214: Dog GPS Tracker > Cat GPS Tracker | Dog Activity Tracker
+218: Kit > Stand | Canopy
+223: Terrarium > Terrarium Stand | Terrarium Heat Mat
+224: Heat Lamp > UVB Lamp | Heat Mat
+234: Crib > Mini Crib | High Chair
+240: UV Light > Steam | UV Light Replacement Bulb
+243: White Noise Machine > White Noise Earbuds | Smart Night Light
+252: Heat Press > Mug Press | Hat Press
+261: Document > Photo | Receipt
+266: Pen Display > Pen Tablet | Pen Display Stand
+273: Stand > Car Mount | Power Bank
+276: Phone > Camera | Action Camera
+282: Car Vacuum Cleaner > Window Vacuum Cleaner | Car Tire Inflator
+285: Car > Motorcycle | Heavy Truck
+290: Windshield > Side Window | Rear Window
+292: Backup > Dash | Security
+304: Hurricane > Tirra | Terra Fi
+315: Backpack > Duffel | Wheeled Backpack
+317: Carry-On Luggage Spinner > Checked Luggage Spinner | Carry-On Luggage Rollaboard
+321: Money Clip > Card Holder | Bifold Wallet
+325: Automatic > Quartz | Solar
+352: Tank Top > Crop Top | Sports Bra
+353: Shirt > Leggings | Socks
+382: Shorts > Pants | Shirt
+387: Hand Warmers Reusable > Foot Warmers Reusable | Hand Warmers Disposable
+415: Bed Wedge > Leg Wedge | Bed Rest
+426: Garment Rack Rolling > Shoe Rack Rolling | Garment Rack Wall-Mounted
+427: Laundry Hamper > Laundry Cart | Drying Rack
+429: Steam Iron > Garment Steamer | Steam Station
+432: Floor > Wall | Over-the-Door
+441: Bathroom Rugs > Kitchen Rugs | Bath Towels
+452: Toothbrush Holder Wall Mount > Toothbrush Holder Countertop | Toothpaste Dispenser Wall Mount

@@ -85,25 +85,25 @@
 <path d="M28 460H972" stroke="#e2e8f0"/>
 <text x="44" y="484" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">LINKED</text>
 <text x="190" y="484" font-size="13" fill="#374151" text-anchor="start" font-weight="400">One exact match, or a high score</text>
-<text x="548" y="484" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">0.9043 or more</text>
-<text x="680" y="484" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">0.5 or more</text>
+<text x="548" y="484" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">0.9423 or more</text>
+<text x="680" y="484" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">0.9156 or more</text>
 <text x="800" y="484" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">not written</text>
 <rect x="874" y="467" width="76" height="24" rx="12" fill="#dcfce7" stroke="#86c99b"/>
 <text x="912" y="484" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">+1 row</text>
 <path d="M28 497H972" stroke="#e2e8f0"/>
 <text x="44" y="521" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">CREATED</text>
 <text x="190" y="521" font-size="13" fill="#374151" text-anchor="start" font-weight="400">No catalog product is close enough</text>
-<text x="548" y="521" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">below 0.9043</text>
-<text x="680" y="521" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">below 0.173</text>
+<text x="548" y="521" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">below 0.9423</text>
+<text x="680" y="521" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">below 0.9156</text>
 <rect x="762" y="504" width="76" height="24" rx="12" fill="#dcfce7" stroke="#86c99b"/>
 <text x="800" y="521" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">+1 row</text>
 <rect x="874" y="504" width="76" height="24" rx="12" fill="#dcfce7" stroke="#86c99b"/>
 <text x="912" y="521" font-size="13" fill="#166534" text-anchor="middle" font-weight="600">+1 row</text>
 <path d="M28 534H972" stroke="#e2e8f0"/>
 <text x="44" y="558" font-size="13" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">NEEDS_REVIEW</text>
-<text x="190" y="558" font-size="13" fill="#374151" text-anchor="start" font-weight="400">In doubt: see the note below</text>
-<text x="548" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">never</text>
-<text x="680" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">0.173 to 0.5</text>
+<text x="190" y="558" font-size="13" fill="#374151" text-anchor="start" font-weight="400">Several exact matches, or the Id points elsewhere</text>
+<text x="548" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">–</text>
+<text x="680" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">–</text>
 <text x="800" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">not written</text>
 <text x="912" y="558" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">not written</text>
 <path d="M28 571H972" stroke="#e2e8f0"/>
@@ -120,5 +120,5 @@
 <text x="680" y="632" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">–</text>
 <text x="800" y="632" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">not written</text>
 <text x="912" y="632" font-size="13" fill="#526071" text-anchor="middle" font-weight="400">not written</text>
-<text x="28" y="669" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">Shaded models are the default. NEEDS_REVIEW also covers several exact matches, and a seller Id that points to another product.</text>
+<text x="28" y="669" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">Shaded models are the default. Each model has one limit, so a score never sends an entry to review.</text>
 </svg>

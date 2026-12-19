@@ -22,20 +22,6 @@ from catalog.matcher import (
 FEATURE_VERSION = 1
 
 
-def ladder(frame: pd.DataFrame, scores: np.ndarray) -> np.ndarray:
-    return np.where(frame["exact"].to_numpy(), 1.0, scores)
-
-
-def score_exact(frame: pd.DataFrame) -> np.ndarray:
-    """Baseline A: exact names only. 1.0 for an exact normalized match, else 0.0."""
-    return frame["exact"].to_numpy(dtype=float)
-
-
-def score_jaro_winkler(frame: pd.DataFrame) -> np.ndarray:
-    """Baseline B: name Jaro-Winkler alone, thresholded later like every other score."""
-    return ladder(frame, frame["name_jaro_winkler"].to_numpy())
-
-
 # --- Splink --------------------------------------------------------------------------------
 
 
@@ -222,10 +208,6 @@ def predict_splink(settings: dict, frame: pd.DataFrame) -> pd.DataFrame:
     if len(predictions) != len(frame):
         raise RuntimeError(f"Splink scored {len(predictions)} of {len(frame)} pairs")
     return predictions
-
-
-def score_splink(settings: dict, frame: pd.DataFrame) -> np.ndarray:
-    return ladder(frame, predict_splink(settings, frame)["match_probability"].to_numpy())
 
 
 def splink_weights(settings: dict) -> pd.DataFrame:

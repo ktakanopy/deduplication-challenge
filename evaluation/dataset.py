@@ -1,11 +1,8 @@
 """Load the labelled pairs into one flat frame with features, slices and evaluation halves."""
 
-import csv
 import hashlib
 import json
-import random
 import re
-import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -144,67 +141,5 @@ def load_pairs(path: Path = PAIRS, gold_path: Path = GOLD) -> pd.DataFrame:
     return frame
 
 
-def assign_halves(frame: pd.DataFrame, seed: int = SEED) -> pd.DataFrame:
-    """Split valid products in two by product id: 'select' (model choice, thresholds), 'stress'.
-
-    Rows outside valid keep their split name in `part`. Rows are assigned through their anchor
-    product, so a synthetic rewrite and all its pairs stay in the same half.
-    """
-    valid_products = sorted(set(frame.loc[frame["split"] == "valid", "group"]))
-    shuffled = valid_products[:]
-    random.Random(seed).shuffle(shuffled)
-    select = set(shuffled[: len(shuffled) // 2])
-    frame = frame.copy()
-    frame["part"] = frame["split"]
-    in_valid = frame["split"] == "valid"
-    frame.loc[in_valid, "part"] = [
-        "select" if anchor in select else "stress" for anchor in frame.loc[in_valid, "anchor"]
-    ]
-    frame.attrs["select_products"] = select
-    return frame
-
-
 def load_gold(path: Path = GOLD) -> pd.DataFrame:
     return pd.DataFrame.from_records(read_jsonl(path))
-
-
-def audit_agreement(path: Path = AUDIT) -> pd.DataFrame | None:
-    """Judge-versus-human table from audit.csv, or None while nobody has filled it in."""
-    with path.open(encoding="utf-8") as stream:
-        rows = [row for row in csv.DictReader(stream) if row["human_label"].strip()]
-    if not rows:
-        return None
-    frame = pd.DataFrame(rows)
-    return pd.crosstab(frame["judge_label"], frame["human_label"].str.strip(), margins=True)
-
-
-_QUOTE_CHARS = re.compile("[\"'`\u2018\u2019\u201c\u201d\u2032\u2033]")
-
-
-def _strip_accents(text: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", text)
-    return "".join(char for char in decomposed if not unicodedata.combining(char))
-
-
-def variation_kind(entry_name: str, catalog_name: str | None) -> str:
-    """How a real entry's name differs from its catalog product's name, as a readable label."""
-    if catalog_name is None:
-        return "no catalog product"
-    if entry_name == catalog_name:
-        return "identical"
-    if normalize_name(entry_name) != normalize_name(catalog_name):
-        return "different words (translation or cognate)"
-    kinds = []
-    if " ".join(entry_name.split()) != entry_name:
-        kinds.append("extra or edge spaces")
-    if _strip_accents(entry_name) != entry_name:
-        kinds.append("accents")
-    if _QUOTE_CHARS.findall(entry_name) != _QUOTE_CHARS.findall(catalog_name):
-        kinds.append("quote or inch-mark style")
-    cleaned = _QUOTE_CHARS.sub("", " ".join(_strip_accents(entry_name).split()))
-    if (
-        cleaned != _QUOTE_CHARS.sub("", catalog_name)
-        and cleaned.casefold() == _QUOTE_CHARS.sub("", catalog_name).casefold()
-    ):
-        kinds.append("letter case")
-    return " + ".join(kinds) or "other normalization"

@@ -1,4 +1,4 @@
-"""The notebook's figures. Each function draws on an axis it is given."""
+"""The figures of evaluation/training.qmd. Each function draws on an axis it is given."""
 
 import matplotlib.pyplot as plt
 import numpy as np

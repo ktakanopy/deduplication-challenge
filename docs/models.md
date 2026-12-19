@@ -27,32 +27,34 @@ names with the same meaning get similar numbers, even in different languages. I 
 
 ![The same Portuguese name searched with labse, which finds the right product first, and with tfidf, which misses it](images/retrievers.svg)
 
-On 201 Portuguese names, the right product was among the 5 candidates for 94% with LaBSE, and 62% with TF-IDF.
+On the 108 Portuguese names of the test, the right product was among the 5 candidates for 93% with LaBSE, and 56%
+with TF-IDF.
 
 ## Decide: Laya
 
 **Reads both products.** Laya is a neural network made to answer closed questions. It reads the two products, gets
-the question "is it the same product?", and returns a probability. It does not write text. I trained it on 1,050
+the question "is it the same product?", and returns a probability. It does not write text. I trained it on 2,099
 labelled pairs, the same number from each level of difficulty.
 
 ![The same pair scored by laya, which keeps the products apart, and by splink, which links them wrongly](images/matchers.svg)
 
-Its weak points are doubtful cases, which become new products instead of going to a person, and
+Its weak points are doubtful cases, which become new products, and
 [numbers written as Portuguese words](training.md#when-the-limit-cannot-help-numbers-written-as-words).
 
 ### How Laya's limit was chosen
 
-Laya links from **0.9043**. That limit had the cheapest errors on validation data:
+Laya links from **0.9423**. That limit had the cheapest errors on the 500 validation entries:
 
-![250 validation entries go through LaBSE and Laya, each best score is tried as the limit, the errors are priced, and the cheapest limit is kept](images/limit-flow.svg)
+![500 validation entries go through LaBSE and Laya, each best score is tried as the limit, the errors are priced, and the cheapest limit is kept](images/limit-flow.svg)
 
 | Limit | Wrong links | Duplicates | Cost |
 | ---: | ---: | ---: | ---: |
-| 0.8086 | 4 | 5 | 4 × 5 + 5 = 25 |
-| **0.9043** | **1** | **14** | **1 × 5 + 14 = 19** |
-| 0.9340 | 0 | 23 | 0 × 5 + 23 = 23 |
+| 0.9421 | 10 | 44 | 10 × 5 + 44 = 94 |
+| **0.9423** | **8** | **45** | **8 × 5 + 45 = 85** |
+| 0.9424 | 8 | 46 | 8 × 5 + 46 = 86 |
 
 **The 5 is my choice, not a measurement:** a wrong link is hard to notice, while a duplicate can be merged later.
+Why a cost rule and not precision or recall is explained in [training.md](training.md#5-choosing-the-limits).
 
 ## What is written
 
@@ -65,20 +67,20 @@ A new product gets the seller's name, brand and category. Existing products are 
 For a computer that cannot run large models, or when every score must be explained:
 
 - **TF-IDF** finds names that share pieces of 3 letters. It handles typing differences, but not translations.
-- **Splink** adds or removes points for the name, numbers, brand and category. It links from 0.5, creates below
-  0.173, and sends the cases in between to a person. The points are in [training.md](training.md#5-choosing-the-model-splink).
+- **Splink** adds or removes points for the name, numbers, brand and category. It links from 0.9156 and creates a
+  product below, chosen with the same cost rule as Laya. The points are in [training.md](training.md#2-training-splink).
 
-| Pair | 250 hard entries: right | Wrong links |
-| --- | ---: | ---: |
-| `labse` + `laya` (default) | 225 | 3 |
-| `tfidf` + `splink` | 128 | 83 |
+| Pair | 578 test entries: right | Wrong links | Duplicates |
+| --- | ---: | ---: | ---: |
+| `labse` + `laya` (default) | 471 | 6 | 101 |
+| `tfidf` + `splink` | 362 | 22 | 194 |
 
 On the supplied file both give the same counts.
 
 ## Which one to use
 
 > **Rule of thumb:** use LaBSE + Laya when names vary a lot or new versions of products keep arriving. Use
-> TF-IDF + Splink when the names are clean, the computer is small, or a person must review the doubtful cases.
+> TF-IDF + Splink when the names are clean or the computer is small.
 
 | Your situation | LaBSE + Laya (default) | TF-IDF + Splink |
 | --- | :---: | :---: |
@@ -88,14 +90,13 @@ On the supplied file both give the same counts.
 | Names are clean and close to the catalog | | ✅ |
 | No room for about 3 GB of models | | ✅ |
 | Every decision must be explained | | ✅ |
-| A person can review the doubtful cases | | ✅ |
 
 **Be careful:**
 
-- **TF-IDF + Splink can be wrong and sure of it.** It linked 35 of 45 similar new products to the wrong one, most
-  with high scores, so they never reached a person.
-- **LaBSE + Laya never asks for help.** What it does not recognize becomes a new product, so look for duplicates
-  from time to time.
+- **TF-IDF + Splink can be wrong and sure of it.** It linked 8 of the 45 look-alike new products to the wrong one,
+  such as "iPhone 15 Pro Max" to "iPhone 15 Pro" (0.957), and it makes almost twice as many duplicates.
+- **Neither asks for help.** What a model does not recognize becomes a new product, so look for duplicates from time
+  to time.
 - **The supplied file does not settle the choice.** Both give the same result on it, because 266 of its 269
   entries match by exact name. The differences come from [hard cases written to test them](training.md).
 
@@ -122,7 +123,7 @@ What the importer gets wrong, and what the numbers do not prove. What I would do
 
 - **It is measured on hard entries, not on real sellers.** An LLM wrote many of those entries.
 - **It never asks a person about a doubtful score.** Laya has one limit, so a doubtful entry becomes a new
-  product: 22 of the 250 hard entries became duplicates.
+  product: 101 of the 578 test entries became duplicates.
 - **It is heavy:** about 3 GB of models, and Laya must be trained before the first import.
 - **Numbers written as Portuguese words are missed, by both options.** "GoPro Hero Doze" (twelve)
   becomes a duplicate of "GoPro Hero 12"
@@ -130,22 +131,22 @@ What the importer gets wrong, and what the numbers do not prove. What I would do
 
 ### The light option: TF-IDF and Splink
 
-- **The model alone over-trusts close siblings.** It scores "Compression Shirt" against
-  "Compression Shorts" at 0.99 and "Hockey Stick Ice" against "Hockey Skates Ice" at 0.98. A new
-  "iPhone 14 Pro" would link to "iPhone 15 Pro" (0.9996): words that hold digits are compared
-  only through a numbers level, which the name level outweighs. On the supplied file the exact
-  step prevents such errors; on genuinely new products it would not.
-- **The model can undo the brand check.** The exact step refuses "Jeans 501 Original" by
-  Wrangler against the same name by Levi's, but the model then links it (0.9454).
-- **Portuguese translations that are not cognates are mostly missed**: pair recall 0.130 on
-  the 23 such pairs in validation. They become duplicates, which is the cheaper error.
+- **It cannot tell which word changed.** Splink only sees how alike two names are. "iPhone 15 Pro Max" and
+  "iPhone 15" both score 0.957 against "iPhone 15 Pro", above its limit, so they link wrongly: 22 wrong links in
+  the 578 test entries.
+- **Its limit is strict, so it creates many duplicates.** To keep wrong links few, it links only from 0.9156:
+  "Apple iPhone 15 Pro" (0.84) becomes a duplicate of "iPhone 15 Pro". It linked 42% of the test entries whose
+  product exists, against 68% for Laya.
+- **Portuguese is mostly missed.** TF-IDF puts the right product among its 5 candidates for only 56% of the
+  Portuguese test names, and Splink rarely links the rest. They become duplicates, the cheaper error.
 
 ### The evaluation
 
 - **No label was checked by a person.** An LLM or the way a pair was built gave every label, and the 52-pair
-  audit sheet is still empty ([how the labels were made](training.md#2-labelled-pairs)).
-- **The real test split is small and easy**: its 60 positives are all exact after
-  normalization. The synthetic rewrites encode my guess at how sellers vary.
+  audit sheet is still empty ([how the labels were made](training.md#1-the-data)).
+- **The hard cases are my guess** of how sellers write, and Claude wrote them for both training and test. Part
+  of them was written after the first results were known ([how](training.md#1-the-data)).
+- **The supplied file is easy:** 266 of its 269 entries match by exact name, so it cannot tell the options apart.
 
 ## How to run them
 
@@ -165,18 +166,22 @@ In the app, choose the models in the sidebar.
 
 ## Train again
 
-**Laya.** Run step 3 of the [setup](../README.md#setup). Training does not change the limit in
-[`artifacts/laya.json`](../artifacts/laya.json), which was measured with my trained model, and another computer can
-give slightly different scores. To measure again, run the command below and then section 12 of the
-[notebook](../evaluation/consolidation.ipynb), and copy the new limit (LaBSE with Laya) to the file by hand:
+Both are trained, and their limits chosen, by the training and evaluation report,
+[`evaluation/training.qmd`](../evaluation/training.qmd). Rendering it needs [Quarto](https://quarto.org) and writes
+[training.md](training.md).
 
-```bash
-uv run python -m evaluation.balanced score
-```
-
-**Splink.** Its weights are already in the repository. This runs the notebook, which rewrites
+**Splink.** Rendering the report trains it again on the balanced pairs, chooses its limit, and rewrites
 `artifacts/matcher.json`:
 
 ```bash
-uv run jupyter nbconvert --to notebook --execute --inplace evaluation/consolidation.ipynb
+uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
+```
+
+**Laya.** Run step 3 of the [setup](../README.md#setup). Then compute the saved candidates and scores again, and
+render the report: it chooses Laya's limit again and writes it to [`artifacts/laya.json`](../artifacts/laya.json).
+Another computer can give slightly different scores, so the limit may move a little.
+
+```bash
+uv run --extra evaluation --extra language python -m evaluation.balanced score
+uv run --extra evaluation quarto render evaluation/training.qmd --output-dir "$PWD/docs"
 ```

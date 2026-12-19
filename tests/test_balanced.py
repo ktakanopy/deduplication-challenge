@@ -15,9 +15,11 @@ def pairs():
 
 def test_levels_have_about_the_same_size(pairs):
     sizes = pairs.groupby(["split", "level"]).size()
-    assert (sizes["train"] == 150).all()
-    assert (sizes["valid"] == 50).all()
-    assert sizes["test"].between(25, 50).all()
+    full = balanced.PER_LEVEL
+    # A level takes at most its share. A few are a little short: there are not enough pairs.
+    for split in ["train", "valid"]:
+        assert sizes[split].between(0.95 * full[split], full[split]).all()
+    assert sizes["test"].between(full["test"] // 2, full["test"]).all()
 
 
 def test_no_product_is_in_two_parts(pairs):

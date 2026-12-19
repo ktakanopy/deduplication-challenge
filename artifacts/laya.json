@@ -1,8 +1,8 @@
 {
   "model": "models/laya-balanced",
   "policy": {
-    "link_threshold": 0.9043,
-    "new_threshold": 0.9043,
+    "link_threshold": 0.9423,
+    "new_threshold": 0.9423,
     "top_k": 5
   },
   "notes": "Laya fine-tuned on the balanced pairs (python -m evaluation.balanced finetune). The threshold is the cheapest one on the validation entries, searching with LaBSE (docs/models.md). Equal thresholds mean no review band: it was measured with one threshold."

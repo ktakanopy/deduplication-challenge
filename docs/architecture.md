@@ -29,8 +29,8 @@ The default models need a setup step; the light option does not. The steps are i
 | --- | --- | --- | --- |
 | Once | `uv sync` with the `evaluation`, `language` and `app` extras | The Python libraries | Depends on the network |
 | Once | [`scripts/download_models.py`](../scripts/download_models.py) | LaBSE and the Laya base model, in the Hugging Face cache, pinned to one version | About 1 to 4 minutes, for 2.4 GB |
-| Once | [`scripts/train_laya.py`](../scripts/train_laya.py) | `models/laya-balanced`, Laya taught on 1,050 labelled pairs | About 1 minute on an M4 Pro |
-| Already done | The evaluation code in `evaluation/` | `artifacts/matcher.json` (Splink's weights and limits, fitted in the notebook) and Laya's limit in `artifacts/laya.json` | Kept in the repository |
+| Once | [`scripts/train_laya.py`](../scripts/train_laya.py) | `models/laya-balanced`, Laya taught on 2,099 labelled pairs | About 3 minutes on an M4 Pro |
+| Already done | The evaluation code in `evaluation/` | `artifacts/matcher.json` (Splink's weights and limit, written by [`training.qmd`](../evaluation/training.qmd)) and Laya's limit in `artifacts/laya.json` | Kept in the repository |
 | Every import | `catalog ingest` or the app | Rows in `Product` and `SellerProduct`, and a report | Seconds |
 
 What each import reads:
@@ -96,8 +96,8 @@ A small file to see both outcomes, one link and one new product, is
 `consolidate.py` does not know which model it is using. A third way to search or to score is one new class
 and one line in `RETRIEVERS` or `MATCHERS`.
 
-- **Each matcher brings its own limits.** Splink links from 0.5 and Laya from 0.9043, because their scores
-  are on different scales.
+- **Each matcher brings its own limit.** Splink links from 0.9156 and Laya from 0.9423, because their scores
+  are on different scales. Both are chosen by the same cost rule.
 - **The large libraries load only when chosen.** `tfidf` with `splink` needs only `pydantic` and `typer`.
   The rest come in optional groups (extras) of [`pyproject.toml`](../pyproject.toml):
 
@@ -106,7 +106,7 @@ and one line in `RETRIEVERS` or `MATCHERS`.
   | none | `pydantic`, `typer` | The importer with `tfidf` and `splink` |
   | `language` | `laya`, `sentence-transformers` | `labse` and `laya`, the defaults |
   | `app` | `streamlit` | The browser app |
-  | `evaluation` | `splink`, `pandas`, `scikit-learn`, `matplotlib`, the notebook tools | The notebook, the experiments, and training Laya (with `language`) |
+  | `evaluation` | `splink`, `pandas`, `scikit-learn`, `matplotlib`, the Jupyter kernel that Quarto runs | The [training and evaluation report](training.md), and training Laya (with `language`) |
 - **With `--matcher none`, only exact names link.** Every other valid entry creates a product.
 
 What each model does is in [models.md](models.md).

@@ -61,29 +61,30 @@ The table below compares the four models.
 
 | Model | Step | What it does | Pros | Cons |
 | --- | --- | --- | --- | --- |
-| **LaBSE** (default) | Find | Compares meaning. A multilingual model, used as published | Finds translations: the right product among the 5 candidates for 94% of Portuguese names | A 1.9 GB download; slower search as the catalog grows |
-| **Laya** (default) | Decide | Reads both products and answers "same product?". A small model I fine-tuned | Tells close siblings apart: with LaBSE, 3 wrong links in 250 hard entries | Must be trained first; never asks a person, so a doubtful entry becomes a duplicate |
-| TF-IDF | Find | Compares pieces of 3 letters | Instant, plain Python, nothing to download | Misses translations: the right product among the 5 candidates for only 62% of Portuguese names |
-| Splink | Decide | Adds points for the name, numbers, brand and category | Every score can be explained; sends doubtful entries to a person | Trusts names that look alike: with TF-IDF, 83 wrong links in 250 hard entries |
+| **LaBSE** (default) | Find | Compares meaning. A multilingual model, used as published | Finds translations: the right product among the 5 candidates for 93% of Portuguese test names | A 1.9 GB download; slower search as the catalog grows |
+| **Laya** (default) | Decide | Reads both products and answers "same product?". A small model I fine-tuned | Tells close siblings apart: with LaBSE, 6 wrong links in 578 test entries | Must be trained first; strict, so a doubtful entry becomes a duplicate (101 of 578) |
+| TF-IDF | Find | Compares pieces of 3 letters | Instant, plain Python, nothing to download | Misses translations: the right product among the 5 candidates for only 56% of Portuguese test names |
+| Splink | Decide | Adds points for the name, numbers, brand and category | Every score can be explained; no model to download | Cannot tell which word changed: with TF-IDF, 22 wrong links and 194 duplicates in 578 test entries |
 
-**Why Laya.** The first version used TF-IDF and Splink. Splink trusts names that look alike, so it linked 35 of
-45 new products, such as "iPhone 14 Pro", to an older sibling. Laya reads both products as text, so it notices
-that one number or one word changes the product. Trained on harder, balanced pairs, it made 225 right decisions
-out of 250 hard entries, against 128. How each model works: [Models and matching](docs/models.md). What I
+**Why Laya.** The first version used TF-IDF and Splink, trained on easy pairs, and linked 35 of 45 new products,
+such as "iPhone 14 Pro", to an older sibling. Trained on harder, balanced pairs, Splink learns that a number
+matters, but it still only sees how alike two names are, not which word changed. Laya reads both products as text,
+so it notices that one number or one word changes the product. On the test, LaBSE + Laya made 471 right decisions
+out of 578, against 362 for TF-IDF + Splink. How each model works: [Models and matching](docs/models.md). What I
 tested and how Laya was trained: [Training and evaluation](docs/training.md).
 
 **Which to use:**
 
 - **LaBSE + Laya (default):** for names that vary a lot, other languages, or new versions such as iPhone 14
   and 15. It never asks a person: a doubtful entry becomes a new product.
-- **TF-IDF + Splink:** for clean names, a small computer (no 3 GB of models), or when a person reviews the
-  doubtful cases. It can link a new version to the old one with a high score.
+- **TF-IDF + Splink:** for clean names, or a small computer (no 3 GB of models). It creates more duplicates, and
+  can still link a variant such as "iPhone 15 Pro Max" to "iPhone 15 Pro".
 
-On the supplied file both give the same result: 268 links and 1 new product. On 250 hard entries written to
-test them, LaBSE + Laya made 225 right decisions and 3 wrong links; TF-IDF + Splink made 128 and 83
+On the supplied file both give the same result: 268 links and 1 new product. On 578 hard test entries written to
+test them, LaBSE + Laya made 471 right decisions and 6 wrong links; TF-IDF + Splink made 362 and 22
 ([details](docs/models.md#which-one-to-use)).
 
-**Both have limits.** LaBSE + Laya never asks a person, so a doubtful entry becomes a duplicate, and both miss
+**Both have limits.** Neither asks a person about a doubtful score, so a doubtful entry becomes a duplicate, and both miss
 numbers written as words, such as "GoPro Hero Doze". The hard entries were written by an LLM, and no label was
 checked by a person. The full list: [Limitations](docs/models.md#limitations).
 
@@ -105,7 +106,7 @@ models. Do these four steps once, in order.
 | Step | Time |
 | --- | --- |
 | Download | About 4 minutes at 100 Mbps, for 2.6 GB |
-| Training | About 1 minute on a MacBook with an M4 Pro chip. Longer without a GPU |
+| Training | About 3 minutes on a MacBook with an M4 Pro chip. Longer without a GPU |
 
 > **Want to skip the download and the training?** Use TF-IDF + Splink, which is ready to run. Install with
 > `uv sync --locked --extra app`, go to step 4, and add `--retriever tfidf --matcher splink` to the import command. In
@@ -134,7 +135,7 @@ uv run python scripts/train_laya.py
 
 The script is [`scripts/train_laya.py`](scripts/train_laya.py). It calls `finetune` in
 [`evaluation/balanced.py`](evaluation/balanced.py), and the training settings are in `train_laya`, in
-[`evaluation/portuguese.py`](evaluation/portuguese.py). It goes 3 times over the 1,050 training pairs of
+[`evaluation/portuguese.py`](evaluation/portuguese.py). It goes 3 times over the 2,099 training pairs of
 `evaluation/data/balanced_pairs.jsonl` and saves the result in `models/laya-balanced`, replacing any model
 already there.
 
@@ -208,7 +209,7 @@ easy entries:
 
 | The seller sends | In the catalog | Expected |
 | --- | --- | --- |
-| Mouse Logitech MX-Master | Mouse Logitech MX Master (product 6), without the hyphen | Linked to product 6 |
+| Headphones Sony WH1000XM5 | Headphones Sony WH-1000XM5 (product 9), with a hyphen | Linked to product 9 |
 | Harmonica Hohner Special 20 | Nothing like it | Created as a new product |
 
 ```bash
@@ -240,10 +241,10 @@ sqlite3 -header -column /tmp/example.db "
 
 | SellerProductId | ProductId | Product |
 | --- | --- | --- |
-| example-1 | 6 | Mouse Logitech MX Master |
+| example-1 | 9 | Headphones Sony WH-1000XM5 |
 | example-2 | 976 | Harmonica Hohner Special 20 |
 
-The mouse was linked to the product already in the catalog, and the harmonica became product 976. Run the
+The headphones were linked to the product already in the catalog, and the harmonica became product 976. Run the
 import again and both entries are `ALREADY_LINKED`: nothing is written twice. TF-IDF + Splink gives the same
 result. To see the score and the candidates of each entry, add `--json`.
 
@@ -255,7 +256,7 @@ result. To see the score and the candidates of each entry, add `--json`.
 | [`src/catalog/`](src/catalog/) | The importer: command line, decision steps, retrievers, matchers and SQL |
 | [`app/`](app/) | The browser app, which calls the importer |
 | [`artifacts/`](artifacts/) | What the matchers read: weights, limits and the path of the Laya model |
-| [`evaluation/`](evaluation/) | The labelled data, the training notebook and the experiments. The importer does not use it |
+| [`evaluation/`](evaluation/) | The labelled data, the training and evaluation report ([`training.qmd`](evaluation/training.qmd)) and the code it uses. The importer does not use it |
 | [`docs/`](docs/) | The explanations and the decisions ([guide](#docs)) |
 | [`tests/`](tests/) | The automated tests |
 | [`research/wdc-laya/`](research/wdc-laya/README.md) | An earlier approach, archived |
@@ -268,7 +269,7 @@ Start with the first three.
 | --- | --- |
 | [Models and matching](docs/models.md) | How an entry is compared and decided, step by step, and what LaBSE and Laya do |
 | [Ambiguities and decisions](docs/ambiguities.md) | What the challenge left open, what I chose, and why |
-| [Training and evaluation](docs/training.md) | The notebook section by section: data, metrics, charts, experiments, and why LaBSE and Laya won |
+| [Training and evaluation](docs/training.md) | How Splink and Laya were trained, how their limits were chosen, and how both options compare on the test, level by level. Generated from [`evaluation/training.qmd`](evaluation/training.qmd) |
 | [Assumptions](docs/assumptions.md) | What I took as true, such as when a product counts as new |
 | [Data model](docs/data-model.md) | The two tables and what changed in them |
 | [Architecture](docs/architecture.md) | What each code module does |
@@ -283,7 +284,7 @@ Start with the first three.
   another subagent to review it too.
 - **I planned before building.** Whenever I could, I reviewed the plan in Plannotator first.
 - **For each new feature, I asked for hypotheses.** I tested them and compared the new results with the old ones. The
-  stratified training data is one that worked ([experiment 3](docs/training.md#12-experiment-3-harder-balanced-data-and-laya)).
+  stratified training data is one that worked ([the data](docs/training.md#1-the-data)).
 - The work was planned with an AI assistant (Claude Code) and split into briefs, kept in
   `docs/plans/`, each executed by a subagent: ingestion, labelled pairs, model fitting, and this
   cleanup.
@@ -291,7 +292,7 @@ Start with the first three.
   review for over-engineering, the runtime was cut down to four modules. A fifth, the retrievers, came
   later with the experiments.
 - An LLM labelled the pairs: the prompt is `evaluation/pairs/judge_prompt.md`, and every judged
-  row records the model id and the prompt's SHA-256. The importer and the notebook never call
+  row records the model id and the prompt's SHA-256. The importer and the evaluation never call
   an LLM.
 - Still to verify by hand: the 52-pair label audit. Until it is filled, judge agreement with a
   person is unknown.

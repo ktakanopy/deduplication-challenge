@@ -163,7 +163,8 @@ def test_laya_matcher_asks_about_each_pair_and_keeps_the_order():
 def test_laya_artifact_has_a_valid_policy():
     document = json.loads((ROOT / "artifacts" / "laya.json").read_text(encoding="utf-8"))
     link, new, top_k = read_policy(document["policy"])
-    assert (link, new, top_k) == (0.9043, 0.9043, 5)
+    # One limit, chosen by evaluation/training.qmd: link at or above it, create below it.
+    assert 0 < link == new < 1 and top_k == 5
 
 
 def test_laya_without_its_model_is_a_clear_error(tmp_path):

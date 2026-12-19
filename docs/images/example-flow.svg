@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">One real entry, step by step</title>
-<desc id="d">Roteador WiFi 6 TP-Link is cleaned, has no exact match, LaBSE finds Router WiFi 6 TP-Link first, Laya scores it 0.9511, which is above 0.9043, so the seller is linked to product 21.</desc>
+<desc id="d">Roteador WiFi 6 TP-Link is cleaned, has no exact match, LaBSE finds Router WiFi 6 TP-Link first, Laya scores it 0.9465, which is above 0.9423, so the seller is linked to product 21.</desc>
 <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
 <rect width="1000" height="430" rx="12" fill="#ffffff"/>
 <rect x="30" y="28" width="200" height="96" rx="8" fill="#eff6ff" stroke="#93b4f5"/>
@@ -32,21 +32,21 @@
 <rect x="44" y="200" width="740" height="28" rx="6" fill="#dcfce7" stroke="#86c99b"/>
 <text x="58" y="219" font-size="13" fill="#166534" text-anchor="start" font-weight="600">Router WiFi 6 TP-Link</text>
 <text x="560" y="219" font-size="13" fill="#166534" text-anchor="end" font-weight="600">0.955</text>
-<text x="760" y="219" font-size="13" fill="#166534" text-anchor="end" font-weight="600">0.9511</text>
+<text x="760" y="219" font-size="13" fill="#166534" text-anchor="end" font-weight="600">0.9465</text>
 <rect x="44" y="232" width="740" height="28" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="58" y="251" font-size="13" fill="#374151" text-anchor="start" font-weight="400">Smart Plug TP-Link 4-Pack</text>
 <text x="560" y="251" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.580</text>
-<text x="760" y="251" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.0377</text>
+<text x="760" y="251" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.0556</text>
 <rect x="44" y="264" width="740" height="28" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="58" y="283" font-size="13" fill="#374151" text-anchor="start" font-weight="400">USB Hub 7-Port</text>
 <text x="560" y="283" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.483</text>
-<text x="760" y="283" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.0413</text>
+<text x="760" y="283" font-size="13" fill="#374151" text-anchor="end" font-weight="400">0.0515</text>
 <text x="50" y="316" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">2 more candidates, not shown</text>
 <text x="804" y="222" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">LaBSE orders the list.</text>
 <text x="804" y="242" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">Laya decides.</text>
 <path d="M414 332V362" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="276" y="366" width="276" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-<text x="290" y="391" font-size="14" fill="#1f2937" text-anchor="start" font-weight="600">5. Decide: 0.9511 is at least 0.9043</text>
+<text x="290" y="391" font-size="14" fill="#1f2937" text-anchor="start" font-weight="600">5. Decide: 0.9465 is at least 0.9423</text>
 <path d="M552 391H592" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="598" y="366" width="370" height="50" rx="8" fill="#dcfce7" stroke="#86c99b"/>
 <text x="783" y="396" font-size="14" fill="#166534" text-anchor="middle" font-weight="600">LINKED to product 21</text>

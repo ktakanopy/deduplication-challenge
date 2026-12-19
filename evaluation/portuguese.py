@@ -1,14 +1,13 @@
-"""Portuguese test: can local multilingual models match Portuguese entries to the English catalog?
+"""The Portuguese names, the look-alike cases, and the code that runs the two large models.
 
-The catalog is in English; only the sellers' entries are in Portuguese. This module scores the
-test cases with every model and saves the result, so the notebook does not download any model.
+- `build_cases` joins the Portuguese names Claude wrote (NAMES_FILES) to their
+  catalog products, and writes portuguese_cases.jsonl. The balanced data takes some of them.
+- `load_siblings` reads the 70 look-alike cases (judge/sibling_products.tsv), a test only.
+- `embed`, `laya_scores` and `train_laya` run LaBSE and Laya for evaluation/balanced.py.
 
     uv sync --extra evaluation --extra language
     uv run python -m evaluation.portuguese build      # portuguese_cases.jsonl
-    uv run python -m evaluation.portuguese finetune   # trains Laya, writes models/laya-pairs
-    uv run python -m evaluation.portuguese score      # portuguese_scores.csv
 
-The importer can use LaBSE and Laya (--retriever labse --matcher laya); this module measures them.
 Training and the importer read a pair the same way: both use catalog.matcher.pair_text.
 """
 
@@ -17,53 +16,29 @@ import json
 import os
 import random
 import sys
-import time
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from catalog.consolidate import Catalog
-from catalog.matcher import (
-    QUESTION,
-    brands_conflict,
-    comparison_levels,
-    load_matcher,
-    match_probability,
-    normalize_name,
-    pair_text,
-)
+from catalog.matcher import QUESTION
 from catalog.retrieval import LABSE
-from evaluation import dataset, metrics, replay
+from evaluation import dataset, replay
 from evaluation.pairs.build import SEED, assign_splits
 from evaluation.pairs.candidates import Product as PairProduct
 
-NAMES = dataset.LABELS / "judge" / "portuguese_extra.tsv"
+# Portuguese names written by Claude, oldest first: adding a file does not change the earlier rows.
+NAMES_FILES = [
+    dataset.LABELS / "judge" / "portuguese_extra.tsv",  # the first set
+    dataset.LABELS / "judge" / "portuguese_more.tsv",  # more, written to double the balanced data
+]
 CASES = dataset.LABELS / "portuguese_cases.jsonl"
 SIBLINGS = dataset.LABELS / "judge" / "sibling_products.tsv"
-SCORES = dataset.LABELS / "portuguese_scores.csv"
-TIMINGS = dataset.LABELS / "portuguese_timings.json"
 MODELS = dataset.ROOT / "models"
-LAYA_TUNED = MODELS / "laya-pairs"
 
-TOP_K = 5
+TOP_K = 5  # candidates per search, as in the importer
 MISSING_BRAND = 0.25  # harder than the supplied file, where about 1% of entries have no brand
-
-# name -> (Hugging Face id, pinned revision, prefix the model expects)
-EMBEDDINGS = {
-    "LaBSE": (*LABSE, ""),  # the importer's own copy of the name and revision
-    "e5-small": (
-        "intfloat/multilingual-e5-small",
-        "614241f622f53c4eeff9890bdc4f31cfecc418b3",
-        "query: ",
-    ),
-    "MiniLM": (
-        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-        "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
-        "",
-    ),
-}
 LAYA = ("convaiinnovations/laya-multilingual", "d271d5625fc09acfb6e28398584275fdbec9134f")
 
 
@@ -73,8 +48,12 @@ def build_cases() -> None:
     splits = assign_splits(
         [PairProduct(p.id, p.name, p.brand, p.category) for p in products.values()]
     )
-    with NAMES.open(encoding="utf-8") as stream:
-        rows = sorted(csv.DictReader(stream, delimiter="\t"), key=lambda r: int(r["product_id"]))
+    rows = []
+    for path in NAMES_FILES:
+        with path.open(encoding="utf-8") as stream:
+            rows += sorted(
+                csv.DictReader(stream, delimiter="\t"), key=lambda r: int(r["product_id"])
+            )
     rng = random.Random(f"{SEED}-portuguese")
     with CASES.open("w", encoding="utf-8") as out:
         for row in rows:
@@ -110,11 +89,13 @@ def load_siblings() -> pd.DataFrame:
 
 
 def embed(model: str, texts: Sequence[str]) -> np.ndarray:
+    """LaBSE vectors of the texts, normalized, so a dot product is the cosine."""
     from sentence_transformers import SentenceTransformer
 
-    name, revision, prefix = EMBEDDINGS[model]
-    encoder = SentenceTransformer(name, revision=revision)
-    return encoder.encode([prefix + t for t in texts], normalize_embeddings=True, batch_size=64)
+    if model != "LaBSE":
+        raise ValueError(f"only LaBSE is used, got {model!r}")
+    encoder = SentenceTransformer(LABSE[0], revision=LABSE[1])
+    return encoder.encode(list(texts), normalize_embeddings=True, batch_size=64)
 
 
 def laya_base() -> str:
@@ -158,233 +139,5 @@ def train_laya(rows: list[tuple[str, bool]], output: Path) -> None:
     train(str(data), laya_base(), str(output), config)
 
 
-def finetune() -> None:
-    """Teach Laya with the labelled pairs of the train group. No case below is among them."""
-    products = {p.id: p for p in replay.catalog_products()}
-    pairs = dataset.load_pairs()
-    pairs = pairs[(pairs["split"] == "train") & ~pairs["cross_split"]]
-    text = dataset.text_or_none
-    rows = [
-        (
-            pair_text(
-                r.entry_name,
-                text(r.entry_brand),
-                text(r.entry_category),
-                products[r.candidate_id],
-            ),
-            bool(r.y),
-        )
-        for r in pairs.itertuples()
-    ]
-    train_laya(rows, LAYA_TUNED)
-
-
-def test_entries() -> pd.DataFrame:
-    """The new Portuguese cases, the English stress rewrites (does anything get worse?), and the
-    sibling products. `group` says which is which."""
-    cases = load_cases().rename(columns={"product_id": "expected_product_id"})
-    cases["group"] = "portuguese"
-    pairs = dataset.load_pairs()
-    pairs = dataset.assign_halves(pairs[~pairs["cross_split"]])
-    english = replay.synthetic_entries(pairs)
-    english = english[(english["part"] == "stress") & (english["slice"] != "portuguese")]
-    english = english.assign(group="english", part="report")
-    siblings = load_siblings().rename(columns={"kind": "group"})
-    siblings["part"] = "report"
-    siblings["expected_product_id"] = siblings["product_id"].where(siblings["group"] == "same")
-    columns = ["group", "part", "name", "brand", "category", "expected_product_id"]
-    entries = pd.concat([cases[columns], english[columns], siblings[columns]], ignore_index=True)
-    return entries.astype(object).where(entries.notna(), None)
-
-
-def score() -> None:
-    """One row per entry and candidate, with the rank and score of every model.
-
-    Each ranking keeps one candidate more than TOP_K, so the notebook can hide the right product
-    and still have TOP_K candidates left.
-    """
-    products = replay.catalog_products()
-    by_id = {p.id: p for p in products}
-    ids = np.array([p.id for p in products])
-    matcher = load_matcher(dataset.ROOT / "artifacts" / "matcher.json")
-    entries = test_entries()
-    timings: dict[str, float] = {}
-
-    def timed(name: str, count: int, run: Callable):
-        started = time.perf_counter()
-        result = run()
-        timings[name] = round(1000 * (time.perf_counter() - started) / count, 2)
-        print(f"{name}: {timings[name]} ms each", flush=True)
-        return result
-
-    catalog = Catalog(products)
-    nearest = timed(
-        "TF-IDF", len(entries), lambda: [catalog.nearest(n, TOP_K + 1) for n in entries["name"]]
-    )
-    ranks = {"TF-IDF": [[p.id for p in found] for found in nearest]}
-    cosines = {}
-    for model in EMBEDDINGS:
-        texts = [*(p.name for p in products), *entries["name"]]
-        vectors = timed(model, len(texts), lambda m=model, t=texts: embed(m, t))
-        similarity = vectors[len(products) :] @ vectors[: len(products)].T
-        cosines[model] = similarity
-        order = np.argsort(-similarity, axis=1, kind="stable")[:, : TOP_K + 1]
-        ranks[model] = [ids[row].tolist() for row in order]
-
-    position = {p.id: i for i, p in enumerate(products)}
-    rows = []
-    for i, entry in enumerate(entries.itertuples()):
-        candidates = sorted({c for found in ranks.values() for c in found[i]})
-        for candidate in candidates:
-            product = by_id[candidate]
-            levels = comparison_levels(
-                entry.name,
-                entry.brand,
-                entry.category,
-                product.name,
-                product.brand,
-                product.category,
-            )
-            rows.append(
-                {
-                    "entry": i,
-                    "group": entry.group,
-                    "part": entry.part,
-                    "name": entry.name,
-                    "brand": entry.brand,
-                    "category": entry.category,
-                    "expected_product_id": entry.expected_product_id,
-                    "candidate_id": candidate,
-                    "candidate_name": product.name,
-                    "exact": normalize_name(entry.name) == normalize_name(product.name),
-                    "conflict": brands_conflict(entry.brand, product.brand)
-                    or levels["numbers"] == "else",
-                    "Splink": match_probability(entry, product, matcher),
-                    **{
-                        f"rank {m}": found[i].index(candidate) + 1
-                        if candidate in found[i]
-                        else None
-                        for m, found in ranks.items()
-                    },
-                    **{m: float(s[i, position[candidate]]) for m, s in cosines.items()},
-                }
-            )
-    frame = pd.DataFrame(rows)
-    texts = [
-        pair_text(r.name, r.brand, r.category, by_id[r.candidate_id])
-        for r in frame.itertuples(index=False)
-    ]
-    frame["Laya"] = timed("Laya", len(texts), lambda: laya_scores(laya_base(), texts))
-    if LAYA_TUNED.exists():
-        frame["Laya tuned"] = timed(
-            "Laya tuned", len(texts), lambda: laya_scores(str(LAYA_TUNED), texts)
-        )
-    frame.round(6).to_csv(SCORES, index=False)
-    TIMINGS.write_text(json.dumps(timings, indent=2) + "\n", encoding="utf-8")
-
-
-def load_scores() -> pd.DataFrame:
-    return pd.read_csv(SCORES)
-
-
-def shortlist(scores: pd.DataFrame, searches: Sequence[str], hidden: bool = False) -> pd.DataFrame:
-    """The TOP_K candidates of each search, joined. `hidden` removes the right product first."""
-    is_true = scores["candidate_id"] == scores["expected_product_id"]
-    keep = pd.Series(False, index=scores.index)
-    for search in searches:
-        rank = scores[f"rank {search}"]
-        if hidden:  # candidates below the removed product move up one place
-            true_rank = rank.where(is_true).groupby(scores["entry"]).transform("max")
-            rank = rank - (rank > true_rank)
-        keep |= rank <= TOP_K
-    return scores[keep & ~is_true] if hidden else scores[keep]
-
-
-def search_recall(scores: pd.DataFrame, searches: Sequence[str]) -> pd.Series:
-    """Per entry: is the right product among the candidates?"""
-    found = shortlist(scores, searches)
-    hits = set(found.loc[found["candidate_id"] == found["expected_product_id"], "entry"])
-    entries = sorted(scores["entry"].unique())
-    return pd.Series([entry in hits for entry in entries], index=entries)
-
-
-def decide(
-    scores: pd.DataFrame,
-    searches: Sequence[str],
-    second: str | None = None,
-    threshold: float = 1.0,
-    hidden: bool = False,
-    check: str | None = None,
-    link: float = 0.5,
-    new: float = 0.1728897834161975,
-) -> pd.DataFrame:
-    """One row per entry: today's decision, then an optional second opinion if nothing linked.
-
-    The second opinion may only pick a candidate with no conflict in brand or numbers.
-    `check` names a model that must agree (0.5 or more) before Splink links; if not, review.
-    `hidden` also fits products that really are new: any link is then wrong.
-    """
-    candidates = shortlist(scores, searches, hidden)
-    rows = []
-    for entry, expected in scores.groupby("entry")["expected_product_id"].first().items():
-        mine = candidates[candidates["entry"] == entry]
-        exact = mine[mine["exact"] & ~mine["conflict"]]
-        best = mine.nlargest(1, "Splink")
-        chosen, by = None, ""
-        if len(exact):
-            chosen, by = exact.iloc[0], "name"
-        elif len(best) and best["Splink"].iloc[0] >= link:
-            if check is None or best[check].iloc[0] >= 0.5:
-                chosen, by = best.iloc[0], "Splink"
-        elif second:
-            allowed = mine[~mine["conflict"]].nlargest(1, second)
-            if len(allowed) and allowed[second].iloc[0] >= threshold:
-                chosen, by = allowed.iloc[0], second
-        if chosen is not None:
-            right = not hidden and chosen["candidate_id"] == expected
-            outcome = "correct link" if right else "wrong link"
-        elif len(best) and best["Splink"].iloc[0] >= new:
-            outcome = "review"
-        else:
-            outcome = "correct new" if hidden else "duplicate created"
-        rows.append(
-            {
-                "entry": entry,
-                "outcome": outcome,
-                "by": by,
-                "linked_to": None if chosen is None else chosen["candidate_name"],
-            }
-        )
-    return pd.DataFrame(rows).set_index("entry")
-
-
-def choose_threshold(
-    scores: pd.DataFrame, searches: Sequence[str], second: str, precision: float = 0.99
-) -> float:
-    """The lowest threshold whose second-opinion links are right `precision` of the time.
-
-    Measured on the entries given, once with the right product present and once hidden.
-    """
-    links = []
-    for hidden in (False, True):
-        first = decide(scores, searches, hidden=hidden)
-        open_entries = first.index[~first["outcome"].str.endswith("link")]
-        candidates = shortlist(scores, searches, hidden)
-        candidates = candidates[candidates["entry"].isin(open_entries) & ~candidates["conflict"]]
-        best = candidates.loc[candidates.groupby("entry")[second].idxmax()]
-        right = (best["candidate_id"] == best["expected_product_id"]) & (not hidden)
-        links.append(pd.DataFrame({"score": best[second], "right": right}))
-    ranked = pd.concat(links).sort_values("score", ascending=False, ignore_index=True)
-    share_right = ranked["right"].cumsum() / np.arange(1, len(ranked) + 1)
-    last_of_tie = ranked["score"] != ranked["score"].shift(-1)
-    good = ranked[(share_right >= precision) & last_of_tie]
-    return float(good["score"].min()) if len(good) else float("inf")
-
-
-def share(successes: int, total: int) -> str:
-    low, high = metrics.clopper_pearson(successes, total)
-    return f"{successes}/{total} = {successes / total:.1%} [{low:.1%}, {high:.1%}]"
-
-
 if __name__ == "__main__":
-    {"build": build_cases, "finetune": finetune, "score": score}[sys.argv[1]]()
+    {"build": build_cases}[sys.argv[1]]()
