@@ -14,12 +14,8 @@ For example, three sellers offer the same iPad. After the import it is one row i
 | KitchenPlus | 14 | `c3c3c3c3-d4d4-4e5e-f6f6-a7a7a7a7a7a7` |
 | GadgetZone | 14 | `addd0000-eeee-4111-ffff-aaaa22223333` |
 
-`SellerProductId` is the `Id` the seller sent: the seller's own code for the listing.
-
-- **The Id must be text in the JSON.** A number, such as `123`, makes the entry `INVALID`: the supplied file has
-  only text Ids, and guessing how to write a number (`123`, `00123`, `1.0`) could join two different Ids.
-- **Seller names and Ids are kept as sent, spaces included.** `"MegaStore "` and `"MegaStore"` are two sellers.
-  The supplied file has no such case; trimming them is a [next step](next-steps.md).
+`SellerProductId` is the `Id` the seller sent: the seller's own code for the listing, kept exactly as sent.
+What identifies a seller's entry, and why, is in [ambiguities.md](ambiguities.md#what-identifies-a-sellers-entry).
 
 ## What changed, and why
 
@@ -54,20 +50,12 @@ that is already up to date, nothing changes.
 | `ALREADY_LINKED` | No change | No change |
 | `INVALID` | No change | No change |
 
-- **Existing products are never edited.** A seller's spelling does not replace the catalog's.
+- **Existing products are never edited** ([why](ambiguities.md#what-may-be-written)).
 - **A new product** takes the seller's name, without extra spaces, and the brand and category as sent.
 - **A link must point to a real product.** The importer turns on SQLite's foreign key check.
 - **Scores and reasons are not saved.** They appear only in the report
   ([next steps](next-steps.md)).
 
-## When an Id or a product repeats
-
-| The entry has | Result | In the supplied file |
-| --- | --- | --- |
-| Same seller, same Id, same product | `ALREADY_LINKED`: still one row | Once, GardenStore's Canon camera |
-| Same seller, same Id, but another product or a new one | `INVALID`: nothing is written, because the entries contradict each other, and the stored link stays | Never |
-| Another seller, same Id | Unrelated: one row for each seller | 13 Ids |
-| Same seller, same product, another Id | Two listings: two rows | 11 cases |
-
-The reasons for these choices are in [ambiguities.md](ambiguities.md#what-identifies-a-sellers-entry).
-The tests are in [`test_db.py`](../tests/test_db.py) and [`test_ingest.py`](../tests/test_ingest.py).
+What happens when a seller repeats an Id, or two sellers use the same one, is in
+[ambiguities.md](ambiguities.md#what-identifies-a-sellers-entry). The tests are in
+[`test_db.py`](../tests/test_db.py) and [`test_ingest.py`](../tests/test_ingest.py).

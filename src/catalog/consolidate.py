@@ -118,10 +118,14 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
         "seller_product_id": entry.seller_product_id,
     }
     # 1. Exact step.
-    # Several products with this name (the entry has no brand, and the catalog has the name under
-    # two brands) do not pick one: the matcher chooses among the candidates, as for any entry.
     exact = catalog.exact_matches(entry)
-    if len(exact) == 1:
+    if len(exact) > 1:
+        # Several products have this name: the entry has no brand, and the catalog has the name
+        # under two brands. Nothing in the entry tells them apart, so a model would pick one by
+        # chance. A wrong link is worse than a duplicate, so a product is created.
+        reason = "several products have this exact name, and the entry cannot tell them apart"
+        return Result(status="CREATED", reason=reason, **seller)
+    if exact:
         return Result(
             status="LINKED",
             reason="exact name match",
@@ -130,8 +134,7 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
             **seller,
         )
     if matcher is None:
-        reason = "several products have this exact name" if exact else "no exact name match"
-        return Result(status="CREATED", reason=reason, **seller)
+        return Result(status="CREATED", reason="no exact name match", **seller)
 
     # 2. The retriever finds the nearest products, the matcher scores them, best first (ties:
     # lower id).

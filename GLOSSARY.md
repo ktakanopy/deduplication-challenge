@@ -62,5 +62,5 @@ below it. Splink uses 0.9156 and Laya 0.9423.
 **Label by construction.** A label known from how the pair was built, such as a rewrite against
 its source product.
 
-**Select and stress halves.** The two halves of the validation products: select for choosing the
-model and thresholds, stress for a held-out synthetic test.
+**Train, valid and test.** The three parts of the balanced data, split by product so no product is in
+two parts: train teaches the models, valid chooses their limits, test measures them.

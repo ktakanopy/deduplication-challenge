@@ -1,4 +1,4 @@
-"""Entry-level evaluation: retrieval recall and the importer's decisions against known answers."""
+"""Run the real importer on a copy of the catalog, and judge its decisions against known answers."""
 
 import shutil
 import tempfile

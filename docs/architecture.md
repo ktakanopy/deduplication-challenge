@@ -5,7 +5,7 @@ decisions behind that shape. What the project does and how to run it is in the [
 
 ## Overview
 
-![cli.py and app/ call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and catalog.db. Two scripts download the models and train Laya, and the evaluation notebook fits Splink, before any import](images/architecture.svg)
+![cli.py and app/ call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and catalog.db. Two scripts download the models and train Laya, and the training report fits Splink, before any import](images/architecture.svg)
 
 The importer runs as one process against one SQLite file. Setup and training are separate: they run by hand,
 once, and the importer only reads what they produce.
@@ -143,7 +143,7 @@ that is not a JSON list is refused before anything is written.
 | Decision | Why | Cost |
 | --- | --- | --- |
 | The whole catalog is loaded into memory | 975 products fit easily, and the code stays short | The first thing to change for a large catalog |
-| The trained Splink model is a JSON file | The importer needs no Splink installed. It gives the same scores: largest difference 1.11e-16 over 1,493 pairs | The scoring code exists twice, so a test compares it with reference pairs |
+| The trained Splink model is a JSON file | The importer needs no Splink installed. The report saves reference pairs with Splink's scores, and checks that the importer gives the same ones | The scoring code exists twice, so a test compares it with those reference pairs |
 | A wrong `--db` path is an error | SQLite would otherwise create an empty catalog | None |
 
 **For a large catalog,** loading everything into memory and comparing each entry with every product are the parts
@@ -184,8 +184,8 @@ and the two tests now run with the others.
 | [`consolidate.py`, lines 230 and 231](../src/catalog/consolidate.py#L230-L231) | `BEGIN IMMEDIATE` takes the lock at once. Only then does the migration run and the catalog get read |
 | [`consolidate.py`, line 226](../src/catalog/consolidate.py#L226) | `with connection:` keeps every write of the file in one transaction: saved at the end, undone on any error |
 | [`cli.py`, line 52](../src/catalog/cli.py#L52) | A lock still busy after 60 seconds is printed as `error: database is locked`, with exit code 1 |
-| [`test_ingest.py`, line 206](../tests/test_ingest.py#L206) | Two imports with the same new product, started 0.1 seconds apart: one product created, the second seller linked to it |
-| [`test_ingest.py`, line 243](../tests/test_ingest.py#L243) | Two first imports on a catalog never migrated: both sellers' links survive |
+| [`test_ingest.py`, line 207](../tests/test_ingest.py#L207) | Two imports with the same new product, started 0.1 seconds apart: one product created, the second seller linked to it |
+| [`test_ingest.py`, line 244](../tests/test_ingest.py#L244) | Two first imports on a catalog never migrated: both sellers' links survive |
 
 **The cost:** imports on the same file run one after the other, never in parallel. The browser app is not
 affected: it writes to its own temporary copy of the catalog.
@@ -201,6 +201,6 @@ affected: it writes to its own temporary copy of the catalog.
 | `test_strategies.py` | Swapping retrievers and matchers, and the setup checks |
 | `test_ingest.py` | The whole import, including the supplied file and two imports at the same time |
 | `test_workspace.py`, `test_app.py` | The browser app, including its start without the models. Skipped without the `app` extra |
-| `test_portuguese.py`, `test_balanced.py` | The experiments. Skipped without the `evaluation` extra |
+| `test_balanced.py` | The balanced data and how its entries are judged. Skipped without the `evaluation` extra |
 
 Four tests are marked as known failures: other iPhones that Splink links to "iPhone 15 Pro".

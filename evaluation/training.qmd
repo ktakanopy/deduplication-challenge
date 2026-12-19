@@ -57,8 +57,8 @@ from evaluation import balanced, dataset, fit, metrics, plots, replay
 
 SEED = dataset.SEED  # every random step uses it, so every render gives the same numbers
 LEVELS = list(balanced.LEVELS)
-SHORT = {level: level.split(": ", 1)[1] for level in LEVELS}
-PER = balanced.PER_LEVEL  # how many pairs each level takes in each part, at most  # "match 3: in Portuguese" -> "in Portuguese"
+SHORT = {level: level.split(": ", 1)[1] for level in LEVELS}  # "match 3: in Portuguese" -> "in Portuguese"
+PER = balanced.PER_LEVEL  # how many pairs each level takes in each part, at most
 
 
 def table(frame: pd.DataFrame, index: bool = True) -> None:

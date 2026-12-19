@@ -1,4 +1,4 @@
-"""Pair metrics, the threshold rules and grouped bootstrap intervals."""
+"""Average precision, and 95% intervals by bootstrap over whole entries."""
 
 from collections.abc import Callable
 

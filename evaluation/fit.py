@@ -1,7 +1,7 @@
-"""The three pair scorers: two baselines and Splink (Fellegi-Sunter).
+"""Splink (Fellegi-Sunter): train it on labelled pairs, and write the model block of matcher.json.
 
-Every scorer returns a score per pair row. `ladder` applies the runtime rule on top: an exact
-normalized-name match with compatible brands is 1.0 before any model is consulted.
+evaluation/training.qmd calls `fit_splink`, then `fellegi_sunter_document`. The importer scores
+with the saved weights in plain Python (catalog.matcher), without Splink installed.
 """
 
 from importlib.metadata import version
@@ -260,5 +260,8 @@ def fellegi_sunter_document(settings: dict) -> dict:
         "prior": settings["probability_two_random_records_match"],
         "comparisons": comparisons,
         "training": settings["_training"],
-        "splink_settings": {k: v for k, v in settings.items() if not k.startswith("_")},
+        # linker_uid is a random id Splink draws at each run; dropping it keeps the file the same.
+        "splink_settings": {
+            k: v for k, v in settings.items() if not k.startswith("_") and k != "linker_uid"
+        },
     }

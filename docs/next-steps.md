@@ -4,8 +4,15 @@ What I would do after this version. The problems behind these items are in the
 [limitations](models.md#limitations).
 
 - **Check the labels:** fill the 52-pair audit.
+- **Define what "the same product" is, with the catalog's owner.** Today the rule comes from the labelling prompt:
+  another capacity, size or count is another product, so "Galaxy S23 512GB" and "Galaxy S23 1TB" are two products.
+  Colour has no rule. And when the catalog name has no capacity ("Smartphone Galaxy S23"), an entry with one is
+  created as a new product ([details](ambiguities.md#is-it-the-same-product)). A marketplace usually keeps one
+  product with variants: a "Galaxy S23" with 512 GB and 1 TB, in each colour. The catalog would then need a variant
+  table, and the importer would link a seller to the variant, comparing the variant fields (capacity, colour,
+  size) one by one instead of guessing them from the name.
 - **Send doubtful cases to a person:** today the importer always decides. Each model has one limit, so a doubtful
-  score becomes a duplicate; two products with the same name go to the model; and a seller Id already linked to
+  score becomes a duplicate; an entry whose name belongs to two products becomes a new one; and a seller Id already linked to
   another product is reported as `INVALID`. A `NEEDS_REVIEW` status would hold these cases: a second, lower limit
   for the scores in between, a review screen, and the person's answers coming back as labels. What is missing
   first is the price of a review, so the cost rule can choose the second limit. On the current data, with a

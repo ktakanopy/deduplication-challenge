@@ -37,7 +37,14 @@ python -m evaluation.pairs import-rewrites  # judge/rewrites_*.tsv -> judge_rewr
 python -m evaluation.pairs finalize         # merge labels -> pairs.jsonl, gold_file.jsonl, audit.csv
 python -m evaluation.pairs apply-audit      # merge a filled audit.csv, print judge-to-human agreement
 python -m evaluation.pairs validate         # rerun every check without writing
+
+python -m evaluation.portuguese build       # judge/portuguese_*.tsv -> portuguese_cases.jsonl
+python -m evaluation.balanced build         # all the files above -> balanced_pairs.jsonl
+python -m evaluation.balanced score         # balanced_candidates.csv, balanced_laya.csv (needs both models)
 ```
+
+Training Laya is `scripts/train_laya.py`; training Splink and choosing both limits is
+`evaluation/training.qmd` ([how to run them](../../docs/models.md#train-again)).
 
 `finalize` keeps any `human_label` already filled in `audit.csv`, so rerunning it never loses
 human work.

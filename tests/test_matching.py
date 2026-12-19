@@ -157,7 +157,7 @@ def test_close_siblings_score_below_the_link_threshold(matcher, left, right):
     assert match_probability(entry(*left), product(*right), matcher) < matcher.link_threshold
 
 
-def test_exact_match_decides_alone_and_two_exact_matches_go_to_the_matcher(matcher):
+def test_exact_match_decides_alone_and_two_exact_matches_create_a_product(matcher):
     catalog = Catalog(
         [
             product("Hockey Skates Ice", "Bauer", "Sports", id=1),
@@ -168,9 +168,9 @@ def test_exact_match_decides_alone_and_two_exact_matches_go_to_the_matcher(match
     assert (result.status, result.product_id, result.score) == ("LINKED", 1, 1.0)
 
     twins = Catalog([product("Jeans 501", "Levi's", id=1), product("Jeans 501", "Wrangler", id=2)])
+    # No brand: the name belongs to both, and guessing could be a wrong link.
     result = match(entry("Jeans 501"), twins, matcher)
-    assert result.candidates  # the name does not pick one, so the matcher scores both
-    assert {c.product.id for c in result.candidates} == {1, 2}
+    assert (result.status, result.product_id, result.candidates) == ("CREATED", None, [])
 
 
 @pytest.mark.parametrize(

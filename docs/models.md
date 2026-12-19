@@ -9,8 +9,9 @@ This entry is in the supplied file. Its name is in Portuguese, and the catalog h
 ![Roteador WiFi 6 TP-Link is cleaned, has no exact match, LaBSE finds 5 candidates, Laya scores them, and the best one, Router WiFi 6 TP-Link, is linked](images/example-flow.svg)
 
 1. **Clean the name.** Accents, capitals, quote marks and extra spaces are ignored.
-2. **Exact name.** One product with the same cleaned name, and no conflicting brand: link it and stop. Several:
-   the model chooses among the candidates, as for any other entry. This settles 266 of the 269 supplied entries, so most never reach the models.
+2. **Exact name.** One product with the same cleaned name, and no conflicting brand: link it and stop. Several,
+   which happens when the entry has no brand and the catalog has the name under two brands: a product is created,
+   because nothing tells them apart and a guess could be a wrong link. This settles 266 of the 269 supplied entries, so most never reach the models.
 3. **Find.** The retriever picks the 5 nearest products. What it misses, the next step never sees.
 4. **Score.** The matcher says how likely each one is the same product, from 0 to 1.
 5. **Decide.** The best score is compared with a limit: at or above it, link; below it, create.

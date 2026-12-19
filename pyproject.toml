@@ -10,7 +10,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Notebook and model fitting only. The importer never imports these.
+# Training, the balanced data and the report (evaluation/training.qmd, rendered with Quarto,
+# which runs Python through ipykernel and nbconvert). The importer never imports these.
 evaluation = [
     "ipykernel>=6.29",
     "matplotlib>=3.9",

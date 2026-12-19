@@ -1,4 +1,4 @@
-"""Load the labelled pairs into one flat frame with features, slices and evaluation halves."""
+"""Load the first labelled pairs (pairs.jsonl) into one flat frame with features and slices."""
 
 import hashlib
 import json
@@ -84,19 +84,8 @@ def _slice(row: dict) -> str:
     return "rules"
 
 
-def _anchor(row: dict, gold_product: dict[int, int | None]) -> int:
-    """The product a row is about, so every pair sharing an entry text lands in one half."""
-    if row["source"] == "synthetic":
-        return row["source_product_id"]
-    if row["source"] == "file":
-        expected = gold_product.get(row["entry_index"])
-        return expected if expected is not None else row["group"]
-    return min(int(row["entry"]["seller_product_id"]), row["group"])
-
-
-def load_pairs(path: Path = PAIRS, gold_path: Path = GOLD) -> pd.DataFrame:
+def load_pairs(path: Path = PAIRS) -> pd.DataFrame:
     """One row per labelled pair, with its comparison levels and name similarities."""
-    gold = {row["entry_index"]: row["expected_product_id"] for row in read_jsonl(gold_path)}
     records = []
     for row in read_jsonl(path):
         entry, candidate = row["entry"], row["candidate"]
@@ -111,7 +100,6 @@ def load_pairs(path: Path = PAIRS, gold_path: Path = GOLD) -> pd.DataFrame:
                 "source": row["source"],
                 "split": row["split"],
                 "group": row["group"],
-                "anchor": _anchor(row, gold),
                 "entry_key": f"{row['source']}:{row.get('entry_index', entry['seller_product_id'])}",  # noqa: E501
                 "slice": _slice(row),
                 "ops": tuple(generator.get("ops", ())),

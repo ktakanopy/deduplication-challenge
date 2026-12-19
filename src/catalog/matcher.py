@@ -171,7 +171,7 @@ class MatcherError(ValueError):
 
 
 class Matcher(Protocol):
-    """What the importer needs from a matcher. Anything with these four members will do."""
+    """What the importer needs from a matcher. Anything with these three members will do."""
 
     link_threshold: float  # a best score at or above this links; below it, a product is created
     top_k: int  # how many of the nearest products to score
@@ -203,7 +203,7 @@ class SplinkMatcher:
 
 
 def parse_matcher(document: dict) -> SplinkMatcher:
-    """Read the Fellegi-Sunter parameters and the decision thresholds of matcher.json."""
+    """Read the Fellegi-Sunter parameters and the link threshold of matcher.json."""
     try:
         model, policy = document["model"], document["policy"]
         if model["type"] != "fellegi_sunter":

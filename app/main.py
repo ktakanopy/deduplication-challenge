@@ -28,7 +28,7 @@ STRATEGY_HELP = {
     "labse": "Compares LaBSE embeddings, so it finds translations. Needs `--extra language`. "
     "The first search loads a 1.9 GB model.",
     "splink": "Adds up the weight of the name, numbers, brand and category, fitted with Splink. "
-    "Plain Python. Over-trusts close siblings.",
+    "Plain Python. Cannot tell which word changed, and its strict limit makes more duplicates.",
     "laya": "A fine-tuned Laya model reads both products and answers “same product?”. "
     "Needs `--extra language` and models/laya-balanced.",
 }
