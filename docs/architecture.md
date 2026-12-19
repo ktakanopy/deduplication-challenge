@@ -1,13 +1,14 @@
 # Architecture
 
-How the code is organized, how one file goes through it, and the decisions behind that shape.
+How the code is organized, what runs once and what runs at every import, how one file goes through it, and the
+decisions behind that shape. What the project does and how to run it is in the [README](../README.md).
 
 ## Overview
 
-![cli.py and app/ call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and catalog.db. The evaluation folder trains the models offline](images/architecture.svg)
+![cli.py and app/ call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and catalog.db. Two scripts download the models and train Laya, and the evaluation notebook fits Splink, before any import](images/architecture.svg)
 
-The importer runs as one process against one SQLite file. Training is separate: it runs by hand, and the
-importer only reads what it produces.
+The importer runs as one process against one SQLite file. Setup and training are separate: they run by hand,
+once, and the importer only reads what they produce.
 
 | Part | What it does |
 | --- | --- |
@@ -16,7 +17,35 @@ importer only reads what it produces.
 | [`retrieval.py`](../src/catalog/retrieval.py) | Finds the 5 nearest products. The `labse` model is downloaded; the `tfidf` one is built from the catalog names at each import |
 | [`matcher.py`](../src/catalog/matcher.py) | Cleans names, scores each candidate with `splink` or `laya`, and applies the limits |
 | [`db.py`](../src/catalog/db.py) | Holds the importer's SQL. Every value from a seller is sent as a parameter |
-| [`app/`](../app/main.py) | The browser app. It runs the same steps on a temporary copy of the catalog |
+| [`app/`](../app/main.py) | The browser app. It runs the same steps on a temporary copy of the catalog ([below](#the-browser-app)) |
+| [`scripts/`](../scripts/) | Setup, run once: `download_models.py` and `train_laya.py` ([below](#once-and-at-every-import)) |
+
+## Once, and at every import
+
+The default models need a setup step; the light option does not. The steps are in the
+[README's setup](../README.md#setup).
+
+| When | What runs | What it produces | Time |
+| --- | --- | --- | --- |
+| Once | `uv sync` with the `evaluation`, `language` and `app` extras | The Python libraries | Depends on the network |
+| Once | [`scripts/download_models.py`](../scripts/download_models.py) | LaBSE and the Laya base model, in the Hugging Face cache, pinned to one version | About 1 to 4 minutes, for 2.4 GB |
+| Once | [`scripts/train_laya.py`](../scripts/train_laya.py) | `models/laya-balanced`, Laya taught on 1,050 labelled pairs | About 1 minute on an M4 Pro |
+| Already done | The evaluation code in `evaluation/` | `artifacts/matcher.json` (Splink's weights and limits, fitted in the notebook) and Laya's limit in `artifacts/laya.json` | Kept in the repository |
+| Every import | `catalog ingest` or the app | Rows in `Product` and `SellerProduct`, and a report | Seconds |
+
+What each import reads:
+
+| File | Read by | Needed for |
+| --- | --- | --- |
+| `data/catalog.db`, or the copy given with `--db` | `db.py` | Always. A wrong path is an error, not a new empty catalog |
+| `artifacts/matcher.json` | `matcher.py` | `--matcher splink` |
+| `artifacts/laya.json` and the folder it names, `models/laya-balanced` | `matcher.py` | `--matcher laya`, the default |
+| LaBSE in the Hugging Face cache | `retrieval.py` | `--retriever labse`, the default |
+| Nothing | `retrieval.py` | `--retriever tfidf`: it is built from the catalog names at each import |
+
+**A missing model is a clear error, not a silent download.** The command line stops with what is missing and
+how to import without it (`--retriever tfidf --matcher splink`). The app checks the files before loading anything,
+with `setup_problem` in `retrieval.py` and `matcher.py`; see [below](#the-browser-app).
 
 ## Data flow
 
@@ -28,6 +57,33 @@ importer only reads what it produces.
   ([next steps](next-steps.md)).
 - A created product joins the catalog in memory at once, so a later entry of the same file can link to it.
 - With `--json`, the report also has the reason, the score and the candidates of each entry.
+- Importing the same file again writes nothing: every entry is `ALREADY_LINKED`.
+
+| Option of `catalog ingest` | Effect |
+| --- | --- |
+| `--db`, `--input` | The catalog to write to, and the seller file. Both must exist |
+| `--retriever` | `labse` (default) or `tfidf` |
+| `--matcher` | `laya` (default) or `splink`. With `none`, only exact names link |
+| `--matcher-file` | Another file of fitted numbers than `artifacts/<matcher>.json` |
+| `--json` | The report as one JSON object |
+
+A small file to see both outcomes, one link and one new product, is
+[`examples/two_products.json`](../examples/two_products.json) ([how to run it](../README.md#check-the-result)).
+
+## The browser app
+
+[`app/`](../app/) is a Streamlit page over the same importer. It adds no decision rule of its own.
+
+| File | What it does |
+| --- | --- |
+| [`main.py`](../app/main.py) | The page: the models in the sidebar, the product form, and each step of the decision |
+| [`workspace.py`](../app/workspace.py) | A temporary copy of `data/catalog.db`. The app writes only there, and "Reset the catalog" copies the original again |
+| [`hard_cases.py`](../app/hard_cases.py) | Hard cases to try, taken from the evaluation files, with the right answer of each |
+
+- **It checks the setup first.** If LaBSE or Laya is missing, the app starts with TF-IDF + Splink and says what
+  to run. Choosing a missing model shows the problem and disables the buttons, so nothing starts a 1.9 GB download
+  by surprise.
+- **"Analyse only" writes nothing;** "Insert into catalog" writes to the copy, like one entry of a file.
 
 ## Decisions
 
@@ -41,6 +97,14 @@ and one line in `RETRIEVERS` or `MATCHERS`.
 - **Each matcher brings its own limits.** Splink links from 0.5 and Laya from 0.9043, because their scores
   are on different scales.
 - **The large libraries load only when chosen.** `tfidf` with `splink` needs only `pydantic` and `typer`.
+  The rest come in optional groups (extras) of [`pyproject.toml`](../pyproject.toml):
+
+  | Extra | Libraries | Needed for |
+  | --- | --- | --- |
+  | none | `pydantic`, `typer` | The importer with `tfidf` and `splink` |
+  | `language` | `laya`, `sentence-transformers` | `labse` and `laya`, the defaults |
+  | `app` | `streamlit` | The browser app |
+  | `evaluation` | `splink`, `pandas`, `scikit-learn`, `matplotlib`, the notebook tools | The notebook, the experiments, and training Laya (with `language`) |
 - **With `--matcher none`, only exact names link.** Every other valid entry creates a product.
 
 What each model does is in [models.md](models.md).
@@ -49,8 +113,28 @@ What each model does is in [models.md](models.md).
 
 ![When all entries are processed the rows are committed. When an error happens midway, all rows are rolled back](images/transaction.svg)
 
-A file imported halfway would be hard to repair. With one transaction, an error leaves the catalog's rows
-as they were, and the file can simply be imported again.
+**The problem.** An import writes one or two rows per entry. If it stopped in the middle, for example because
+the disk is full, the first entries would be in the catalog and the rest would not. To repair that, someone would
+have to find out which entries made it and which did not.
+
+**The decision.** The importer writes the whole file inside one database transaction. A transaction is a group of
+writes that the database keeps on hold until the end: either all of them are saved together (commit), or all of
+them are thrown away (rollback). There is never a half-saved file.
+
+**How to read the diagram:**
+
+- **Top row, everything goes well.** Each entry is decided in turn. Entry 3 has no name, so it is marked
+  `INVALID` in the report and skipped: that is not an error, and the import goes on. At the end, the rows of
+  entries 1, 2 and 4 are saved together.
+- **Bottom row, something breaks.** Entry 3 cannot be written because the disk is full. The import stops at once,
+  entry 4 is never reached, and the rows already written for entries 1 and 2 are thrown away. The catalog is
+  exactly as it was before the import.
+
+**What to do after an error:** fix the cause and run the same command again. Nothing needs cleaning first.
+
+**What counts as an error:** anything that stops the program, such as a disk or database problem, or a model that
+cannot load. A bad entry in the file, such as a missing name, is not an error: it only becomes `INVALID`. A file
+that is not a JSON list is refused before anything is written.
 
 ### Smaller decisions
 
@@ -60,6 +144,42 @@ as they were, and the file can simply be imported again.
 | The trained Splink model is a JSON file | The importer needs no Splink installed. It gives the same scores: largest difference 1.11e-16 over 1,493 pairs | The scoring code exists twice, so a test compares it with reference pairs |
 | A wrong `--db` path is an error | SQLite would otherwise create an empty catalog | None |
 
+**For a large catalog,** loading everything into memory and comparing each entry with every product are the parts
+to change. The plan, with measured times, is in [Next steps: scaling](next-steps.md#scaling).
+
+### Two imports at the same time
+
+**The situation.** Someone opens two terminals and runs `catalog ingest` on the same catalog file at the same
+time, for example with files from two sellers. Both sellers may send the same new product.
+
+**What could go wrong.** Each import reads the whole catalog into memory before deciding. If both read it before
+either one saves, the second import works from an old copy: it does not see the products the first one creates.
+Both sellers' "Harmonica Hohner Special 20" would then be created, and the catalog would have it twice.
+
+**How it is prevented.** SQLite lets only one program write to a file at a time, and an import takes that right
+(the write lock) before it reads the catalog:
+
+1. The first import takes the lock, reads the catalog, decides every entry and saves. Then it gives the lock back.
+2. The second import asks for the lock and waits, without reading anything yet.
+3. When the first one has saved, the second takes the lock and reads the catalog, now with the first one's
+   products. The second seller's harmonica is linked to the product the first one created.
+4. If the wait passes 60 seconds, the second import stops with `error: database is locked`. It has written
+   nothing, so it can simply be run again.
+
+The first version took the lock only at its first write, after reading the catalog. A test with the two sellers
+created the harmonica twice. Taking the lock first fixed it, and that test now runs with the others.
+
+| Where | What happens there |
+| --- | --- |
+| [`db.py`, lines 31 to 38](../src/catalog/db.py#L31-L38) | The catalog is opened with a 60-second wait for the lock. Python's default, 5 seconds, is shorter than one import with LaBSE and Laya |
+| [`consolidate.py`, line 230](../src/catalog/consolidate.py#L230) | `BEGIN IMMEDIATE` takes the lock at once, before the catalog is read on the next lines |
+| [`consolidate.py`, line 227](../src/catalog/consolidate.py#L227) | `with connection:` keeps every write of the file in one transaction: saved at the end, undone on any error |
+| [`cli.py`, line 52](../src/catalog/cli.py#L52) | A lock still busy after 60 seconds is printed as `error: database is locked`, with exit code 1 |
+| [`test_ingest.py`, line 206](../tests/test_ingest.py#L206) | Two imports with the same new product, started 0.1 seconds apart: one product created, the second seller linked to it |
+
+**The cost:** imports on the same file run one after the other, never in parallel. The browser app is not
+affected: it writes to its own temporary copy of the catalog.
+
 ## Tests
 
 `uv run pytest -q` takes a few seconds. No test loads LaBSE or Laya: small fakes take their place.
@@ -68,9 +188,9 @@ as they were, and the file can simply be imported again.
 | --- | --- |
 | `test_db.py` | The migration |
 | `test_matching.py` | Cleaning names, scoring and deciding |
-| `test_strategies.py` | Swapping retrievers and matchers |
-| `test_ingest.py` | The whole import, including the supplied file |
-| `test_workspace.py`, `test_app.py` | The browser app. Skipped without the `app` extra |
+| `test_strategies.py` | Swapping retrievers and matchers, and the setup checks |
+| `test_ingest.py` | The whole import, including the supplied file and two imports at the same time |
+| `test_workspace.py`, `test_app.py` | The browser app, including its start without the models. Skipped without the `app` extra |
 | `test_portuguese.py`, `test_balanced.py` | The experiments. Skipped without the `evaluation` extra |
 
 Four tests are marked as known failures: other iPhones that Splink links to "iPhone 15 Pro".

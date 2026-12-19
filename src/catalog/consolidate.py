@@ -223,10 +223,13 @@ def consolidate_file(
     connection = db.connect(db_path)
     try:
         db.migrate(connection)
-        before = {table: db.count(connection, table) for table in ("Product", "SellerProduct")}
-        catalog = Catalog(db.products(connection), retriever)
         results = []
         with connection:  # one transaction: commit at the end, roll back on any error
+            # Take the write lock now, before reading the catalog. Another import on the same
+            # file waits here until this one is saved, so it never decides from an old catalog.
+            connection.execute("BEGIN IMMEDIATE")
+            before = {table: db.count(connection, table) for table in ("Product", "SellerProduct")}
+            catalog = Catalog(db.products(connection), retriever)
             for entry in entries:
                 if isinstance(entry, str):
                     results.append(Result("INVALID", entry))

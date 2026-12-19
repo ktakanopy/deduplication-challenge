@@ -26,9 +26,16 @@ class Product:
     category: str | None
 
 
+# How long an import waits for another import on the same file to finish. One import with LaBSE and
+# Laya takes about 10 seconds, so the default of 5 seconds would make the second one fail.
+LOCK_TIMEOUT_SECONDS = 60
+
+
 def connect(path: Path) -> sqlite3.Connection:
     # mode=rw: a wrong path is an error instead of a new, empty catalog.
-    connection = sqlite3.connect(f"{path.resolve().as_uri()}?mode=rw", uri=True)
+    connection = sqlite3.connect(
+        f"{path.resolve().as_uri()}?mode=rw", uri=True, timeout=LOCK_TIMEOUT_SECONDS
+    )
     connection.execute("PRAGMA foreign_keys = ON")
     tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_schema")}
     if not {"Product", "SellerProduct"} <= tables:

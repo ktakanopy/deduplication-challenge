@@ -57,20 +57,20 @@ The steps, the models and the limits are explained in [Models and matching](docs
 
 ### The models, and why Laya
 
-<Add pros and cons columns on this table. Add here: check the table below. >
+The table below compares the four models.
 
-| Model | Step | What it does |
-| --- | --- | --- |
-| **LaBSE** (default) | Find | A multilingual model, used as published. It compares meaning, so it finds translations |
-| **Laya** (default) | Decide | A small model that answers closed questions. I fine-tuned it to answer "same product?" |
-| TF-IDF | Find | Compares pieces of 3 letters. Fast and plain Python, but it misses translations |
-| Splink | Decide | Adds points for the name, numbers, brand and category. Every score can be explained |
+| Model | Step | What it does | Pros | Cons |
+| --- | --- | --- | --- | --- |
+| **LaBSE** (default) | Find | Compares meaning. A multilingual model, used as published | Finds translations: the right product among the 5 candidates for 94% of Portuguese names | A 1.9 GB download; slower search as the catalog grows |
+| **Laya** (default) | Decide | Reads both products and answers "same product?". A small model I fine-tuned | Tells close siblings apart: with LaBSE, 3 wrong links in 250 hard entries | Must be trained first; never asks a person, so a doubtful entry becomes a duplicate |
+| TF-IDF | Find | Compares pieces of 3 letters | Instant, plain Python, nothing to download | Misses translations: the right product among the 5 candidates for only 62% of Portuguese names |
+| Splink | Decide | Adds points for the name, numbers, brand and category | Every score can be explained; sends doubtful entries to a person | Trusts names that look alike: with TF-IDF, 83 wrong links in 250 hard entries |
 
 **Why Laya.** The first version used TF-IDF and Splink. Splink trusts names that look alike, so it linked 35 of
 45 new products, such as "iPhone 14 Pro", to an older sibling. Laya reads both products as text, so it notices
 that one number or one word changes the product. Trained on harder, balanced pairs, it made 225 right decisions
 out of 250 hard entries, against 128. How each model works: [Models and matching](docs/models.md). What I
-tested and how Laya was trained: [Training and experiments](docs/training.md).
+tested and how Laya was trained: [Training and evaluation](docs/training.md).
 
 **Which to use:**
 
@@ -268,8 +268,7 @@ Start with the first three.
 | --- | --- |
 | [Models and matching](docs/models.md) | How an entry is compared and decided, step by step, and what LaBSE and Laya do |
 | [Ambiguities and decisions](docs/ambiguities.md) | What the challenge left open, what I chose, and why |
-| [What the notebook does](docs/evaluation.md) | A plain tour of the evaluation: data, training, conclusions, what changed |
-| [Training and experiments](docs/training.md) | How Laya and Splink were trained, what I tested, and why LaBSE and Laya won |
+| [Training and evaluation](docs/training.md) | The notebook section by section: data, metrics, charts, experiments, and why LaBSE and Laya won |
 | [Assumptions](docs/assumptions.md) | What I took as true, such as when a product counts as new |
 | [Data model](docs/data-model.md) | The two tables and what changed in them |
 | [Architecture](docs/architecture.md) | What each code module does |
@@ -284,7 +283,7 @@ Start with the first three.
   another subagent to review it too.
 - **I planned before building.** Whenever I could, I reviewed the plan in Plannotator first.
 - **For each new feature, I asked for hypotheses.** I tested them and compared the new results with the old ones. The
-  stratified training data is one that worked ([experiment 3](docs/training.md#experiment-3-harder-balanced-data)).
+  stratified training data is one that worked ([experiment 3](docs/training.md#12-experiment-3-harder-balanced-data-and-laya)).
 - The work was planned with an AI assistant (Claude Code) and split into briefs, kept in
   `docs/plans/`, each executed by a subagent: ingestion, labelled pairs, model fitting, and this
   cleanup.

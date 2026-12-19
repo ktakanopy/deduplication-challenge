@@ -201,3 +201,40 @@ def test_malformed_matcher_is_an_error(make_catalog, write_entries, tmp_path):
     assert result.exit_code == 1
     assert "model.type" in result.stderr
     assert rows(catalog, "SELECT COUNT(*) FROM SellerProduct") == [(0,)]
+
+
+def test_two_imports_at_once_do_not_create_the_same_product_twice(make_catalog, write_entries):
+    """The second import must read the catalog only after the first one has saved its rows."""
+    import threading
+    import time
+
+    from catalog.retrieval import TfidfRetriever
+
+    class SlowStart(TfidfRetriever):  # stands for loading LaBSE and Laya, which takes seconds
+        def add(self, products):
+            super().add(products)
+            time.sleep(0.5)
+
+    catalog = make_catalog([("Mouse Logitech MX Master", "Logitech")])
+    consolidate.consolidate_file(catalog, write_entries([]))  # migrate, as a first import would
+    new = {"name": "Harmonica Hohner Special 20", "brand": "Hohner"}
+    files = {
+        seller: write_entries([entry(seller=seller, id=f"{seller}-1", **new)], f"{seller}.json")
+        for seller in ("StoreA", "StoreB")
+    }
+    statuses = {}
+
+    def run(seller):
+        report = consolidate.consolidate_file(catalog, files[seller], None, SlowStart())
+        statuses[seller] = report.results[0].status
+
+    first = threading.Thread(target=run, args=("StoreA",))
+    second = threading.Thread(target=run, args=("StoreB",))
+    first.start()
+    time.sleep(0.1)
+    second.start()
+    first.join()
+    second.join()
+
+    assert statuses == {"StoreA": "CREATED", "StoreB": "LINKED"}
+    assert rows(catalog, "SELECT COUNT(*) FROM Product WHERE Name LIKE 'Harmonica%'") == [(1,)]

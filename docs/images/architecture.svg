@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 730" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">Architecture of the importer</title>
-<desc id="d">The command line and the browser app call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and the SQLite catalog. Training in evaluation runs offline and produces what the matcher reads.</desc>
+<desc id="d">The command line and the browser app call consolidate.py, which uses retrieval.py, matcher.py and db.py. Those read the LaBSE or TFIDF model, the artifacts and models folders, and the SQLite catalog. Two scripts download the models and train Laya, and the evaluation notebook fits Splink, before any import.</desc>
 <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker><marker id="s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
 <rect width="1000" height="730" rx="12" fill="#ffffff"/>
 <text x="40" y="36" font-size="13" fill="#526071" text-anchor="start" font-weight="600">Who calls it</text>
-<rect x="180" y="48" width="300" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="196" y="75" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">cli.py</text>
-<text x="196" y="96" font-size="13" fill="#374151" text-anchor="start" font-weight="400">imports a whole file, prints the report</text>
-<rect x="520" y="48" width="300" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="536" y="75" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">app/</text>
-<text x="536" y="96" font-size="13" fill="#374151" text-anchor="start" font-weight="400">tries one product on a temporary copy</text>
+<rect x="180" y="40" width="300" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="196" y="67" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">cli.py</text>
+<text x="196" y="88" font-size="13" fill="#374151" text-anchor="start" font-weight="400">imports a whole file, prints the report</text>
+<rect x="520" y="40" width="300" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="536" y="67" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">app/</text>
+<text x="536" y="88" font-size="13" fill="#374151" text-anchor="start" font-weight="400">tries one product on a temporary copy</text>
+<text x="536" y="106" font-size="13" fill="#374151" text-anchor="start" font-weight="400">first checks which models are set up</text>
 <rect x="40" y="150" width="920" height="276" rx="12" fill="#f5f8ff" stroke="#93b4f5"/>
 <text x="56" y="174" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="600">The importer: src/catalog/</text>
-<path d="M330 118V182" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M670 118V182" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M330 126V182" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M670 126V182" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="180" y="188" width="640" height="72" rx="8" fill="#ffffff" stroke="#93b4f5"/>
 <text x="196" y="215" font-size="14.5" fill="#1d4ed8" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">consolidate.py</text>
 <text x="196" y="236" font-size="13" fill="#374151" text-anchor="start" font-weight="400">runs the steps for each entry, and keeps the catalog in memory</text>
@@ -48,15 +49,20 @@
 <path d="M200 474V416" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <path d="M500 474V416" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
 <path d="M800 416V468" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
-<rect x="40" y="590" width="920" height="116" rx="12" fill="#fffdf5" stroke="#e5c05b" stroke-dasharray="6 5"/>
-<text x="56" y="616" font-size="13" fill="#854d0e" text-anchor="start" font-weight="600">Offline: run by hand, never during an import</text>
-<rect x="60" y="626" width="280" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="76" y="653" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">evaluation/data/</text>
-<text x="76" y="674" font-size="13" fill="#374151" text-anchor="start" font-weight="400">labelled pairs</text>
-<rect x="360" y="626" width="580" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="376" y="653" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">evaluation/</text>
-<text x="376" y="674" font-size="13" fill="#374151" text-anchor="start" font-weight="400">the notebook trains Splink, balanced.py trains Laya</text>
-<path d="M340 658H354" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M500 626V550" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="510" y="580" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">produces</text>
+<rect x="40" y="590" width="920" height="126" rx="12" fill="#fffdf5" stroke="#e5c05b" stroke-dasharray="6 5"/>
+<rect x="60" y="606" width="280" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="76" y="633" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">scripts/download_models.py</text>
+<text x="76" y="654" font-size="13" fill="#374151" text-anchor="start" font-weight="400">LaBSE and the Laya base</text>
+<rect x="360" y="606" width="280" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="376" y="633" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">scripts/train_laya.py</text>
+<text x="376" y="654" font-size="13" fill="#374151" text-anchor="start" font-weight="400">teaches Laya: models/laya-balanced</text>
+<rect x="660" y="606" width="280" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="676" y="633" font-size="14.5" fill="#1f2937" text-anchor="start" font-weight="600" font-family="ui-monospace, Menlo, Consolas, monospace">evaluation/</text>
+<text x="676" y="654" font-size="13" fill="#374151" text-anchor="start" font-weight="400">labelled pairs; the notebook fits Splink</text>
+<path d="M200 606V550" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M470 606V550" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M800 606V578H530V550" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="210" y="578" font-size="12.5" fill="#526071" text-anchor="start" font-weight="400">downloads</text>
+<text x="420" y="566" font-size="12.5" fill="#526071" text-anchor="end" font-weight="400">produces</text>
+<text x="56" y="700" font-size="13" fill="#854d0e" text-anchor="start" font-weight="600">Setup and training: run by hand, never during an import</text>
 </svg>

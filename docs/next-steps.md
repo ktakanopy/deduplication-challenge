@@ -18,6 +18,12 @@ What I would do after this version. The problems behind these items are in the
   as plain text, because every seller value is sent as a parameter (`?`), and
   [a test](../tests/test_ingest.py) checks it. An ORM uses the same parameters, but by default, so a new
   query is less likely to forget them. A length limit on each field would also help.
+- **Migrate once, not at every import:** today every import calls the migration
+  ([`db.py`, line 47](../src/catalog/db.py#L47)), so the supplied catalog works with one command. In
+  production I would move it to its own step, such as a `catalog migrate` command or a migrations tool like
+  Alembic, run once per database and recorded with a version number. The import would then only check that the
+  schema is current. The importer would no longer need the right to change tables, and an import would never
+  rebuild a table by surprise.
 - **Number words:** turn "doze" and "twelve" into "12" before comparing.
 - **Doubtful cases only:** an LLM judge or a translation step for the review band.
 - **Richer products:** complete catalog products with seller data, after a review.

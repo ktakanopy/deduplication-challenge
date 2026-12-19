@@ -66,7 +66,7 @@ For a computer that cannot run large models, or when every score must be explain
 
 - **TF-IDF** finds names that share pieces of 3 letters. It handles typing differences, but not translations.
 - **Splink** adds or removes points for the name, numbers, brand and category. It links from 0.5, creates below
-  0.173, and sends the cases in between to a person. The points are in [training.md](training.md#how-splink-was-trained).
+  0.173, and sends the cases in between to a person. The points are in [training.md](training.md#5-choosing-the-model-splink).
 
 | Pair | 250 hard entries: right | Wrong links |
 | --- | ---: | ---: |
@@ -143,7 +143,7 @@ What the importer gets wrong, and what the numbers do not prove. What I would do
 ### The evaluation
 
 - **No label was checked by a person.** An LLM or the way a pair was built gave every label, and the 52-pair
-  audit sheet is still empty ([how the labels were made](evaluation.md#how-the-training-data-was-made)).
+  audit sheet is still empty ([how the labels were made](training.md#2-labelled-pairs)).
 - **The real test split is small and easy**: its 60 positives are all exact after
   normalization. The synthetic rewrites encode my guess at how sellers vary.
 
