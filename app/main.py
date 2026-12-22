@@ -15,7 +15,7 @@ from workspace import Run, Workspace
 
 from catalog import matcher as matchers
 from catalog import retrieval
-from catalog.consolidate import SellerEntry
+from catalog.consolidate import Result, SellerEntry
 from catalog.matcher import DEFAULT_MATCHER, MATCHERS, MatcherError, make_matcher
 from catalog.retrieval import DEFAULT_RETRIEVER, RETRIEVERS, RetrieverError
 
@@ -202,6 +202,26 @@ def candidates_table(run: Run) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def describe(result: Result) -> str:
+    score = f" Score {result.score:.3f}." if result.score is not None else ""
+    if result.product_id is None:
+        return f"{result.status} as a new product.{score}"
+    return f"{result.status} to #{result.product_id} *{products[result.product_id].name}*.{score}"
+
+
+def show_comparison(run: Run) -> None:
+    changes = run.result.decision != run.reduced.decision
+    with st.container(border=True):
+        st.markdown(f"**Without {' and '.join(run.ignored)}**")
+        st.markdown(
+            f"- All columns: {describe(run.result)}\n- Without them: {describe(run.reduced)}"
+        )
+        if changes:
+            st.warning("The decision changes.")
+        else:
+            st.success("The decision stays the same.")
+
+
 def show_run(run: Run, case: Case | None) -> None:
     result = run.result
     style, text = STATUS_TEXT[result.status]
@@ -211,6 +231,8 @@ def show_run(run: Run, case: Case | None) -> None:
         getattr(st, VERDICT_STYLE[kind])(
             f"**Expected {case.expected(products)}.** {message}", icon="🎯"
         )
+    if run.reduced:
+        show_comparison(run)
 
     with st.container(border=True):
         st.markdown("**Step 1 · Exact name**")
@@ -293,10 +315,13 @@ def execute(write: bool) -> None:
         problems = "; ".join(f"{e['loc'][0]}: {e['msg']}" for e in error.errors())
         st.error(f"This entry is not valid. {problems}")
         return
-    action = workspace.insert if write else workspace.analyse
     try:
         with st.spinner(f"Running {retriever} and {matcher_name}…"):
-            run = action(entry, retriever, matcher_name, scorer)
+            if write:
+                run = workspace.insert(entry, retriever, matcher_name, scorer)
+            else:
+                ignore = state.ignore if matcher_name == "splink" else ()
+                run = workspace.analyse(entry, retriever, matcher_name, scorer, ignore)
     except RetrieverError as error:
         st.error(str(error))
         return
@@ -343,6 +368,20 @@ with try_tab:
         brand_col, category_col = st.columns(2)
         brand_col.text_input("Brand (can be empty)", key="brand")
         category_col.text_input("Category", key="category")
+        splink = matcher_name == "splink"
+        st.multiselect(
+            "Ignore when analysing (optional)",
+            ["brand", "category"],
+            key="ignore",
+            disabled=not splink,
+            placeholder="Use every column",
+        )
+        st.caption(
+            "Also shows the decision as if the seller had not sent these columns. "
+            "*Insert into catalog* always uses every column."
+            if splink
+            else "Only with the matcher `splink`: choose it in the sidebar."
+        )
         seller_col, id_col = st.columns(2)
         seller_col.text_input("Seller", key="seller")
         id_col.text_input("Seller's product id", key="seller_id")

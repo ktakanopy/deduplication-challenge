@@ -7,6 +7,7 @@ the copy, and reads the copy to show the catalog. `reset` copies the original ag
 import shutil
 import tempfile
 import time
+from collections.abc import Collection
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from catalog import db
-from catalog.consolidate import Catalog, Result, SellerEntry, consolidate, match
+from catalog.consolidate import Catalog, Result, SellerEntry, consolidate, predict
 from catalog.db import Product
 from catalog.matcher import Matcher
 from catalog.retrieval import make_retriever
@@ -34,6 +35,8 @@ class Run:
     written: bool  # True for an insertion, False for an analysis, which writes nothing
     before: dict[str, int]
     after: dict[str, int]
+    ignored: tuple[str, ...] = ()  # the columns an analysis was also asked to leave out
+    reduced: Result | None = None  # the decision without them
 
 
 class Workspace:
@@ -90,17 +93,31 @@ class Workspace:
             self.catalogs[retriever] = Catalog(products, make_retriever(retriever))
         return self.catalogs[retriever]
 
-    def analyse(self, entry: SellerEntry, retriever: str, matcher: str, scorer: Matcher) -> Run:
-        """What the importer would do. Writes nothing."""
-        return self.run(entry, retriever, matcher, scorer, write=False)
+    def analyse(
+        self,
+        entry: SellerEntry,
+        retriever: str,
+        matcher: str,
+        scorer: Matcher,
+        ignore: Collection[str] = (),
+    ) -> Run:
+        """What the importer would do, and what it would do without some columns. Writes nothing."""
+        return self.run(entry, retriever, matcher, scorer, write=False, ignore=ignore)
 
     def insert(self, entry: SellerEntry, retriever: str, matcher: str, scorer: Matcher) -> Run:
         """What the importer does: the same decision, and the rows are written."""
         return self.run(entry, retriever, matcher, scorer, write=True)
 
     def run(
-        self, entry: SellerEntry, retriever: str, matcher: str, scorer: Matcher, write: bool
+        self,
+        entry: SellerEntry,
+        retriever: str,
+        matcher: str,
+        scorer: Matcher,
+        write: bool,
+        ignore: Collection[str] = (),
     ) -> Run:
+        reduced = None
         catalog = self.catalog(retriever)
         exact = catalog.exact_matches(entry)
         before = self.counts()
@@ -113,11 +130,11 @@ class Workspace:
                 self.catalogs.clear()  # the in-memory catalogs may be ahead of the database
                 raise
         else:
-            result = match(entry, catalog, scorer)
+            result, reduced = predict(entry, catalog, scorer, ignore)
         seconds = time.perf_counter() - started
         run = Run(
             entry, result, retriever, matcher, scorer.link_threshold,
-            exact, seconds, write, before, self.counts(),
+            exact, seconds, write, before, self.counts(), tuple(ignore), reduced,
         )  # fmt: skip
         if write:
             self.record(run)

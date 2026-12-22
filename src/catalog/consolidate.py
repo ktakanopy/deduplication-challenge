@@ -13,6 +13,7 @@ The whole file is one transaction: either every entry is written or nothing chan
 
 import json
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -66,6 +67,11 @@ class Result:
     # What the retriever found and the matcher scored, in the retriever's order. Empty when the
     # exact step decided, or when there is no matcher.
     candidates: list[Candidate] = field(default_factory=list)
+
+    @property
+    def decision(self) -> tuple[str, int | None]:
+        """What was decided, whatever the score: two results with the same one agree."""
+        return self.status, self.product_id
 
 
 @dataclass
@@ -158,6 +164,20 @@ def match(entry: SellerEntry, catalog: Catalog, matcher: Matcher | None) -> Resu
         candidates=candidates,
         **seller,
     )
+
+
+def predict(
+    entry: SellerEntry, catalog: Catalog, matcher: Matcher, ignore: Collection[str] = ()
+) -> tuple[Result, Result | None]:
+    """The decision with every column, and the one without the ignored ones. Writes nothing.
+
+    `ignore` holds "brand", "category" or both. They are emptied in the entry, as if the seller
+    had not sent them; the catalog keeps its own. With nothing to ignore, the second is None.
+    """
+    result = match(entry, catalog, matcher)
+    if not ignore:
+        return result, None
+    return result, match(entry.model_copy(update=dict.fromkeys(ignore)), catalog, matcher)
 
 
 def consolidate(connection, entry: SellerEntry, catalog: Catalog, matcher) -> Result:

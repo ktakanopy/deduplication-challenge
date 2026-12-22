@@ -195,6 +195,28 @@ The last lines show how many rows each table had before and after. Run the comma
 | `--retriever`, `--matcher` | Choose the models: `labse` (default) or `tfidf`, and `laya` (default) or `splink` ([how to run them](docs/models.md#how-to-run-them)) |
 | `--matcher none` | Uses exact names only. The two names in Portuguese are then created as duplicates (3 created instead of 1) |
 
+**Optional: predict without a column.** `predict` shows what TF-IDF + Splink would decide if the
+sellers had not sent the brand, the category or both. It writes nothing and needs no model. The app has the same
+option, *Ignore when analysing*, when the matcher is `splink`.
+
+```bash
+uv run catalog predict --db data/catalog.db --input data/ProductEntry.json --ignore brand --ignore category
+```
+
+```text
+269 entries, ignoring: brand, category
+                 all columns  ignoring
+  LINKED         268          267
+  CREATED        1            2
+  INVALID        0            0
+
+Changed decisions: 1
+  'Roteador WiFi 6 TP-Link': LINKED 21 (0.957) -> CREATED (0.897)
+```
+
+Without `--ignore`, it shows only the normal prediction. Each entry is predicted on its own, so an entry that
+`ingest` reports as `ALREADY_LINKED` counts as `LINKED` here.
+
 **3. Run the tests.**
 
 ```bash

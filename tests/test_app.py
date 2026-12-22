@@ -59,6 +59,42 @@ def test_inserting_says_what_was_written_and_the_catalog_tab_shows_it(app):
     assert app.text_input(key="seller_id").value == "demo-2"  # ready for the next one
 
 
+def test_analysing_without_some_columns_compares_the_two_decisions(app):
+    fill(app, "Roteador WiFi 6 TP-Link", brand="TP-Link", category="Networking")
+    app.multiselect(key="ignore").set_value(["brand", "category"])
+    button(app, "Analyse").click().run()
+    assert not app.exception
+    texts = [m.value for m in app.markdown]
+    assert "**Without brand and category**" in texts
+    assert any("LINKED to #21" in t and "CREATED as a new product" in t for t in texts)
+    assert any("decision changes" in w.value for w in app.warning)
+    assert app.session_state.workspace.counts() == {"Product": 975, "SellerProduct": 0}
+
+
+def test_without_ignored_columns_there_is_no_comparison(app):
+    fill(app, "iPhone 14 Pro")
+    button(app, "Analyse").click().run()
+    assert not any(m.value.startswith("**Without") for m in app.markdown)
+
+
+def test_inserting_keeps_the_ignored_columns(app):
+    fill(app, "Security Test Product", brand="Acme", category="Misc")
+    app.multiselect(key="ignore").set_value(["brand", "category"])
+    button(app, "Insert").click().run()
+    assert not app.exception
+    product = app.session_state.workspace.products()[976]
+    assert (product.brand, product.category) == ("Acme", "Misc")
+
+
+def test_ignoring_columns_needs_splink(app, monkeypatch):
+    from catalog import matcher
+
+    assert not app.multiselect(key="ignore").disabled
+    monkeypatch.setattr(matcher, "setup_problem", {"laya": "Laya missing"}.get)  # do not load it
+    app.selectbox(key="matcher").set_value("laya").run()
+    assert app.multiselect(key="ignore").disabled
+
+
 def test_random_hard_case_fills_the_form(app):
     button(app, "Random").click().run()
     assert app.text_input(key="name").value
